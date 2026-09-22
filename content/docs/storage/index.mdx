@@ -1,0 +1,56 @@
+---
+title: Overview
+description: S3-compatible object storage on Sabay Cloud.
+---
+
+# Storage
+
+**S3** (Simple Storage Service) is a scalable, durable, and secure cloud
+storage service designed for storing and retrieving any amount of data, such as
+files, backups, or media.
+
+<Note>
+These pages document the API exactly as specified in the source document. Where
+the source is internally inconsistent — a field named differently in the
+argument list than in the sample payload, for example — both forms are shown and
+the difference is called out rather than resolved. Verify against the live
+schema before relying on a flagged item.
+</Note>
+
+## GraphQL Gateway
+
+All Storage operations go through a single GraphQL endpoint:
+
+```text
+https://cloud-gateway.sabay.com/graphql
+```
+
+<Note>
+The Storage source document writes this host without a hyphen
+(`cloudgateway.sabay.com`). That name has no DNS record, while
+`cloud-gateway.sabay.com` resolves — so the source contains a typo, and the
+corrected host is shown above. It now matches the
+[Run-App gateway](/docs/run-app#graphql-gateway).
+</Note>
+
+## Authentication
+
+Every request must carry both headers:
+
+| Header          | Value            |
+| --------------- | ---------------- |
+| `service-code`  | `cloud_user`     |
+| `Authorization` | `Bearer {token}` |
+
+<Warning>
+Replace `{token}` with your own access token. Never commit tokens to source
+control.
+</Warning>
+
+## Reference
+
+| Section                                       | Contents                                                        |
+| --------------------------------------------- | ---------------------------------------------------------------- |
+| [Buckets](/docs/storage/buckets)               | Create, list and delete buckets                                  |
+| [Credentials](/docs/storage/credentials)       | Read and reset your S3 access keys, and read your project name   |
+| [Usage](/docs/storage/usage)                   | Summarise storage and network usage over a date range            |

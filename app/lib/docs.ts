@@ -1,0 +1,131 @@
+import type { MDXProps } from "mdx/types";
+// React 19 removed the global JSX namespace; it now lives on React.
+import type { JSX } from "react";
+
+/**
+ * Note: this module is intentionally *not* `.server.ts`.
+ *
+ * Each MDX document compiles to a React component that has to render on the
+ * server and hydrate in the browser, so the registry below must be importable
+ * from both. `getDocBySlug` is only ever called from loaders.
+ */
+
+export type Frontmatter = {
+  title?: string;
+  description?: string;
+  /** Sidebar position within the section. Lower comes first. */
+  order?: number;
+};
+
+type DocModule = {
+  default: (props: MDXProps) => JSX.Element;
+  frontmatter?: Frontmatter;
+};
+
+export type Doc = {
+  slug: string;
+  title: string;
+  description?: string;
+  order?: number;
+  Component: DocModule["default"];
+};
+
+export type NavSection = {
+  title: string;
+  items: Array<{ title: string; slug: string; order?: number }>;
+};
+
+/**
+ * Order of the sidebar sections. A directory that is missing here still shows
+ * up, at the end of the sidebar, with a title derived from its folder name.
+ */
+const SECTION_TITLES: Record<string, string> = {
+  "getting-started": "Getting Started",
+  storage: "Storage",
+  "run-app": "Run App",
+  database: "Database",
+};
+
+/** Vite bundles every MDX file under content/docs at build time. */
+const modules = import.meta.glob<DocModule>("../../content/docs/**/*.mdx", {
+  eager: true,
+});
+
+/**
+ * "../../content/docs/storage/upload-files.mdx" -> "storage/upload-files"
+ * "../../content/docs/run-app/index.mdx"        -> "run-app"
+ *
+ * An `index.mdx` is the section's landing page, served at /docs/<section>.
+ */
+function pathToSlug(path: string): string {
+  return path
+    .replace("../../content/docs/", "")
+    .replace(/\.mdx$/, "")
+    .replace(/\/index$/, "");
+}
+
+function titleize(value: string): string {
+  return value
+    .split("-")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+}
+
+const docs: Doc[] = Object.entries(modules).map(([path, mod]) => {
+  const slug = pathToSlug(path);
+  return {
+    slug,
+    title: mod.frontmatter?.title ?? titleize(slug.split("/").pop() ?? slug),
+    description: mod.frontmatter?.description,
+    order: mod.frontmatter?.order,
+    Component: mod.default,
+  };
+});
+/** Returns the doc for a slug, or `undefined` when it does not exist. */
+export function getDocBySlug(slug: string): Doc | undefined {
+  return docs.find((doc) => doc.slug === slug);
+}
+
+/**
+ * Sidebar position within a section: the landing page first, then anything
+ * with an explicit `order` in its frontmatter, then `introduction`, then the
+ * rest alphabetically.
+ */
+function rank(doc: Pick<Doc, "slug" | "order">): number {
+  if (!doc.slug.includes("/")) return -1; // section landing page (index.mdx)
+  if (doc.order !== undefined) return doc.order;
+  if (doc.slug.endsWith("/introduction")) return 0;
+  return Number.MAX_SAFE_INTEGER;
+}
+
+/**
+ * Sidebar navigation, derived from the content directory: one section per
+ * folder, one item per MDX file.
+ */
+export function getNavigation(): NavSection[] {
+  const sectionKeys = Object.keys(SECTION_TITLES);
+  const grouped = new Map<string, NavSection["items"]>();
+
+  for (const doc of docs) {
+    const [section] = doc.slug.split("/");
+    const items = grouped.get(section) ?? [];
+    items.push({ title: doc.title, slug: doc.slug, order: doc.order });
+    grouped.set(section, items);
+  }
+
+  return [...grouped.entries()]
+    .sort(([a], [b]) => {
+      const indexA = sectionKeys.indexOf(a);
+      const indexB = sectionKeys.indexOf(b);
+      return (
+        (indexA === -1 ? sectionKeys.length : indexA) -
+        (indexB === -1 ? sectionKeys.length : indexB)
+      );
+    })
+    .map(([section, items]) => ({
+      title: SECTION_TITLES[section] ?? titleize(section),
+      items: items.sort(
+        (a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title),
+      ),
+    }));
+}

@@ -1,0 +1,93 @@
+---
+title: Usage
+description: Summarise storage and network usage over a date range.
+order: 3
+---
+
+# Usage
+
+All requests go to the [Storage gateway](/docs/storage#graphql-gateway) and need
+the [authentication headers](/docs/storage#authentication).
+
+## Bucket Usage
+
+**Query** · `sb_summaryUsageByUser`
+
+Returns a usage summary for the authenticated user.
+
+<Note>
+This operation uses the `sb_` prefix and the `sb_FilterSummaryInput` type rather
+than the `s3_` prefix used by every other Storage operation. Reproduced from the
+source as given.
+</Note>
+
+### Arguments
+
+| Name     | Type                      | Required | Description    |
+| -------- | ------------------------- | -------- | -------------- |
+| `filter` | `sb_FilterSummaryInput`   | Yes      | Usage filter   |
+
+### `filter`
+
+| Field            | Type     | Required | Description               |
+| ---------------- | -------- | -------- | ------------------------- |
+| `subscriptionId` | `String` | Yes      | The name of the usage     |
+| `serviceCode`    | `String` | Yes      | The name of the usage     |
+| `usageDate`      | `Object` | No       | Date range — see below    |
+
+<Note>
+The source gives the identical description, "The name of the usage", for both
+`subscriptionId` and `serviceCode`. That looks like a copy-paste error, but the
+text is reproduced rather than rewritten. The sample below shows the values
+each field actually takes.
+</Note>
+
+### `usageDate`
+
+| Field       | Type     | Required | Description                    |
+| ----------- | -------- | -------- | ------------------------------ |
+| `startDate` | `String` | Yes      | The start date of the usage    |
+| `endDate`   | `String` | Yes      | The end date of the usage      |
+
+### Variables
+
+```json
+{
+  "filter": {
+    "subscriptionId": "668398e88c6179ed139a19b7",
+    "serviceCode": "cloud_s3",
+    "usageDate": {
+      "startDate": "2024-01-01",
+      "endDate": "2024-02-01"
+    }
+  }
+}
+```
+
+### Request
+
+```graphql
+query sbGetListUsageSummaryByUser($filter: sb_FilterSummaryInput!) {
+  sb_summaryUsageByUser(filter: $filter) {
+    totalNetwork
+    totalStorage
+  }
+}
+```
+
+### Response
+
+```json
+{
+  "data": {
+    "sb_summaryUsageByUser": {
+      "totalNetwork": 0,
+      "totalStorage": 0
+    }
+  }
+}
+```
+
+<Note>
+The source does not state the unit for `totalNetwork` and `totalStorage`.
+</Note>

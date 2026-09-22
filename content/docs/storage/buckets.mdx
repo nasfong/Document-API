@@ -1,0 +1,177 @@
+---
+title: Buckets
+description: Create, list and delete S3 buckets.
+order: 1
+---
+
+# Buckets
+
+A bucket is a named container for objects. Bucket names are unique across S3
+and each bucket belongs to a project — see
+[Project Name](/docs/storage/credentials#project-name) for how to read yours.
+
+All requests go to the [Storage gateway](/docs/storage#graphql-gateway) and need
+the [authentication headers](/docs/storage#authentication).
+
+## Create Bucket
+
+**Mutation** · `s3_createBucket`
+
+Creates a bucket.
+
+### Arguments
+
+| Name    | Type              | Required | Description    |
+| ------- | ----------------- | -------- | -------------- |
+| `input` | `s3_BucketInput`  | Yes      | Bucket details |
+
+### `input`
+
+| Field         | Type     | Required | Description                                        |
+| ------------- | -------- | -------- | -------------------------------------------------- |
+| `name`        | `String` | Yes      | The name of the bucket and it is unique across s3  |
+| `projectName` | `String` | Yes      | The name of the project                            |
+
+<Warning>
+The argument list names this field `name`, but the sample payload below sends
+`bucketName` — and [Delete Bucket](#delete-bucket), which takes the same
+`s3_BucketInput` type, documents it as `bucketName`. Both forms are reproduced
+as given; confirm the real field name against the live schema.
+</Warning>
+
+### Variables
+
+```json
+{
+  "input": {
+    "bucketName": "bucket03",
+    "projectName": "Sell-Product Project"
+  }
+}
+```
+
+### Request
+
+```graphql
+mutation S3_createBucket($input: s3_BucketInput!) {
+  s3_createBucket(input: $input) {
+    id
+    name
+    projectName
+    url
+  }
+}
+```
+
+### Response
+
+```json
+{
+  "data": {
+    "s3_createBucket": {
+      "id": "68b571f65f34c302831d923f",
+      "name": "bucket03",
+      "projectName": "Sell-Product Project",
+      "url": "https://fsgw.sabay.test/bucket03"
+    }
+  }
+}
+```
+
+---
+
+## List Buckets
+
+**Query** · `s3_getUserBuckets`
+
+Returns the buckets belonging to the authenticated user. Takes no arguments.
+
+### Request
+
+```graphql
+query getBucketList {
+  s3_getUserBuckets {
+    bucketList {
+      id
+      name
+      url
+      projectName
+    }
+  }
+}
+```
+
+### Response
+
+```json
+{
+  "data": {
+    "s3_getUserBuckets": {
+      "bucketList": [
+        {
+          "id": "68b571f65f34c302831d923f",
+          "name": "bucket03",
+          "url": "https://fsgw.sabay.test/bucket03",
+          "projectName": "Sell-Product Project"
+        }
+      ]
+    }
+  }
+}
+```
+
+---
+
+## Delete Bucket
+
+**Mutation** · `s3_deleteBucket`
+
+Deletes a bucket.
+
+### Arguments
+
+| Name    | Type             | Required | Description    |
+| ------- | ---------------- | -------- | -------------- |
+| `input` | `s3_BucketInput` | Yes      | Bucket details |
+
+### `input`
+
+| Field         | Type     | Required | Description             |
+| ------------- | -------- | -------- | ----------------------- |
+| `bucketName`  | `String` | Yes      | The name of the bucket  |
+| `projectName` | `String` | Yes      | The name of the project |
+
+### Variables
+
+```json
+{
+  "input": {
+    "bucketName": "bucket03",
+    "projectName": "Sell-Product Project"
+  }
+}
+```
+
+### Request
+
+```graphql
+mutation deleteS3Bucket($input: s3_BucketInput!) {
+  s3_deleteBucket(input: $input) {
+    message
+    success
+  }
+}
+```
+
+### Response
+
+```json
+{
+  "data": {
+    "s3_deleteBucket": {
+      "message": "Bucket deleted successfully",
+      "success": true
+    }
+  }
+}
+```

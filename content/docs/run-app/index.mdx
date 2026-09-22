@@ -1,0 +1,55 @@
+---
+title: Overview
+description: Deploy and manage containerized applications through the Run-App GraphQL API.
+---
+
+# Run-App
+
+Run-App hosting is a platform that lets you deploy and manage applications in a
+containerized environment, typically using Docker. Applications are organized as
+**stacks**, and each stack contains one or more **services**.
+
+<Note>
+These pages document the API exactly as specified in the source document. Where
+the source is internally inconsistent — a field named differently in the
+argument list than in the sample payload, for example — both forms are shown and
+the difference is called out rather than resolved. Verify against the live
+schema before relying on a flagged item.
+</Note>
+
+## GraphQL Gateway
+
+All Run-App operations go through a single GraphQL endpoint:
+
+```text
+https://cloud-gateway.sabay.com/graphql
+```
+
+## Authentication
+
+Every request must carry both headers:
+
+| Header          | Value            |
+| --------------- | ---------------- |
+| `service-code`  | `cloud_user`     |
+| `Authorization` | `Bearer {token}` |
+
+<Warning>
+Replace `{token}` with your own access token. Never commit tokens to source
+control.
+</Warning>
+
+## Status codes
+
+Stack and service responses include a numeric `status` field (values such as
+`1`, `2` and `3` appear in the examples). The source document does not define
+what these numbers mean.
+
+## Reference
+
+| Section                                                     | Contents                                                                                      |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| [Stack](/docs/run-app/stack)                                 | Create, update, inspect, start, stop, restart, deploy and remove stacks                        |
+| [Service](/docs/run-app/service)                             | List services in a stack, start and stop a single service, read service logs                   |
+| [Resource & Policy](/docs/run-app/resource-policy)           | Available CPU and memory options, and the accepted restart conditions                          |
+| [Container Registry](/docs/run-app/container-registry)       | Manage the registries that stacks pull private images from                                     |

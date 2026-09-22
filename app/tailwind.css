@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+ * Everything below is plain CSS, deliberately NOT inside `@layer components`.
+ * Tailwind tree-shakes `@layer` rules whose class names it cannot find in the
+ * content globs, and these classes (`hljs-*`, `heading-anchor`) only ever
+ * appear in HTML generated at build time from MDX.
+ * ------------------------------------------------------------------------ */
+
+/* Heading anchors (rehype-autolink-headings) ------------------------------ */
+
+.heading-anchor {
+  @apply ml-2 text-slate-300 no-underline opacity-0 transition;
+}
+.heading-anchor::after {
+  content: "#";
+}
+h1:hover > .heading-anchor,
+h2:hover > .heading-anchor,
+h3:hover > .heading-anchor,
+h4:hover > .heading-anchor {
+  @apply opacity-100;
+}
+.heading-anchor:hover {
+  @apply text-sky-600;
+}
+
+/* Syntax highlighting (rehype-highlight emits .hljs-* classes) ------------- */
+
+.hljs-comment,
+.hljs-quote {
+  @apply italic text-slate-400;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal,
+.hljs-type {
+  @apply text-sky-300;
+}
+.hljs-string,
+.hljs-addition {
+  @apply text-emerald-300;
+}
+.hljs-attr,
+.hljs-attribute {
+  @apply text-sky-200;
+}
+.hljs-number,
+.hljs-symbol,
+.hljs-bullet {
+  @apply text-amber-300;
+}
+.hljs-title,
+.hljs-section,
+.hljs-name {
+  @apply text-violet-300;
+}
+.hljs-variable,
+.hljs-template-variable {
+  @apply text-rose-300;
+}
+.hljs-built_in {
+  @apply text-teal-300;
+}
+.hljs-punctuation {
+  @apply text-slate-400;
+}
+.hljs-meta,
+.hljs-deletion {
+  @apply text-slate-400;
+}
+.hljs-emphasis {
+  @apply italic;
+}
+.hljs-strong {
+  @apply font-semibold;
+}
+
+/* Documentation article ---------------------------------------------------- */
+
+/* Tables — argument references are the densest part of these docs. */
+.docs-prose table {
+  @apply block overflow-x-auto rounded-lg border border-slate-200 md:table;
+}
+.docs-prose thead {
+  @apply bg-slate-50;
+}
+.docs-prose th {
+  @apply whitespace-nowrap px-4 py-2.5 text-left;
+}
+.docs-prose td {
+  @apply border-t border-slate-100 px-4 py-2.5;
+}
+/* Keep Name/Type/Required columns on one line; let Description wrap. */
+.docs-prose td:nth-child(-n + 3) {
+  @apply whitespace-nowrap;
+}
+.docs-prose tbody tr:hover {
+  @apply bg-slate-50/60;
+}
+
+/* Code inside a fenced block must not inherit the inline-code chip style,
+ * or every wrapped line renders as a pale box on the dark background. */
+.docs-prose pre code {
+  @apply bg-transparent p-0 font-normal text-inherit;
+}
+
+/* Inline code inside a heading is already styled by the heading itself. */
+.docs-prose h1 code,
+.docs-prose h2 code,
+.docs-prose h3 code,
+.docs-prose h4 code {
+  @apply bg-transparent px-0 text-inherit;
+}
+
+/* Language badge in the corner of a fenced code block. */
+.docs-prose pre {
+  position: relative;
+}
+.docs-prose pre > code[class*="language-"]::before {
+  @apply absolute right-3 top-2.5 text-[11px] font-medium uppercase tracking-wider text-slate-500;
+}
+.docs-prose pre > code.language-graphql::before {
+  content: "GraphQL";
+}
+.docs-prose pre > code.language-json::before {
+  content: "JSON";
+}
+.docs-prose pre > code.language-bash::before {
+  content: "Bash";
+}
+.docs-prose pre > code.language-text::before {
+  content: "Text";
+}

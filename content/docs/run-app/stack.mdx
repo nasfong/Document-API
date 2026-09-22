@@ -1,0 +1,665 @@
+---
+title: Stack
+description: Create, update, inspect and control Run-App stacks.
+order: 1
+---
+
+# Stack
+
+A stack is the unit of deployment in Run-App. It holds one or more services and
+the environment shared between them.
+
+All requests go to the [Run-App gateway](/docs/run-app#graphql-gateway) and need
+the [authentication headers](/docs/run-app#authentication).
+
+## Create Stack
+
+**Mutation** · `container_createStack`
+
+Creates a run-app stack.
+
+### Arguments
+
+| Name             | Type                           | Required | Description             |
+| ---------------- | ------------------------------ | -------- | ----------------------- |
+| `subscriptionId` | `String`                       | Yes      | ID of subscription      |
+| `input`          | `container_CreateStackInput`   | Yes      | Stack configuration     |
+
+### `input`
+
+| Field          | Type               | Required | Description                        |
+| -------------- | ------------------ | -------- | ---------------------------------- |
+| `stackName`    | `String`           | Yes      | Name of the stack being created    |
+| `deployNow`    | `Boolean`          | No       | Stack should be deployed now       |
+| `environments` | `Array of Objects` | No       | Stack-level environment variables  |
+| `services`     | `Array of Objects` | No       | Services belonging to the stack    |
+
+### `environments`
+
+Used both at stack level and at service level.
+
+| Field      | Type     | Required | Description                            |
+| ---------- | -------- | -------- | -------------------------------------- |
+| `envKey`   | `String` | No       | The key for the environment variable   |
+| `envValue` | `String` | No       | The value for the environment variable |
+
+### `services`
+
+| Field                 | Type               | Required | Description                                        |
+| --------------------- | ------------------ | -------- | -------------------------------------------------- |
+| `serviceName`         | `String`           | Yes      | Name of the service                                |
+| `domainName`          | `String`           | No       | Domain name associated with the service            |
+| `port`                | `Integer`          | No       | Port number for the service                        |
+| `image`               | `String`           | Yes      | Container image to use for the service             |
+| `entrypoint`          | `String`           | No       | Command to execute when the container starts       |
+| `isPrivateRegistry`   | `Boolean`          | No       | Specifies if the image is from a private registry  |
+| `containerRegistryId` | `String`           | No       | ID of the container registry                       |
+| `environments`        | `Array of Objects` | No       | Service-level environment variables                |
+| `restartPolicy`       | `Object`           | Yes      | Restart behaviour — see below                      |
+| `resource`            | `Object`           | Yes      | CPU and memory allocation — see below              |
+
+### `restartPolicy`
+
+| Field           | Type      | Required | Description                                                          |
+| --------------- | --------- | -------- | -------------------------------------------------------------------- |
+| `maxAttempt`    | `Integer` | Yes      | Maximum number of restart attempts, e.g. `5`                         |
+| `restartWindow` | `String`  | Yes      | Time window for restarts, e.g. `120s`                                |
+| `delay`         | `String`  | Yes      | Delay between restart attempts, e.g. `5s`                            |
+| `condition`     | `String`  | Yes      | Condition for triggering restarts, e.g. `none`, `on-failure`, `any`  |
+
+<Note>
+The source lists `condition` values in lowercase (`none`, `on-failure`, `any`),
+which matches what
+[Restart Conditions](/docs/run-app/resource-policy#restart-conditions) returns,
+but the sample payloads send uppercase (`"NONE"`), and the Update Stack argument
+list shows both casings. Confirm the accepted casing against the live schema.
+</Note>
+
+### `resource`
+
+| Field    | Type     | Required | Description                                           |
+| -------- | -------- | -------- | ----------------------------------------------------- |
+| `cpu`    | `String` | Yes      | CPU allocation for the service, e.g. `0.5`, `1`       |
+| `memory` | `String` | Yes      | Memory allocation for the service, e.g. `512`, `1024` |
+
+<Warning>
+The argument list names this object `resource` (singular), but every sample
+payload sends `resources` (plural). The samples below are reproduced as given.
+The argument list also types `cpu` and `memory` as `String`, while the samples
+send them as numbers. Check both against the live schema.
+</Warning>
+
+### Variables
+
+```json
+{
+  "subscriptionId": "67ab067f092e8f8c2beb2df5",
+  "input": {
+    "stackName": "app_01",
+    "deployNow": true,
+    "environments": [
+      {
+        "envValue": "http:192.189.1.1/graphql",
+        "envKey": "api"
+      }
+    ],
+    "services": [
+      {
+        "serviceName": "service_01",
+        "restartPolicy": {
+          "maxAttempt": 5,
+          "restartWindow": "120s",
+          "delay": "5s",
+          "condition": "NONE"
+        },
+        "resources": {
+          "memory": 512,
+          "cpu": 0.5
+        },
+        "port": 80,
+        "isPrivateRegistry": true,
+        "image": "node:11",
+        "entrypoint": "entrypoint",
+        "domainName": "test01.com",
+        "containerRegistryId": "66d7ca042d67cb0ada9d8408",
+        "environments": [
+          {
+            "envValue": "127.1.1.1/graphql",
+            "envKey": "url"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+### Request
+
+```graphql
+mutation createStack(
+  $subscriptionId: String!
+  $input: container_CreateStackInput!
+) {
+  container_createStack(subscriptionId: $subscriptionId, input: $input) {
+    id
+    subscriptionId
+    stackName
+    status
+    environment {
+      envKey
+      envValue
+    }
+    numberOfService
+  }
+}
+```
+
+### Response
+
+```json
+{
+  "data": {
+    "container_createStack": {
+      "id": "622c782e68cba9e68b2c3989",
+      "subscriptionId": "672c73b2b4858f255a3657fc",
+      "stackName": "app_01",
+      "status": 3,
+      "environment": [
+        {
+          "envValue": "http:192.189.1.1/graphql",
+          "envKey": "api"
+        }
+      ],
+      "numberOfService": 1
+    }
+  }
+}
+```
+
+---
+
+## Update Stack
+
+**Mutation** · `container_updateStack`
+
+Updates an existing run-app stack.
+
+### Arguments
+
+| Name             | Type                         | Required | Description         |
+| ---------------- | ---------------------------- | -------- | ------------------- |
+| `subscriptionId` | `String`                     | Yes      | ID of subscription  |
+| `input`          | `container_UpdateStackInput` | Yes      | Stack configuration |
+
+### `input`
+
+Identical to [Create Stack's `input`](#input), with one addition and one change:
+
+| Field       | Type      | Required | Description                                                |
+| ----------- | --------- | -------- | ---------------------------------------------------------- |
+| `stackId`   | `String`  | Yes      | ID of the stack to update                                  |
+| `stackName` | `String`  | Yes      | Name of the stack                                          |
+| `deployNow` | `Boolean` | No       | Indicates whether the stack should be deployed immediately |
+
+The `environments`, `services`, `restartPolicy` and `resource` structures are
+the same as for Create Stack.
+
+### Variables
+
+```json
+{
+  "input": {
+    "stackId": "67501d3de6d872adef006ff6",
+    "deployNow": true,
+    "services": [
+      {
+        "serviceName": "service_01",
+        "restartPolicy": {
+          "restartWindow": "120s",
+          "maxAttempt": 5,
+          "delay": "5s",
+          "condition": "NONE"
+        },
+        "resources": {
+          "memory": 512,
+          "cpu": 0.5
+        },
+        "port": 80,
+        "isPrivateRegistry": true,
+        "image": "node:11",
+        "environments": [
+          {
+            "envValue": "127.1.1.1/graphql",
+            "envKey": "url"
+          }
+        ],
+        "entrypoint": "entrypoint",
+        "domainName": "test01.com",
+        "containerRegistryId": "66d7ca042d67cb0ada9d8408"
+      }
+    ],
+    "environments": [
+      {
+        "envValue": "http:192.189.1.1/graphql",
+        "envKey": "api"
+      }
+    ]
+  }
+}
+```
+
+<Note>
+This sample omits `subscriptionId`, although the mutation requires it. It also
+omits `stackName`, which the argument list marks as required.
+</Note>
+
+### Request
+
+```graphql
+mutation updateStack(
+  $subscriptionId: String!
+  $input: container_UpdateStackInput!
+) {
+  container_updateStack(subscriptionId: $subscriptionId, input: $input) {
+    message
+    success
+  }
+}
+```
+
+### Response
+
+```json
+{
+  "data": {
+    "container_updateStack": {
+      "message": "Stack updated successfully",
+      "success": true
+    }
+  }
+}
+```
+
+---
+
+## Stack Information
+
+**Query** · `container_getStackById`
+
+Returns details for a single stack. To list the services inside it, see
+[Service List](/docs/run-app/service#service-list).
+
+### Arguments
+
+| Name             | Type     | Required | Description        |
+| ---------------- | -------- | -------- | ------------------ |
+| `subscriptionId` | `String` | Yes      | ID of subscription |
+| `stackId`        | `String` | Yes      | The ID of stack    |
+
+### Variables
+
+```json
+{
+  "subscriptionId": "67ab067f092e8f8c2beb2df5",
+  "stackId": "67501d3de6d872adef006ff6"
+}
+```
+
+### Request
+
+```graphql
+query getStackById($subscriptionId: String!, $stackId: String!) {
+  container_getStackById(subscriptionId: $subscriptionId, stackId: $stackId) {
+    id
+    subscriptionId
+    stackName
+    status
+    environment {
+      envKey
+      envValue
+    }
+    createdAt
+    updatedAt
+    numberOfService
+  }
+}
+```
+
+### Response
+
+```json
+{
+  "data": {
+    "container_getStackById": {
+      "id": "672c7b16a0deed3f1f3d6961",
+      "subscriptionId": "66d7c0fef0b997c90679b0b3",
+      "stackName": "app_02",
+      "status": 1,
+      "environment": [
+        {
+          "envKey": "api",
+          "envValue": "/http:192.189.1.1/graphql"
+        }
+      ],
+      "createdAt": 1730968342568,
+      "updatedAt": 1733210386593,
+      "numberOfService": 1
+    }
+  }
+}
+```
+
+---
+
+## Stack Usage
+
+**Query** · `container_getUsageResource`
+
+Returns aggregate CPU and memory usage for the given stacks.
+
+### Arguments
+
+| Name       | Type         | Required | Description       |
+| ---------- | ------------ | -------- | ----------------- |
+| `stackIds` | `[String!]!` | Yes      | The IDs of stacks |
+
+<Note>
+The source describes `stackIds` as a `String`, but the query signature declares
+it as `[String!]!` — a non-null list. The signature is shown here.
+</Note>
+
+### Request
+
+```graphql
+query Container_getUsageResource($stackIds: [String!]!) {
+  container_getUsageResource(stackIds: $stackIds) {
+    cpu
+    memory
+  }
+}
+```
+
+### Response
+
+```json
+{
+  "data": {
+    "container_getUsageResource": {
+      "memory": 1024,
+      "cpu": 1
+    }
+  }
+}
+```
+
+---
+
+## Remove Stack
+
+**Mutation** · `container_deleteStackById`
+
+Removes a stack.
+
+### Arguments
+
+| Name             | Type     | Required | Description        |
+| ---------------- | -------- | -------- | ------------------ |
+| `subscriptionId` | `String` | Yes      | ID of subscription |
+| `stackId`        | `String` | Yes      | The ID of stack    |
+
+<Note>
+The source argument list mentions only `stackId`, but the mutation signature
+also requires `subscriptionId`. Both are listed above.
+</Note>
+
+### Variables
+
+```json
+{
+  "stackId": "67501d3de6d872adef006ff6"
+}
+```
+
+### Request
+
+```graphql
+mutation Container_deleteStackById($subscriptionId: String!, $stackId: String!) {
+  container_deleteStackById(
+    subscriptionId: $subscriptionId
+    stackId: $stackId
+  ) {
+    message
+    success
+  }
+}
+```
+
+### Response
+
+```json
+{
+  "data": {
+    "container_deleteStackById": {
+      "message": "Stack is being processed",
+      "success": true
+    }
+  }
+}
+```
+
+---
+
+## Stop Stack
+
+**Mutation** · `container_stopStackById`
+
+Stops a running stack.
+
+### Arguments
+
+| Name             | Type     | Required | Description            |
+| ---------------- | -------- | -------- | ---------------------- |
+| `subscriptionId` | `String` | Yes      | The ID of subscription |
+| `stackId`        | `String` | Yes      | The ID of stack        |
+
+### Variables
+
+```json
+{
+  "stackId": "67501d3de6d872adef006ff6",
+  "subscriptionId": "67ab067f092e8f8c2beb2df5"
+}
+```
+
+### Request
+
+```graphql
+mutation Container_stopStackById($subscriptionId: String!, $stackId: String!) {
+  container_stopStackById(subscriptionId: $subscriptionId, stackId: $stackId) {
+    message
+    success
+  }
+}
+```
+
+### Response
+
+```json
+{
+  "data": {
+    "container_stopStackById": {
+      "message": "Stack is being processed",
+      "success": true
+    }
+  }
+}
+```
+
+---
+
+## Start Stack
+
+**Mutation** · `container_startStackById`
+
+Starts a stopped stack.
+
+### Arguments
+
+| Name             | Type     | Required | Description            |
+| ---------------- | -------- | -------- | ---------------------- |
+| `subscriptionId` | `String` | Yes      | The ID of subscription |
+| `stackId`        | `String` | Yes      | The ID of stack        |
+
+### Variables
+
+```json
+{
+  "subscriptionId": "67ab067f092e8f8c2beb2df5",
+  "stackId": "67501d3de6d872adef006ff6"
+}
+```
+
+### Request
+
+```graphql
+mutation Container_startStackById($subscriptionId: String!, $stackId: String!) {
+  container_startStackById(subscriptionId: $subscriptionId, stackId: $stackId) {
+    message
+    success
+  }
+}
+```
+
+### Response
+
+```json
+{
+  "data": {
+    "container_startStackById": {
+      "message": "Stack is being processed",
+      "success": true
+    }
+  }
+}
+```
+
+---
+
+## Restart Stack
+
+**Mutation** · `container_updateStack`
+
+Restarts a stack. This reuses the Update Stack mutation with a dedicated payload.
+
+### Arguments
+
+| Name             | Type                         | Required | Description        |
+| ---------------- | ---------------------------- | -------- | ------------------ |
+| `subscriptionId` | `String`                     | Yes      | ID of subscription |
+| `input`          | `container_UpdateStackInput` | Yes      | Restart payload    |
+
+### `input`
+
+| Field       | Type      | Required | Description                 |
+| ----------- | --------- | -------- | --------------------------- |
+| `stackId`   | `String`  | Yes      | The ID of stack             |
+| `services`  | `Array`   | Yes      | Services. Value of `[]`     |
+| `pullImage` | `Boolean` | Yes      | Pull image. Value of `true` |
+
+### Variables
+
+```json
+{
+  "subscriptionId": "67ab067f092e8f8c2beb2df5",
+  "input": {
+    "pullImage": true,
+    "services": [],
+    "stackId": "67501d3de6d872adef006ff6"
+  }
+}
+```
+
+### Request
+
+```graphql
+mutation updateStack(
+  $subscriptionId: String!
+  $input: container_UpdateStackInput!
+) {
+  container_updateStack(subscriptionId: $subscriptionId, input: $input) {
+    message
+    success
+  }
+}
+```
+
+### Response
+
+```json
+{
+  "data": {
+    "container_updateStack": {
+      "message": "Stack updated successfully",
+      "success": true
+    }
+  }
+}
+```
+
+---
+
+## Pull & Deploy Stack
+
+**Mutation** · `container_deployStackById`
+
+Pulls the latest images and deploys the stack.
+
+### Arguments
+
+| Name             | Type     | Required | Description        |
+| ---------------- | -------- | -------- | ------------------ |
+| `subscriptionId` | `String` | Yes      | ID of subscription |
+| `stackId`        | `String` | Yes      | The ID of stack    |
+
+<Note>
+The source prose for this operation names `container_updateStack`, but the
+request it provides calls `container_deployStackById`. The request is shown
+as given.
+</Note>
+
+### Variables
+
+```json
+{
+  "subscriptionId": "67ab067f092e8f8c2beb2df5",
+  "stackId": "67501d3de6d872adef006ff6"
+}
+```
+
+### Request
+
+```graphql
+mutation Container_deployStackById($subscriptionId: String!, $stackId: String!) {
+  container_deployStackById(
+    subscriptionId: $subscriptionId
+    stackId: $stackId
+  ) {
+    message
+    success
+  }
+}
+```
+
+### Response
+
+```json
+{
+  "data": {
+    "container_deployStackById": {
+      "message": "Stack is being processed",
+      "success": true
+    }
+  }
+}
+```

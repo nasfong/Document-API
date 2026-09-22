@@ -1,0 +1,113 @@
+---
+title: Resource & Policy
+description: Available CPU and memory options, and the accepted restart conditions.
+order: 3
+---
+
+# Resource & Policy
+
+These two queries return the values accepted by a service's `resource` and
+`restartPolicy` objects when you
+[create](/docs/run-app/stack#create-stack) or
+[update](/docs/run-app/stack#update-stack) a stack.
+
+All requests go to the [Run-App gateway](/docs/run-app#graphql-gateway) and need
+the [authentication headers](/docs/run-app#authentication).
+
+## CPU & Memory
+
+**Query** · `container_listResource`
+
+Returns the CPU and memory options available to a subscription.
+
+### Arguments
+
+| Name             | Type     | Required | Description            |
+| ---------------- | -------- | -------- | ---------------------- |
+| `subscriptionId` | `String` | Yes      | The ID of subscription |
+
+### Request
+
+```graphql
+query listResource($subscriptionId: String!) {
+  container_listResource(subscriptionId: $subscriptionId) {
+    resource {
+      cpu {
+        value
+        name
+      }
+      memory {
+        value
+        name
+      }
+    }
+  }
+}
+```
+
+### Response
+
+```json
+{
+  "data": {
+    "container_listResourceBySubscriptionId": {
+      "resource": {
+        "cpu": [
+          { "value": "0.5", "name": "0.5 CPU" },
+          { "value": "1", "name": "1 CPU" },
+          { "value": "2", "name": "2 CPUs" }
+        ],
+        "memory": [
+          { "value": "512", "name": "512MB" },
+          { "value": "1024", "name": "1GB" },
+          { "value": "2048", "name": "2GB" }
+        ]
+      }
+    }
+  }
+}
+```
+
+<Note>
+The query calls `container_listResource`, but the example response is keyed
+`container_listResourceBySubscriptionId`. Both are reproduced from the source.
+</Note>
+
+---
+
+## Restart Conditions
+
+**Query** · `container_listRestartPolicy`
+
+Returns the restart conditions accepted by `restartPolicy.condition`.
+
+### Arguments
+
+| Name             | Type     | Required | Description            |
+| ---------------- | -------- | -------- | ---------------------- |
+| `subscriptionId` | `String` | Yes      | The ID of subscription |
+
+### Request
+
+```graphql
+query listRestartPolicy($subscriptionId: String!) {
+  container_listRestartPolicy(subscriptionId: $subscriptionId) {
+    name
+    value
+  }
+}
+```
+
+### Response
+
+```json
+{
+  "data": {
+    "container_listRestartPolicy": [
+      { "name": "Any", "value": "any" },
+      { "name": "On failure", "value": "on-failure" },
+      { "name": "None", "value": "none" }
+    ]
+  }
+}
+```
