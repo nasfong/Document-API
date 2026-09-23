@@ -1,7 +1,9 @@
 import { useLocation } from "react-router";
 import { useEffect, useState } from "react";
 
+import { ScrollArea } from "~/components/ui/scroll-area";
 import { isModifiedClick, scrollToHash } from "~/lib/scroll-to-hash";
+import { cn } from "~/lib/utils";
 
 type Heading = { id: string; text: string };
 
@@ -52,31 +54,35 @@ export function TableOfContents() {
 
   return (
     <nav className="text-sm">
-      <p className="mb-3 font-semibold text-slate-900">On this page</p>
-      <ul className="space-y-1.5 border-l border-slate-200">
-        {headings.map((heading) => (
-          <li key={heading.id}>
-            <a
-              href={`#${heading.id}`}
-              onClick={(event) => {
-                if (isModifiedClick(event)) return;
-                if (scrollToHash(`#${heading.id}`)) {
-                  event.preventDefault();
-                  setActiveId(heading.id);
-                }
-              }}
-              className={[
-                "-ml-px block border-l py-0.5 pl-4 leading-snug",
-                heading.id === activeId
-                  ? "border-sky-600 text-sky-700"
-                  : "border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-900",
-              ].join(" ")}
-            >
-              {heading.text}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <p className="text-foreground mb-3 text-xs font-semibold tracking-wider uppercase">
+        On this page
+      </p>
+      <ScrollArea className="max-h-[calc(100vh-12rem)]">
+        <ul className="border-border space-y-1.5 border-l">
+          {headings.map((heading) => (
+            <li key={heading.id}>
+              <a
+                href={`#${heading.id}`}
+                onClick={(event) => {
+                  if (isModifiedClick(event)) return;
+                  if (scrollToHash(`#${heading.id}`)) {
+                    event.preventDefault();
+                    setActiveId(heading.id);
+                  }
+                }}
+                className={cn(
+                  "-ml-px block border-l py-0.5 pl-4 leading-snug transition-colors",
+                  heading.id === activeId
+                    ? "border-primary text-primary font-medium"
+                    : "text-muted-foreground hover:text-foreground border-transparent",
+                )}
+              >
+                {heading.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </ScrollArea>
     </nav>
   );
 }

@@ -1,0 +1,17 @@
+node_modules
+build
+.react-router
+.cache
+.git
+.gitignore
+.DS_Store
+.env
+.env.*
+Dockerfile
+.dockerignore
+docker-compose.yml
+docker/
+Makefile
+README.md
+CLAUDE.md
+npm-debug.log*

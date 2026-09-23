@@ -1,5 +1,6 @@
 import mdx from "@mdx-js/rollup";
 import { reactRouter } from "@react-router/dev/vite";
+import tailwindcss from "@tailwindcss/vite";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypeHighlight from "rehype-highlight";
 import rehypeSlug from "rehype-slug";
@@ -37,5 +38,8 @@ export default defineConfig({
       ],
     }),
     reactRouter(),
+    // Tailwind v4 runs as a Vite plugin; there is no postcss.config.js and no
+    // tailwind.config.ts — theme and content detection live in tailwind.css.
+    tailwindcss(),
   ],
 });

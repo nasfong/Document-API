@@ -1,50 +1,32 @@
+import { Info, TriangleAlert } from "lucide-react";
 import { Link } from "react-router";
 import type { MDXComponents } from "mdx/types";
 
+import { Alert, AlertDescription, AlertTitle } from "~/components/ui/alert";
 import { isModifiedClick, scrollToHash } from "~/lib/scroll-to-hash";
+import { cn } from "~/lib/utils";
 
 type CalloutProps = { children: React.ReactNode };
 
+/**
+ * Both callouts are shadcn `Alert`s. The `[&>*:first-child]` resets matter
+ * because the children come from MDX: they are always <p> elements carrying
+ * prose margins that would otherwise push the text away from the box edges.
+ */
 function Callout({
-  tone,
+  className,
   label,
   icon,
   children,
-}: CalloutProps & { tone: string; label: string; icon: React.ReactNode }) {
+}: CalloutProps & { className: string; label: string; icon: React.ReactNode }) {
   return (
-    <div className={`my-6 rounded-lg border-l-4 px-4 py-3 text-sm ${tone}`}>
-      <p className="mb-1 flex items-center gap-1.5 font-semibold">
-        {icon}
-        {label}
-      </p>
-      <div className="[&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
+    <Alert className={cn("my-6 border-l-4", className)}>
+      {icon}
+      <AlertTitle>{label}</AlertTitle>
+      <AlertDescription className="[&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
         {children}
-      </div>
-    </div>
-  );
-}
-
-function InfoIcon() {
-  return (
-    <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4" aria-hidden>
-      <path
-        fillRule="evenodd"
-        d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 11-2 0 1 1 0 012 0zm-2 3a1 1 0 011-1h.5a1 1 0 011 1v3a1 1 0 11-2 0v-3z"
-        clipRule="evenodd"
-      />
-    </svg>
-  );
-}
-
-function AlertIcon() {
-  return (
-    <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4" aria-hidden>
-      <path
-        fillRule="evenodd"
-        d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 6a1 1 0 011 1v3a1 1 0 11-2 0V7a1 1 0 011-1zm0 8a1 1 0 100-2 1 1 0 000 2z"
-        clipRule="evenodd"
-      />
-    </svg>
+      </AlertDescription>
+    </Alert>
   );
 }
 
@@ -52,9 +34,9 @@ function AlertIcon() {
 export function Note({ children }: CalloutProps) {
   return (
     <Callout
-      tone="border-sky-400 bg-sky-50 text-sky-900"
+      className="border-primary/50 bg-primary/5 [&>svg]:text-primary"
       label="Note"
-      icon={<InfoIcon />}
+      icon={<Info />}
     >
       {children}
     </Callout>
@@ -65,9 +47,9 @@ export function Note({ children }: CalloutProps) {
 export function Warning({ children }: CalloutProps) {
   return (
     <Callout
-      tone="border-amber-400 bg-amber-50 text-amber-900"
+      className="border-l-amber-500 bg-amber-500/5 [&>svg]:text-amber-600 dark:[&>svg]:text-amber-400"
       label="Heads up"
-      icon={<AlertIcon />}
+      icon={<TriangleAlert />}
     >
       {children}
     </Callout>

@@ -27,7 +27,7 @@ check with `npm exec -- node -v`, not `node -v`.
 ## Stack
 
 React Router 8 (framework mode, the successor to Remix v2) · Vite 8 · React 19 ·
-MDX · Tailwind 3 + `@tailwindcss/typography`.
+MDX · Tailwind 4 + `@tailwindcss/typography` · shadcn/ui (new-york, Radix).
 
 Migrated from Remix v2 — if you find `@remix-run/*` imports in `app/`, they are
 stale. Everything comes from `react-router` now (it merges what used to be
@@ -107,15 +107,49 @@ covers the `#` anchors rehype adds to every heading.
 
 ### Styling
 
-Custom CSS in [app/tailwind.css](app/tailwind.css) sits **outside** `@layer`
-deliberately. Tailwind tree-shakes `@layer` rules whose class names it cannot
-find in the content globs, and `hljs-*` / `heading-anchor` only exist in HTML
-generated from MDX at build time. Moving them into `@layer` silently deletes
-the syntax theme.
+**Tailwind 4, configured in CSS.** There is no `tailwind.config.ts` and no
+`postcss.config.js` — the plugin runs from [vite.config.ts](vite.config.ts) and
+the theme lives in [app/tailwind.css](app/tailwind.css). Two consequences:
 
-Article-level typography lives in the `className` on `docs.$.tsx`. Note that
-chained variants like `prose-pre:code:bg-transparent` do **not** compile — use a
-plain `.docs-prose pre code` rule in the stylesheet instead.
+- Content detection is automatic for the module graph, but MDX is invisible to
+  it, so `@source "../content/**/*.mdx"` is load-bearing. Remove it and every
+  class used only in MDX-generated HTML disappears.
+- `darkMode: "class"` no longer exists as an option; `@custom-variant dark`
+  declares it instead.
+
+Custom CSS in that file sits **outside** `@layer` deliberately. Tailwind
+tree-shakes `@layer` rules whose class names it cannot find in the scanned
+sources, and `hljs-*` / `heading-anchor` only exist in HTML generated from MDX
+at build time. Moving them into `@layer` silently deletes the syntax theme.
+
+**Colors are semantic tokens, not palette steps.** Use `bg-background`,
+`text-muted-foreground`, `border-border`, `text-primary` — each reads a CSS
+variable defined twice in `tailwind.css`, once on `:root` and once on `.dark`.
+Hardcoding `slate-600` breaks dark mode. The deliberate exception is the code
+block: `.hljs-*` and `prose-pre:*` stay raw palette steps because blocks are
+dark in both themes.
+
+Article-level typography lives in the `PROSE` constant in `docs.$.tsx`. Note
+that chained variants like `prose-pre:code:bg-transparent` do **not** compile —
+use a plain `.docs-prose pre code` rule in the stylesheet instead.
+
+### shadcn/ui
+
+Components are vendored into [app/components/ui/](app/components/ui/) by the
+CLI (`npx shadcn@latest add <name>`), configured by
+[components.json](components.json). They are project source, not a dependency —
+edit them freely. Only components actually used are kept; don't add speculatively.
+
+`cn` comes from the [`cn`](https://github.com/shadcn-ui/cn) package, re-exported
+by [app/lib/utils.ts](app/lib/utils.ts). It replaces `clsx` + `tailwind-merge`,
+and it **requires Tailwind 4** — on Tailwind 3 its merge tables resolve some
+conflicts wrong, which is why the v4 upgrade came first.
+
+Theme switching is [app/components/theme-provider.tsx](app/components/theme-provider.tsx).
+`themeScript` is inlined in `<head>` in `root.tsx` and sets `.dark` before first
+paint; without it the page renders light and flips on hydration. That script
+mutates `<html>`, which is why `root.tsx` needs `suppressHydrationWarning` and
+why `ThemeProvider` must start at `"system"` on the server.
 
 Syntax highlighting, heading ids and heading anchors are all build-time rehype
 plugins configured in [vite.config.ts](vite.config.ts); no highlighting JS ships

@@ -30,9 +30,17 @@ export type Doc = {
   Component: DocModule["default"];
 };
 
+export type NavItem = {
+  title: string;
+  slug: string;
+  order?: number;
+  /** Shown as the secondary line in the command palette. */
+  description?: string;
+};
+
 export type NavSection = {
   title: string;
-  items: Array<{ title: string; slug: string; order?: number }>;
+  items: NavItem[];
 };
 
 /**
@@ -109,7 +117,12 @@ export function getNavigation(): NavSection[] {
   for (const doc of docs) {
     const [section] = doc.slug.split("/");
     const items = grouped.get(section) ?? [];
-    items.push({ title: doc.title, slug: doc.slug, order: doc.order });
+    items.push({
+      title: doc.title,
+      slug: doc.slug,
+      order: doc.order,
+      description: doc.description,
+    });
     grouped.set(section, items);
   }
 
@@ -128,4 +141,26 @@ export function getNavigation(): NavSection[] {
         (a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title),
       ),
     }));
+}
+
+/**
+ * The docs either side of `slug` in sidebar order, for the prev/next footer.
+ * Flattening the navigation keeps that order identical to the sidebar's,
+ * including across section boundaries.
+ */
+export function getAdjacentDocs(slug: string): {
+  previous?: NavItem;
+  next?: NavItem;
+} {
+  const flat = getNavigation().flatMap((section) => section.items);
+  const index = flat.findIndex((item) => item.slug === slug);
+  if (index === -1) return {};
+
+  return { previous: flat[index - 1], next: flat[index + 1] };
+}
+
+/** Section title for a slug, e.g. "storage/usage" -> "Storage". */
+export function getSectionTitle(slug: string): string {
+  const [section] = slug.split("/");
+  return SECTION_TITLES[section] ?? titleize(section);
 }

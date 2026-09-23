@@ -1,31 +1,42 @@
 import { NavLink } from "react-router";
 
+import { buttonVariants } from "~/components/ui/button";
+import { ScrollArea } from "~/components/ui/scroll-area";
+import { cn } from "~/lib/utils";
 import type { NavSection } from "~/lib/docs";
 
-export function Sidebar({ sections }: { sections: NavSection[] }) {
+type SidebarProps = {
+  sections: NavSection[];
+  /** Called after a link is followed — used to close the mobile sheet. */
+  onNavigate?: () => void;
+};
+
+export function SidebarNav({ sections, onNavigate }: SidebarProps) {
   return (
     <nav className="space-y-6 text-sm">
       {sections.map((section) => (
         <div key={section.title}>
-          <p className="mb-2 font-semibold uppercase tracking-wide text-slate-900">
+          <p className="text-foreground mb-2 px-2 text-xs font-semibold tracking-wider uppercase">
             {section.title}
           </p>
-          <ul className="space-y-1 border-l border-slate-200">
+          <ul className="border-border ml-2 space-y-0.5 border-l">
             {section.items.map((item) => (
               <li key={item.slug}>
                 <NavLink
                   to={`/docs/${item.slug}`}
                   prefetch="intent"
+                  onClick={onNavigate}
                   // Without `end`, the section landing page (/docs/run-app)
                   // also matches its children (/docs/run-app/stack).
                   end
                   className={({ isActive }) =>
-                    [
-                      "-ml-px block border-l py-1 pl-4",
+                    cn(
+                      buttonVariants({ variant: "ghost", size: "sm" }),
+                      "-ml-px h-auto w-full justify-start rounded-l-none border-l py-1.5 pl-4 font-normal",
                       isActive
-                        ? "border-sky-600 font-medium text-sky-700"
-                        : "border-transparent text-slate-600 hover:border-slate-300 hover:text-slate-900",
-                    ].join(" ")
+                        ? "border-primary text-primary bg-primary/5 font-medium"
+                        : "text-muted-foreground hover:text-foreground border-transparent",
+                    )
                   }
                 >
                   {item.title}
@@ -36,5 +47,14 @@ export function Sidebar({ sections }: { sections: NavSection[] }) {
         </div>
       ))}
     </nav>
+  );
+}
+
+/** Desktop sidebar: sticky, independently scrollable beside the article. */
+export function Sidebar({ sections }: SidebarProps) {
+  return (
+    <ScrollArea className="h-[calc(100vh-5rem)] py-8 pr-4">
+      <SidebarNav sections={sections} />
+    </ScrollArea>
   );
 }

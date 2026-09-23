@@ -1,18 +1,116 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@import "tw-animate-css";
+
+/* Tailwind v4 has no `darkMode: "class"` config option — this declares the
+ * variant instead. `.dark` is toggled on <html> by the theme switcher. */
+@custom-variant dark (&:is(.dark *));
+
+/* Content detection is automatic in v4, but MDX lives outside the module graph
+ * Tailwind can see, so the docs source has to be pointed at explicitly. */
+@source "../content/**/*.mdx";
+
+/* ---------------------------------------------------------------------------
+ * shadcn design tokens.
+ *
+ * `:root` / `.dark` hold the raw values; the `@theme inline` block below is
+ * what turns them into utilities (`bg-background`, `text-muted-foreground`).
+ * ------------------------------------------------------------------------ */
+
+:root {
+  --radius: 0.625rem;
+
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.141 0.005 285.823);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.141 0.005 285.823);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.141 0.005 285.823);
+  --primary: oklch(0.52 0.13 240.5);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.967 0.001 286.375);
+  --secondary-foreground: oklch(0.21 0.006 285.885);
+  --muted: oklch(0.967 0.001 286.375);
+  --muted-foreground: oklch(0.552 0.016 285.938);
+  --accent: oklch(0.967 0.001 286.375);
+  --accent-foreground: oklch(0.21 0.006 285.885);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.92 0.004 286.32);
+  --input: oklch(0.92 0.004 286.32);
+  --ring: oklch(0.52 0.13 240.5);
+}
+
+.dark {
+  --background: oklch(0.141 0.005 285.823);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.21 0.006 285.885);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.21 0.006 285.885);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.75 0.13 233);
+  --primary-foreground: oklch(0.21 0.006 285.885);
+  --secondary: oklch(0.274 0.006 286.033);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.274 0.006 286.033);
+  --muted-foreground: oklch(0.705 0.015 286.067);
+  --accent: oklch(0.274 0.006 286.033);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.75 0.13 233);
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
 
 /* ---------------------------------------------------------------------------
  * Everything below is plain CSS, deliberately NOT inside `@layer components`.
  * Tailwind tree-shakes `@layer` rules whose class names it cannot find in the
- * content globs, and these classes (`hljs-*`, `heading-anchor`) only ever
+ * scanned sources, and these classes (`hljs-*`, `heading-anchor`) only ever
  * appear in HTML generated at build time from MDX.
  * ------------------------------------------------------------------------ */
 
 /* Heading anchors (rehype-autolink-headings) ------------------------------ */
 
 .heading-anchor {
-  @apply ml-2 text-slate-300 no-underline opacity-0 transition;
+  @apply ml-2 text-muted-foreground/40 no-underline opacity-0 transition;
 }
 .heading-anchor::after {
   content: "#";
@@ -24,14 +122,17 @@ h4:hover > .heading-anchor {
   @apply opacity-100;
 }
 .heading-anchor:hover {
-  @apply text-sky-600;
+  @apply text-primary;
 }
 
-/* Syntax highlighting (rehype-highlight emits .hljs-* classes) ------------- */
+/* Syntax highlighting (rehype-highlight emits .hljs-* classes) -------------
+ * Code blocks stay dark in both themes — these colours are tuned against the
+ * fixed dark block background, so they are raw palette steps on purpose
+ * rather than theme tokens. */
 
 .hljs-comment,
 .hljs-quote {
-  @apply italic text-slate-400;
+  @apply text-slate-400 italic;
 }
 .hljs-keyword,
 .hljs-selector-tag,
@@ -82,23 +183,23 @@ h4:hover > .heading-anchor {
 
 /* Tables — argument references are the densest part of these docs. */
 .docs-prose table {
-  @apply block overflow-x-auto rounded-lg border border-slate-200 md:table;
+  @apply border-border block overflow-x-auto rounded-lg border md:table;
 }
 .docs-prose thead {
-  @apply bg-slate-50;
+  @apply bg-muted/60;
 }
 .docs-prose th {
-  @apply whitespace-nowrap px-4 py-2.5 text-left;
+  @apply px-4 py-2.5 text-left whitespace-nowrap;
 }
 .docs-prose td {
-  @apply border-t border-slate-100 px-4 py-2.5;
+  @apply border-border border-t px-4 py-2.5;
 }
 /* Keep Name/Type/Required columns on one line; let Description wrap. */
 .docs-prose td:nth-child(-n + 3) {
   @apply whitespace-nowrap;
 }
 .docs-prose tbody tr:hover {
-  @apply bg-slate-50/60;
+  @apply bg-muted/40;
 }
 
 /* Code inside a fenced block must not inherit the inline-code chip style,
@@ -120,7 +221,7 @@ h4:hover > .heading-anchor {
   position: relative;
 }
 .docs-prose pre > code[class*="language-"]::before {
-  @apply absolute right-3 top-2.5 text-[11px] font-medium uppercase tracking-wider text-slate-500;
+  @apply absolute top-2.5 right-3 text-[11px] font-medium tracking-wider text-slate-500 uppercase;
 }
 .docs-prose pre > code.language-graphql::before {
   content: "GraphQL";
