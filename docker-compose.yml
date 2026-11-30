@@ -1,7 +1,7 @@
 # Local test of the production image: docker compose up --build
 services:
   docs:
-    image: nasfong/cloud-docs:latest
+    image: tepthean/cloud-docs:latest
     container_name: cloud-docs
     ports:
       - "${PORT:-3000}:3000"

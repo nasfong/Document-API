@@ -10,11 +10,6 @@ particularly in the context of multimedia files like audio, video, or images. It
 helps in converting media from one codec or container format to another,
 enabling compatibility with different devices, platforms, or media players.
 
-<Note>
-Verified against `app.web.cloud.sabay.com` (commit `bcd97ff4`) and the testing
-gateway schema on 2026-11-16.
-</Note>
-
 ## GraphQL Gateway
 
 All Transcoder operations go through a single GraphQL endpoint:
@@ -41,40 +36,32 @@ control.
 ## How the console uses this service
 
 <Note>
-Two consoles use this service. The cloud console (`app.web.cloud.sabay.com`)
-only **lists** transcoders. The separate **Stream console**
-(`app.web.livestream-console.sabay.com`, commit `6bd5dfa`) creates, edits,
+Two consoles use this service. The Cloud+ console only **lists** transcoders.
+The separate **Stream console** creates, edits,
 lists, reads and removes them, and handles transcode history, streaming URLs
 and reprocessing (see [History & Streaming URLs](/docs/transcoder/history)).
 </Note>
 
-- The Transcoder page (`/storage/transcoder`, `src/pages/storage/transcoder.tsx`)
-  finds the user's `cloud_s3_transcoder` subscription with `sb_listSubscription`
+- The Transcoder page finds the user's `cloud_s3_transcoder` subscription with `sb_listSubscription`
   (see [Subscriptions](/docs/subscriptions)), then calls
   [`s3_listTranscoder`](/docs/transcoder/transcoders#list-transcoders) with
   `pager: { limit: 1, page: 1 }` only to show `pagination.total`
   ("Total Transcoders"). The query is skipped when the subscription is
   `PENDING_SUSPEND` or `SUSPENDED`.
-- Subscription cards (`src/components/subscriptions/service-info.tsx`) call
+- Subscription cards call
   `s3_listTranscoder` with `pager: { page: 1, limit: 3 }` to show transcoder
   names as badges.
-- `s3_listTranscoder` is the only transcoder operation the cloud console calls.
-  "Add Transcoder" opens
-  `{live_stream_console_url}/dashboard/transcoder/create/{subscriptionId}` and
-  the dashboard card links to `{live_stream_console_url}/dashboard/transcoder`.
-  `live_stream_console_url` is `window.RUNTIME_STREAM_CONSOLE_URL`, defaulting
-  to `https://stream-dash.testing.sabay.com` (`src/constants/constants.ts`).
-  The same console hosts the [Streaming](/docs/streaming) and
+- `s3_listTranscoder` is the only transcoder operation the Cloud+ console
+  calls. "Add Transcoder" and the dashboard card open the Stream console,
+  where transcoders are created and managed. The same console hosts the [Streaming](/docs/streaming) and
   [Live Streaming](/docs/streaming/live-streaming) dashboards.
 
 ## Real-time events
 
-The Stream console subscribes to `container_transcoderActionReceived`
-(`src/components/providers/cloud-events-provider.tsx`) to update cached video
-statuses, and refetches transcode history once an event's status is no longer
-`PROCESSING`. The cloud console defines the same subscription
-(`src/modules/run-app/subscription/useTranscoderActionReceived.ts`) but does
-not subscribe to it. See
+The Stream console subscribes to `container_transcoderActionReceived` to
+update cached video statuses, and refetches transcode history once an event's
+status is no longer `PROCESSING`. The Cloud+ console defines the same
+subscription but does not subscribe to it. See
 [Real-time Events](/docs/getting-started/realtime-events).
 
 ## Reference

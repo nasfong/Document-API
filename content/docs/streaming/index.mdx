@@ -13,12 +13,10 @@ key. Its operations use the `storage_cache_` prefix, and its stacks are read
 back through the container service's `container_` list queries.
 
 <Note>
-There is no source document for this section. Names and types are taken from
-the testing gateway schema (2026-11-19). What each operation is used for is
-taken from how the two web apps call it: `app.web.livestream-console.sabay.com`
-(commit `6bd5dfa`), which manages Streaming, and `app.web.cloud.sabay.com`
-(commit `878bc9ee`), which sells the plans and lists them. Sample responses are
-generated from the schema: each value shows the field's type, not real data.
+What each operation is used for is taken from how the two consoles call it:
+the Stream console, which manages Streaming, and the Cloud+ console, which
+sells the plans and lists them. Sample
+responses show each field's type, not real data.
 </Note>
 
 ## Streaming vs Live Streaming
@@ -60,7 +58,7 @@ control.
 The operations the web apps call all take the id of a `cloud_storage_cache`
 subscription (`subscriptionId`).
 
-- **A Storage plan comes first.** The cloud dashboard won't sell a Streaming
+- **A Storage plan comes first.** The Cloud+ console won't sell a Streaming
   plan until the account holds a `cloud_s3` subscription ("Subscribe to Storage
   before Streaming"). It checks with one
   [`sb_listSubscription`](/docs/subscriptions/subscriptions#list-subscriptions)
@@ -68,7 +66,7 @@ subscription (`subscriptionId`).
 - **The free plan is one-off.** Once the account already holds a Streaming
   subscription, the dashboard hides free Streaming plans; the way on is an
   upgrade.
-- **One stack per subscription.** The live console treats a subscription as
+- **One stack per subscription.** The Stream console treats a subscription as
   holding a single Streaming: its **Edit Streaming** button edits the first
   stack in the list.
 - **Usable statuses.** The console lets you create or edit a Streaming only
@@ -80,20 +78,20 @@ subscription (`subscriptionId`).
 
 ## How the consoles use it
 
-**Cloud dashboard** (`app.web.cloud.sabay.com`):
+**Cloud+ console:**
 
 - Lists Streaming subscriptions at **Storage → Streaming**. Selecting one opens
-  it in the live console at `/dashboard/streaming/{subscriptionId}`.
+  it in the Stream console.
 - On the subscription cards, shows each subscription's stacks (name and bucket
   count) with [List Streaming](#list-streaming). It skips this for `SUSPENDED`
   and `PENDING_SUSPEND` subscriptions.
 - Filters invoices by Streaming with the enum name `CLOUD_STORAGE_CACHE`.
 
-**Live console** (`app.web.livestream-console.sabay.com`):
+**Stream console:**
 
-1. `/dashboard/streaming` lists the `cloud_storage_cache` subscriptions with
+1. The Streaming page lists the `cloud_storage_cache` subscriptions with
    `sb_listSubscription`. With none, it shows a "no subscription" screen.
-2. `/dashboard/streaming/{subscriptionId}` reads the subscription with
+2. A subscription's page reads the subscription with
    [`sb_getSubscriptionById`](/docs/subscriptions/subscriptions#get-subscription)
    and treats it as not found unless its `serviceCode` is
    `cloud_storage_cache`.
@@ -113,7 +111,7 @@ subscription (`subscriptionId`).
 
 ## Stack status
 
-A stack's `status` is an `Int`. The live console labels it:
+A stack's `status` is an `Int`. The Stream console labels it:
 
 | `status` | Label in the console | `container_Status` name (events) |
 | -------- | -------------------- | -------------------------------- |
@@ -161,7 +159,7 @@ The JSON keys are `snake_case` (`storage_cache_url`, `user_key`,
 **Mutation** · `storage_cache_createStorageCache`
 
 Creates a Streaming stack in a subscription, serving the given buckets. Called
-by the live console's **Create Streaming** dialog.
+by the Stream console's **Create Streaming** dialog.
 
 ### Arguments
 
@@ -267,7 +265,7 @@ After it succeeds the console refetches the stack list.
 
 **Mutation** · `storage_cache_updateStorageCache`
 
-Changes a Streaming's name, buckets or domain. Called by the live console's
+Changes a Streaming's name, buckets or domain. Called by the Stream console's
 **Edit Streaming** dialog, which sends the whole form again.
 
 ### Arguments
@@ -600,8 +598,8 @@ this as an operation named `Container_listStreamingDomain`.
 There is no `container_listStreamingDomain` field on the gateway;
 `Container_listStreamingDomain` is the operation name, and the field is the
 container service's `container_listService`
-([Service List](/docs/run-app/service#service-list) in Run App). Neither web
-app currently calls this hook: the live console reads domains from
+([Service List](/docs/run-app/service#service-list) in Run App). Neither console
+currently calls it: the Stream console reads domains from
 `services[].domain` in [List Streaming](#list-streaming) instead.
 </Note>
 
@@ -670,7 +668,7 @@ The return type is `container_ListServiceResponse` (nullable here).
 
 ## Realtime events
 
-The live console follows deploy progress over WebSocket with the
+The Stream console follows deploy progress over WebSocket with the
 `container_storageCacheActionReceived` subscription, filtered by
 `storageCacheIds` and/or `subscriptionIds` (both `[String!]`). Each event
 carries an `action` (`container_ActionType`), a `status` (`container_Status`),

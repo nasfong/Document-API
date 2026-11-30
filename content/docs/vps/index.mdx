@@ -10,11 +10,6 @@ infrastructure. All VPS operations use the gateway's `instance_*` fields. The
 console treats each VPS subscription as holding one instance: the instance
 detail page lists the subscription's instances and shows the first one.
 
-<Note>
-Verified against `app.web.cloud.sabay.com` (commit `bcd97ff4`) and the testing
-gateway schema on 2026-11-16.
-</Note>
-
 ## GraphQL Gateway
 
 All VPS operations go through a single GraphQL endpoint:
@@ -46,9 +41,8 @@ Every VPS HTTP operation in the frontend (all 20 queries and mutations in this
 section) builds its headers with `vpsHeaders(subscriptionId?)`. It always adds
 `x-vps-project-id` and adds `x-vps-subscription-id` only when a subscription ID
 is passed. The app hard-codes a single project ID for every user; it is shown
-here as `<VPS_PROJECT_ID>`. All UI callers pass the route's `:subscriptionId`
-(see [Subscriptions](/docs/subscriptions)). The one exception is the unused
-`useListInstancePlan` hook, which sends only the project header. The
+here as `<VPS_PROJECT_ID>`. The console always sends the VPS subscription's ID
+(see [Subscriptions](/docs/subscriptions)). The
 [`instance_watchOperation`](/docs/vps/operations#watch-operation) subscription
 goes over WebSocket (`graphql-ws`) and sends **no** VPS headers, only
 `Authorization` and `service-code` in `connectionParams`.
@@ -65,11 +59,8 @@ yet, since the VPS service option has `categoryCode: ""`. Like every product
 code, it is never sent as the `service-code` header.
 
 <Warning>
-A comment in the frontend's `src/constants/constants.ts`, above
-`ALL_SERVICE_CODES`, says `CLOUD_VPS` is left out because the gateway's
-`sb_ServiceCode` enum has no VPS member. That comment is out of date on both
-counts: the array **does** include `ServiceCode.CLOUD_VPS`, and the testing
-gateway's `sb_ServiceCode` enum now **does** include `CLOUD_VPS`. The VPS entry
+Older notes say `CLOUD_VPS` is missing from the gateway's `sb_ServiceCode`
+enum. That is out of date: the enum now **does** include `CLOUD_VPS`. The VPS entry
 in the service list also has no business category yet (`categoryCode: ""`).
 </Warning>
 

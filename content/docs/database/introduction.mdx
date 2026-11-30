@@ -14,14 +14,6 @@ creating, updating and restoring database instances, reading them, and reading
 each instance's backup history and backup log. Backup plans are listed with the
 store's `store_getProductCategoryTree` and `store_listProduct` queries.
 
-<Note>
-Verified against `app.web.cloud.sabay.com` (commit `bcd97ff4`) and the testing
-gateway schema on 2026-11-16. This section was first built from the testing
-gateway's introspected schema alone (2026-09-23), with no source document. It
-now follows the verified Notion "Database" page, which supplies the
-descriptions, sample payloads and authentication headers.
-</Note>
-
 ## GraphQL Gateway
 
 ```text
@@ -29,8 +21,7 @@ https://cloud-gateway.sabay.com/graphql
 ```
 
 This is the same gateway used by [Storage](/docs/storage) and
-[Run App](/docs/run-app). The testing environment is at
-`https://cloud-gateway.testing.sabay.com/graphql`.
+[Run App](/docs/run-app).
 
 ## Authentication
 
@@ -71,10 +62,7 @@ list/detail when a non-`PROCESSING` event arrives.
 <Note>
 The [`db_DbEngine`](/docs/database/types#db_dbengine) enum values are exactly
 `MySQL`, `MongoDB`, `PostgreSQL`, `MariaDB` (case-sensitive). `version` is a
-plain `String` in the schema; the versions above are the UI defaults from
-`DB_ENGINES` in the frontend, which can be overridden at runtime by
-`RUNTIME_MYSQL_VERSION`, `RUNTIME_MONGO_VERSION`, `RUNTIME_POSTGRESQL_VERSION`
-and `RUNTIME_MARIADB_VERSION`.
+plain `String` in the schema; the versions above are the console's defaults.
 </Note>
 
 ## Status values

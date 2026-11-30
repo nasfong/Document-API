@@ -1,11 +1,18 @@
 import { useLocation } from "react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { ScrollArea } from "~/components/ui/scroll-area";
 import { isModifiedClick, scrollToHash } from "~/lib/scroll-to-hash";
 import { cn } from "~/lib/utils";
 
 type Heading = { id: string; text: string };
+
+/**
+ * A heading counts as "reached" once its top passes this far from the top of
+ * the viewport. It sits just below where a TOC click lands a heading: the
+ * sticky header plus the headings' `scroll-mt-24` (96px).
+ */
+const ACTIVE_OFFSET = 120;
 
 /**
  * On-page navigation, read from the rendered article. Headings come from MDX,
@@ -19,6 +26,11 @@ export function TableOfContents() {
   // is reused across navigations. Re-read the headings whenever the path
   // changes, or the list keeps showing the previous page's sections.
   const { pathname } = useLocation();
+  // The heading last clicked in this list, and the scroll position it left
+  // the page at. While the page stays there, that heading wins: near the
+  // bottom a short section can't scroll up to ACTIVE_OFFSET, and the
+  // position rule alone would mark a different one.
+  const clicked = useRef<{ id: string; scrollY: number } | null>(null);
 
   useEffect(() => {
     setActiveId("");
@@ -38,16 +50,59 @@ export function TableOfContents() {
       })),
     );
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.find((entry) => entry.isIntersecting);
-        if (visible) setActiveId(visible.target.id);
-      },
-      { rootMargin: "-80px 0px -70% 0px" },
-    );
+    // Worked out from the scroll position, not an IntersectionObserver. An
+    // observer only reports headings crossing a band, so after a reload in
+    // the middle of a long section (current heading above the screen, next one
+    // far below) it never fired and nothing was marked.
+    function update() {
+      if (nodes.length === 0) return;
 
-    nodes.forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
+      const click = clicked.current;
+      if (click && Math.abs(window.scrollY - click.scrollY) < 2) {
+        setActiveId(click.id);
+        return;
+      }
+      clicked.current = null;
+
+      // Scrolled to the bottom: the last sections may be too short to reach
+      // ACTIVE_OFFSET, so mark the last one.
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
+      if (atBottom) {
+        setActiveId(nodes[nodes.length - 1].id);
+        return;
+      }
+
+      // The last heading that has scrolled past the line. Above the first
+      // heading (the page intro), nothing is marked.
+      let current = "";
+      for (const node of nodes) {
+        if (node.getBoundingClientRect().top <= ACTIVE_OFFSET) current = node.id;
+        else break;
+      }
+      setActiveId(current);
+    }
+
+    // Throttled to one update per frame.
+    let frame = 0;
+    function schedule() {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    }
+
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    // The browser and <ScrollRestoration> may restore the old position after
+    // this effect has run, and late-loading fonts shift the headings.
+    window.addEventListener("load", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("load", schedule);
+    };
   }, [pathname]);
 
   if (headings.length < 2) return null;
@@ -67,6 +122,7 @@ export function TableOfContents() {
                   if (isModifiedClick(event)) return;
                   if (scrollToHash(`#${heading.id}`)) {
                     event.preventDefault();
+                    clicked.current = { id: heading.id, scrollY: window.scrollY };
                     setActiveId(heading.id);
                   }
                 }}

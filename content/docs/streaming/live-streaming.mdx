@@ -19,11 +19,9 @@ This is a different product from [Streaming](/docs/streaming)
 (`cloud_storage_cache`), which has its own page.
 
 <Note>
-There is no source document for this page. Names and types are taken from the
-testing gateway schema (2026-11-19), and what each operation is used for is
-taken from how the Live Stream console (`app.web.livestream-console.sabay.com`,
-commit `6bd5dfa`) calls it. Sample responses are generated from the schema: each
-value shows the field's type, not real data.
+What each operation is used for is taken from how the Stream console calls
+it. Sample responses show each
+field's type, not real data.
 </Note>
 
 ## GraphQL Gateway
@@ -31,11 +29,6 @@ value shows the field's type, not real data.
 ```text
 https://cloud-gateway.sabay.com/graphql
 ```
-
-<Note>
-The console reads its gateway URL from runtime configuration and falls back to
-the testing host, `https://cloud-gateway.testing.sabay.com/graphql`.
-</Note>
 
 ## Authentication
 
@@ -85,8 +78,7 @@ there is no Live Stream subscription, because the server rejects an empty
 Returns one page of a subscription's rooms. The console's room list uses it
 (and shows each room's first stream status, unless that is `UNLISTED`), and the
 dashboard asks for a single row to read `pagination.total` as the room count.
-The Cloud+ web app (`app.web.cloud.sabay.com`) uses it the same way for its Live
-Stream card.
+The Cloud+ console uses it the same way for its Live Stream card.
 
 ### Arguments
 
@@ -110,7 +102,7 @@ Stream card.
 | `limit` | `Int` | No       | Rows per page; the console uses 10  |
 
 <Note>
-The Cloud+ web app (commit `878bc9ee`) passes its page size in a variable named
+The Cloud+ console passes its page size in a variable named
 `pager`, but its operation declares `$page`, so that page size never reaches
 the server.
 </Note>
@@ -1603,7 +1595,7 @@ shows a tab per protocol.
 <Note>
 Neither web app selects `sig`. The console also reads an SRT `passphrase` on
 each ingest, which its own code notes is "in the design but not in the schema
-yet". The testing gateway schema has no `passphrase` field, so it can't be
+yet". The gateway schema has no `passphrase` field, so it can't be
 selected.
 </Note>
 
@@ -1704,7 +1696,7 @@ are typed as strings.
 `SOURCE_CANCELLED`, `SOURCE_FAILED`, `RECORDING_SAVED`, `RECORDING_FAILED`.
 
 <Note>
-The testing schema also defines `streaming_SummaryHostUsageFilterInput`,
+The gateway schema also defines `streaming_SummaryHostUsageFilterInput`,
 `streaming_SummaryHostUsageResponse`, `streaming_TotalUsageResponse`,
 `streaming_UpdateHostStatusInput`, `streaming_ResourceTypeEnum` and
 `streaming_DateTime`, but no query or mutation uses them, so they are not

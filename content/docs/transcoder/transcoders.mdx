@@ -17,10 +17,8 @@ All requests go to the [Transcoder gateway](/docs/transcoder#graphql-gateway)
 and need the [authentication headers](/docs/transcoder#authentication).
 
 <Note>
-Two consoles call these operations. The cloud console
-(`app.web.cloud.sabay.com`) only calls [List Transcoders](#list-transcoders).
-The Stream console (`app.web.livestream-console.sabay.com`, commit `6bd5dfa`)
-creates, edits, lists, reads and removes transcoders. Neither calls
+Two consoles call these operations. The Cloud+ console only calls
+[List Transcoders](#list-transcoders). The Stream console creates, edits, lists, reads and removes transcoders. Neither calls
 [Get Transcoder by Bucket](#get-transcoder-by-bucket).
 </Note>
 
@@ -31,11 +29,8 @@ creates, edits, lists, reads and removes transcoders. Neither calls
 Creates a transcoder.
 
 <Note>
-Called by the Stream console's transcoder form
-(`src/components/features/transcoder/transcoder-form.tsx`), reached from
-`/dashboard/transcoder/create/{subscriptionId}`. The cloud console defines a hook
-(`src/modules/storage/mutation/transcoder/useCreateTrascoder.ts`) but doesn't
-call it. On success the hook evicts the cached `s3_listTranscoder` field.
+Called by the Stream console's create-transcoder form. The Cloud+ console
+doesn't call it.
 </Note>
 
 ### Arguments
@@ -149,12 +144,10 @@ Captured sample; `createdAt` and `updatedAt` (`Float`, epoch ms) are not shown.
 Returns the transcoders of a subscription, with pagination.
 
 <Note>
-Called by both consoles. In the cloud console
-(`src/modules/storage/query/transcoder/useListTrascoder.ts`) the Transcoder page
+Called by both consoles. In the Cloud+ console the Transcoder page
 sends `pager: { limit: 1, page: 1 }` and reads `pagination.total`; subscription
 cards send `pager: { page: 1, limit: 3 }`. The Stream console lists transcoders
-on its dashboard (`src/routes/dashboard/index.tsx`) and transcoder list
-(`src/routes/dashboard/transcoder/index.tsx`).
+on its dashboard and its transcoder list.
 </Note>
 
 ### Arguments
@@ -262,10 +255,8 @@ Captured sample; `createdAt` / `updatedAt` (`Float`, epoch ms) and
 Returns a single transcoder.
 
 <Note>
-Called by the Stream console's transcoder detail page
-(`src/routes/dashboard/transcoder/$transcoderId.tsx`) and edit form
-(`src/components/features/transcoder/transcode-manage.tsx`). Not called by the
-cloud console.
+Called by the Stream console's transcoder detail page and edit form. Not
+called by the Cloud+ console.
 </Note>
 
 ### Arguments
@@ -429,11 +420,8 @@ captured sample.
 Updates a transcoder.
 
 <Note>
-Called by the Stream console's transcoder form
-(`src/components/features/transcoder/transcoder-form.tsx`), reached from
-`/dashboard/transcoder/edit/{subscriptionId}/{transcoderId}`. The cloud console
-defines a hook (`src/modules/storage/mutation/transcoder/useUpdateTrascoder.ts`)
-but doesn't call it.
+Called by the Stream console's edit-transcoder form. The Cloud+ console
+doesn't call it.
 </Note>
 
 ### Arguments
@@ -543,8 +531,8 @@ mutation S3_updateTranscoder($subscriptionId: String!, $input: s3_UpdateTranscod
 Removes a transcoder.
 
 <Note>
-Called by the Stream console's transcoder list
-(`src/routes/dashboard/transcoder/index.tsx`). Not called by the cloud console.
+Called by the Stream console's transcoder list. Not called by the Cloud+
+console.
 </Note>
 
 ### Arguments

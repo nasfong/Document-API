@@ -387,7 +387,7 @@ Done. On success the cached `instance_listInstances` is evicted.
 The frontend's TypeScript types declare an `access` input field
 (`VpsAccessMode`: `ACCESS_MODE_SSH_KEYS`, `ACCESS_MODE_ROOT_PASSWORD`,
 `ACCESS_MODE_CONSOLE_AUTOLOGIN`, `ACCESS_MODE_UNSPECIFIED`) and define a picker
-for it. The testing gateway has **no** `access` field on
+for it. The gateway schema has **no** `access` field on
 `instance_CreateInstanceRequest_Input` or `instance_RebuildInstanceRequest_Input`,
 and no access-mode enum. The UI does not currently send `access`, and the picker
 is not rendered. Do not send it: the gateway would reject the unknown input

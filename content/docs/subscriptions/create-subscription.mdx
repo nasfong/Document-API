@@ -19,18 +19,14 @@ There are two ways to get a subscription:
 This page goes through the calls in order, as the web app makes them.
 
 <Note>
-This flow follows how `app.web.cloud.sabay.com` buys a plan (commit
-`40e3ab2d`) and the payment calls in `my-sabay-js-sdk` 4.6.7, which the web app
-pays through. Operation names and types were checked against the testing
-gateway schema on 2026-11-30. Sample responses show each field's type, not real
-data.
+This flow follows how the Cloud+ console buys a plan, including the payment
+calls it makes through the MySabay SDK. Sample responses show each field's type, not real data.
 </Note>
 
 <Warning>
 None of the calls from Step 4 onward is a dry run. Step 4 creates an invoice,
 Step 6 pre-authorizes a payment from the wallet, and Step 7 creates the
-subscription. Try the flow on the testing gateway
-(`https://cloud-gateway.testing.sabay.com/graphql`) first.
+subscription.
 </Warning>
 
 ## Overview
@@ -485,7 +481,6 @@ above, and the request time in Unix **seconds**:
 ```
 
 For example, `<INVOICE_ID>:2*invoice-api.sabay.com?req_time=1764480000`.
-On the testing environment the host is `invoice-api.testing.sabay.com`.
 
 ## Step 5: Get the signed payment detail
 

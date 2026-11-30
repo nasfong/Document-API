@@ -1,5 +1,5 @@
 # Docker configuration
-IMAGE_NAME = nasfong/cloud-docs
+IMAGE_NAME = tepthean/cloud-docs
 TAG ?= latest
 PLATFORM ?= linux/amd64
 BUILDER ?= cloud-docs-builder

@@ -257,6 +257,24 @@ value is the field's type, not real data), and auth is marked
 When an operation has no real sample response, generate one from the testing
 schema using the page's own Request selection, with type names as values
 (`"ID!"`, `"String"`), and say so above the block. Don't make up realistic
-values. Shared types and enums live in `database/types.mdx`. The
+values.
+
+**Published pages never mention the testing environment** (repo owner's
+request, 2026-11-30): no testing URLs, no "try it on testing first" tips, and
+no "checked against the testing gateway schema" or commit-hash provenance
+notes. Use testing for your own checks only. When a note has to cite the
+schema (a field that doesn't exist, an enum member), write "the gateway
+schema". A sample-response note says only "Sample responses show each field's
+type, not real data."
+
+**Published pages never point into frontend source code** (repo owner's
+request, 2026-11-30). Readers can't open those repos. Don't write file paths
+(`src/...`), console routes (`/dashboard/...`), project names
+(`app.web.cloud.sabay.com`), commit hashes, or hook, function and constant
+names (`useStackActionRecieved`, `createApolloErrorHandler`, `DB_ENGINES`).
+Describe the behavior instead and name the console: **the Cloud+ console**
+(app.web.cloud.sabay.com) or **the Stream console**
+(app.web.livestream-console.sabay.com). Reading the source to learn the
+behavior is still fine. Shared types and enums live in `database/types.mdx`. The
 section has no `index.mdx`, so link to `/docs/database/introduction`, not
 `/docs/database`.

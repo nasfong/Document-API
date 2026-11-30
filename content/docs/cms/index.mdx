@@ -13,12 +13,8 @@ platform sets up, and the operations here (`container_` prefix) manage the
 site's details.
 
 <Note>
-There is no source document for this section. Names and types come from the
-testing gateway schema (2026-11-19). Behavior comes from how
-`app.web.cloud.sabay.com` (commit `878bc9ee`) uses them: the CMS page
-(`src/pages/cms/cms.tsx`) and its form
-(`src/components/cms/cms-form/cms-manage-form.tsx`). Sample responses are
-generated from the schema: each value shows the field's type, not real data.
+Behavior comes from how the Cloud+ console's CMS page and its form use these
+operations. Sample responses show each field's type, not real data.
 </Note>
 
 ## GraphQL Gateway
@@ -79,7 +75,7 @@ enum it's `CLOUD_BUSINESS_SCDAP_BUNDLE` (see
 </Note>
 
 The subscription is "one account's worth" of service, so clicking a CMS
-subscription anywhere in the web app opens the CMS page (`/cms`) rather than a
+subscription anywhere in the Cloud+ console opens the CMS page rather than a
 page for that subscription.
 
 ## Site status
@@ -111,8 +107,7 @@ Returns the subscription's CMS sites. Two places call it:
 
 - The CMS page shows a card per site, or "Create CMS" when the list is empty.
   It's skipped while the subscription is suspended.
-- The CMS subscription card (`src/components/subscriptions/service-info.tsx`)
-  shows each site's name as a badge, using `application.name` and falling back
+- The CMS subscription card shows each site's name as a badge, using `application.name` and falling back
   to `configuration.info.name`.
 
 ### Arguments
@@ -227,8 +222,7 @@ frontend types them as `string` and converts with `Number(...)` before sending
 Returns one CMS site.
 
 <Note>
-Defined in the web app (`src/modules/cms/query/useGetCmsById.ts`) but not
-called by any page; the CMS page works from [List CMS](#list-cms). The update
+Defined in the Cloud+ console but not called by any page; the CMS page works from [List CMS](#list-cms). The update
 mutation still evicts its cached result.
 </Note>
 
@@ -273,7 +267,7 @@ query Container_getCmsInformationById($cmsInformationId: Int!, $subscriptionId: 
 }
 ```
 
-The web app's hook selects the same fields as [List CMS](#list-cms); the request
+The Cloud+ console selects the same fields as [List CMS](#list-cms); the request
 above is trimmed.
 
 ### Response
@@ -563,8 +557,8 @@ Each value below is the field's type, not real data.
 Deletes a CMS site.
 
 <Note>
-Exists in the gateway schema only. Neither `app.web.cloud.sabay.com` nor the
-livestream console defines or calls it, and the web app has no delete action
+Exists in the gateway schema only. Neither the Cloud+ console nor the
+Stream console defines or calls it, and the Cloud+ console has no delete action
 for a site.
 </Note>
 

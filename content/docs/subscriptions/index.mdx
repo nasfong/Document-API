@@ -15,11 +15,8 @@ To subscribe to a plan, start with
 through every call from listing the plans to an active subscription.
 
 <Note>
-There is no source document for this section. Names and types are taken from
-the testing gateway schema (2026-11-19), and what each operation is used for is
-taken from how `app.web.cloud.sabay.com` calls it (commit `878bc9ee`). Sample
-responses are generated from the schema: each value shows the field's type, not
-real data.
+What each operation is used for is taken from how the Cloud+ console calls
+it. Sample responses show each field's type, not real data.
 </Note>
 
 ## GraphQL Gateway
@@ -104,8 +101,8 @@ A subscription's `status` comes back as a **number**. Filters take the
 
 <Note>
 The response field is `status: Float!`, not the enum. The numbers above are the
-frontend's `SUBSCRIPTION_STATUS` map. The schema enum also has
-`PENDING_CANCEL`, which the frontend gives no number and never filters on.
+console's mapping. The schema enum also has
+`PENDING_CANCEL`, which the console gives no number and never filters on.
 </Note>
 
 ## Plans

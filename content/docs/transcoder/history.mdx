@@ -15,41 +15,32 @@ All requests go to the [Transcoder gateway](/docs/transcoder#graphql-gateway)
 and need the [authentication headers](/docs/transcoder#authentication).
 
 <Note>
-There is no source document for this page. Names and types come from the
-testing gateway schema (introspected 2026-11-19); usage comes from the Stream
-console (`app.web.livestream-console.sabay.com`, commit `6bd5dfa`). The
-responses below are generated from the schema and show field types, not real
-data. None of these operations is called by `app.web.cloud.sabay.com`
-(commit `878bc9ee`).
+Usage comes from the Stream console. The responses below show field types,
+not real data. The Cloud+ console calls none of these operations.
 </Note>
 
 ## How the Stream console uses these operations
 
-- The transcode history page (`/dashboard/transcoder/$transcoderId`,
-  `src/routes/dashboard/transcoder/$transcoderId.tsx`) calls
+- A transcoder's history page calls
   [List Transcode History](#list-transcode-history) for one transcoder, with
   the page's pager (10 per page by default) and an optional date range.
 - Each row has **Retry** ([Reprocess Transcoded Video](#reprocess-transcoded-video))
   and **Delete** ([Delete Transcoded Video](#delete-transcoded-video)) buttons.
-  `src/components/features/transcoder/transcode-history-rules.ts` decides when
-  they are enabled: Retry only when `status` is `FAILED` and `isRetryable` is
+  They are enabled as follows: Retry only when `status` is `FAILED` and `isRetryable` is
   `true`; Delete when `status` is `COMPLETED` or Retry is allowed. A `FAILED`
-  video with `isRetryable: false` is described there as still being retried
-  automatically in the background.
-- Clicking a row opens a detail drawer whose preview
-  (`src/components/features/transcoder/transcode-preview.tsx`) shows one tab
+  video with `isRetryable: false` is still being retried automatically in the
+  background.
+- Clicking a row opens a detail drawer whose preview shows one tab
   per flavor and plays its `streamingUrl`. Streaming needs a usable
   `cloud_storage_cache` subscription. The "Generate streaming link" dialog
   lists stacks with [List Streaming Stacks](#list-streaming-stacks) and then
   calls [Generate Streaming URL](#generate-streaming-url).
-- [Get Transcode History Entry](#get-transcode-history-entry) has a hook but
-  no page calls it.
+- No page calls [Get Transcode History Entry](#get-transcode-history-entry).
 
 ## Real-time events
 
-The Stream console subscribes to `container_transcoderActionReceived` in
-`src/components/providers/cloud-events-provider.tsx` (mounted in
-`src/main.tsx`, above the router). For every event whose status is not
+The Stream console subscribes to `container_transcoderActionReceived` once
+for the whole app. For every event whose status is not
 `PROCESSING` it shows a toast and evicts the cached
 `s3_transcoder_listTranscodeLogHistory` and
 `s3_transcoder_getTranscodeLogHistory` results, so the history refetches. See
@@ -64,11 +55,9 @@ The Stream console subscribes to `container_transcoderActionReceived` in
 Returns transcoded videos matching a filter, with pagination.
 
 <Note>
-Called by the Stream console
-(`src/modules/transcoder/query/useListTranscodeHistory.ts`) from
-`src/routes/dashboard/transcoder/$transcoderId.tsx`. It always sends
+Called by the Stream console's transcode history page. It always sends
 `transcoderId` and only adds `startDate` / `endDate` (`yyyy-MM-dd`) when both
-are picked. The hook skips the query until `transcoderId` is known.
+are picked, and waits until `transcoderId` is known.
 </Note>
 
 ### Arguments
@@ -331,11 +320,8 @@ and `resolution` are single `String` values while `transcoderFormats` /
 Returns a single transcoded video.
 
 <Note>
-Defined in the Stream console
-(`src/modules/transcoder/query/useListTrascodeHistoryById.ts`, hook
-`useGetTranscodeHistoryById`) but not called by any page. The hook skips the
-query until both IDs are known. `cloud-events-provider.tsx` evicts this field
-from the cache on transcoder events.
+Defined in the Stream console but not called by any page. The console evicts
+this field from its cache on transcoder events.
 </Note>
 
 ### Arguments
@@ -447,9 +433,8 @@ Lists the streaming stacks that can serve a transcoded video, for the
 "Generate streaming link" dialog.
 
 <Note>
-Called by the Stream console (`src/modules/transcoder/query/useListLinkStacks.ts`)
-from `src/components/features/transcoder/generate-link-dialog.tsx`, only while
-the dialog is open. It is not a separate gateway field: one request aliases
+Called by the Stream console's "Generate streaming link" dialog, only while it
+is open. It is not a separate gateway field: one request aliases
 [`container_listStack`](/docs/run-app/stack#stack-list) once per usable
 `cloud_storage_cache` subscription (`s0`, `s1`, …), without a `pager`. The
 console keeps only stacks whose `serviceReference` lists the video's bucket
@@ -547,9 +532,7 @@ Generates streaming URLs for the flavors of one or more transcoded videos,
 served through a storage cache.
 
 <Note>
-Called by the Stream console
-(`src/modules/transcoder/mutation/useGenerateStreamUrl.ts`) from
-`src/components/features/transcoder/transcode-preview.tsx`. It sends one video
+Called by the Stream console's video preview. It sends one video
 (`videoIds: [item.id]`) and the chosen stack's storage cache ID, and reads
 `[0].flavors[].streamingUrl`. When a flavor already has a URL the dialog says
 the new URL replaces it.
@@ -647,11 +630,10 @@ Returns `[s3_transcoder_Video!]` (the list itself is nullable). See the
 Queues a transcoded video to be transcoded again.
 
 <Note>
-Called by the Stream console
-(`src/modules/transcoder/mutation/useRetryTranscodeVideo.ts`) from the
-**Retry** button in `src/routes/dashboard/transcoder/$transcoderId.tsx`, with
+Called by the **Retry** button on the Stream console's transcode history page,
+with
 the row's `id` and `subscriptionId`. The success toast reads "Video is queued
-to transcode again". When `success` is `true` the hook evicts the cached
+to transcode again". When `success` is `true` the console evicts the cached
 `s3_transcoder_listTranscodeLogHistory` field.
 </Note>
 
@@ -706,11 +688,10 @@ Returns `s3_transcoder_CommonResponse` (nullable).
 Deletes a transcoded video.
 
 <Note>
-Called by the Stream console
-(`src/modules/transcoder/mutation/useDeleteTranscoderVideo.ts`) from the
-delete button in `src/routes/dashboard/transcoder/$transcoderId.tsx`, with the
+Called by the delete button on the Stream console's transcode history page,
+with the
 row's `id` and `subscriptionId`. The success toast reads "Video is deleted
-successfully". Unlike reprocess, the hook evicts the cached
+successfully". Unlike reprocess, the console evicts the cached
 `s3_transcoder_listTranscodeLogHistory` field whenever a response arrives,
 without checking `success`.
 </Note>

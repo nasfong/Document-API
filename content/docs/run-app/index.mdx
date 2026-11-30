@@ -9,11 +9,6 @@ Run-App hosting is a platform that lets you deploy and manage applications in a
 containerized environment, typically using Docker. Applications are organized as
 **stacks**, and each stack contains one or more **services**.
 
-<Note>
-Verified against `app.web.cloud.sabay.com` (commit `bcd97ff4`) and the testing
-gateway schema on 2026-11-16.
-</Note>
-
 ## GraphQL Gateway
 
 All Run-App operations go through a single GraphQL endpoint:
@@ -39,8 +34,8 @@ control. See [Authentication](/docs/getting-started/authentication).
 ## Subscription vs Pay As You Go
 
 Most operations accept an optional `subscriptionId` (`String`). It is optional
-in the schema, but the `app.web.cloud.sabay.com` frontend always sends it, taken
-from the route or the stack record. The pages in this section document that
+in the schema, but the Cloud+ console always sends it, taken
+from the page or the stack record. The pages in this section document that
 Subscription flow.
 
 The schema also has `productId` and `appCode` arguments for the Pay As You Go
@@ -106,4 +101,4 @@ Failed, Processing or Removed.
 | [Service](/docs/run-app/service)                       | List and inspect services, start, stop, restart, pull & restart and remove them, read their logs |
 | [Resource & Policy](/docs/run-app/resource-policy)     | CPU and memory options, restart conditions, and stack resource usage                            |
 | [Container Registry](/docs/run-app/container-registry) | Manage the registries that stacks pull private images from                                      |
-| [Pay As You Go](/docs/run-app/pay-as-you-go)           | The `productId` flow, not used by the `app.web.cloud.sabay.com` frontend                        |
+| [Pay As You Go](/docs/run-app/pay-as-you-go)           | The `productId` flow, not used by the Cloud+ console                                            |

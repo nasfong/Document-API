@@ -11,13 +11,8 @@ GraphQL subscription. This page covers how to connect and what each
 subscription sends.
 
 <Note>
-There is no source document for this page. Operation names, arguments and
-types come from the testing gateway's introspected schema (2026-11-19).
-Connection and console behavior comes from the two frontends:
-`app.web.cloud.sabay.com` (commit `878bc9ee`) and
-`app.web.livestream-console.sabay.com` (commit `6bd5dfa`). Event payload
-samples are generated from the schema: each value shows the field's type, not
-real data.
+Connection and console behavior comes from the Cloud+ console and the Stream
+console. Event payload samples show each field's type, not real data.
 </Note>
 
 ## WebSocket connection
@@ -29,35 +24,13 @@ go over HTTP to the [gateway](/docs/getting-started/authentication#graphql-gatew
 wss://cloud-gateway.sabay.com/graphql
 ```
 
-This is the production gateway, the same host that serves queries and
-mutations over HTTPS. It accepted a `graphql-transport-ws` WebSocket handshake
-on 2026-11-30. The testing environment is at
-`wss://cloud-gateway.testing.sabay.com/graphql`.
+This is the same host that serves queries and mutations over HTTPS.
 
 | Setting  | Value                                                                  |
 | -------- | ---------------------------------------------------------------------- |
 | Protocol | `graphql-ws` (the `graphql-transport-ws` subprotocol), not `subscriptions-transport-ws` |
 | Client   | `createClient` from `graphql-ws` (v6), wrapped in Apollo's `GraphQLWsLink` |
 | Routing  | Apollo `split`: every `subscription` operation goes to the WebSocket; everything else goes over HTTP |
-
-Neither frontend writes the production WebSocket URL in its source (checked
-again at `app.web.cloud.sabay.com` commit `40e3ab2d`). Each one reads it from a
-runtime variable and falls back to the **testing** gateway:
-
-| Frontend                                | Runtime variable              | Fallback                                        |
-| --------------------------------------- | ----------------------------- | ----------------------------------------------- |
-| `app.web.cloud.sabay.com`               | `RUNTIME_GATEWAY_GQL_WS_URL`  | `wss://cloud-gateway.testing.sabay.com/graphql` |
-| `app.web.livestream-console.sabay.com`  | `RUNTIME_GRAPHQL_WS_URL`      | `wss://cloud-gateway.testing.sabay.com/graphql` |
-
-<Warning>
-The deployment files disagree on the host. `app.web.livestream-console.sabay.com`
-sets `GRAPHQL_WS_URL=wss://gateway.testing.sabay.com/graphql` (no `cloud-`) in
-`build-docker/docker-stack.yml` and `include.mk`, but
-`wss://cloud-gateway.testing.sabay.com/graphql` in `docker-compose.yml` and as
-the code default. `app.web.cloud.sabay.com` also defines a second, unused
-`RUNTIME_GRAPHQL_WS_URL` defaulting to `wss://gateway.testing.sabay.com/graphql`;
-its subscriptions use `RUNTIME_GATEWAY_GQL_WS_URL`.
-</Warning>
 
 ## Connection parameters
 
@@ -91,8 +64,7 @@ control.
 
 ## Reconnection
 
-Both frontends configure the `graphql-ws` client the same way
-(`src/lib/apollo/client.ts`):
+Both consoles configure the `graphql-ws` client the same way:
 
 | Option            | Value       | Effect                                                                                     |
 | ----------------- | ----------- | ------------------------------------------------------------------------------------------ |
@@ -105,7 +77,7 @@ browser's back-forward cache) the client calls `wsClient.terminate()`, which
 discards the dead socket and reconnects, re-establishing every subscription.
 
 Whether the gateway replays events missed while the socket was down is not
-documented. `app.web.cloud.sabay.com` does not rely on it: without live
+documented. The Cloud+ console does not rely on it: without live
 updates its pages keep working, and statuses arrive on the next query instead.
 
 ## Shared types
@@ -124,14 +96,12 @@ All four `container_` subscriptions share these enums.
 returns a non-null payload (`!`), and every filter argument is optional.
 
 <Note>
-`app.web.cloud.sabay.com` deliberately does **not** select `action` for
-stack and database events. Comments in `useStackActionRecieved.ts` and
-`useDatabaseActionReceived.ts` say `container_ActionType` has no `RESTART`
-member, so restarting a stack made the server fail to serialise the event
+The Cloud+ console deliberately does **not** select `action` for stack and
+database events. `container_ActionType` used to have no `RESTART` member, so
+restarting a stack made the server fail to serialise the event
 ("cannot represent value: RESTART") and the whole payload was lost. The
-testing gateway's enum (2026-11-19) **does** include `RESTART`. Whether the
-production enum does is not known. Leaving `action` out of the selection set
-avoids the problem either way.
+gateway schema's enum now includes `RESTART`, but leaving `action` out of the
+selection set avoids the problem either way.
 </Note>
 
 ## Stack Action Received
@@ -151,14 +121,12 @@ overview.
 | `subscriptionIds` | `[String!]` | No       | Only events for these subscriptions |
 
 <Note>
-`app.web.cloud.sabay.com` declares both variables but subscribes **without
-any variables**, so it receives every stack event the gateway sends it.
+The Cloud+ console subscribes **without any variables**, so it receives every stack event the gateway sends it.
 </Note>
 
 ### Request
 
-The selection used by `app.web.cloud.sabay.com`
-(`src/modules/run-app/subscription/useStackActionRecieved.ts`):
+The selection used by the Cloud+ console:
 
 ```graphql
 subscription Container_stackActionReceived(
@@ -231,11 +199,8 @@ The filter arguments are `[String!]`, but the payload's `stackIds` and
 
 ### How the console reacts
 
-Subscribed by **`app.web.cloud.sabay.com`** in
-`src/components/providers/cloud-events-provider.tsx`. The provider wraps the
-signed-in layouts (`src/components/layout/layout.tsx` and
-`standalone-layout.tsx`) and sits above the router, so an action started on
-one page still reports after you navigate elsewhere.
+The Cloud+ console subscribes once for every signed-in page, so an action
+started on one page still reports after you navigate elsewhere.
 
 - **Status mapping.** The event status is written into the cached row's
   numeric `status`: `ACTIVE` → `1`, `INACTIVE` → `2`, `PROCESSING` → `3`,
@@ -274,13 +239,12 @@ actions. See [Asynchronous lifecycle](/docs/database/introduction#asynchronous-l
 
 <Note>
 Unlike the other `container_` subscriptions, these arguments are `[ID!]`, not
-`[String!]`. `app.web.cloud.sabay.com` subscribes without any variables.
+`[String!]`. The Cloud+ console subscribes without any variables.
 </Note>
 
 ### Request
 
-The selection used by `app.web.cloud.sabay.com`
-(`src/modules/run-app/subscription/useDatabaseActionReceived.ts`):
+The selection used by the Cloud+ console:
 
 ```graphql
 subscription Container_databaseActionReceived(
@@ -359,9 +323,7 @@ database API's [`db_DbEngine`](/docs/database/types#db_dbengine) (`MySQL`,
 
 ### How the console reacts
 
-Subscribed by **`app.web.cloud.sabay.com`** in
-`src/components/providers/cloud-events-provider.tsx`, alongside the stack
-subscription.
+The Cloud+ console subscribes to this alongside the stack subscription.
 
 - **Status mapping.** For each ID in `dbInstanceIds`, the cached
   `db_DatabaseInstanceResponse` row's `status` is set: `ACTIVE` → `Running`,
@@ -390,9 +352,8 @@ Reports actions on storage cache (streaming) stacks.
 
 ### Request
 
-The selection used by `app.web.livestream-console.sabay.com`
-(`src/modules/streaming/subscription/useStorageCacheActionReceived.ts`). The
-console subscribes without any variables.
+The selection used by the Stream console, which subscribes without any
+variables.
 
 ```graphql
 subscription Container_storageCacheActionReceived(
@@ -470,9 +431,7 @@ same `action` enum caveat applies (see [Shared types](#shared-types)).
 
 ### How the console reacts
 
-Subscribed by **`app.web.livestream-console.sabay.com`** in
-`src/components/providers/cloud-events-provider.tsx`, which wraps the router in
-`src/main.tsx`.
+The Stream console subscribes once for the whole app.
 
 - **Finding the row.** An event carries the storage cache's own ID, but the
   console shows the stack that references it. The row is the cached
@@ -486,13 +445,10 @@ Subscribed by **`app.web.livestream-console.sabay.com`** in
 - **Toasts.** `FAILED` shows an error toast with `message` (or "Action
   failed") and `error.message` as its description. Any other status shows a
   success toast with `message`, if there is one.
-- **Errors.** Subscription errors go to `createApolloErrorHandler("Storage cache subscription error")`,
-  which shows an error toast.
+- **Errors.** A subscription error shows an error toast.
 
-`app.web.cloud.sabay.com` also defines this subscription
-(`src/modules/run-app/subscription/useStorageCacheActionReceived.ts`, same
-selection) but never subscribes to it. Its provider leaves it out on purpose so
-the same action is not reported twice.
+The Cloud+ console also defines this subscription, with the same selection,
+but never subscribes to it, so the same action is not reported twice.
 
 ## Transcoder Action Received
 
@@ -509,9 +465,8 @@ Reports transcoder actions. See the [Transcoder](/docs/transcoder) overview.
 
 ### Request
 
-The selection used by `app.web.livestream-console.sabay.com`
-(`src/modules/transcoder/subscription/useTranscoderActionReceived.ts`). The
-console subscribes without any variables.
+The selection used by the Stream console, which subscribes without any
+variables.
 
 ```graphql
 subscription Container_transcoderActionReceived(
@@ -570,8 +525,7 @@ does not select `videos` or `action`.
 
 ### How the console reacts
 
-Subscribed by **`app.web.livestream-console.sabay.com`** in
-`src/components/providers/cloud-events-provider.tsx`.
+The Stream console subscribes once for the whole app.
 
 - **Status.** For each ID in `transcoderIds`, the cached
   `s3_transcoder_Video` row with that ID gets the event status upper-cased,
@@ -581,12 +535,10 @@ Subscribed by **`app.web.livestream-console.sabay.com`** in
   `s3_transcoder_getTranscodeLogHistory` results are evicted, so the transcode
   history refetches with its new outputs and streaming URLs.
 - **`PROCESSING` is ignored**, and toasts follow the same rules as storage
-  cache events. Errors go to
-  `createApolloErrorHandler("Transcoder subscription error")`.
+  cache events. A subscription error shows an error toast.
 
-`app.web.cloud.sabay.com` defines this subscription too
-(`src/modules/run-app/subscription/useTranscoderActionReceived.ts`, same
-selection) but does not subscribe to it.
+The Cloud+ console defines this subscription too, with the same selection,
+but does not subscribe to it.
 
 ## Watch Operation
 
@@ -610,8 +562,7 @@ operations reference page does not exist yet.
 
 ### Request
 
-Defined in `app.web.cloud.sabay.com`
-(`src/modules/vps/subscription/useSubscribeWatchOperation.ts`):
+The selection defined in the Cloud+ console:
 
 ```graphql
 subscription Instance_watchOperation(
