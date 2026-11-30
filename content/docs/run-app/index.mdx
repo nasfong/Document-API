@@ -10,11 +10,8 @@ containerized environment, typically using Docker. Applications are organized as
 **stacks**, and each stack contains one or more **services**.
 
 <Note>
-These pages document the API exactly as specified in the source document. Where
-the source is internally inconsistent — a field named differently in the
-argument list than in the sample payload, for example — both forms are shown and
-the difference is called out rather than resolved. Verify against the live
-schema before relying on a flagged item.
+Verified against `app.web.cloud.sabay.com` (commit `bcd97ff4`) and the testing
+gateway schema on 2026-11-16.
 </Note>
 
 ## GraphQL Gateway
@@ -36,20 +33,77 @@ Every request must carry both headers:
 
 <Warning>
 Replace `{token}` with your own access token. Never commit tokens to source
-control.
+control. See [Authentication](/docs/getting-started/authentication).
 </Warning>
+
+## Subscription vs Pay As You Go
+
+Most operations accept an optional `subscriptionId` (`String`). It is optional
+in the schema, but the `app.web.cloud.sabay.com` frontend always sends it, taken
+from the route or the stack record. The pages in this section document that
+Subscription flow.
+
+The schema also has `productId` and `appCode` arguments for the Pay As You Go
+flow. The frontend never sends them; that flow is documented separately on
+[Pay As You Go](/docs/run-app/pay-as-you-go).
+
+## Asynchronous actions
+
+Every stack and service action — `container_createStack` with `deployNow`,
+`container_updateStack`, `container_deployStackById`,
+`container_startStackById`, `container_stopStackById`,
+`container_deleteStackById`, and the service actions — only says whether the
+request was **accepted** (`success` / `message`, for example
+`"Stack is being processed"`). The outcome arrives later through the
+`container_stackActionReceived` subscription, documented on
+[Real-time Events](/docs/getting-started/realtime-events).
+
+The frontend shows a toast only when `success` is `false`; otherwise it waits
+for the event. Stack and service lists, the service detail and the service log
+poll every 5 s, but only while a status can still change.
 
 ## Status codes
 
-Stack and service responses include a numeric `status` field (values such as
-`1`, `2` and `3` appear in the examples). The source document does not define
-what these numbers mean.
+Stacks and services carry a numeric `status: Int`.
+
+**Stack**
+
+| Code | Meaning                  |
+| ---- | ------------------------ |
+| `1`  | Deployed (running)       |
+| `2`  | Stopped                  |
+| `3`  | Processing               |
+| `4`  | Created (never deployed) |
+| `6`  | Failed                   |
+
+Any other stack value is shown as Stopped.
+
+**Service**
+
+| Code | Meaning    |
+| ---- | ---------- |
+| `1`  | Running    |
+| `2`  | Stopped    |
+| `3`  | Processing |
+| `4`  | Created    |
+| `5`  | Removed    |
+| `6`  | Failed     |
+
+Real-time event statuses map to these codes as follows: `ACTIVE` → `1`,
+`INACTIVE` → `2`, `PROCESSING` → `3`, `CREATED` → `4`, `REMOVED` → `5`,
+`FAILED` → `6`.
+
+The frontend blocks every mutating control while the stack is `3`
+(Processing). A service can be started only when it is not Running, Created,
+Processing or Removed, and stopped only when it is not Stopped, Created,
+Failed, Processing or Removed.
 
 ## Reference
 
-| Section                                                     | Contents                                                                                      |
-| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| [Stack](/docs/run-app/stack)                                 | Create, update, inspect, start, stop, restart, deploy and remove stacks                        |
-| [Service](/docs/run-app/service)                             | List services in a stack, start and stop a single service, read service logs                   |
-| [Resource & Policy](/docs/run-app/resource-policy)           | Available CPU and memory options, and the accepted restart conditions                          |
-| [Container Registry](/docs/run-app/container-registry)       | Manage the registries that stacks pull private images from                                     |
+| Section                                                | Contents                                                                                       |
+| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| [Stack](/docs/run-app/stack)                           | List, create, update, inspect, start, stop, restart, deploy and remove stacks                   |
+| [Service](/docs/run-app/service)                       | List and inspect services, start, stop, restart, pull & restart and remove them, read their logs |
+| [Resource & Policy](/docs/run-app/resource-policy)     | CPU and memory options, restart conditions, and stack resource usage                            |
+| [Container Registry](/docs/run-app/container-registry) | Manage the registries that stacks pull private images from                                      |
+| [Pay As You Go](/docs/run-app/pay-as-you-go)           | The `productId` flow, not used by the `app.web.cloud.sabay.com` frontend                        |

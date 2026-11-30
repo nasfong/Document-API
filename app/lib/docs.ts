@@ -49,15 +49,34 @@ export type NavSection = {
  */
 const SECTION_TITLES: Record<string, string> = {
   "getting-started": "Getting Started",
+  account: "Profile & Account",
+  subscriptions: "Subscriptions",
   storage: "Storage",
+  transcoder: "Transcoder",
+  streaming: "Streaming",
   "run-app": "Run App",
   database: "Database",
+  cms: "CMS",
+  vps: "VPS",
+  media: "Media Upload",
+  logs: "Logs",
+  campaigns: "Campaigns & Promotions",
 };
 
-/** Vite bundles every MDX file under content/docs at build time. */
-const modules = import.meta.glob<DocModule>("../../content/docs/**/*.mdx", {
-  eager: true,
-});
+/**
+ * Vite bundles every MDX file under content/docs at build time.
+ *
+ * A `!` pattern closes a section: its MDX stays in the repo but isn't
+ * bundled, so it has no sidebar entry or search result and its URLs 404.
+ * Delete the pattern to reopen it. Glob arguments must be literals, so this
+ * can't read from a list.
+ *
+ * Closed: `account` (Profile & Account).
+ */
+const modules = import.meta.glob<DocModule>(
+  ["../../content/docs/**/*.mdx", "!../../content/docs/account/**"],
+  { eager: true },
+);
 
 /**
  * "../../content/docs/storage/upload-files.mdx" -> "storage/upload-files"

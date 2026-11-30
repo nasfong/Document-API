@@ -2,6 +2,7 @@ import { Info, TriangleAlert } from "lucide-react";
 import { Link } from "react-router";
 import type { MDXComponents } from "mdx/types";
 
+import { CodeBlock } from "~/components/docs/CodeBlock";
 import { Alert, AlertDescription, AlertTitle } from "~/components/ui/alert";
 import { isModifiedClick, scrollToHash } from "~/lib/scroll-to-hash";
 import { cn } from "~/lib/utils";
@@ -80,8 +81,24 @@ function Anchor({ href = "", ...props }: React.ComponentProps<"a">) {
   return <a href={href} {...props} />;
 }
 
+/**
+ * Every MDX table sits in its own scroll container. A table with long type
+ * names (e.g. `mysabay_chatbot_MongoObjectIdFilter`) is wider than the article
+ * column; without the wrapper it spilled under the "On this page" sidebar.
+ * Border and rounding live on the wrapper so they stay put while it scrolls.
+ */
+function Table(props: React.ComponentProps<"table">) {
+  return (
+    <div className="docs-table-wrap">
+      <table {...props} />
+    </div>
+  );
+}
+
 export const mdxComponents: MDXComponents = {
   a: Anchor,
+  pre: CodeBlock,
+  table: Table,
   Note,
   Warning,
 };

@@ -1,0 +1,152 @@
+---
+title: Authentication
+description: Log in to get an access token, then send it with every request.
+---
+
+# Authentication
+
+Every operation on the gateway is called with an access token. You get one by
+logging in with `sso_loginMySabay`, then send it in the `Authorization` header
+of each request.
+
+## GraphQL Gateway
+
+```text
+https://cloud-gateway.sabay.com/graphql
+```
+
+## Request headers
+
+Once you have a token, every request must carry both headers. Login is the
+one exception: there `Authorization` is optional (see [Login](#login)).
+
+| Header          | Value            |
+| --------------- | ---------------- |
+| `service-code`  | `cloud_user`     |
+| `Authorization` | `Bearer {token}` |
+
+VPS operations also send VPS-specific headers. See
+[VPS headers](/docs/vps#headers).
+
+<Warning>
+Replace `{token}` with your own access token. Never commit tokens or passwords
+to source control.
+</Warning>
+
+## Login
+
+**Mutation** · `sso_loginMySabay`
+
+Logs in with a username and password and returns an access token.
+
+### Headers
+
+| Header          | Value            | Required |
+| --------------- | ---------------- | -------- |
+| `service-code`  | `cloud_user`     | Yes      |
+| `Authorization` | `Bearer {token}` | No       |
+
+### Arguments
+
+| Name       | Type      | Required |
+| ---------- | --------- | -------- |
+| `username` | `String!` | Yes      |
+| `password` | `String!` | Yes      |
+
+### Variables
+
+```json
+{
+  "username": "your-username",
+  "password": "your-password"
+}
+```
+
+### Request
+
+```graphql
+mutation Sso_loginMySabay($username: String!, $password: String!) {
+  sso_loginMySabay(username: $username, password: $password) {
+    isFirstLogin
+    accessToken
+    refreshToken
+    expire
+  }
+}
+```
+
+### Response
+
+Returns `sso_Jwt!`:
+
+| Field          | Type       |
+| -------------- | ---------- |
+| `isFirstLogin` | `Boolean!` |
+| `accessToken`  | `String!`  |
+| `refreshToken` | `String!`  |
+| `expire`       | `Int!`     |
+
+The sample below is generated from the schema: each value shows the field's
+type rather than real data.
+
+```json
+{
+  "data": {
+    "sso_loginMySabay": {
+      "isFirstLogin": "Boolean",
+      "accessToken": "String",
+      "refreshToken": "String",
+      "expire": "Int"
+    }
+  }
+}
+```
+
+Use `accessToken` as `{token}` in the `Authorization` header.
+
+## Logout
+
+**Mutation** · `sso_userLogout`
+
+Logs out, using the `refreshToken` returned by [Login](#login).
+
+### Headers
+
+| Header          | Value            | Required |
+| --------------- | ---------------- | -------- |
+| `service-code`  | `cloud_user`     | Yes      |
+| `Authorization` | `Bearer {token}` | Yes      |
+
+### Arguments
+
+| Name           | Type      | Required |
+| -------------- | --------- | -------- |
+| `refreshToken` | `String!` | Yes      |
+
+### Variables
+
+```json
+{
+  "refreshToken": "your-refresh-token"
+}
+```
+
+### Request
+
+```graphql
+mutation Sso_userLogout($refreshToken: String!) {
+  sso_userLogout(refreshToken: $refreshToken)
+}
+```
+
+### Response
+
+Returns `String!`. The sample below is generated from the schema.
+
+```json
+{
+  "data": {
+    "sso_userLogout": "String"
+  }
+}
+```

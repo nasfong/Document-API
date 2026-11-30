@@ -1,24 +1,226 @@
 ---
 title: Introduction
-description: Start here to learn what the Cloud Service offers.
+description: What Cloud+ Service APIs offer, how they are called, and what you can do with each service.
 ---
 
 # Introduction
 
-Welcome to the Cloud Service documentation. This site is a placeholder
-foundation — the real API documentation will replace this content.
+This site documents the APIs behind Cloud+ Services: subscriptions, object
+storage, media transcoding, containerized apps, managed databases and virtual
+private servers. Every operation shown here is checked against the GraphQL
+gateway's schema.
 
-## What you can do
+## How the APIs work
 
-- Store and serve files with S3-compatible **Storage**
-- Deploy containers with **Run App**
-- Provision managed **Database** instances
+All services are served by **one GraphQL gateway**:
+
+```text
+https://cloud-gateway.sabay.com/graphql
+```
+
+Operations are grouped by a name prefix, so you can tell which service an
+operation belongs to:
+
+| Service           | Prefix         |
+| ----------------- | -------------- |
+| Authentication    | `sso_`         |
+| Subscriptions     | `sb_`          |
+| Storage           | `s3_`          |
+| Transcoder        | `s3_`, `s3_transcoder_` (shared with Storage) |
+| Streaming         | `storage_cache_` |
+| Live Streaming    | `streaming_`   |
+| Run App           | `container_`   |
+| Database          | `db_`          |
+| VPS               | `instance_`    |
+
+Every request carries the same two headers:
+
+| Header          | Value            |
+| --------------- | ---------------- |
+| `service-code`  | `cloud_user`     |
+| `Authorization` | `Bearer {token}` |
+
+Get a token by logging in. See
+[Authentication](/docs/getting-started/authentication).
+
+VPS operations also send VPS-specific headers. See
+[VPS headers](/docs/vps#headers).
+
+<Warning>
+Replace `{token}` with your own access token. Never commit tokens to source
+control.
+</Warning>
+
+<Note>
+Many actions are **asynchronous**. Creating or controlling a stack, a database
+instance or a VPS only confirms that the request was **accepted**. The result
+arrives later. Each service's overview page explains how to follow it:
+[Run App](/docs/run-app#asynchronous-actions),
+[Database](/docs/database/introduction#asynchronous-lifecycle) and
+[VPS](/docs/vps#async-operation-model). Results are pushed over a WebSocket;
+see [Real-time Events](/docs/getting-started/realtime-events).
+</Note>
+
+## Subscriptions
+
+Every service is used through a subscription to one of its plans.
+[Overview →](/docs/subscriptions)
+
+- **Subscribe to a plan:** the
+  [step-by-step flow](/docs/subscriptions/create-subscription) from listing
+  plans to paying and creating the subscription.
+- **Subscriptions:** [list](/docs/subscriptions/subscriptions#list-subscriptions)
+  (also [with filters](/docs/subscriptions/subscriptions#list-subscriptions-by-user)),
+  [get](/docs/subscriptions/subscriptions#get-subscription),
+  [create](/docs/subscriptions/subscriptions#create-subscription) (or
+  [free](/docs/subscriptions/subscriptions#create-free-subscription)),
+  [upgrade](/docs/subscriptions/subscriptions#upgrade-subscription),
+  [cancel](/docs/subscriptions/subscriptions#cancel-subscription),
+  [keep](/docs/subscriptions/subscriptions#keep-subscription) and
+  [terminate](/docs/subscriptions/subscriptions#terminate-subscription)
+  subscriptions.
+
+## Storage
+
+S3-compatible object storage for files, backups and media.
+[Overview →](/docs/storage)
+
+- **Buckets:** [create](/docs/storage/buckets#create-bucket),
+  [list](/docs/storage/buckets#list-buckets) and
+  [delete](/docs/storage/buckets#delete-bucket) buckets.
+- **Bucket settings:** configure each bucket's
+  [privacy](/docs/storage/bucket-settings#bucket-privacy),
+  [policy](/docs/storage/bucket-settings#bucket-policy) and
+  [CORS](/docs/storage/bucket-settings#bucket-cors).
+- **Credentials:** [read](/docs/storage/credentials#access-key--secret-key) and
+  [reset](/docs/storage/credentials#reset-user-key) your S3 access keys.
+- **Usage:** [summarise storage and network usage](/docs/storage/usage#bucket-usage).
+- **Sub-users:** create additional S3 identities with their own keys and
+  [per-bucket permissions](/docs/storage/sub-users#permissions).
+- **Upload files:** [upload objects with an S3-compatible client](/docs/storage/upload-files)
+  such as the AWS CLI.
+
+Storage requires an active `cloud_s3` subscription. See
+[Subscription requirement](/docs/storage#subscription-requirement).
+
+## Transcoder
+
+Convert media files between formats and resolutions.
+[Overview →](/docs/transcoder)
+
+- **Transcoders:** [create](/docs/transcoder/transcoders#create-transcoder),
+  [list](/docs/transcoder/transcoders#list-transcoders),
+  [inspect](/docs/transcoder/transcoders#get-transcoder) (also
+  [by bucket](/docs/transcoder/transcoders#get-transcoder-by-bucket)),
+  [update](/docs/transcoder/transcoders#update-transcoder) and
+  [remove](/docs/transcoder/transcoders#remove-transcoder) transcoders.
+- **History & streaming URLs:** [list transcode history](/docs/transcoder/history#list-transcode-history),
+  [generate a streaming URL](/docs/transcoder/history#generate-streaming-url),
+  [reprocess](/docs/transcoder/history#reprocess-transcoded-video) or
+  [delete](/docs/transcoder/history#delete-transcoded-video) a transcoded video.
+
+## Streaming
+
+Serve videos through streaming stacks built on a Storage plan
+(`cloud_storage_cache`). [Overview →](/docs/streaming)
+
+- **Streaming:** [create](/docs/streaming#create-streaming),
+  [update](/docs/streaming#update-streaming),
+  [list](/docs/streaming#list-streaming) and
+  [get](/docs/streaming#get-streaming) streaming stacks, and
+  [generate a user key](/docs/streaming#generate-user-key).
+
+## Live Streaming
+
+Broadcast live rooms and record them (`cloud_streaming`).
+[Overview →](/docs/streaming/live-streaming)
+
+- **Rooms:** [list](/docs/streaming/live-streaming#list-rooms),
+  [get](/docs/streaming/live-streaming#get-room),
+  [create](/docs/streaming/live-streaming#create-room),
+  [update](/docs/streaming/live-streaming#update-room) and
+  [delete](/docs/streaming/live-streaming#delete-room) rooms, and
+  [read their events](/docs/streaming/live-streaming#list-room-events).
+- **Broadcast:** [start](/docs/streaming/live-streaming#start-source-broadcast)
+  or [cancel](/docs/streaming/live-streaming#cancel-source-broadcast) a source
+  broadcast.
+- **Hosts & usage:** [list hosts](/docs/streaming/live-streaming#list-hosts),
+  [usage](/docs/streaming/live-streaming#get-host-usage) and
+  [analytics](/docs/streaming/live-streaming#get-host-analytics).
+- **Recordings:** [list](/docs/streaming/live-streaming#list-recordings),
+  [play](/docs/streaming/live-streaming#get-recording-play-url),
+  [download](/docs/streaming/live-streaming#get-recording-download-url) and
+  [delete](/docs/streaming/live-streaming#delete-recording) recordings.
+
+## Run App
+
+Deploy and manage containerized (Docker) applications. Apps are organized as
+**stacks**, and each stack holds one or more **services**.
+[Overview →](/docs/run-app)
+
+- **Stacks:** [create](/docs/run-app/stack#create-stack),
+  [update](/docs/run-app/stack#update-stack),
+  [list](/docs/run-app/stack#stack-list),
+  [inspect](/docs/run-app/stack#stack-information) and
+  [remove](/docs/run-app/stack#remove-stack) stacks;
+  [start](/docs/run-app/stack#start-stack),
+  [stop](/docs/run-app/stack#stop-stack) and
+  [restart](/docs/run-app/stack#restart-stack) them; and
+  [pull and redeploy](/docs/run-app/stack#pull--deploy-stack) them.
+- **Services:** [list](/docs/run-app/service#service-list),
+  [start](/docs/run-app/service#start-service) and
+  [stop](/docs/run-app/service#stop-service) the services in a stack, and
+  [read their logs](/docs/run-app/service#service-log).
+- **Resources & policy:** look up the available
+  [CPU and memory options](/docs/run-app/resource-policy#cpu--memory) and
+  [restart conditions](/docs/run-app/resource-policy#restart-conditions).
+- **Container registry:** manage the
+  [registries](/docs/run-app/container-registry) that stacks pull private
+  images from.
+
+## Database
+
+Managed MySQL, MongoDB, PostgreSQL and MariaDB instances, with backups.
+[Overview →](/docs/database/introduction)
+
+- **Instances:** [create](/docs/database/instances#create-instance),
+  [update](/docs/database/instances#update-instance),
+  [restore](/docs/database/instances#restore-instance),
+  [get](/docs/database/instances#get-instance) and
+  [list](/docs/database/instances#list-instances) database instances.
+- **Backups:** read an instance's
+  [backup history](/docs/database/backups#list-backup-history) and
+  [backup log](/docs/database/backups#list-backup-log).
+- **Types:** shared response types, pagination and enums are collected on
+  [Types](/docs/database/types).
+
+## CMS
+
+A managed website for a CMS subscription: name, domains, logo, SEO and contact
+details. [Overview →](/docs/cms)
+
+- **Sites:** [list](/docs/cms#list-cms), [get](/docs/cms#get-cms),
+  [create](/docs/cms#create-cms), [update](/docs/cms#update-cms) and
+  [delete](/docs/cms#delete-cms) CMS sites.
+
+## VPS
+
+Run a virtual machine (virtual private server) on Cloud+ infrastructure.
+[Overview →](/docs/vps)
+
+- **Instances:** [list](/docs/vps/instances#list-instances),
+  [get](/docs/vps/instances#get-instance) and
+  [create](/docs/vps/instances#create-instance) VPS instances.
+- **Lifecycle:** instance changes (create, delete, start, stop, restart,
+  resize, rebuild) run in the background and return an operation object. See
+  [Async operation model](/docs/vps#async-operation-model).
 
 ## Next steps
 
-Pick a product from the sidebar, or jump straight to
-[Upload Files](/docs/storage/upload-files).
+1. Get an access token and set the two request headers above.
+2. Pick a service from the sidebar and read its **Overview** page first. It
+   covers that service's headers, subscription rules and status values.
+3. Use the per-operation pages. Each one shows the arguments, variables,
+   request and response.
 
-<Note>
-Every page on this site is a single MDX file under `content/docs`.
-</Note>
+New to Storage? Start with [Upload Files](/docs/storage/upload-files).

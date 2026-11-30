@@ -1,17 +1,11 @@
 import { CloudCog, Menu } from "lucide-react";
 import { useState } from "react";
-import { Link, NavLink, Outlet, useLoaderData } from "react-router";
+import { Link, Outlet, useLoaderData } from "react-router";
 
 import { DocsSearch } from "~/components/docs/DocsSearch";
 import { Sidebar, SidebarNav } from "~/components/docs/Sidebar";
 import { ThemeToggle } from "~/components/theme-toggle";
 import { Button } from "~/components/ui/button";
-import {
-  NavigationMenu,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-} from "~/components/ui/navigation-menu";
 import { ScrollArea } from "~/components/ui/scroll-area";
 import { Separator } from "~/components/ui/separator";
 import {
@@ -22,7 +16,6 @@ import {
   SheetTrigger,
 } from "~/components/ui/sheet";
 import { getNavigation } from "~/lib/docs";
-import { cn } from "~/lib/utils";
 
 export function loader() {
   return { sections: getNavigation() };
@@ -69,28 +62,6 @@ export default function DocsLayout() {
             <CloudCog className="text-primary size-5" />
             <span className="font-semibold">Cloud Service Docs</span>
           </Link>
-
-          <NavigationMenu className="hidden md:flex">
-            <NavigationMenuList>
-              {sections.map((section) => (
-                <NavigationMenuItem key={section.title}>
-                  <NavigationMenuLink asChild>
-                    <NavLink
-                      to={`/docs/${section.items[0]?.slug ?? ""}`}
-                      className={({ isActive }) =>
-                        cn(
-                          "text-muted-foreground hover:text-foreground px-3 py-1.5 text-sm font-medium",
-                          isActive && "text-foreground",
-                        )
-                      }
-                    >
-                      {section.title}
-                    </NavLink>
-                  </NavigationMenuLink>
-                </NavigationMenuItem>
-              ))}
-            </NavigationMenuList>
-          </NavigationMenu>
 
           <div className="flex flex-1 items-center justify-end gap-2">
             <DocsSearch sections={sections} />

@@ -1,0 +1,154 @@
+---
+title: Types
+description: Shared response types, pagination and enums for Database operations.
+order: 3
+---
+
+# Types
+
+Types shared by several Database operations. Timestamps (`createdAt`,
+`updatedAt` and so on) are `Float` values. The schema doesn't give their unit.
+
+## db_DatabaseInstanceResponse
+
+A database instance. Returned by
+[Create Instance](/docs/database/instances#create-instance),
+[Get Instance](/docs/database/instances#get-instance) and
+[List Instances](/docs/database/instances#list-instances).
+
+| Field             | Type                                                   |
+| ----------------- | ------------------------------------------------------ |
+| `id`              | `ID!`                                                  |
+| `mysabayUserId`   | `Int!`                                                 |
+| `url`             | `String`                                               |
+| `serviceCode`     | `String!`                                              |
+| `subscriptionId`  | `ID`                                                   |
+| `name`            | `String!`                                              |
+| `engine`          | [`db_DbEngine!`](#db_dbengine)                         |
+| `version`         | `String!`                                              |
+| `type`            | [`db_DatabaseType!`](#db_databasetype)                 |
+| `specification`   | `db_JSON`                                              |
+| `connection`      | `String`                                               |
+| `host`            | `[String!]`                                            |
+| `adminToolUrl`    | `[String!]`                                            |
+| `status`          | [`db_DatabaseStatus!`](#db_databasestatus)             |
+| `domainPrefix`    | `String`                                               |
+| `deployNode`      | `String`                                               |
+| `ipWhitelist`     | `String`                                               |
+| `publicPort`      | `Int`                                                  |
+| `isBackupEnabled` | `Boolean`                                              |
+| `backup`          | [`db_DbBackupResponse`](#db_dbbackupresponse)          |
+| `createdAt`       | `Float!`                                               |
+| `updatedAt`       | `Float!`                                               |
+
+<Note>
+The create input calls the engine `dbEngine`. This response calls it `engine`.
+`specification` is a `db_JSON` scalar, an arbitrary JSON value whose shape the
+schema doesn't define.
+</Note>
+
+## db_DbBackupResponse
+
+An instance's backup settings, in the `backup` field of
+[`db_DatabaseInstanceResponse`](#db_databaseinstanceresponse).
+
+| Field                     | Type                                         |
+| ------------------------- | -------------------------------------------- |
+| `status`                  | [`db_DbBackupStatus!`](#db_dbbackupstatus)   |
+| `occurrence_key`          | `String!`                                    |
+| `occurrence_display_name` | `String!`                                    |
+| `occurrence_hours`        | `Float!`                                     |
+| `retention_key`           | `String!`                                    |
+| `retention_display_name`  | `String!`                                    |
+| `retention_days`          | `Float!`                                     |
+| `destination_path`        | `String!`                                    |
+| `enabled_at`              | `Float!`                                     |
+| `subscriptionId`          | `ID`                                         |
+| `planId`                  | `ID`                                         |
+
+<Note>
+These fields use `snake_case`, while every other Database type uses
+`camelCase`. This is reproduced exactly as the schema has it.
+</Note>
+
+## db_ModifyDbInstanceResponse
+
+Returned by [Update Instance](/docs/database/instances#update-instance) and
+[Restore Instance](/docs/database/instances#restore-instance).
+
+| Field     | Type      |
+| --------- | --------- |
+| `status`  | `Float!`  |
+| `message` | `String!` |
+
+<Note>
+`status` here is a number. It's not the
+[`db_DatabaseStatus`](#db_databasestatus) enum.
+</Note>
+
+## db_PagerInput
+
+Optional `pager` argument of every list query.
+
+| Field   | Type  | Required | Default |
+| ------- | ----- | -------- | ------- |
+| `page`  | `Int` | Yes      | `1`     |
+| `limit` | `Int` | Yes      | `20`    |
+
+Both fields have defaults, so you can pass `pager: {}` or leave `pager` out.
+
+## db_Pagination
+
+| Field         | Type   |
+| ------------- | ------ |
+| `currentPage` | `Int!` |
+| `lastPage`    | `Int!` |
+| `from`        | `Int!` |
+| `to`          | `Int!` |
+| `perPage`     | `Int!` |
+| `total`       | `Int!` |
+
+## Enums
+
+### db_DbEngine
+
+`MySQL` · `MongoDB` · `PostgreSQL` · `MariaDB`
+
+### db_DatabaseType
+
+`Standalone` · `Cluster`
+
+### db_DatabaseStatus
+
+`Processing` · `Running` · `Suspended` · `Failed` · `Cancelled`
+
+### db_DatabaseStatusFilter
+
+`Processing` · `Running` · `Suspended` · `Failed`
+
+<Note>
+The filter enum has no `Cancelled`, unlike
+[`db_DatabaseStatus`](#db_databasestatus). You can't filter the instance list
+by that status.
+</Note>
+
+### db_DbBackupStatus
+
+`PENDING` · `SCHEDULE_DISABLE` · `ENABLED` · `SUSPENDED` · `FAILED` · `DISABLED`
+
+### db_DbBackupHistoryStatus
+
+`PROCESSING` · `READY` · `RESTORING` · `COMPLETED` · `EXPIRING` · `EXPIRED` ·
+`FAILED`
+
+### db_DbBackupLogActionType
+
+`BACKUP` · `RESTORE` · `EXPIRE` · `DELETE`
+
+### db_DbBackupLogStatus
+
+`PROCESSING` · `SUCCESS` · `FAILED`
+
+### db_FileSizeUnit
+
+`BYTE`

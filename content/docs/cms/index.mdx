@@ -1,0 +1,603 @@
+---
+title: Overview
+description: Create and edit a CMS website (name, domains, logo, SEO and contact details).
+---
+
+# CMS
+
+**CMS** lets you "manage pages and content with a flexible, headless CMS built
+for speed" (the web app's product description). A CMS subscription gets a
+website with its own domains, logo, SEO details and contact information, plus
+links to its CMS admin and its media. Each site runs on a Run-App stack that the
+platform sets up, and the operations here (`container_` prefix) manage the
+site's details.
+
+<Note>
+There is no source document for this section. Names and types come from the
+testing gateway schema (2026-11-19). Behavior comes from how
+`app.web.cloud.sabay.com` (commit `878bc9ee`) uses them: the CMS page
+(`src/pages/cms/cms.tsx`) and its form
+(`src/components/cms/cms-form/cms-manage-form.tsx`). Sample responses are
+generated from the schema: each value shows the field's type, not real data.
+</Note>
+
+## GraphQL Gateway
+
+```text
+https://cloud-gateway.sabay.com/graphql
+```
+
+## Authentication
+
+Every request must carry both headers. See
+[Authentication](/docs/getting-started/authentication).
+
+| Header          | Value            |
+| --------------- | ---------------- |
+| `service-code`  | `cloud_user`     |
+| `Authorization` | `Bearer {token}` |
+
+<Warning>
+Replace `{token}` with your own access token. Never commit tokens to source
+control.
+</Warning>
+
+## Subscription requirement
+
+CMS uses the `cloud_business_scdap_bundle` service code. The web app treats CMS
+as a single-plan service, like Storage: it loads the subscription with
+[`sb_listSubscription`](/docs/subscriptions/subscriptions#list-subscriptions)
+(`serviceCode: ["cloud_business_scdap_bundle"]`) and uses the first result. Its
+`id` is the `subscriptionId` every operation below requires. When the
+subscription is `PENDING_SUSPEND` or `SUSPENDED`, the page skips the CMS and
+stack queries. See [Subscriptions](/docs/subscriptions).
+
+### Getting a CMS plan
+
+When there is no subscription, the CMS page shows "No CMS subscriptions yet"
+and links to the plan page (`/planning/cms`). That page lists CMS plans from the
+store, the same way it does for every service:
+
+1. `store_getProductCategoryTree(serviceCode: "cloud_business_scdap_bundle")`
+   returns the category tree, in which CMS is the category with code `BS-105`.
+2. `store_listProduct` lists the active products in that category, cheapest
+   first (`orderBy: { salePrice: "asc" }`).
+3. Choosing a plan subscribes with
+   [Create Subscription](/docs/subscriptions/subscriptions#create-subscription)
+   after payment, or
+   [Create Free Subscription](/docs/subscriptions/subscriptions#create-free-subscription)
+   when its price is `0`.
+
+<Note>
+The `store_` queries are described in
+[List the plans](/docs/subscriptions/create-subscription#step-1-list-the-plans),
+and the payment in between in
+[Create a Subscription](/docs/subscriptions/create-subscription). In purchase logs,
+CMS appears under the name `BUSINESS_SCDAP_BUNDLE`; in the `sb_ServiceCode`
+enum it's `CLOUD_BUSINESS_SCDAP_BUNDLE` (see
+[Service codes](/docs/subscriptions#service-codes)).
+</Note>
+
+The subscription is "one account's worth" of service, so clicking a CMS
+subscription anywhere in the web app opens the CMS page (`/cms`) rather than a
+page for that subscription.
+
+## Site status
+
+A site's status shown in the web app is **its stack's status**, not
+`application.status`. The page reads the subscription's stack with
+[`container_listStack`](/docs/run-app/stack#stack-list) (`pager: { page: 1, limit: 1 }`)
+and maps `stacks[0].status`:
+
+| Stack `status` | Shown as   |
+| -------------- | ---------- |
+| `1`            | Deployed   |
+| `2`            | Stopped    |
+| `3`            | Processing |
+| `4`            | Created    |
+| `6`            | Failed     |
+| none yet       | Processing |
+| anything else  | Stopped    |
+
+While the status is Processing, "Edit CMS" is disabled ("Your site is still
+being set up"). If the stack query fails, editing stays enabled and an error is
+shown above the site card.
+
+## List CMS
+
+**Query** · `container_listCmsInformation`
+
+Returns the subscription's CMS sites. Two places call it:
+
+- The CMS page shows a card per site, or "Create CMS" when the list is empty.
+  It's skipped while the subscription is suspended.
+- The CMS subscription card (`src/components/subscriptions/service-info.tsx`)
+  shows each site's name as a badge, using `application.name` and falling back
+  to `configuration.info.name`.
+
+### Arguments
+
+| Name             | Type      | Required | Description                 |
+| ---------------- | --------- | -------- | --------------------------- |
+| `subscriptionId` | `String!` | Yes      | The CMS subscription id     |
+
+### Variables
+
+```json
+{
+  "subscriptionId": "668398e88c6179ed139a19b7"
+}
+```
+
+### Request
+
+```graphql
+query Container_listCmsInformation($subscriptionId: String!) {
+  container_listCmsInformation(subscriptionId: $subscriptionId) {
+    informations {
+      application {
+        id
+        applicationGroupId
+        code
+        name
+        nameKh
+        domain
+        hostname
+        mediaUrl
+        logo
+        status
+        createdAt
+        updatedAt
+        cmsUrl
+      }
+      configuration {
+        applicationId
+        info
+      }
+    }
+  }
+}
+```
+
+### Response
+
+```json
+{
+  "data": {
+    "container_listCmsInformation": {
+      "informations": [
+        {
+          "application": {
+            "id": "Int!",
+            "applicationGroupId": "Int!",
+            "code": "String!",
+            "name": "String!",
+            "nameKh": "String",
+            "domain": "String!",
+            "hostname": "String!",
+            "mediaUrl": "String!",
+            "logo": "String!",
+            "status": "Int!",
+            "createdAt": "Float",
+            "updatedAt": "Float",
+            "cmsUrl": "String!"
+          },
+          "configuration": {
+            "applicationId": "Int!",
+            "info": "container_JSON!"
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+### `application`
+
+| Field                | Type      | Description                                                         |
+| -------------------- | --------- | ------------------------------------------------------------------- |
+| `id`                 | `Int!`    | The site id, the `cmsInformationId` / `cms_information_id` other operations take |
+| `applicationGroupId` | `Int!`    | Not shown by the web app                                            |
+| `code`               | `String!` | Not shown by the web app                                            |
+| `name`               | `String!` | Site name                                                           |
+| `nameKh`             | `String`  | Site name in Khmer                                                  |
+| `domain`             | `String!` | The site's domains, **comma-separated** in one string               |
+| `hostname`           | `String!` | Not shown by the web app                                            |
+| `mediaUrl`           | `String!` | Link shown as "Media"                                               |
+| `logo`               | `String!` | Logo URL                                                            |
+| `status`             | `Int!`    | Not read by the web app (see [Site status](#site-status))           |
+| `createdAt`          | `Float`   |                                                                     |
+| `updatedAt`          | `Float`   |                                                                     |
+| `cmsUrl`             | `String!` | Link to the site's CMS admin, shown as "CMS"                        |
+
+`configuration.info` is described under
+[`configuration.info`](#configurationinfo).
+
+<Note>
+`application.id` and `applicationId` are `Int!` in the schema, but the
+frontend types them as `string` and converts with `Number(...)` before sending
+`cms_information_id`.
+</Note>
+
+## Get CMS
+
+**Query** · `container_getCmsInformationById`
+
+Returns one CMS site.
+
+<Note>
+Defined in the web app (`src/modules/cms/query/useGetCmsById.ts`) but not
+called by any page; the CMS page works from [List CMS](#list-cms). The update
+mutation still evicts its cached result.
+</Note>
+
+### Arguments
+
+| Name               | Type      | Required | Description             |
+| ------------------ | --------- | -------- | ----------------------- |
+| `cmsInformationId` | `Int!`    | Yes      | The site's `application.id` |
+| `subscriptionId`   | `String!` | Yes      | The CMS subscription id |
+
+### Variables
+
+```json
+{
+  "cmsInformationId": 12,
+  "subscriptionId": "668398e88c6179ed139a19b7"
+}
+```
+
+### Request
+
+```graphql
+query Container_getCmsInformationById($cmsInformationId: Int!, $subscriptionId: String!) {
+  container_getCmsInformationById(
+    cmsInformationId: $cmsInformationId
+    subscriptionId: $subscriptionId
+  ) {
+    application {
+      id
+      name
+      nameKh
+      domain
+      logo
+      cmsUrl
+      mediaUrl
+    }
+    configuration {
+      applicationId
+      info
+    }
+  }
+}
+```
+
+The web app's hook selects the same fields as [List CMS](#list-cms); the request
+above is trimmed.
+
+### Response
+
+Returns a nullable `container_CmsInformationResponse`, the same shape as one
+item of `informations` in [List CMS](#list-cms).
+
+Each value below is the field's type, not real data.
+
+```json
+{
+  "data": {
+    "container_getCmsInformationById": {
+      "application": {
+        "id": "Int!",
+        "name": "String!",
+        "nameKh": "String",
+        "domain": "String!",
+        "logo": "String!",
+        "cmsUrl": "String!",
+        "mediaUrl": "String!"
+      },
+      "configuration": {
+        "applicationId": "Int!",
+        "info": "container_JSON!"
+      }
+    }
+  }
+}
+```
+
+## Create CMS
+
+**Mutation** · `container_createCmsInformation`
+
+Creates the subscription's CMS site. The web app calls it from the "Create CMS"
+drawer.
+
+### Arguments
+
+| Name             | Type                                 | Required | Description             |
+| ---------------- | ------------------------------------ | -------- | ----------------------- |
+| `input`          | `container_CreateCmsInformationInput!` | Yes    | The site details        |
+| `subscriptionId` | `String!`                            | Yes      | The CMS subscription id |
+
+### `input`
+
+| Field           | Type                              | Required | Description                                                                 |
+| --------------- | --------------------------------- | -------- | --------------------------------------------------------------------------- |
+| `name`          | `String!`                         | Yes      | Site name                                                                   |
+| `name_kh`       | `String`                          | No       | Site name in Khmer                                                          |
+| `domain`        | `String!`                         | Yes      | One or more domains, joined with `,` (e.g. `example.com,www.example.com`)    |
+| `logo`          | `String!`                         | Yes      | Logo URL                                                                    |
+| `configuration` | `container_CmsConfigurationInput!` | Yes     | `{ info: container_JSON! }`, see [`configuration.info`](#configurationinfo) |
+
+<Note>
+The input uses `snake_case` (`name_kh`) while the response uses `camelCase`
+(`nameKh`). This is the schema's own spelling.
+</Note>
+
+How the web app fills it:
+
+- **Domains** are entered as tags, at least one, each a valid host name
+  (letters, digits and hyphens per label, with a dot). They're sent joined with
+  `,`.
+- **Logo:** a picked file is first uploaded to the media service
+  (`serviceCode: cloud_business_scdap_bundle`, folder `logo_cms`, title
+  `cms-logo`) and the returned URL is sent; a pasted URL is sent as is.
+- **Name in Khmer** must contain Khmer characters (optionally mixed with
+  English letters or digits); invisible characters are stripped.
+- Empty values are left out of the whole input, at every level, before it is
+  sent.
+
+### `configuration.info`
+
+`info` is a `container_JSON` scalar, so the schema doesn't define its shape. The
+web app sends and reads this object:
+
+| Key            | Type                   | Description                                         |
+| -------------- | ---------------------- | --------------------------------------------------- |
+| `color`        | `String`               | Brand color, a `#RRGGBB` hex (default `#1C75BC`)    |
+| `name`         | `String`               | Same as `input.name`                                |
+| `nameKh`       | `String`               | Same as `input.name_kh`                             |
+| `keywords`     | `[String]`             | SEO keywords                                        |
+| `description`  | `String`               | SEO description                                     |
+| `about_us`     | `String`               | "About us" text                                     |
+| `contact`      | object                 | `phone_number`, `email`, `address` (all strings)    |
+| `social_media` | array of objects       | Each `{ social_type, link }`                        |
+
+`social_type` is one of `facebook`, `instagram`, `youtube`, `tiktok`,
+`telegram`, `x` in the web app. `link` must be an absolute `http(s)` URL; a link
+typed without a scheme gets `https://` added.
+
+### Variables
+
+```json
+{
+  "subscriptionId": "668398e88c6179ed139a19b7",
+  "input": {
+    "name": "My Site",
+    "domain": "example.com,www.example.com",
+    "logo": "https://media.example.com/logo_cms/cms-logo.png",
+    "configuration": {
+      "info": {
+        "color": "#1C75BC",
+        "name": "My Site",
+        "keywords": ["news", "cambodia"],
+        "description": "Site description for search engines",
+        "about_us": "About the site",
+        "contact": {
+          "phone_number": "012345678",
+          "email": "contact@example.com",
+          "address": "Phnom Penh"
+        },
+        "social_media": [
+          { "social_type": "facebook", "link": "https://facebook.com/page" }
+        ]
+      }
+    }
+  }
+}
+```
+
+### Request
+
+```graphql
+mutation Container_createCmsInformation(
+  $input: container_CreateCmsInformationInput!
+  $subscriptionId: String!
+) {
+  container_createCmsInformation(input: $input, subscriptionId: $subscriptionId) {
+    application {
+      id
+      name
+      domain
+      logo
+      cmsUrl
+      mediaUrl
+    }
+    configuration {
+      applicationId
+      info
+    }
+  }
+}
+```
+
+The web app selects the same fields as [List CMS](#list-cms); the request above
+is trimmed.
+
+### Response
+
+Returns a nullable `container_CmsInformationResponse`, the same shape as one
+item of `informations` in [List CMS](#list-cms). On success the web app shows
+"CMS is created successfully" and refetches the list.
+
+Each value below is the field's type, not real data.
+
+```json
+{
+  "data": {
+    "container_createCmsInformation": {
+      "application": {
+        "id": "Int!",
+        "name": "String!",
+        "domain": "String!",
+        "logo": "String!",
+        "cmsUrl": "String!",
+        "mediaUrl": "String!"
+      },
+      "configuration": {
+        "applicationId": "Int!",
+        "info": "container_JSON!"
+      }
+    }
+  }
+}
+```
+
+## Update CMS
+
+**Mutation** · `container_updateCmsInformation`
+
+Saves changes to a CMS site. The web app calls it from the "Edit CMS" drawer.
+
+### Arguments
+
+| Name             | Type                                 | Required | Description             |
+| ---------------- | ------------------------------------ | -------- | ----------------------- |
+| `input`          | `container_UpdateCmsInformationInput!` | Yes    | The site details        |
+| `subscriptionId` | `String!`                            | Yes      | The CMS subscription id |
+
+### `input`
+
+The same fields as [Create CMS](#create-cms), all required the same way, plus:
+
+| Field                | Type   | Required | Description                 |
+| -------------------- | ------ | -------- | --------------------------- |
+| `cms_information_id` | `Int!` | Yes      | The site's `application.id` |
+
+The site is saved whole: the web app sends every field again, not only the
+changed ones.
+
+<Note>
+A comment in the web app says this input was "assumed to be the create fields
+plus the id" and needed confirming. The schema confirms it:
+`container_UpdateCmsInformationInput` is the create input plus
+`cms_information_id: Int!`.
+</Note>
+
+### Variables
+
+```json
+{
+  "subscriptionId": "668398e88c6179ed139a19b7",
+  "input": {
+    "cms_information_id": 12,
+    "name": "My Site",
+    "domain": "example.com",
+    "logo": "https://media.example.com/logo_cms/cms-logo.png",
+    "configuration": {
+      "info": {
+        "color": "#1C75BC",
+        "name": "My Site"
+      }
+    }
+  }
+}
+```
+
+### Request
+
+```graphql
+mutation Container_updateCmsInformation(
+  $input: container_UpdateCmsInformationInput!
+  $subscriptionId: String!
+) {
+  container_updateCmsInformation(input: $input, subscriptionId: $subscriptionId) {
+    application {
+      id
+      name
+      domain
+      logo
+      cmsUrl
+      mediaUrl
+    }
+    configuration {
+      applicationId
+      info
+    }
+  }
+}
+```
+
+### Response
+
+Same shape as [Create CMS](#create-cms). On success the web app shows "CMS is
+updated successfully" and refetches the list.
+
+Each value below is the field's type, not real data.
+
+```json
+{
+  "data": {
+    "container_updateCmsInformation": {
+      "application": {
+        "id": "Int!",
+        "name": "String!",
+        "domain": "String!",
+        "logo": "String!",
+        "cmsUrl": "String!",
+        "mediaUrl": "String!"
+      },
+      "configuration": {
+        "applicationId": "Int!",
+        "info": "container_JSON!"
+      }
+    }
+  }
+}
+```
+
+## Delete CMS
+
+**Mutation** · `container_deleteCmsInformationById`
+
+Deletes a CMS site.
+
+<Note>
+Exists in the gateway schema only. Neither `app.web.cloud.sabay.com` nor the
+livestream console defines or calls it, and the web app has no delete action
+for a site.
+</Note>
+
+### Arguments
+
+| Name               | Type      | Required | Description                 |
+| ------------------ | --------- | -------- | --------------------------- |
+| `cmsInformationId` | `Int!`    | Yes      | The site's `application.id` |
+| `subscriptionId`   | `String!` | Yes      | The CMS subscription id     |
+
+### Request
+
+```graphql
+mutation Container_deleteCmsInformationById($cmsInformationId: Int!, $subscriptionId: String!) {
+  container_deleteCmsInformationById(
+    cmsInformationId: $cmsInformationId
+    subscriptionId: $subscriptionId
+  ) {
+    message
+    success
+  }
+}
+```
+
+### Response
+
+```json
+{
+  "data": {
+    "container_deleteCmsInformationById": {
+      "message": "String!",
+      "success": "Boolean!"
+    }
+  }
+}
+```

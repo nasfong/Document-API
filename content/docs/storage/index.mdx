@@ -1,6 +1,6 @@
 ---
 title: Overview
-description: S3-compatible object storage on Sabay Cloud.
+description: S3-compatible object storage on Cloud+.
 ---
 
 # Storage
@@ -10,11 +10,8 @@ storage service designed for storing and retrieving any amount of data, such as
 files, backups, or media.
 
 <Note>
-These pages document the API exactly as specified in the source document. Where
-the source is internally inconsistent — a field named differently in the
-argument list than in the sample payload, for example — both forms are shown and
-the difference is called out rather than resolved. Verify against the live
-schema before relying on a flagged item.
+Verified against `app.web.cloud.sabay.com` (commit `bcd97ff4`) and the testing
+gateway schema on 2026-11-16.
 </Note>
 
 ## GraphQL Gateway
@@ -26,10 +23,9 @@ https://cloud-gateway.sabay.com/graphql
 ```
 
 <Note>
-The Storage source document writes this host without a hyphen
-(`cloudgateway.sabay.com`). That name has no DNS record, while
-`cloud-gateway.sabay.com` resolves — so the source contains a typo, and the
-corrected host is shown above. It now matches the
+An earlier Storage source wrote this host without a hyphen
+(`cloudgateway.sabay.com`). The verified source uses `cloud-gateway.sabay.com`,
+checked against the frontend and the schema, and it matches the
 [Run-App gateway](/docs/run-app#graphql-gateway).
 </Note>
 
@@ -47,12 +43,24 @@ Replace `{token}` with your own access token. Never commit tokens to source
 control.
 </Warning>
 
+## Subscription requirement
+
+Every Storage page in the web app loads the account's `cloud_s3` subscription
+once, via `sb_listSubscription` with the filter `serviceCode: "cloud_s3"`, and
+uses the first result. If there is no subscription, or its status is
+`PENDING_SUSPEND` or `SUSPENDED`, the Storage page skips all S3 queries. See
+[Subscriptions](/docs/subscriptions).
+
 ## Reference
 
-| Section                                       | Contents                                                        |
-| --------------------------------------------- | ---------------------------------------------------------------- |
-| [Buckets](/docs/storage/buckets)               | Create, list and delete buckets                                  |
-| [Bucket Settings](/docs/storage/bucket-settings) | Per-bucket privacy, policy and CORS configuration              |
-| [Credentials](/docs/storage/credentials)       | Read and reset your S3 access keys, and read your project name   |
-| [Sub-Users](/docs/storage/sub-users)           | Additional S3 identities with their own keys and bucket policies |
-| [Usage](/docs/storage/usage)                   | Summarise storage and network usage over a date range            |
+The operations are grouped as follows:
+
+| Section                                          | Contents                                                          |
+| ------------------------------------------------ | ----------------------------------------------------------------- |
+| [Buckets](/docs/storage/buckets)                 | Create, list and delete buckets                                   |
+| [Credentials](/docs/storage/credentials)         | Read and reset your S3 access keys, and read your project name    |
+| [Usage](/docs/storage/usage)                     | Summarise storage and network usage                               |
+| [Bucket Settings](/docs/storage/bucket-settings) | Per-bucket privacy, policy and CORS configuration                 |
+| [Sub-Users](/docs/storage/sub-users)             | Scoped access keys with permissions on specific buckets           |
+| [Schema-only Operations](/docs/storage/schema-only) | Operations in the gateway schema that the web app does not call |
+| [Upload Files](/docs/storage/upload-files)       | Connect to a bucket with an S3 client and upload a file (Node.js) |

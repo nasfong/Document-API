@@ -76,6 +76,45 @@ Returns a paginated list of sub-users.
 | `subUsers`   | `[s3_SubUserListItemResponse!]!`  | The page of results  |
 | `pagination` | `s3_Pagination!`                  | Pagination metadata  |
 
+Each value below is the field's type, not real data.
+
+```json
+{
+  "data": {
+    "s3_getSubUsers": {
+      "subUsers": [
+        {
+          "id": "ID!",
+          "subUId": "String!",
+          "permission": "s3_SubUserPermission!",
+          "accessKey": "String!",
+          "secretKey": "String!",
+          "bucketAccess": [
+            {
+              "bucketId": "ID!",
+              "bucketName": "String",
+              "statementId": "ID!",
+              "statementLabel": "String",
+              "permission": "String",
+              "actions": ["String!"],
+              "resources": ["String!"]
+            }
+          ]
+        }
+      ],
+      "pagination": {
+        "currentPage": "Int!",
+        "lastPage": "Int!",
+        "from": "Int!",
+        "perPage": "Int!",
+        "to": "Int!",
+        "total": "Int!"
+      }
+    }
+  }
+}
+```
+
 #### `s3_SubUserListItemResponse`
 
 | Field          | Type                                | Description                     |
@@ -173,6 +212,23 @@ or updating a sub-user. Takes no arguments.
 | `description` | `String`     | What the template grants      |
 | `actions`     | `[String!]!` | Actions the template permits  |
 
+Each value below is the field's type, not real data.
+
+```json
+{
+  "data": {
+    "s3_getPolicyStatementTemplates": [
+      {
+        "id": "ID!",
+        "label": "String!",
+        "description": "String",
+        "actions": ["String!"]
+      }
+    ]
+  }
+}
+```
+
 ### Request
 
 ```graphql
@@ -268,6 +324,30 @@ mutation createSubUser($input: s3_CreateSubUserInput!) {
 | `createdAt`    | `Float!`                       | Creation timestamp           |
 | `updatedAt`    | `Float!`                       | Last update timestamp        |
 
+Each value below is the field's type, not real data.
+
+```json
+{
+  "data": {
+    "s3_createSubUser": {
+      "id": "ID!",
+      "subUId": "String!",
+      "accessKey": "String!",
+      "secretKey": "String!",
+      "permission": "s3_SubUserPermission",
+      "bucketAccess": [
+        {
+          "bucketId": "ID!",
+          "statementId": "ID!"
+        }
+      ],
+      "createdAt": "Float!",
+      "updatedAt": "Float!"
+    }
+  }
+}
+```
+
 <Note>
 `s3_SubUserResponse.bucketAccess` is `s3_SubUserBucketAccess`, which carries
 only `bucketId` and `statementId`. The richer shape with `bucketName`,
@@ -338,8 +418,34 @@ mutation updateSubUser($input: s3_UpdateSubUserInput!) {
 }
 ```
 
+### Response
+
 Returns `s3_SubUserResponse`, the same shape as
 [Create Sub-User](#create-sub-user).
+
+Each value below is the field's type, not real data.
+
+```json
+{
+  "data": {
+    "s3_updateSubUser": {
+      "id": "ID!",
+      "subUId": "String!",
+      "accessKey": "String!",
+      "secretKey": "String!",
+      "permission": "s3_SubUserPermission",
+      "bucketAccess": [
+        {
+          "bucketId": "ID!",
+          "statementId": "ID!"
+        }
+      ],
+      "createdAt": "Float!",
+      "updatedAt": "Float!"
+    }
+  }
+}
+```
 
 ---
 
@@ -389,6 +495,19 @@ mutation deleteSubUser($input: s3_DeleteSubUserInput!) {
 | `message` | `String!`  | Result message     |
 | `success` | `Boolean!` | Whether it worked  |
 
+Each value below is the field's type, not real data.
+
+```json
+{
+  "data": {
+    "s3_deleteSubUser": {
+      "message": "String!",
+      "success": "Boolean!"
+    }
+  }
+}
+```
+
 ---
 
 ## Regenerate Sub-User Key
@@ -435,4 +554,23 @@ mutation regenerateSubUserKey($input: s3_RegenerateSubUserKeyInput!) {
 }
 ```
 
+### Response
+
 Returns `s3_SubUserResponse` carrying the new `accessKey` and `secretKey`.
+
+Each value below is the field's type, not real data.
+
+```json
+{
+  "data": {
+    "s3_regenerateSubUserKey": {
+      "id": "ID!",
+      "subUId": "String!",
+      "accessKey": "String!",
+      "secretKey": "String!",
+      "createdAt": "Float!",
+      "updatedAt": "Float!"
+    }
+  }
+}
+```

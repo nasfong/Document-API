@@ -44,10 +44,11 @@ export function DocsSearch({ sections }: { sections: NavSection[] }) {
       <Button
         variant="outline"
         onClick={() => setOpen(true)}
-        className="text-muted-foreground relative h-9 w-full justify-start px-3 font-normal sm:w-56 lg:w-64"
+        aria-label="Search documentation"
+        className="text-muted-foreground relative h-9 w-9 shrink-0 justify-center px-0 font-normal sm:w-56 sm:justify-start sm:px-3 lg:w-64"
       >
         <Search className="size-4" />
-        <span>Search docs…</span>
+        <span className="hidden sm:inline">Search docs…</span>
         <kbd className="bg-muted pointer-events-none absolute top-1/2 right-1.5 hidden h-5 -translate-y-1/2 items-center gap-0.5 rounded border px-1.5 font-mono text-[10px] font-medium select-none sm:flex">
           <span className="text-xs">⌘</span>K
         </kbd>

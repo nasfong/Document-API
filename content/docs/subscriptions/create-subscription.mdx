@@ -1,0 +1,643 @@
+---
+title: Create a Subscription
+description: Every call from choosing a plan to an active subscription, for paid and free plans.
+order: 1
+---
+
+# Create a Subscription
+
+There are two ways to get a subscription:
+
+- **Paid plan.** Pay for the plan first. The payment returns a transaction hash,
+  and [`sb_createSubscription`](/docs/subscriptions/subscriptions#create-subscription)
+  turns that hash into a subscription. The plan isn't an argument because the
+  payment already names it.
+- **Free plan.** No payment.
+  [`sb_createFreePlanSubscription`](/docs/subscriptions/subscriptions#create-free-subscription)
+  takes the plan's product id directly.
+
+This page goes through the calls in order, as the web app makes them.
+
+<Note>
+This flow follows how `app.web.cloud.sabay.com` buys a plan (commit
+`40e3ab2d`) and the payment calls in `my-sabay-js-sdk` 4.6.7, which the web app
+pays through. Operation names and types were checked against the testing
+gateway schema on 2026-11-30. Sample responses show each field's type, not real
+data.
+</Note>
+
+<Warning>
+None of the calls from Step 4 onward is a dry run. Step 4 creates an invoice,
+Step 6 pre-authorizes a payment from the wallet, and Step 7 creates the
+subscription. Try the flow on the testing gateway
+(`https://cloud-gateway.testing.sabay.com/graphql`) first.
+</Warning>
+
+## Overview
+
+| Step | What happens                                | Call                                                                                     | Paid | Free |
+| ---- | ------------------------------------------- | ---------------------------------------------------------------------------------------- | ---- | ---- |
+| 1    | [List the plans](#step-1-list-the-plans)    | `store_getProductCategoryTree`, `store_listProduct`                                      | Yes  | Yes  |
+| 2    | [Work out the price](#step-2-work-out-the-price) | None (calculated on the client)                                                     | Yes  | Yes  |
+| 3    | [Pick a payment provider](#step-3-pick-a-payment-provider) | `checkout_getPaymentServiceProviderForProduct`                          | Yes  | —    |
+| 4    | [Create the invoice](#step-4-create-the-invoice) | `invoice_createInvoice` (KHR) or `invoice_createPaymentReference` (BG)               | Yes  | —    |
+| 5    | [Get the signed payment detail](#step-5-get-the-signed-payment-detail) | `checkout_getPaymentServiceProviderDetailForPayment`     | Yes  | —    |
+| 6    | [Pre-authorize the payment](#step-6-pre-authorize-the-payment) | `POST {requestUrl}{paymentAddress}` (not the gateway)            | Yes  | —    |
+| 7    | [Create the subscription](#step-7-create-the-subscription) | `sb_createSubscription` or `sb_createFreePlanSubscription`          | Yes  | Yes  |
+
+Steps 1 to 5 and Step 7 go to the [gateway](/docs/subscriptions#graphql-gateway)
+with the [authentication headers](/docs/subscriptions#authentication). Step 6
+goes to the payment provider instead.
+
+## Before you start
+
+The web app checks these before it lets someone pay:
+
+- **Streaming and Transcoder need Storage.** They work on the files in Storage
+  buckets, so the plan page blocks their plans until the account has a Storage
+  (`cloud_s3`) subscription. It checks with
+  [`sb_listSubscription`](/docs/subscriptions/subscriptions#list-subscriptions).
+- **Streaming's free plan can be taken only once.** When the account already
+  has a Streaming (`cloud_storage_cache`) subscription, the web app hides the
+  free plan. The store would refuse a second one, so the account has to
+  [upgrade](/docs/subscriptions/subscriptions#upgrade-subscription) instead.
+- **The wallet has to cover the total.** The web app compares the total from
+  [Step 2](#step-2-work-out-the-price) with the wallet balance in the user's
+  profile (`sso_userProfile`, `wallet[].balance` for that `assetCode`). It uses KHR when that wallet has enough, then BG. If
+  neither has enough, it offers a top-up and doesn't start the payment.
+
+<Note>
+**Database backup** isn't bought with this flow. A backup plan is switched on
+by updating the database instance with `isBackupEnabled` and `backupProductId`.
+See [Update Instance](/docs/database/instances#update-instance).
+</Note>
+
+## Step 1: List the plans
+
+Plans are store products. First find the service's category in the category
+tree, then list the active products in that category.
+
+### Category codes
+
+| Service     | `serviceCode`                 | Category `code` |
+| ----------- | ----------------------------- | --------------- |
+| Storage     | `cloud_s3`                    | `BS-101`        |
+| Transcoder  | `cloud_s3_transcoder`         | `BS-101-1`      |
+| Streaming   | `cloud_storage_cache`         | `BS-101-2`      |
+| Run App     | `cloud_container_app`         | `BS-102`        |
+| Database    | `cloud_db`                    | `BS-103`        |
+| CMS         | `cloud_business_scdap_bundle` | `BS-105`        |
+| Live Stream | `cloud_streaming`             | `BS-106`        |
+| VPS         | `cloud_vps`                   | —               |
+
+<Note>
+The web app has no category code for VPS. It sends no `categoryId` and keeps
+only the products whose `serviceCode` is `cloud_vps`. Without a `categoryId`
+the store returns its default (Storage) products, so the `serviceCode` check
+matters.
+</Note>
+
+### Get the category tree
+
+**Query** · `store_getProductCategoryTree`
+
+| Name          | Type      | Required | Description                       |
+| ------------- | --------- | -------- | --------------------------------- |
+| `serviceCode` | `String!` | Yes      | String service code, e.g. `cloud_s3` |
+
+```graphql
+query Store_getProductCategoryTree($serviceCode: String!) {
+  store_getProductCategoryTree(serviceCode: $serviceCode) {
+    id
+    code
+    name
+    serviceCode
+    isActive
+    children {
+      id
+      code
+      name
+      children {
+        id
+        code
+        name
+      }
+    }
+  }
+}
+```
+
+Find the entry whose `code` matches the table above. Its `id` is the
+`categoryId` for the next query.
+
+```json
+{
+  "data": {
+    "store_getProductCategoryTree": [
+      {
+        "id": "ID!",
+        "code": "String",
+        "name": "String",
+        "serviceCode": "String",
+        "isActive": "Boolean",
+        "children": [
+          {
+            "id": "ID!",
+            "code": "String",
+            "name": "String",
+            "children": [{ "id": "ID!", "code": "String", "name": "String" }]
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+### List the products
+
+**Query** · `store_listProduct`
+
+| Name               | Type                     | Required | Description                                             |
+| ------------------ | ------------------------ | -------- | ------------------------------------------------------- |
+| `serviceCode`      | `String!`                | Yes      | String service code                                     |
+| `search`           | `store_ListProductInput` | No       | `categoryId` (`String`) and `isActive` (`Boolean`); also `brandId`, `tags`, `name` |
+| `pager`            | `store_PagerInput`       | No       | `page`, `limit`                                         |
+| `orderBy`          | `store_SortProductInput` | No       | `name`, `salePrice` or `cost`: `asc` / `desc`           |
+| `includePromotion` | `Boolean`                | No       | Not sent by the web app                                 |
+
+The web app always sends `pager`, because the API's default page size would
+drop plans beyond the first page.
+
+#### Variables
+
+```json
+{
+  "serviceCode": "cloud_s3",
+  "search": { "categoryId": "<CATEGORY_ID>", "isActive": true },
+  "pager": { "page": 1, "limit": 100 },
+  "orderBy": { "salePrice": "asc" }
+}
+```
+
+#### Request
+
+```graphql
+query Store_listProduct(
+  $serviceCode: String!
+  $search: store_ListProductInput
+  $pager: store_PagerInput
+  $orderBy: store_SortProductInput
+) {
+  store_listProduct(
+    serviceCode: $serviceCode
+    search: $search
+    pager: $pager
+    orderBy: $orderBy
+  ) {
+    products {
+      id
+      name
+      description
+      serviceCode
+      currencyCode
+      salePrice
+      properties
+      isActive
+    }
+    pagination {
+      currentPage
+      lastPage
+      total
+    }
+  }
+}
+```
+
+#### Response
+
+```json
+{
+  "data": {
+    "store_listProduct": {
+      "products": [
+        {
+          "id": "ID!",
+          "name": "String",
+          "description": "String",
+          "serviceCode": "String!",
+          "currencyCode": "String!",
+          "salePrice": "Float",
+          "properties": "store_JSONObject",
+          "isActive": "Boolean"
+        }
+      ],
+      "pagination": {
+        "currentPage": "Int!",
+        "lastPage": "Int!",
+        "total": "Int!"
+      }
+    }
+  }
+}
+```
+
+A product's `id` is the plan's **product id**. The rest of the flow uses it
+under several names: `productId` in Step 3 and for a free plan, `itemId` in
+Step 4, and `planId` in the subscription's [`plan`](/docs/subscriptions#plans).
+
+### Plan `properties`
+
+`properties` is an opaque `store_JSONObject`. These are the keys the purchase
+flow reads:
+
+| Key                 | Shape                          | Used for                                              |
+| ------------------- | ------------------------------ | ----------------------------------------------------- |
+| `price`             | `[{ amount, currency }]`       | The plan's price in each currency (`KHR`, `BG`)       |
+| `tax`               | `{ name, rate }`               | VAT rate in percent. 10 % if missing                  |
+| `billingOccurrence` | `String`                       | Renewal period, e.g. `Monthly`                        |
+| `minCluster`, `maxCluster` | `Number`                | Database only: allowed cluster count                  |
+| `clusterUnitPrice`  | `[{ amount, currency }]`       | Database only: price of each cluster after the first  |
+
+<Note>
+The web app prices a plan from `properties.price` in the chosen currency, not
+from the product's `salePrice`.
+</Note>
+
+## Step 2: Work out the price
+
+There are two amounts, and they differ:
+
+- **The total shown to the user** includes the account's service discount.
+- **The amount to pre-authorize** (`amount` in [Step 4](#step-4-create-the-invoice))
+  leaves the discount out. The store knows the account's discounts and takes
+  them off itself, so a payment signed for the discounted figure would leave
+  the invoice short.
+
+The web app calculates both like this:
+
+1. **Subtotal.** Take the `properties.price` amount in the chosen currency.
+   For a database plan, add `(clusters − 1) × clusterUnitPrice`.
+2. **Discount** (KHR only). The account's `discountRate` for this service
+   comes from `serviceDiscounts` in the user's profile (`sso_userProfile`).
+3. **VAT** (KHR only). The rate is `properties.tax.rate`, or 10 % if missing.
+4. **Rounding** (KHR only). Each amount is rounded **up** to the next 100
+   KHR, and totals are the sum of the rounded amounts. BG has no VAT, no
+   discount and no rounding.
+
+| Amount                 | Formula (KHR)                                       |
+| ---------------------- | --------------------------------------------------- |
+| Total shown            | `round(subtotal discounted)` + `round(VAT on that)` |
+| Amount to pre-authorize | `round(subtotal)` + `round(VAT on that)`           |
+
+For example, a KHR 70,290 plan with 10 % VAT and a 10 % discount:
+
+| Line          | Shown to the user | Pre-authorized |
+| ------------- | ----------------: | -------------: |
+| Subtotal      | 63,300            | 70,300         |
+| VAT 10 %      | 6,400             | 7,100          |
+| **Total**     | **69,700**        | **77,400**     |
+
+If the total is **0**, the plan is free: skip to
+[Step 7](#step-7-create-the-subscription) and use
+`sb_createFreePlanSubscription`.
+
+## Step 3: Pick a payment provider
+
+**Query** · `checkout_getPaymentServiceProviderForProduct`
+
+Lists the payment providers that can pay for this plan. Each provider pays
+from one wallet: its `issueCurrencies[0]` is that wallet's currency.
+
+| Name        | Type  | Required | Description            |
+| ----------- | ----- | -------- | ---------------------- |
+| `productId` | `ID!` | Yes      | The plan's product id  |
+
+```graphql
+query Checkout_getPaymentServiceProviderForProduct($productId: ID!) {
+  checkout_getPaymentServiceProviderForProduct(productId: $productId) {
+    paymentServiceProviders {
+      type
+      providers {
+        id
+        name
+        code
+        issueCurrencies
+        requestUrl
+        status
+      }
+    }
+  }
+}
+```
+
+```json
+{
+  "data": {
+    "checkout_getPaymentServiceProviderForProduct": {
+      "paymentServiceProviders": [
+        {
+          "type": "String",
+          "providers": [
+            {
+              "id": "ID!",
+              "name": "String",
+              "code": "String",
+              "issueCurrencies": ["String"],
+              "requestUrl": "String",
+              "status": "Int"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
+```
+
+The web app reads the providers of the **first** group only, then picks the one
+whose `issueCurrencies[0]` matches the currency chosen in Step 2. You need the
+provider's `id` for Step 5 and its `name` for Step 4.
+
+## Step 4: Create the invoice
+
+**Mutation** · `invoice_createInvoice` (KHR) or `invoice_createPaymentReference` (BG)
+
+The currency decides which one to call. Both take the same fields from the
+web app and return the new record's `id`.
+
+| Currency | Mutation                         | Input type                           | Invoice type |
+| -------- | -------------------------------- | ------------------------------------ | ------------ |
+| `KHR`    | `invoice_createInvoice`          | `invoice_CreateInvoiceInput`         | `2` (purchase) |
+| `BG`     | `invoice_createPaymentReference` | `invoice_CreatePaymentReferenceInput` | `3` (Sabay Gold) |
+
+The invoice type isn't part of the input. It goes into the payment address
+built at the end of this step.
+
+### `input`
+
+| Field             | Type                     | Required | What the web app sends                                     |
+| ----------------- | ------------------------ | -------- | ---------------------------------------------------------- |
+| `items`           | `[invoice_JSONObject]!`  | Yes      | One item for the plan (see below)                          |
+| `amount`          | `Float!`                 | Yes      | The amount to pre-authorize from Step 2                    |
+| `currency`        | `String`                 | No       | `KHR` or `BG`                                              |
+| `paymentProvider` | `String`                 | No       | The provider's `name` from Step 3                          |
+| `info`            | `String!`                | Yes      | A JSON **string** (see below)                              |
+| `serviceCode`     | `String`                 | No       | The plan's string service code, e.g. `cloud_s3`            |
+| `isUsedStore`     | `Boolean`                | No       | `true`                                                     |
+| `notes`           | `String`                 | No       | `""`                                                       |
+| `ssnTxHash`       | `String`                 | No       | `""`                                                       |
+
+The schema also has `cashOnDelivery` and `subAmount` on both inputs, and
+`includeTax`, `taxRate`, `taxAmount`, `discountRate` and `discountAmount` on
+`invoice_CreateInvoiceInput`. The web app sends none of them.
+
+### `items[0]`
+
+| Key            | Value                                                           |
+| -------------- | --------------------------------------------------------------- |
+| `itemId`       | The plan's product id                                           |
+| `quantity`     | `1`                                                             |
+| `clusterCount` | Database (`cloud_db`) only, and always sent there: the chosen cluster count, `1` by default |
+
+### `info`
+
+A string containing JSON:
+
+```json
+{
+  "type": "purchase_cloud_subscription",
+  "value": null,
+  "service_provider": null,
+  "user_id": 123456,
+  "payment_provider_id": "<PROVIDER_ID>"
+}
+```
+
+`user_id` is `userID` from the user's profile (`sso_userProfile`), and
+`payment_provider_id` is the provider's `id` from Step 3.
+
+### Variables
+
+```json
+{
+  "input": {
+    "items": [{ "itemId": "<PLAN_ID>", "quantity": 1 }],
+    "amount": 77400,
+    "currency": "KHR",
+    "paymentProvider": "<PROVIDER_NAME>",
+    "info": "{\"type\":\"purchase_cloud_subscription\",\"value\":null,\"service_provider\":null,\"user_id\":123456,\"payment_provider_id\":\"<PROVIDER_ID>\"}",
+    "serviceCode": "cloud_s3",
+    "isUsedStore": true,
+    "notes": "",
+    "ssnTxHash": ""
+  }
+}
+```
+
+### Request
+
+```graphql
+mutation Invoice_createInvoice($input: invoice_CreateInvoiceInput) {
+  invoice_createInvoice(input: $input) {
+    status
+    invoice {
+      id
+      amount
+      currency
+      serviceCode
+      status
+    }
+  }
+}
+```
+
+For BG, call `invoice_createPaymentReference(input: $input)` with an
+`invoice_CreatePaymentReferenceInput` and select `paymentReference { id ... }`
+instead of `invoice { id ... }`.
+
+### Response
+
+```json
+{
+  "data": {
+    "invoice_createInvoice": {
+      "status": "String",
+      "invoice": {
+        "id": "ID!",
+        "amount": "Float",
+        "currency": "String",
+        "serviceCode": "String!",
+        "status": "String!"
+      }
+    }
+  }
+}
+```
+
+### Payment address
+
+Build the payment address from the new `id`, the invoice type from the table
+above, and the request time in Unix **seconds**:
+
+```text
+{id}:{invoiceType}*invoice-api.sabay.com?req_time={unixSeconds}
+```
+
+For example, `<INVOICE_ID>:2*invoice-api.sabay.com?req_time=1764480000`.
+On the testing environment the host is `invoice-api.testing.sabay.com`.
+
+## Step 5: Get the signed payment detail
+
+**Query** · `checkout_getPaymentServiceProviderDetailForPayment`
+
+Signs the payment address for the chosen provider.
+
+| Name                       | Type                                      | Required | Description                                     |
+| -------------------------- | ----------------------------------------- | -------- | ----------------------------------------------- |
+| `id`                       | `ID!`                                     | Yes      | The provider's `id` from Step 3                 |
+| `paymentAddress`           | `String!`                                 | Yes      | The payment address from Step 4                 |
+| `additionalThirdPartyBody` | `checkout_AdditionalThirdPartyBodyInput`  | No       | `returnUrl`, `cancelUrl`. Not sent by the web app |
+
+```graphql
+query Checkout_getPaymentServiceProviderDetailForPayment(
+  $id: ID!
+  $paymentAddress: String!
+) {
+  checkout_getPaymentServiceProviderDetailForPayment(
+    id: $id
+    paymentAddress: $paymentAddress
+  ) {
+    id
+    name
+    requestUrl
+    hash
+    signature
+    publicKey
+  }
+}
+```
+
+```json
+{
+  "data": {
+    "checkout_getPaymentServiceProviderDetailForPayment": {
+      "id": "ID!",
+      "name": "String",
+      "requestUrl": "String",
+      "hash": "String!",
+      "signature": "String!",
+      "publicKey": "String!"
+    }
+  }
+}
+```
+
+## Step 6: Pre-authorize the payment
+
+This request goes to the provider's `requestUrl`, **not** to the gateway. Append
+the payment address to it and send the signed fields as a form:
+
+```http
+POST {requestUrl}{paymentAddress}
+Content-Type: application/x-www-form-urlencoded
+service-code: cloud_user
+
+hash={hash}&signature={signature}&public_key={publicKey}&payment_address={paymentAddress}
+```
+
+| Field             | Value                          |
+| ----------------- | ------------------------------ |
+| `hash`            | `hash` from Step 5             |
+| `signature`       | `signature` from Step 5        |
+| `public_key`      | `publicKey` from Step 5        |
+| `payment_address` | The payment address from Step 4 |
+
+The response carries the transaction hash that Step 7 needs:
+
+```json
+{
+  "TransactionHash": "<TRANSACTION_HASH>"
+}
+```
+
+<Note>
+The SDK sends this request with no `Authorization` header, only `service-code`.
+The web app reads only `TransactionHash` from the response; the rest of the
+response isn't documented.
+</Note>
+
+## Step 7: Create the subscription
+
+**Paid plan.** Pass the transaction hash from Step 6 to
+[`sb_createSubscription`](/docs/subscriptions/subscriptions#create-subscription):
+
+```graphql
+mutation Sb_createSubscription($txnHash: String!) {
+  sb_createSubscription(txnHash: $txnHash) {
+    id
+    status
+  }
+}
+```
+
+```json
+{ "txnHash": "<TRANSACTION_HASH>" }
+```
+
+**Free plan.** Skip Steps 3 to 6 and pass the plan's product id to
+[`sb_createFreePlanSubscription`](/docs/subscriptions/subscriptions#create-free-subscription):
+
+```graphql
+mutation Sb_createFreePlanSubscription($productId: String!) {
+  sb_createFreePlanSubscription(productId: $productId) {
+    id
+    status
+  }
+}
+```
+
+```json
+{ "productId": "<PLAN_ID>" }
+```
+
+Both return `sb_SubscriptionOperationResponse`:
+
+```json
+{
+  "data": {
+    "sb_createSubscription": {
+      "id": "ID!",
+      "status": "String!"
+    }
+  }
+}
+```
+
+## After the subscription is created
+
+- The returned `id` is the new subscription's id: the `subscriptionId` that
+  Run App, Database and VPS take.
+- `status` here is a `String`, not the
+  [status number](/docs/subscriptions#subscription-status) the subscription
+  itself carries. To see the real state, read the subscription again with
+  [`sb_getSubscriptionById`](/docs/subscriptions/subscriptions#get-subscription)
+  or [`sb_listSubscription`](/docs/subscriptions/subscriptions#list-subscriptions).
+- The wallet balance changes, so the web app also reloads the profile
+  (`sso_userProfile`).
+- The web app then shows "Subscription Active" and links to the service's
+  page.
+
+## Upgrading now uses the same payment
+
+An [upgrade](/docs/subscriptions/subscriptions#upgrade-subscription) with
+`UPGRADE_NOW` pays through Steps 3 to 6 too, with three differences:
+
+- `info.type` is `cloud_subscription_upgrade`.
+- The item also carries `oldItemId`: the product id of the plan being
+  replaced. The store prices the switch against it.
+- Instead of Step 7, the transaction hash goes into `txnHash` of
+  `sb_upgradeSubscriptionPlanById`.
+
+A `SCHEDULE_UPGRADE` doesn't pay anything now, so it skips Steps 3 to 6 and
+sends an empty `txnHash`.

@@ -49,8 +49,13 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>("system");
 
   useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY) as Theme | null;
-    if (stored) setThemeState(stored);
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored === "light" || stored === "dark" || stored === "system") {
+      setThemeState(stored);
+      applyTheme(stored);
+    } else {
+      applyTheme("system");
+    }
   }, []);
 
   // Follow the OS while the choice is "system", including live changes.

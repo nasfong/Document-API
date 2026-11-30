@@ -1,0 +1,751 @@
+---
+title: Subscriptions
+description: List, read, create, upgrade, cancel and terminate subscriptions.
+order: 2
+---
+
+# Subscriptions
+
+All requests go to the [gateway](/docs/subscriptions#graphql-gateway) and need
+the [authentication headers](/docs/subscriptions#authentication). Status
+numbers, service codes, plan JSON and date units are explained on the
+[overview](/docs/subscriptions).
+
+## List Subscriptions
+
+**Query** · `sb_listSubscription`
+
+Returns the signed-in user's subscriptions for one or more services. Storage,
+Transcoder, Streaming and the dashboard use it to find the subscription a page
+works with.
+
+### Arguments
+
+| Name     | Type                         | Required | Description                        |
+| -------- | ---------------------------- | -------- | ---------------------------------- |
+| `filter` | `sb_SubscriptionFilterInput` | No       | Which subscriptions to return      |
+| `pager`  | `sb_PagerInput`              | No       | Page and page size                 |
+
+### `filter`
+
+| Field             | Type                       | Required | Description                                                   |
+| ----------------- | -------------------------- | -------- | ------------------------------------------------------------- |
+| `serviceCode`     | `[String!]!`               | Yes      | String service codes, e.g. `["cloud_s3"]`                     |
+| `status`          | `[sb_SUBSCRIPTION_STATUS!]` | No      | Only these statuses                                           |
+| `serviceResponse` | `String`                   | No       | Not sent by the web app                                       |
+
+<Note>
+`serviceCode` is required whenever `filter` is sent, so to list every
+subscription the web app (dashboard) leaves `filter` out entirely.
+</Note>
+
+### `pager`
+
+| Field   | Type   | Required |
+| ------- | ------ | -------- |
+| `page`  | `Int!` | Yes      |
+| `limit` | `Int!` | Yes      |
+
+### Variables
+
+```json
+{
+  "filter": { "serviceCode": ["cloud_s3"] }
+}
+```
+
+### Request
+
+```graphql
+query Sb_listSubscription($filter: sb_SubscriptionFilterInput, $pager: sb_PagerInput) {
+  sb_listSubscription(filter: $filter, pager: $pager) {
+    documents {
+      id
+      mysabayUserId
+      serviceCode
+      txnHash
+      plan
+      new_plan
+      status
+      startDate
+      renewDate
+      endDate
+      createdAt
+      updatedAt
+      upgradeType
+      upgradeCount
+      effectiveDate
+      lastUpgradedAt
+    }
+    pagination {
+      currentPage
+      lastPage
+      from
+      to
+      perPage
+      total
+    }
+  }
+}
+```
+
+### Response
+
+The return type is `sb_ListSubscriptionResponse` (nullable here).
+
+```json
+{
+  "data": {
+    "sb_listSubscription": {
+      "documents": [
+        {
+          "id": "ID!",
+          "mysabayUserId": "Int!",
+          "serviceCode": "String!",
+          "txnHash": "String!",
+          "plan": "sb_JSON!",
+          "new_plan": "sb_JSON",
+          "status": "Float!",
+          "startDate": "Float!",
+          "renewDate": "Float!",
+          "endDate": "Float!",
+          "createdAt": "Float!",
+          "updatedAt": "Float!",
+          "upgradeType": "String",
+          "upgradeCount": "Int",
+          "effectiveDate": "Float",
+          "lastUpgradedAt": "Float"
+        }
+      ],
+      "pagination": {
+        "currentPage": "Int!",
+        "lastPage": "Int!",
+        "from": "Int!",
+        "to": "Int!",
+        "perPage": "Int!",
+        "total": "Int!"
+      }
+    }
+  }
+}
+```
+
+### `sb_SubscriptionResponse`
+
+| Field            | Type      | Description                                                              |
+| ---------------- | --------- | ------------------------------------------------------------------------ |
+| `id`             | `ID!`     | Subscription id, the `subscriptionId` other services take                |
+| `mysabayUserId`  | `Int!`    | Owner's user id                                                          |
+| `serviceCode`    | `String!` | String service code, e.g. `cloud_s3`                                     |
+| `txnHash`        | `String!` | Transaction hash of the payment that created it                          |
+| `plan`           | `sb_JSON!` | Current plan (see [Plans](/docs/subscriptions#plans))                   |
+| `new_plan`       | `sb_JSON` | Plan of a scheduled upgrade, otherwise `null`                            |
+| `status`         | `Float!`  | Status number (see [Subscription status](/docs/subscriptions#subscription-status)) |
+| `startDate`      | `Float!`  | Start of the subscription                                                |
+| `renewDate`      | `Float!`  | Next renewal                                                             |
+| `endDate`        | `Float!`  | End of the current period; the web app counts the next charge from it    |
+| `createdAt`      | `Float!`  |                                                                          |
+| `updatedAt`      | `Float!`  |                                                                          |
+| `upgradeType`    | `String`  | `SCHEDULE_UPGRADE` or `UPGRADE_NOW` when an upgrade was requested        |
+| `upgradeCount`   | `Int`     | Number of upgrades                                                       |
+| `effectiveDate`  | `Float`   | When a scheduled upgrade takes effect                                    |
+| `lastUpgradedAt` | `Float`   | When it was last upgraded                                                |
+
+<Note>
+The schema marks `txnHash`, `renewDate` and `endDate` non-null, but the
+frontend's types allow `null` for all three (a free plan has no payment to hash).
+</Note>
+
+## List Subscriptions by User
+
+**Query** · `sb_listSubscriptionByUser`
+
+Returns the signed-in user's subscriptions with a richer filter. The web app's
+subscription table uses it.
+
+### Arguments
+
+| Name      | Type                               | Required | Description                         |
+| --------- | ---------------------------------- | -------- | ----------------------------------- |
+| `pager`   | `sb_PagerInput`                    | No       | Page and page size                  |
+| `filter`  | `sb_SubscriptionFilterByUserInput` | No       | Which subscriptions to return       |
+| `orderBy` | `sb_SubscriptionOrderByInput`      | No       | Sort order. Not sent by the web app |
+
+### `filter`
+
+Each field takes an operator object, and filters can be combined with `and` /
+`or`.
+
+| Field            | Type                               |
+| ---------------- | ---------------------------------- |
+| `subscriptionId` | `sb_ObjectIdFilterInput`           |
+| `serviceCode`    | `sb_ServiceCodeFilterInput`        |
+| `status`         | `sb_SubscriptionStatusFilterInput` |
+| `upgradeType`    | `sb_UpgradeTypeFilterInput`        |
+| `startDate`      | `sb_FloatFilterInput`              |
+| `endDate`        | `sb_FloatFilterInput`              |
+| `createdAt`      | `sb_FloatFilterInput`              |
+| `updatedAt`      | `sb_FloatFilterInput`              |
+| `search`         | `String`                           |
+| `and`            | `[sb_SubscriptionFilterByUserInput!]` |
+| `or`             | `[sb_SubscriptionFilterByUserInput!]` |
+
+<Note>
+Unlike [List Subscriptions](#list-subscriptions), `serviceCode` here takes the
+`sb_ServiceCode` **enum** names (`S3_SERVICE`, `CONTAINER_SERVICE`, ...), not the
+string codes. See [Service codes](/docs/subscriptions#service-codes).
+</Note>
+
+### Operator inputs
+
+| Input                              | Operators                                                                                 |
+| ---------------------------------- | ----------------------------------------------------------------------------------------- |
+| `sb_ObjectIdFilterInput`           | `eq`, `neq` (`ID`); `in`, `nin` (`[ID!]`)                                                 |
+| `sb_ServiceCodeFilterInput`        | `eq`, `neq`, `in`, `nin` on `sb_ServiceCode`                                              |
+| `sb_SubscriptionStatusFilterInput` | `eq`, `neq`, `in`, `nin` on `sb_SUBSCRIPTION_STATUS`                                      |
+| `sb_UpgradeTypeFilterInput`        | `eq`, `neq`, `in` on `sb_UPGRADE_SUBSCRIPTION_TYPE`; `isNull` (`Boolean`)                 |
+| `sb_StringFilterInput`             | `eq`, `neq`, `contains`, `notContains`, `startsWith`, `endsWith` (`String`); `in`, `nin` (`[String!]`); `isNull` |
+| `sb_FloatFilterInput`              | `eq`, `neq`, `gt`, `gte`, `lt`, `lte` (`Float`); `in`, `nin` (`[Float!]`); `isNull`       |
+
+`sb_SubscriptionOrderByInput` takes `ASC` or `DESC` for `mysabayUserId`,
+`serviceCode`, `status`, `startDate`, `renewDate`, `endDate`, `createdAt`,
+`updatedAt` and `id`.
+
+### Variables
+
+```json
+{
+  "pager": { "page": 1, "limit": 10 },
+  "filter": {
+    "serviceCode": { "in": ["S3_SERVICE", "CLOUD_DB"] },
+    "status": { "eq": "ACTIVE" }
+  }
+}
+```
+
+### Request
+
+```graphql
+query Sb_listSubscriptionByUser(
+  $pager: sb_PagerInput
+  $filter: sb_SubscriptionFilterByUserInput
+) {
+  sb_listSubscriptionByUser(pager: $pager, filter: $filter) {
+    documents {
+      id
+      mysabayUserId
+      serviceCode
+      txnHash
+      plan
+      new_plan
+      status
+      startDate
+      renewDate
+      endDate
+      createdAt
+      updatedAt
+      upgradeType
+      upgradeCount
+      effectiveDate
+      lastUpgradedAt
+    }
+    pagination {
+      currentPage
+      lastPage
+      from
+      to
+      perPage
+      total
+    }
+  }
+}
+```
+
+### Response
+
+Same shape as [List Subscriptions](#list-subscriptions)
+(`sb_ListSubscriptionResponse`, non-null here), keyed
+`sb_listSubscriptionByUser`.
+
+Each value below is the field's type, not real data.
+
+```json
+{
+  "data": {
+    "sb_listSubscriptionByUser": {
+      "documents": [
+        {
+          "id": "ID!",
+          "mysabayUserId": "Int!",
+          "serviceCode": "String!",
+          "txnHash": "String!",
+          "plan": "sb_JSON!",
+          "new_plan": "sb_JSON",
+          "status": "Float!",
+          "startDate": "Float!",
+          "renewDate": "Float!",
+          "endDate": "Float!",
+          "createdAt": "Float!",
+          "updatedAt": "Float!",
+          "upgradeType": "String",
+          "upgradeCount": "Int",
+          "effectiveDate": "Float",
+          "lastUpgradedAt": "Float"
+        }
+      ],
+      "pagination": {
+        "currentPage": "Int!",
+        "lastPage": "Int!",
+        "from": "Int!",
+        "to": "Int!",
+        "perPage": "Int!",
+        "total": "Int!"
+      }
+    }
+  }
+}
+```
+
+## Get Subscription
+
+**Query** · `sb_getSubscriptionById`
+
+Returns one subscription. Run App, Database and VPS pages use it to read the
+subscription named in their route.
+
+### Arguments
+
+| Name             | Type      | Required | Description         |
+| ---------------- | --------- | -------- | ------------------- |
+| `subscriptionId` | `String!` | Yes      | The subscription id |
+
+### Variables
+
+```json
+{
+  "subscriptionId": "668398e88c6179ed139a19b7"
+}
+```
+
+### Request
+
+```graphql
+query Sb_getSubscriptionById($subscriptionId: String!) {
+  sb_getSubscriptionById(subscriptionId: $subscriptionId) {
+    id
+    mysabayUserId
+    serviceCode
+    plan
+    new_plan
+    status
+    startDate
+    endDate
+    renewDate
+    upgradeType
+    upgradeCount
+    effectiveDate
+    lastUpgradedAt
+  }
+}
+```
+
+### Response
+
+Returns a nullable [`sb_SubscriptionResponse`](#sb_subscriptionresponse).
+
+```json
+{
+  "data": {
+    "sb_getSubscriptionById": {
+      "id": "ID!",
+      "mysabayUserId": "Int!",
+      "serviceCode": "String!",
+      "plan": "sb_JSON!",
+      "new_plan": "sb_JSON",
+      "status": "Float!",
+      "startDate": "Float!",
+      "endDate": "Float!",
+      "renewDate": "Float!",
+      "upgradeType": "String",
+      "upgradeCount": "Int",
+      "effectiveDate": "Float",
+      "lastUpgradedAt": "Float"
+    }
+  }
+}
+```
+
+## Create Subscription
+
+**Mutation** · `sb_createSubscription`
+
+Creates a subscription to a paid plan from a pre-authorized payment. This is
+the last step of the paid flow; see
+[Create a Subscription](/docs/subscriptions/create-subscription) for the steps
+before it.
+
+### Arguments
+
+| Name      | Type      | Required | Description                                                       |
+| --------- | --------- | -------- | ----------------------------------------------------------------- |
+| `txnHash` | `String!` | Yes      | `TransactionHash` returned by the [payment pre-authorization](/docs/subscriptions/create-subscription#step-6-pre-authorize-the-payment) |
+
+<Note>
+The plan isn't an argument: it travels with the payment. The invoice created
+for the payment names the plan's product id as its item (`itemId`), so the
+transaction hash is enough to know which plan to subscribe to. Once a payment
+provider is picked, getting the hash takes three calls:
+[create the invoice](/docs/subscriptions/create-subscription#step-4-create-the-invoice),
+[get the signed payment detail](/docs/subscriptions/create-subscription#step-5-get-the-signed-payment-detail),
+then [pre-authorize](/docs/subscriptions/create-subscription#step-6-pre-authorize-the-payment)
+with the payment provider.
+</Note>
+
+### Variables
+
+```json
+{
+  "txnHash": "<TRANSACTION_HASH>"
+}
+```
+
+### Request
+
+```graphql
+mutation Sb_createSubscription($txnHash: String!) {
+  sb_createSubscription(txnHash: $txnHash) {
+    id
+    status
+  }
+}
+```
+
+### Response
+
+Every mutation on this page returns `sb_SubscriptionOperationResponse`.
+
+```json
+{
+  "data": {
+    "sb_createSubscription": {
+      "id": "ID!",
+      "status": "String!"
+    }
+  }
+}
+```
+
+<Note>
+`status` in `sb_SubscriptionOperationResponse` is a `String`, while
+`sb_SubscriptionResponse.status` is a `Float`. After any of these mutations the
+web app re-reads the subscription lists rather than relying on this value.
+</Note>
+
+## Create Free Subscription
+
+**Mutation** · `sb_createFreePlanSubscription`
+
+Subscribes to a free plan. No payment is made, so there is no invoice or
+transaction hash to get first. The web app uses it when the chosen plan's total
+is `0` (see [Work out the price](/docs/subscriptions/create-subscription#step-2-work-out-the-price)).
+Streaming's free plan can be taken only once per account.
+
+### Arguments
+
+| Name        | Type      | Required | Description             |
+| ----------- | --------- | -------- | ----------------------- |
+| `productId` | `String!` | Yes      | The plan's product id   |
+
+### Variables
+
+```json
+{
+  "productId": "<PLAN_ID>"
+}
+```
+
+### Request
+
+```graphql
+mutation Sb_createFreePlanSubscription($productId: String!) {
+  sb_createFreePlanSubscription(productId: $productId) {
+    id
+    status
+  }
+}
+```
+
+### Response
+
+```json
+{
+  "data": {
+    "sb_createFreePlanSubscription": {
+      "id": "ID!",
+      "status": "String!"
+    }
+  }
+}
+```
+
+## Upgrade Subscription
+
+**Mutation** · `sb_upgradeSubscriptionPlanById`
+
+Moves a subscription to another plan, either now (paid immediately) or on a
+scheduled date (charged nothing until then).
+
+### Arguments
+
+| Name    | Type                                   | Required |
+| ------- | -------------------------------------- | -------- |
+| `input` | `sb_UpgradeSubscriptionPlanInputType!` | Yes      |
+
+### `input`
+
+| Field            | Type                             | Required | Description                                                                 |
+| ---------------- | -------------------------------- | -------- | --------------------------------------------------------------------------- |
+| `upgradeType`    | `sb_UPGRADE_SUBSCRIPTION_TYPE!`  | Yes      | `UPGRADE_NOW` or `SCHEDULE_UPGRADE`                                         |
+| `subscriptionId` | `String!`                        | Yes      | The subscription to upgrade                                                 |
+| `productId`      | `String`                         | No       | The new plan's product id                                                   |
+| `effectiveDate`  | `Float`                          | No       | Epoch ms. The web app sends now for `UPGRADE_NOW`, and local midnight of the chosen day for `SCHEDULE_UPGRADE` |
+| `txnHash`        | `String`                         | No       | Payment transaction hash. Sent for `UPGRADE_NOW`; empty for `SCHEDULE_UPGRADE` |
+
+### Variables
+
+```json
+{
+  "input": {
+    "upgradeType": "SCHEDULE_UPGRADE",
+    "effectiveDate": 1767225600000,
+    "subscriptionId": "668398e88c6179ed139a19b7",
+    "txnHash": "",
+    "productId": "<PLAN_ID>"
+  }
+}
+```
+
+### Request
+
+```graphql
+mutation Sb_upgradeSubscriptionPlanById($input: sb_UpgradeSubscriptionPlanInputType!) {
+  sb_upgradeSubscriptionPlanById(input: $input) {
+    id
+    status
+  }
+}
+```
+
+### Response
+
+```json
+{
+  "data": {
+    "sb_upgradeSubscriptionPlanById": {
+      "id": "ID!",
+      "status": "String!"
+    }
+  }
+}
+```
+
+A scheduled upgrade shows up on the subscription as `new_plan`,
+`upgradeType: "SCHEDULE_UPGRADE"` and `effectiveDate`.
+
+## Cancel Scheduled Upgrade
+
+**Mutation** · `sb_cancelScheduleUpgradeSubscriptionById`
+
+Drops a scheduled upgrade; the subscription stays on its current plan.
+
+### Arguments
+
+| Name             | Type      | Required | Description         |
+| ---------------- | --------- | -------- | ------------------- |
+| `subscriptionId` | `String!` | Yes      | The subscription id |
+
+### Variables
+
+```json
+{
+  "subscriptionId": "668398e88c6179ed139a19b7"
+}
+```
+
+### Request
+
+```graphql
+mutation Sb_cancelScheduleUpgradeSubscriptionById($subscriptionId: String!) {
+  sb_cancelScheduleUpgradeSubscriptionById(subscriptionId: $subscriptionId) {
+    id
+    status
+  }
+}
+```
+
+### Response
+
+```json
+{
+  "data": {
+    "sb_cancelScheduleUpgradeSubscriptionById": {
+      "id": "ID!",
+      "status": "String!"
+    }
+  }
+}
+```
+
+<Note>
+While an upgrade is scheduled, the web app offers only "upgrade now" or this
+cancel. A cancellation or termination has to wait until the scheduled upgrade
+is cancelled.
+</Note>
+
+## Cancel Subscription
+
+**Mutation** · `sb_cancelSubscriptionById`
+
+Schedules the subscription to cancel at the end of the current period. Its
+status becomes `SCHEDULE_CANCEL` (`2`) and the service keeps working until
+`endDate`.
+
+### Arguments
+
+| Name             | Type      | Required | Description         |
+| ---------------- | --------- | -------- | ------------------- |
+| `subscriptionId` | `String!` | Yes      | The subscription id |
+
+### Variables
+
+```json
+{
+  "subscriptionId": "668398e88c6179ed139a19b7"
+}
+```
+
+### Request
+
+```graphql
+mutation Sb_cancelSubscriptionById($subscriptionId: String!) {
+  sb_cancelSubscriptionById(subscriptionId: $subscriptionId) {
+    id
+    status
+  }
+}
+```
+
+### Response
+
+```json
+{
+  "data": {
+    "sb_cancelSubscriptionById": {
+      "id": "ID!",
+      "status": "String!"
+    }
+  }
+}
+```
+
+## Keep Subscription
+
+**Mutation** · `sb_resetSubscriptionScheduleCancelToActiveByUser`
+
+Undoes a scheduled cancellation: a `SCHEDULE_CANCEL` subscription goes back to
+`ACTIVE` and renews as usual. The web app labels this "Keep".
+
+### Arguments
+
+| Name             | Type      | Required | Description         |
+| ---------------- | --------- | -------- | ------------------- |
+| `subscriptionId` | `String!` | Yes      | The subscription id |
+
+### Variables
+
+```json
+{
+  "subscriptionId": "668398e88c6179ed139a19b7"
+}
+```
+
+### Request
+
+```graphql
+mutation Sb_resetSubscriptionScheduleCancelToActiveByUser($subscriptionId: String!) {
+  sb_resetSubscriptionScheduleCancelToActiveByUser(subscriptionId: $subscriptionId) {
+    id
+    status
+  }
+}
+```
+
+### Response
+
+Nullable here, unlike the other mutations.
+
+```json
+{
+  "data": {
+    "sb_resetSubscriptionScheduleCancelToActiveByUser": {
+      "id": "ID!",
+      "status": "String!"
+    }
+  }
+}
+```
+
+## Terminate Subscription
+
+**Mutation** · `sb_terminateSubscriptionById`
+
+Ends the subscription immediately. The service stops at once and time left in
+the current period is lost.
+
+<Warning>
+Termination is permanent and cannot be undone. To use the service again, a new
+subscription is needed.
+</Warning>
+
+### Arguments
+
+| Name             | Type      | Required | Description         |
+| ---------------- | --------- | -------- | ------------------- |
+| `subscriptionId` | `String!` | Yes      | The subscription id |
+
+<Note>
+Termination is rejected while a cancellation is scheduled. The web app has the
+user [keep](#keep-subscription) the subscription first, then terminate.
+</Note>
+
+### Variables
+
+```json
+{
+  "subscriptionId": "668398e88c6179ed139a19b7"
+}
+```
+
+### Request
+
+```graphql
+mutation Sb_terminateSubscriptionById($subscriptionId: String!) {
+  sb_terminateSubscriptionById(subscriptionId: $subscriptionId) {
+    id
+    status
+  }
+}
+```
+
+### Response
+
+```json
+{
+  "data": {
+    "sb_terminateSubscriptionById": {
+      "id": "ID!",
+      "status": "String!"
+    }
+  }
+}
+```

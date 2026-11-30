@@ -21,23 +21,32 @@ Creates a bucket.
 
 ### Arguments
 
-| Name    | Type              | Required | Description    |
-| ------- | ----------------- | -------- | -------------- |
-| `input` | `s3_BucketInput`  | Yes      | Bucket details |
+| Name    | Type             | Required | Description    |
+| ------- | ---------------- | -------- | -------------- |
+| `input` | `s3_BucketInput` | Yes      | Bucket details |
 
 ### `input`
 
-| Field         | Type     | Required | Description                                        |
-| ------------- | -------- | -------- | -------------------------------------------------- |
-| `name`        | `String` | Yes      | The name of the bucket and it is unique across s3  |
-| `projectName` | `String` | Yes      | The name of the project                            |
+| Field         | Type     | Required | Description                                         |
+| ------------- | -------- | -------- | --------------------------------------------------- |
+| `bucketName`  | `String` | Yes      | The name of the bucket and it is unique across s3   |
+| `projectName` | `String` | Yes      | The name of the project                             |
 
-<Warning>
-The argument list names this field `name`, but the sample payload below sends
-`bucketName` — and [Delete Bucket](#delete-bucket), which takes the same
-`s3_BucketInput` type, documents it as `bucketName`. Both forms are reproduced
-as given; confirm the real field name against the live schema.
-</Warning>
+<Note>
+An earlier source named this field `name` in the argument list while its sample
+sent `bucketName`. The verified source settles it as `bucketName`, checked
+against the frontend and the gateway schema (`s3_BucketInput.bucketName:
+String!`). The bucket's name comes back as `name` in the response.
+</Note>
+
+<Note>
+The web app validates the bucket name before sending it: 3–63 characters, only
+lowercase letters, numbers, dots and hyphens, starting and ending with a letter
+or number. The Project Name field is pre-filled from
+[Project Name](/docs/storage/credentials#project-name). Both values are
+trimmed. The Create button is disabled once the bucket count reaches the plan's
+`maxBucketLimit` (unless `isMaxBucketUnlimited`).
+</Note>
 
 ### Variables
 
@@ -57,8 +66,9 @@ mutation S3_createBucket($input: s3_BucketInput!) {
   s3_createBucket(input: $input) {
     id
     name
-    projectName
     url
+    privacy
+    projectName
   }
 }
 ```
@@ -71,12 +81,19 @@ mutation S3_createBucket($input: s3_BucketInput!) {
     "s3_createBucket": {
       "id": "68b571f65f34c302831d923f",
       "name": "bucket03",
-      "projectName": "Sell-Product Project",
-      "url": "https://fsgw.sabay.test/bucket03"
+      "url": "https://fsgw.sabay.test/bucket03",
+      "privacy": "Boolean",
+      "projectName": "Sell-Product Project"
     }
   }
 }
 ```
+
+<Note>
+The source sample shows the type (`Boolean`) rather than a value for `privacy`.
+See [Bucket Privacy](/docs/storage/bucket-settings#get-bucket-privacy) for what
+`true` and `false` mean.
+</Note>
 
 ---
 
@@ -84,17 +101,30 @@ mutation S3_createBucket($input: s3_BucketInput!) {
 
 **Query** · `s3_getUserBuckets`
 
-Returns the buckets belonging to the authenticated user. Takes no arguments.
+Returns the buckets belonging to the authenticated user.
+
+### Arguments
+
+| Name          | Type     | Required | Description                 |
+| ------------- | -------- | -------- | --------------------------- |
+| `serviceCode` | `String` | No       | Not sent by the web app     |
+
+<Note>
+The bucket `id` returned here is the `bucketId` used by every
+[bucket setting](/docs/storage/bucket-settings) and by
+[sub-user bucket access](/docs/storage/sub-users). In the web app the bucket
+settings route is `/storage/bucket/setting/{name}/{id}`.
+</Note>
 
 ### Request
 
 ```graphql
-query getBucketList {
+query S3_getUserBuckets {
   s3_getUserBuckets {
     bucketList {
-      id
       name
       url
+      id
       projectName
     }
   }
@@ -109,9 +139,9 @@ query getBucketList {
     "s3_getUserBuckets": {
       "bucketList": [
         {
-          "id": "68b571f65f34c302831d923f",
           "name": "bucket03",
           "url": "https://fsgw.sabay.test/bucket03",
+          "id": "68b571f65f34c302831d923f",
           "projectName": "Sell-Product Project"
         }
       ]
@@ -130,9 +160,9 @@ Deletes a bucket.
 
 ### Arguments
 
-| Name    | Type             | Required | Description    |
-| ------- | ---------------- | -------- | -------------- |
-| `input` | `s3_BucketInput` | Yes      | Bucket details |
+| Name    | Type             | Required | Description                     |
+| ------- | ---------------- | -------- | ------------------------------- |
+| `input` | `s3_BucketInput` | Yes      | Identifies the bucket to delete |
 
 ### `input`
 
@@ -140,6 +170,11 @@ Deletes a bucket.
 | ------------- | -------- | -------- | ----------------------- |
 | `bucketName`  | `String` | Yes      | The name of the bucket  |
 | `projectName` | `String` | Yes      | The name of the project |
+
+<Note>
+The web app's delete dialog closes and refetches the bucket list only when
+`success` is `true`.
+</Note>
 
 ### Variables
 
@@ -155,7 +190,7 @@ Deletes a bucket.
 ### Request
 
 ```graphql
-mutation deleteS3Bucket($input: s3_BucketInput!) {
+mutation S3_deleteBucket($input: s3_BucketInput!) {
   s3_deleteBucket(input: $input) {
     message
     success

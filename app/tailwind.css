@@ -182,8 +182,13 @@ h4:hover > .heading-anchor {
 /* Documentation article ---------------------------------------------------- */
 
 /* Tables — argument references are the densest part of these docs. */
-.docs-prose table {
-  @apply border-border block overflow-x-auto rounded-lg border md:table;
+/* The wrapper (see `Table` in mdx-components.tsx) scrolls; the table inside
+ * stays a real table so its columns still fill the full width. */
+.docs-prose .docs-table-wrap {
+  @apply border-border my-6 overflow-x-auto rounded-lg border;
+}
+.docs-prose .docs-table-wrap > table {
+  @apply my-0;
 }
 .docs-prose thead {
   @apply bg-muted/60;
@@ -194,8 +199,11 @@ h4:hover > .heading-anchor {
 .docs-prose td {
   @apply border-border border-t px-4 py-2.5;
 }
-/* Keep Name/Type/Required columns on one line; let Description wrap. */
-.docs-prose td:nth-child(-n + 3) {
+/* Keep Name/Type/Required columns on one line; let Description wrap.
+ * `:not(:last-child)` matters: in a two-column table (Reference, Enums) the
+ * second column is the long one, and keeping it on one line pushed the table
+ * far past the screen edge. The last column always wraps. */
+.docs-prose td:nth-child(-n + 3):not(:last-child) {
   @apply whitespace-nowrap;
 }
 .docs-prose tbody tr:hover {
@@ -205,7 +213,7 @@ h4:hover > .heading-anchor {
 /* Code inside a fenced block must not inherit the inline-code chip style,
  * or every wrapped line renders as a pale box on the dark background. */
 .docs-prose pre code {
-  @apply bg-transparent p-0 font-normal text-inherit;
+  @apply bg-transparent font-normal text-inherit;
 }
 
 /* Inline code inside a heading is already styled by the heading itself. */
@@ -216,22 +224,23 @@ h4:hover > .heading-anchor {
   @apply bg-transparent px-0 text-inherit;
 }
 
-/* Language badge in the corner of a fenced code block. */
+/* Fenced code blocks. CodeBlock.tsx puts a header row (language badge + copy
+ * button) above the <code>. <code> is the scroll container instead of <pre>,
+ * so the header stays put while a long line scrolls sideways. Prose's <pre>
+ * padding moves to <code> for the same reason; both share one font size, so
+ * the em values match. */
 .docs-prose pre {
-  position: relative;
+  overflow: hidden;
+  padding: 0;
 }
-.docs-prose pre > code[class*="language-"]::before {
-  @apply absolute top-2.5 right-3 text-[11px] font-medium tracking-wider text-slate-500 uppercase;
+.docs-prose pre > code {
+  display: block;
+  overflow-x: auto;
+  padding: 0.8571429em 1.1428571em;
 }
-.docs-prose pre > code.language-graphql::before {
-  content: "GraphQL";
+.docs-code-toolbar {
+  @apply flex items-center gap-2 border-b border-slate-800 py-1 pr-1.5 pl-[1.1428571em] font-sans leading-none select-none;
 }
-.docs-prose pre > code.language-json::before {
-  content: "JSON";
-}
-.docs-prose pre > code.language-bash::before {
-  content: "Bash";
-}
-.docs-prose pre > code.language-text::before {
-  content: "Text";
+.docs-code-language {
+  @apply text-[11px] font-medium tracking-wider text-slate-500 uppercase;
 }

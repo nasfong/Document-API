@@ -1,7 +1,7 @@
 ---
 title: Usage
-description: Summarise storage and network usage over a date range.
-order: 5
+description: Summarise storage and network usage for the S3 subscription.
+order: 3
 ---
 
 # Usage
@@ -13,41 +13,42 @@ the [authentication headers](/docs/storage#authentication).
 
 **Query** · `sb_summaryUsageByUser`
 
-Returns a usage summary for the authenticated user.
+Returns the usage summary for the S3 subscription.
 
 <Note>
 This operation uses the `sb_` prefix and the `sb_FilterSummaryInput` type rather
-than the `s3_` prefix used by every other Storage operation. Reproduced from the
-source as given.
+than the `s3_` prefix used by the other Storage operations; it belongs to the
+subscription service. See [Subscriptions](/docs/subscriptions).
 </Note>
 
 ### Arguments
 
-| Name     | Type                      | Required | Description    |
-| -------- | ------------------------- | -------- | -------------- |
-| `filter` | `sb_FilterSummaryInput`   | Yes      | Usage filter   |
+| Name     | Type                    | Required | Description  |
+| -------- | ----------------------- | -------- | ------------ |
+| `filter` | `sb_FilterSummaryInput` | Yes      | Usage filter |
 
 ### `filter`
 
-| Field            | Type     | Required | Description               |
-| ---------------- | -------- | -------- | ------------------------- |
-| `subscriptionId` | `String` | Yes      | The name of the usage     |
-| `serviceCode`    | `String` | Yes      | The name of the usage     |
-| `usageDate`      | `Object` | No       | Date range — see below    |
+| Field            | Type                 | Required | Description                                                                                  |
+| ---------------- | -------------------- | -------- | -------------------------------------------------------------------------------------------- |
+| `serviceCode`    | `String`             | Yes      | The product service code; the web app sends `cloud_s3`                                       |
+| `subscriptionId` | `String`             | No       | The S3 subscription ID; the web app sends the id of the account's `cloud_s3` subscription     |
+| `productIds`     | `[String!]`          | No       | Not sent by the web app                                                                      |
+| `usageDate`      | `sb_FilterDateInput` | No       | Not sent by the web app                                                                      |
 
 <Note>
-The source gives the identical description, "The name of the usage", for both
-`subscriptionId` and `serviceCode`. That looks like a copy-paste error, but the
-text is reproduced rather than rewritten. The sample below shows the values
-each field actually takes.
+An earlier source gave both `subscriptionId` and `serviceCode` the same
+description ("The name of the usage") and marked `subscriptionId` required. The
+descriptions and optionality above are from the verified source, checked against
+the frontend and the schema.
 </Note>
 
 ### `usageDate`
 
-| Field       | Type     | Required | Description                    |
-| ----------- | -------- | -------- | ------------------------------ |
-| `startDate` | `String` | Yes      | The start date of the usage    |
-| `endDate`   | `String` | Yes      | The end date of the usage      |
+| Field       | Type     | Required | Description                 |
+| ----------- | -------- | -------- | --------------------------- |
+| `startDate` | `String` | Yes      | The start date of the usage |
+| `endDate`   | `String` | Yes      | The end date of the usage   |
 
 ### Variables
 
@@ -55,11 +56,7 @@ each field actually takes.
 {
   "filter": {
     "subscriptionId": "668398e88c6179ed139a19b7",
-    "serviceCode": "cloud_s3",
-    "usageDate": {
-      "startDate": "2024-01-01",
-      "endDate": "2024-02-01"
-    }
+    "serviceCode": "cloud_s3"
   }
 }
 ```
@@ -67,7 +64,7 @@ each field actually takes.
 ### Request
 
 ```graphql
-query sbGetListUsageSummaryByUser($filter: sb_FilterSummaryInput!) {
+query Sb_summaryUsageByUser($filter: sb_FilterSummaryInput!) {
   sb_summaryUsageByUser(filter: $filter) {
     totalNetwork
     totalStorage
@@ -89,5 +86,7 @@ query sbGetListUsageSummaryByUser($filter: sb_FilterSummaryInput!) {
 ```
 
 <Note>
-The source does not state the unit for `totalNetwork` and `totalStorage`.
+The return type `sb_SummaryDataUsageByUserResponse` also has `totalCpu` and
+`totalMemory` (`Float`); the Storage page does not select them. The source does
+not state the unit for `totalNetwork` and `totalStorage`.
 </Note>

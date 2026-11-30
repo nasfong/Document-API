@@ -1,0 +1,150 @@
+---
+title: Overview
+description: Plans and subscriptions shared by every Cloud+ service.
+---
+
+# Subscriptions
+
+Every Cloud+ service (Storage, Run App, Database, Transcoder, VPS, ...) is used
+through a **subscription** to one of its plans. The subscription service, whose
+operations use the `sb_` prefix, creates, upgrades, cancels and lists those
+subscriptions.
+
+To subscribe to a plan, start with
+[Create a Subscription](/docs/subscriptions/create-subscription). It goes
+through every call from listing the plans to an active subscription.
+
+<Note>
+There is no source document for this section. Names and types are taken from
+the testing gateway schema (2026-11-19), and what each operation is used for is
+taken from how `app.web.cloud.sabay.com` calls it (commit `878bc9ee`). Sample
+responses are generated from the schema: each value shows the field's type, not
+real data.
+</Note>
+
+## GraphQL Gateway
+
+```text
+https://cloud-gateway.sabay.com/graphql
+```
+
+## Authentication
+
+Every request must carry both headers. See
+[Authentication](/docs/getting-started/authentication).
+
+| Header          | Value            |
+| --------------- | ---------------- |
+| `service-code`  | `cloud_user`     |
+| `Authorization` | `Bearer {token}` |
+
+<Warning>
+Replace `{token}` with your own access token. Never commit tokens to source
+control.
+</Warning>
+
+## How the services use it
+
+Each service page finds its subscription before calling its own API:
+
+- **Storage** lists the `cloud_s3` subscription with
+  [`sb_listSubscription`](/docs/subscriptions/subscriptions#list-subscriptions)
+  and skips every S3 query when there is none or it is `PENDING_SUSPEND` /
+  `SUSPENDED` (see [Subscription requirement](/docs/storage#subscription-requirement)).
+- **Transcoder** does the same with `cloud_s3_transcoder`.
+- **Run App** and **Database** read one subscription by id with
+  [`sb_getSubscriptionById`](/docs/subscriptions/subscriptions#get-subscription).
+  Its `id` is the `subscriptionId` those services take.
+- **VPS** sends the subscription id as a header (see [VPS headers](/docs/vps#headers)).
+
+The web app's subscription list shows every subscription with
+[`sb_listSubscriptionByUser`](/docs/subscriptions/subscriptions#list-subscriptions-by-user).
+
+## Service codes
+
+Subscriptions are grouped by service code. The same service is written two
+ways, depending on the input:
+
+| Service         | Service code (string)         | `sb_ServiceCode` enum         |
+| --------------- | ----------------------------- | ----------------------------- |
+| Storage         | `cloud_s3`                    | `S3_SERVICE`                  |
+| Run App         | `cloud_container_app`         | `CONTAINER_SERVICE`           |
+| Database        | `cloud_db`                    | `CLOUD_DB`                    |
+| Database Backup | `cloud_db_backup`             | `CLOUD_DB_BACKUP`             |
+| Transcoder      | `cloud_s3_transcoder`         | `CLOUD_S3_TRANSCODER`         |
+| Streaming       | `cloud_storage_cache`         | `CLOUD_STORAGE_CACHE`         |
+| Live Stream     | `cloud_streaming`             | `CLOUD_STREAMING`             |
+| CMS             | `cloud_business_scdap_bundle` | `CLOUD_BUSINESS_SCDAP_BUNDLE` |
+| VPS             | `cloud_vps`                   | `CLOUD_VPS`                   |
+| Business Bundle | —                             | `CLOUD_BUSINESS_BUNDLE`       |
+| Account         | `cloud_user`                  | `CLOUD_USER`                  |
+
+<Note>
+`sb_listSubscription` takes the **string** codes (`cloud_s3`). The
+`sb_listSubscriptionByUser` filter takes the **enum** names
+(`S3_SERVICE`) and reject the string form:
+`Value "cloud_s3" does not exist in "sb_ServiceCode" enum`. Storage and Run App
+are the two whose enum name is not just the code in upper case. Responses return
+`serviceCode` as a plain `String`.
+</Note>
+
+## Subscription status
+
+A subscription's `status` comes back as a **number**. Filters take the
+`sb_SUBSCRIPTION_STATUS` enum names.
+
+| `status` | Enum name         | Shown in the web app as |
+| -------- | ----------------- | ----------------------- |
+| `1`      | `ACTIVE`          | Active                  |
+| `2`      | `SCHEDULE_CANCEL` | Scheduled to Cancel     |
+| `3`      | `CANCELLED`       | Cancelled               |
+| `4`      | `SUSPENDED`       | Suspended               |
+| `5`      | `PENDING_SUSPEND` | Pending Suspend         |
+| —        | `PENDING_CANCEL`  | —                       |
+
+<Note>
+The response field is `status: Float!`, not the enum. The numbers above are the
+frontend's `SUBSCRIPTION_STATUS` map. The schema enum also has
+`PENDING_CANCEL`, which the frontend gives no number and never filters on.
+</Note>
+
+## Plans
+
+`plan` (the current plan) and `new_plan` (a scheduled upgrade's plan, or `null`)
+are `sb_JSON` scalars. The schema doesn't define their shape, and they can't be
+sub-selected: the whole object comes back. What it holds depends on the service:
+a Storage plan carries bucket and bandwidth limits, a Run App or Database plan
+carries CPU, RAM and storage limits, and so on. Fields the web app reads on
+every plan:
+
+| Field               | Meaning in the web app                             |
+| ------------------- | -------------------------------------------------- |
+| `planId`            | The plan's product id                              |
+| `name`              | Plan name                                          |
+| `amount`            | Price before tax                                   |
+| `totalAmount`       | Price charged at renewal                           |
+| `currency`          | Currency of the price                              |
+| `billingOccurrence` | Billing period (`monthly`, `yearly`, ...)          |
+
+<Note>
+Being opaque JSON, plan keys are spelled however the backend wrote them. The
+gateway currently returns them in `camelCase` (`planId`, `bandwidthLimit`),
+while older material describes `snake_case` (`plan_id`, `bandwidth_limit`). The
+frontend reads both.
+</Note>
+
+## Dates
+
+Every date in this section (`startDate`, `endDate`, `renewDate`,
+`effectiveDate`, `dateIssued`, ...) is a `Float`: **epoch milliseconds**. Date
+filters take the same unit.
+
+## Reference
+
+| Section                                                         | Contents                                                          |
+| --------------------------------------------------------------- | ----------------------------------------------------------------- |
+| [Create a Subscription](/docs/subscriptions/create-subscription) | Step-by-step flow: list plans, price, pay, create (paid or free) |
+| [Subscriptions](/docs/subscriptions/subscriptions)               | List, get, create, upgrade, cancel and terminate                  |
+
+Usage summaries (`sb_summaryUsageByUser`) are documented with Storage, the
+only service page that calls it: [Bucket Usage](/docs/storage/usage#bucket-usage).

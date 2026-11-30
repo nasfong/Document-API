@@ -1,0 +1,409 @@
+---
+title: Instances
+description: Create, update, restore and read managed database instances.
+order: 1
+---
+
+# Instances
+
+All requests go to the [gateway](/docs/database/introduction#graphql-gateway).
+[Authentication](/docs/database/introduction#authentication) is not yet
+documented. Placeholder values in angle brackets (`<...>`) are yours to fill in.
+
+## Create Instance
+
+**Mutation** · `db_createDbInstance`
+
+Creates a database instance.
+
+### Arguments
+
+| Name   | Type                      | Required |
+| ------ | ------------------------- | -------- |
+| `data` | `db_CreateDbInstanceInput` | Yes      |
+
+### `data`
+
+| Field              | Type                                          | Required |
+| ------------------ | --------------------------------------------- | -------- |
+| `subscriptionId`   | `String`                                      | No       |
+| `name`             | `String`                                      | Yes      |
+| `dbEngine`         | [`db_DbEngine`](/docs/database/types#db_dbengine) | Yes  |
+| `version`          | `String`                                      | Yes      |
+| `password`         | `String`                                      | Yes      |
+| `ipWhitelist`      | `String`                                      | No       |
+| `isBackupEnabled`  | `Boolean`                                     | No       |
+| `backupProductId`  | `ID`                                          | No       |
+| `backupOccurrence` | `String`                                      | No       |
+| `backupRetention`  | `String`                                      | No       |
+
+<Note>
+The schema doesn't list accepted values for `version`, `backupOccurrence` or
+`backupRetention`. They're plain strings, not enums.
+</Note>
+
+### Variables
+
+```json
+{
+  "data": {
+    "name": "<instance name>",
+    "dbEngine": "PostgreSQL",
+    "version": "<engine version>",
+    "password": "<password>"
+  }
+}
+```
+
+<Warning>
+Never commit a real database password to source control.
+</Warning>
+
+### Request
+
+```graphql
+mutation CreateDbInstance($data: db_CreateDbInstanceInput!) {
+  db_createDbInstance(data: $data) {
+    id
+    name
+    engine
+    version
+    type
+    status
+  }
+}
+```
+
+### Response
+
+[`db_DatabaseInstanceResponse`](/docs/database/types#db_databaseinstanceresponse),
+nullable.
+
+Each value below is the field's type, not real data.
+
+```json
+{
+  "data": {
+    "db_createDbInstance": {
+      "id": "ID!",
+      "name": "String!",
+      "engine": "db_DbEngine!",
+      "version": "String!",
+      "type": "db_DatabaseType!",
+      "status": "db_DatabaseStatus!"
+    }
+  }
+}
+```
+
+---
+
+## Update Instance
+
+**Mutation** · `db_updateDbInstance`
+
+Updates a database instance. The input only has fields for the IP whitelist and
+backup settings. It has none for the name, engine, version or password.
+
+### Arguments
+
+| Name   | Type                      | Required |
+| ------ | ------------------------- | -------- |
+| `data` | `db_UpdateDbInstanceInput` | Yes      |
+
+### `data`
+
+| Field              | Type      | Required |
+| ------------------ | --------- | -------- |
+| `id`               | `ID`      | Yes      |
+| `subscriptionId`   | `String`  | No       |
+| `ipWhitelist`      | `String`  | No       |
+| `isBackupEnabled`  | `Boolean` | No       |
+| `backupProductId`  | `ID`      | No       |
+| `backupOccurrence` | `String`  | No       |
+| `backupRetention`  | `String`  | No       |
+
+### Variables
+
+```json
+{
+  "data": {
+    "id": "<instance id>",
+    "isBackupEnabled": true
+  }
+}
+```
+
+### Request
+
+```graphql
+mutation UpdateDbInstance($data: db_UpdateDbInstanceInput!) {
+  db_updateDbInstance(data: $data) {
+    status
+    message
+  }
+}
+```
+
+### Response
+
+[`db_ModifyDbInstanceResponse`](/docs/database/types#db_modifydbinstanceresponse),
+nullable.
+
+Each value below is the field's type, not real data.
+
+```json
+{
+  "data": {
+    "db_updateDbInstance": {
+      "status": "Float!",
+      "message": "String!"
+    }
+  }
+}
+```
+
+---
+
+## Restore Instance
+
+**Mutation** · `db_restoreDbInstance`
+
+Restores a database instance.
+
+### Arguments
+
+| Name   | Type                       | Required |
+| ------ | -------------------------- | -------- |
+| `data` | `db_RestoreDbInstanceInput` | Yes      |
+
+### `data`
+
+| Field                    | Type | Required |
+| ------------------------ | ---- | -------- |
+| `dbId`                   | `ID` | Yes      |
+| `id`                     | `ID` | Yes      |
+| `subscriptionId`         | `ID` | No       |
+| `dbBackupSubscriptionId` | `ID` | Yes      |
+
+<Note>
+The input has both `dbId` and `id`, and the schema doesn't say what `id`
+refers to. Next to `dbId` it's probably the backup to restore from (see
+[backup history](/docs/database/backups#list-backup-history)), but that isn't
+confirmed. Note also that `subscriptionId` is an `ID` here, but a `String` in
+the create and update inputs.
+</Note>
+
+### Variables
+
+```json
+{
+  "data": {
+    "dbId": "<instance id>",
+    "id": "<id>",
+    "dbBackupSubscriptionId": "<backup subscription id>"
+  }
+}
+```
+
+### Request
+
+```graphql
+mutation RestoreDbInstance($data: db_RestoreDbInstanceInput!) {
+  db_restoreDbInstance(data: $data) {
+    status
+    message
+  }
+}
+```
+
+### Response
+
+[`db_ModifyDbInstanceResponse`](/docs/database/types#db_modifydbinstanceresponse),
+nullable.
+
+Each value below is the field's type, not real data.
+
+```json
+{
+  "data": {
+    "db_restoreDbInstance": {
+      "status": "Float!",
+      "message": "String!"
+    }
+  }
+}
+```
+
+---
+
+## Get Instance
+
+**Query** · `db_getUserDbInstanceById`
+
+Returns one database instance by its id.
+
+### Arguments
+
+| Name           | Type     | Required |
+| -------------- | -------- | -------- |
+| `dbInstanceId` | `String` | Yes      |
+
+### Variables
+
+```json
+{
+  "dbInstanceId": "<instance id>"
+}
+```
+
+### Request
+
+```graphql
+query GetDbInstance($dbInstanceId: String!) {
+  db_getUserDbInstanceById(dbInstanceId: $dbInstanceId) {
+    id
+    name
+    engine
+    version
+    type
+    status
+    host
+    connection
+    adminToolUrl
+    publicPort
+    ipWhitelist
+    isBackupEnabled
+    backup {
+      status
+      occurrence_display_name
+      retention_display_name
+    }
+    createdAt
+    updatedAt
+  }
+}
+```
+
+### Response
+
+[`db_DatabaseInstanceResponse`](/docs/database/types#db_databaseinstanceresponse),
+nullable. The schema doesn't say when the result is `null`.
+
+Each value below is the field's type, not real data.
+
+```json
+{
+  "data": {
+    "db_getUserDbInstanceById": {
+      "id": "ID!",
+      "name": "String!",
+      "engine": "db_DbEngine!",
+      "version": "String!",
+      "type": "db_DatabaseType!",
+      "status": "db_DatabaseStatus!",
+      "host": ["String!"],
+      "connection": "String",
+      "adminToolUrl": ["String!"],
+      "publicPort": "Int",
+      "ipWhitelist": "String",
+      "isBackupEnabled": "Boolean",
+      "backup": {
+        "status": "db_DbBackupStatus!",
+        "occurrence_display_name": "String!",
+        "retention_display_name": "String!"
+      },
+      "createdAt": "Float!",
+      "updatedAt": "Float!"
+    }
+  }
+}
+```
+
+---
+
+## List Instances
+
+**Query** · `db_listDbInstancesByUser`
+
+Lists your database instances, page by page.
+
+### Arguments
+
+| Name     | Type                                                  | Required |
+| -------- | ----------------------------------------------------- | -------- |
+| `pager`  | [`db_PagerInput`](/docs/database/types#db_pagerinput) | No       |
+| `filter` | `db_FilterInput`                                      | No       |
+
+### `filter`
+
+| Field            | Type                                                                  | Required |
+| ---------------- | --------------------------------------------------------------------- | -------- |
+| `status`         | [`db_DatabaseStatusFilter`](/docs/database/types#db_databasestatusfilter) | No   |
+| `subscriptionId` | `String`                                                              | No       |
+
+### Variables
+
+```json
+{
+  "pager": { "page": 1, "limit": 20 },
+  "filter": { "status": "Running" }
+}
+```
+
+### Request
+
+```graphql
+query ListDbInstances($pager: db_PagerInput, $filter: db_FilterInput) {
+  db_listDbInstancesByUser(pager: $pager, filter: $filter) {
+    documents {
+      id
+      name
+      engine
+      version
+      status
+      createdAt
+    }
+    pagination {
+      currentPage
+      lastPage
+      total
+    }
+  }
+}
+```
+
+### Response
+
+`db_ListUserDbInstancesResponse!`
+
+| Field        | Type                                                                                    |
+| ------------ | --------------------------------------------------------------------------------------- |
+| `documents`  | [`[db_DatabaseInstanceResponse!]!`](/docs/database/types#db_databaseinstanceresponse) |
+| `pagination` | [`db_Pagination!`](/docs/database/types#db_pagination)                                  |
+
+Each value below is the field's type, not real data.
+
+```json
+{
+  "data": {
+    "db_listDbInstancesByUser": {
+      "documents": [
+        {
+          "id": "ID!",
+          "name": "String!",
+          "engine": "db_DbEngine!",
+          "version": "String!",
+          "status": "db_DatabaseStatus!",
+          "createdAt": "Float!"
+        }
+      ],
+      "pagination": {
+        "currentPage": "Int!",
+        "lastPage": "Int!",
+        "total": "Int!"
+      }
+    }
+  }
+}
+```

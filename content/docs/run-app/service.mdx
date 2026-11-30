@@ -143,23 +143,28 @@ Starts a single service.
 
 | Name             | Type     | Required | Description        |
 | ---------------- | -------- | -------- | ------------------ |
-| `subscriptionId` | `String` | Yes      | ID of subscription |
-| `serviceId`      | `String` | Yes      | The ID of service  |
+| `subscriptionId` | `String`  | No       | ID of subscription |
+| `serviceId`      | `String!` | Yes      | The ID of service  |
+
+<Note>
+The source marks both arguments required. In the gateway schema only
+`serviceId` is (`String!`); `subscriptionId` is optional. The web app always
+sends both.
+</Note>
 
 ### Variables
 
 ```json
 {
   "subscriptionId": "67ab067f092e8f8c2beb2df5",
-  "stackId": "67501d3de6d872adef006ff6"
+  "serviceId": "<SERVICE_ID>"
 }
 ```
 
-<Warning>
-This sample is reproduced from the source, which sends `stackId` even though the
-mutation takes `serviceId`. Send `serviceId` unless the live schema says
-otherwise.
-</Warning>
+<Note>
+The source's sample sent `stackId` here. The mutation has no `stackId`
+argument: the gateway schema and the web app both use `serviceId`.
+</Note>
 
 ### Request
 
@@ -175,7 +180,28 @@ mutation startServiceById($subscriptionId: String!, $serviceId: String!) {
 }
 ```
 
-The source does not include an example response for this operation.
+### Response
+
+Returns `container_CommonResponse` (nullable). The source has no sample
+response; each value below is the field's type, not real data.
+
+```json
+{
+  "data": {
+    "container_startServiceById": {
+      "message": "String!",
+      "success": "Boolean!"
+    }
+  }
+}
+```
+
+`success: false` means the request was refused, and `message` says why. The web
+app waits 3 seconds after the response, shows that message if `success` is
+`false`, then reloads the services. An accepted start isn't confirmed by this
+response: its progress arrives as
+[Stack Action Received](/docs/getting-started/realtime-events#stack-action-received)
+events.
 
 ---
 
@@ -189,22 +215,25 @@ Stops a single service.
 
 | Name             | Type     | Required | Description        |
 | ---------------- | -------- | -------- | ------------------ |
-| `subscriptionId` | `String` | Yes      | ID of subscription |
-| `serviceId`      | `String` | Yes      | The ID of service  |
+| `subscriptionId` | `String`  | No       | ID of subscription |
+| `serviceId`      | `String!` | Yes      | The ID of service  |
+
+As with [Start Service](#start-service), only `serviceId` is required by the
+schema, and the web app sends both.
 
 ### Variables
 
 ```json
 {
   "subscriptionId": "67ab067f092e8f8c2beb2df5",
-  "stackId": "67501d3de6d872adef006ff6"
+  "serviceId": "<SERVICE_ID>"
 }
 ```
 
-<Warning>
-As with Start Service, this sample sends `stackId` although the mutation takes
+<Note>
+As with Start Service, the source's sample sent `stackId`; the mutation takes
 `serviceId`.
-</Warning>
+</Note>
 
 ### Request
 
@@ -220,7 +249,26 @@ mutation stopServiceById($subscriptionId: String!, $serviceId: String!) {
 }
 ```
 
-The source does not include an example response for this operation.
+### Response
+
+Returns `container_CommonResponse` (nullable). The source has no sample
+response; each value below is the field's type, not real data.
+
+```json
+{
+  "data": {
+    "container_stopServiceById": {
+      "message": "String!",
+      "success": "Boolean!"
+    }
+  }
+}
+```
+
+`success: false` means the request was refused, and `message` says why. The web
+app waits 14 seconds after the response, shows that message if `success` is
+`false`, then reloads the services. As with [Start Service](#start-service),
+progress arrives as stack events.
 
 ---
 

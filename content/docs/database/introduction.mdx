@@ -1,17 +1,122 @@
 ---
 title: Introduction
-description: Overview of managed Database instances.
+description: Managed database instances and their backups on Cloud+.
 ---
 
 # Database
 
-Managed database instances with automated backups. Placeholder content.
+A **Database Instance** is essentially a snapshot of a database at a specific
+point in time. It represents the current state of the data stored within the
+database, including all the tables, records, and their corresponding values.
 
-## Connect
+Database operations use the `db_` prefix on the GraphQL gateway. They cover
+creating, updating and restoring database instances, reading them, and reading
+each instance's backup history and backup log. Backup plans are listed with the
+store's `store_getProductCategoryTree` and `store_listProduct` queries.
 
-```bash
-psql "$DATABASE_URL"
+<Note>
+Verified against `app.web.cloud.sabay.com` (commit `bcd97ff4`) and the testing
+gateway schema on 2026-11-16. This section was first built from the testing
+gateway's introspected schema alone (2026-09-23), with no source document. It
+now follows the verified Notion "Database" page, which supplies the
+descriptions, sample payloads and authentication headers.
+</Note>
+
+## GraphQL Gateway
+
+```text
+https://cloud-gateway.sabay.com/graphql
 ```
 
-Use the connection string from your project dashboard, and keep it in an
-environment variable rather than in source control.
+This is the same gateway used by [Storage](/docs/storage) and
+[Run App](/docs/run-app). The testing environment is at
+`https://cloud-gateway.testing.sabay.com/graphql`.
+
+## Authentication
+
+Every request must carry both headers. See
+[Authentication](/docs/getting-started/authentication) for how to get a token.
+
+| Header          | Value            |
+| --------------- | ---------------- |
+| `service-code`  | `cloud_user`     |
+| `Authorization` | `Bearer {token}` |
+
+<Warning>
+Replace `{token}` with your own access token. Never commit tokens to source
+control.
+</Warning>
+
+## Asynchronous lifecycle
+
+<Note>
+`db_createDbInstance`, `db_updateDbInstance` and `db_restoreDbInstance` only
+confirm that the request was accepted. Provisioning, backup on/off and restore
+progress are reported over WebSocket by the `container_databaseActionReceived`
+subscription (see [Real-time Events](/docs/getting-started/realtime-events)).
+The UI maps the event status to the instance status (`ACTIVE` → `Running`,
+`PROCESSING` → `Processing`, `INACTIVE` → `Failed`) and refetches the instance
+list/detail when a non-`PROCESSING` event arrives.
+</Note>
+
+## Engines and versions
+
+| Engine       | Versions               |
+| ------------ | ---------------------- |
+| `MySQL`      | `5.7`, `8.0`           |
+| `MongoDB`    | `6.0`, `7.0`, `8.0`    |
+| `PostgreSQL` | `14`, `15`, `16`       |
+| `MariaDB`    | `10.11`, `11.8`        |
+
+<Note>
+The [`db_DbEngine`](/docs/database/types#db_dbengine) enum values are exactly
+`MySQL`, `MongoDB`, `PostgreSQL`, `MariaDB` (case-sensitive). `version` is a
+plain `String` in the schema; the versions above are the UI defaults from
+`DB_ENGINES` in the frontend, which can be overridden at runtime by
+`RUNTIME_MYSQL_VERSION`, `RUNTIME_MONGO_VERSION`, `RUNTIME_POSTGRESQL_VERSION`
+and `RUNTIME_MARIADB_VERSION`.
+</Note>
+
+## Status values
+
+- **Instance status** ([`db_DatabaseStatus`](/docs/database/types#db_databasestatus)):
+  `Processing`, `Running`, `Suspended`, `Failed`, `Cancelled`
+- **Backup status** ([`db_DbBackupStatus`](/docs/database/types#db_dbbackupstatus),
+  field `backup.status`): `PENDING`, `SCHEDULE_DISABLE`, `ENABLED`,
+  `SUSPENDED`, `FAILED`, `DISABLED`
+- **Backup history status**
+  ([`db_DbBackupHistoryStatus`](/docs/database/types#db_dbbackuphistorystatus)):
+  `PROCESSING`, `READY`, `RESTORING`, `COMPLETED`, `EXPIRING`, `EXPIRED`,
+  `FAILED`
+- **Backup log** `actionType`
+  ([`db_DbBackupLogActionType`](/docs/database/types#db_dbbackuplogactiontype)):
+  `BACKUP`, `RESTORE`, `EXPIRE`, `DELETE`; `status`
+  ([`db_DbBackupLogStatus`](/docs/database/types#db_dbbackuplogstatus)):
+  `PROCESSING`, `SUCCESS`, `FAILED`
+
+## Service names
+
+Two service codes are involved, each with its own
+[subscription](/docs/subscriptions):
+
+| Service code      | Used for                                  |
+| ----------------- | ----------------------------------------- |
+| `cloud_db`        | Database plans / subscriptions            |
+| `cloud_db_backup` | Database backup plans / subscriptions     |
+
+<Note>
+Keep the two subscription IDs apart. The instance's `subscriptionId` and the
+`subscriptionId` you pass to create, update, list and restore is the
+**database** (`cloud_db`) subscription. The instance's `backup.subscriptionId`
+is the **backup** (`cloud_db_backup`) subscription; it goes into
+`dbBackupSubscriptionId` on restore and into the `subscriptionId` filter of the
+backup history and backup log queries.
+</Note>
+
+## Reference
+
+| Page                                  | Operations                                                                                                                                              |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Instances](/docs/database/instances) | `db_createDbInstance`, `db_listDbInstancesByUser`, `db_updateDbInstance`, `db_getUserDbInstanceById`, `db_restoreDbInstance`, `container_getDbResourceUsage` |
+| [Backups](/docs/database/backups)     | Backup flow, `store_getProductCategoryTree`, `store_listProduct`, `db_listUserDbBackupHistoryByDb`, `db_listUserDbBackupLogByDb`                        |
+| [Types](/docs/database/types)         | Shared response types, pagination and enums                                                                                                             |

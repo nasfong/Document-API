@@ -1,0 +1,758 @@
+---
+title: History & Streaming URLs
+description: Transcode history, streaming URL generation, and deleting or reprocessing transcoded videos.
+order: 2
+---
+
+# History & Streaming URLs
+
+Every file a [transcoder](/docs/transcoder/transcoders) processes is recorded
+as a transcoded video (`s3_transcoder_Video`). These operations list and read
+that history, generate streaming URLs for a video's outputs, and reprocess or
+delete a video.
+
+All requests go to the [Transcoder gateway](/docs/transcoder#graphql-gateway)
+and need the [authentication headers](/docs/transcoder#authentication).
+
+<Note>
+There is no source document for this page. Names and types come from the
+testing gateway schema (introspected 2026-11-19); usage comes from the Stream
+console (`app.web.livestream-console.sabay.com`, commit `6bd5dfa`). The
+responses below are generated from the schema and show field types, not real
+data. None of these operations is called by `app.web.cloud.sabay.com`
+(commit `878bc9ee`).
+</Note>
+
+## How the Stream console uses these operations
+
+- The transcode history page (`/dashboard/transcoder/$transcoderId`,
+  `src/routes/dashboard/transcoder/$transcoderId.tsx`) calls
+  [List Transcode History](#list-transcode-history) for one transcoder, with
+  the page's pager (10 per page by default) and an optional date range.
+- Each row has **Retry** ([Reprocess Transcoded Video](#reprocess-transcoded-video))
+  and **Delete** ([Delete Transcoded Video](#delete-transcoded-video)) buttons.
+  `src/components/features/transcoder/transcode-history-rules.ts` decides when
+  they are enabled: Retry only when `status` is `FAILED` and `isRetryable` is
+  `true`; Delete when `status` is `COMPLETED` or Retry is allowed. A `FAILED`
+  video with `isRetryable: false` is described there as still being retried
+  automatically in the background.
+- Clicking a row opens a detail drawer whose preview
+  (`src/components/features/transcoder/transcode-preview.tsx`) shows one tab
+  per flavor and plays its `streamingUrl`. Streaming needs a usable
+  `cloud_storage_cache` subscription. The "Generate streaming link" dialog
+  lists stacks with [List Streaming Stacks](#list-streaming-stacks) and then
+  calls [Generate Streaming URL](#generate-streaming-url).
+- [Get Transcode History Entry](#get-transcode-history-entry) has a hook but
+  no page calls it.
+
+## Real-time events
+
+The Stream console subscribes to `container_transcoderActionReceived` in
+`src/components/providers/cloud-events-provider.tsx` (mounted in
+`src/main.tsx`, above the router). For every event whose status is not
+`PROCESSING` it shows a toast and evicts the cached
+`s3_transcoder_listTranscodeLogHistory` and
+`s3_transcoder_getTranscodeLogHistory` results, so the history refetches. See
+[Real-time Events](/docs/getting-started/realtime-events).
+
+---
+
+## List Transcode History
+
+**Query** · `s3_transcoder_listTranscodeLogHistory`
+
+Returns transcoded videos matching a filter, with pagination.
+
+<Note>
+Called by the Stream console
+(`src/modules/transcoder/query/useListTranscodeHistory.ts`) from
+`src/routes/dashboard/transcoder/$transcoderId.tsx`. It always sends
+`transcoderId` and only adds `startDate` / `endDate` (`yyyy-MM-dd`) when both
+are picked. The hook skips the query until `transcoderId` is known.
+</Note>
+
+### Arguments
+
+| Name     | Type                                            | Required |
+| -------- | ----------------------------------------------- | -------- |
+| `filter` | `s3_transcoder_UserFilterTranscoderVideoInput`  | Yes      |
+| `pager`  | `s3_transcoder_PagerInput`                      | No       |
+
+### `filter`
+
+| Field           | Type                   | Required |
+| --------------- | ---------------------- | -------- |
+| `status`        | `s3_transcoder_Status` | No       |
+| `transcoderId`  | `String`               | No       |
+| `mysabayUserId` | `Float`                | No       |
+| `search`        | `String`               | No       |
+| `startDate`     | `String`               | No       |
+| `endDate`       | `String`               | No       |
+
+`s3_transcoder_Status`: `PENDING` | `TRANSCODING` | `COMPLETED` | `FAILED` |
+`QUEUED` | `DELETED` | `REMOVED`.
+
+<Note>
+The Stream console sends only `transcoderId`, `startDate` and `endDate`, and
+its TypeScript type makes `transcoderId` required; the schema makes every
+filter field optional. `status`, `mysabayUserId` and `search` exist only in
+the schema.
+</Note>
+
+### `pager`
+
+| Field   | Type  | Required |
+| ------- | ----- | -------- |
+| `page`  | `Int` | Yes      |
+| `limit` | `Int` | Yes      |
+
+### Variables
+
+```json
+{
+  "filter": {
+    "transcoderId": "string",
+    "startDate": "2026-11-01",
+    "endDate": "2026-11-19"
+  },
+  "pager": {
+    "page": 1,
+    "limit": 10
+  }
+}
+```
+
+### Request
+
+```graphql
+query S3_transcoder_listTranscodeLogHistory(
+  $filter: s3_transcoder_UserFilterTranscoderVideoInput!
+  $pager: s3_transcoder_PagerInput
+) {
+  s3_transcoder_listTranscodeLogHistory(filter: $filter, pager: $pager) {
+    documents {
+      id
+      mysabayUserId
+      subscriptionId
+      referenceId
+      fileName
+      originalFileName
+      sourcePath
+      destinationPath
+      format
+      resolution
+      bitrate
+      frameRate
+      codec
+      duration
+      fileSize
+      totalTranscodedFileSize
+      status
+      errorMessage
+      createdAt
+      updatedAt
+      bucket
+      objectKey
+      transcoderId
+      audio
+      deleteSource
+      transcoderFormats
+      transcoderResolutions
+      isRetryable
+      flavors {
+        id
+        flavorName
+        format
+        resolution
+        status
+        fileLocation
+        variants {
+          width
+          height
+          bitrate
+          name
+        }
+        streamingUrl
+      }
+    }
+    pagination {
+      currentPage
+      lastPage
+      from
+      to
+      perPage
+      total
+    }
+  }
+}
+```
+
+### Response
+
+Returns `s3_transcoder_TranscoderVideoResponse`: `documents`
+(`[s3_transcoder_Video!]!`) and `pagination` (`s3_transcoder_Pagination!`).
+
+#### `s3_transcoder_Video`
+
+| Field                     | Type                                  | Nullable |
+| ------------------------- | ------------------------------------- | -------- |
+| `id`                      | `ID`                                  | No       |
+| `mysabayUserId`           | `Int`                                 | No       |
+| `subscriptionId`          | `ID`                                  | No       |
+| `referenceId`             | `ID`                                  | No       |
+| `fileName`                | `String`                              | Yes      |
+| `originalFileName`        | `String`                              | Yes      |
+| `sourcePath`              | `String`                              | Yes      |
+| `destinationPath`         | `String`                              | Yes      |
+| `format`                  | `String`                              | Yes      |
+| `resolution`              | `String`                              | Yes      |
+| `bitrate`                 | `String`                              | Yes      |
+| `frameRate`               | `String`                              | Yes      |
+| `codec`                   | `String`                              | Yes      |
+| `duration`                | `Float`                               | Yes      |
+| `fileSize`                | `Float`                               | Yes      |
+| `totalTranscodedFileSize` | `Float`                               | Yes      |
+| `status`                  | `s3_transcoder_Status`                | No       |
+| `errorMessage`            | `String`                              | Yes      |
+| `createdAt`               | `Float`                               | No       |
+| `updatedAt`               | `Float`                               | No       |
+| `bucket`                  | `String`                              | Yes      |
+| `objectKey`               | `String`                              | Yes      |
+| `transcoderId`            | `ID`                                  | Yes      |
+| `audio`                   | `Boolean`                             | No       |
+| `deleteSource`            | `Boolean`                             | No       |
+| `transcoderFormats`       | `[String!]`                           | Yes      |
+| `transcoderResolutions`   | `[String!]`                           | Yes      |
+| `isRetryable`             | `Boolean`                             | Yes      |
+| `flavors`                 | `[s3_transcoder_FlavorResponse!]`     | Yes      |
+
+#### `s3_transcoder_FlavorResponse`
+
+| Field          | Type                               | Nullable |
+| -------------- | ---------------------------------- | -------- |
+| `id`           | `ID`                               | No       |
+| `flavorName`   | `String`                           | Yes      |
+| `format`       | `[s3_transcoder_TranscodeFormat!]` | Yes      |
+| `resolution`   | `[String!]`                        | Yes      |
+| `status`       | `s3_transcoder_Status`             | No       |
+| `fileLocation` | `String`                           | Yes      |
+| `variants`     | `[s3_transcoder_Variant!]`         | Yes      |
+| `streamingUrl` | `String`                           | Yes      |
+
+`s3_transcoder_TranscodeFormat`: `HLS` | `DASH` | `MP4`.
+`s3_transcoder_Variant`: `width`, `height`, `bitrate` (all `Int!`) and
+`name` (`String!`).
+
+<Note>
+The Stream console's `TranscodeHistory` type differs from the schema:
+`bitrate` and `frameRate` are typed `number` but the schema returns `String`;
+`audio` is typed `unknown` but the schema returns `Boolean!`; a flavor's
+`format` and `resolution` are typed `string` but the schema returns lists
+(`[s3_transcoder_TranscodeFormat!]` and `[String!]`); `status` is a plain
+string rather than the `s3_transcoder_Status` enum. The video's own `format`
+and `resolution` are single `String` values while `transcoderFormats` /
+`transcoderResolutions` are lists.
+</Note>
+
+```json
+{
+  "data": {
+    "s3_transcoder_listTranscodeLogHistory": {
+      "documents": [
+        {
+          "id": "ID",
+          "mysabayUserId": "Int",
+          "subscriptionId": "ID",
+          "referenceId": "ID",
+          "fileName": "String",
+          "originalFileName": "String",
+          "sourcePath": "String",
+          "destinationPath": "String",
+          "format": "String",
+          "resolution": "String",
+          "bitrate": "String",
+          "frameRate": "String",
+          "codec": "String",
+          "duration": "Float",
+          "fileSize": "Float",
+          "totalTranscodedFileSize": "Float",
+          "status": "PENDING | TRANSCODING | COMPLETED | FAILED | QUEUED | DELETED | REMOVED",
+          "errorMessage": "String",
+          "createdAt": "Float",
+          "updatedAt": "Float",
+          "bucket": "String",
+          "objectKey": "String",
+          "transcoderId": "ID",
+          "audio": "Boolean",
+          "deleteSource": "Boolean",
+          "transcoderFormats": ["String"],
+          "transcoderResolutions": ["String"],
+          "isRetryable": "Boolean",
+          "flavors": [
+            {
+              "id": "ID",
+              "flavorName": "String",
+              "format": ["HLS | DASH | MP4"],
+              "resolution": ["String"],
+              "status": "PENDING | TRANSCODING | COMPLETED | FAILED | QUEUED | DELETED | REMOVED",
+              "fileLocation": "String",
+              "variants": [
+                {
+                  "width": "Int",
+                  "height": "Int",
+                  "bitrate": "Int",
+                  "name": "String"
+                }
+              ],
+              "streamingUrl": "String"
+            }
+          ]
+        }
+      ],
+      "pagination": {
+        "currentPage": "Int",
+        "lastPage": "Int",
+        "from": "Int",
+        "to": "Int",
+        "perPage": "Int",
+        "total": "Int"
+      }
+    }
+  }
+}
+```
+
+---
+
+## Get Transcode History Entry
+
+**Query** · `s3_transcoder_getTranscodeLogHistory`
+
+Returns a single transcoded video.
+
+<Note>
+Defined in the Stream console
+(`src/modules/transcoder/query/useListTrascodeHistoryById.ts`, hook
+`useGetTranscodeHistoryById`) but not called by any page. The hook skips the
+query until both IDs are known. `cloud-events-provider.tsx` evicts this field
+from the cache on transcoder events.
+</Note>
+
+### Arguments
+
+| Name           | Type     | Required |
+| -------------- | -------- | -------- |
+| `videoId`      | `String` | Yes      |
+| `transcoderId` | `String` | Yes      |
+
+### Variables
+
+```json
+{
+  "videoId": "string",
+  "transcoderId": "string"
+}
+```
+
+### Request
+
+The Stream console selects the same fields as
+[List Transcode History](#list-transcode-history)'s `documents`.
+
+```graphql
+query S3_transcoder_getTranscodeLogHistory($videoId: String!, $transcoderId: String!) {
+  s3_transcoder_getTranscodeLogHistory(videoId: $videoId, transcoderId: $transcoderId) {
+    id
+    mysabayUserId
+    subscriptionId
+    referenceId
+    fileName
+    originalFileName
+    sourcePath
+    destinationPath
+    format
+    resolution
+    bitrate
+    frameRate
+    codec
+    duration
+    fileSize
+    totalTranscodedFileSize
+    status
+    errorMessage
+    createdAt
+    updatedAt
+    bucket
+    objectKey
+    transcoderId
+    audio
+    deleteSource
+    transcoderFormats
+    transcoderResolutions
+    isRetryable
+    flavors {
+      id
+      flavorName
+      format
+      resolution
+      status
+      fileLocation
+      variants {
+        width
+        height
+        bitrate
+        name
+      }
+      streamingUrl
+    }
+  }
+}
+```
+
+### Response
+
+Returns `s3_transcoder_Video` (nullable); see the
+[field table](#s3_transcoder_video) above. Abbreviated:
+
+```json
+{
+  "data": {
+    "s3_transcoder_getTranscodeLogHistory": {
+      "id": "ID",
+      "subscriptionId": "ID",
+      "transcoderId": "ID",
+      "fileName": "String",
+      "status": "PENDING | TRANSCODING | COMPLETED | FAILED | QUEUED | DELETED | REMOVED",
+      "isRetryable": "Boolean",
+      "flavors": [
+        {
+          "id": "ID",
+          "format": ["HLS | DASH | MP4"],
+          "status": "PENDING | TRANSCODING | COMPLETED | FAILED | QUEUED | DELETED | REMOVED",
+          "streamingUrl": "String"
+        }
+      ]
+    }
+  }
+}
+```
+
+---
+
+## List Streaming Stacks
+
+**Query** · `container_listStack` (operation `Container_listLinkStacks`)
+
+Lists the streaming stacks that can serve a transcoded video, for the
+"Generate streaming link" dialog.
+
+<Note>
+Called by the Stream console (`src/modules/transcoder/query/useListLinkStacks.ts`)
+from `src/components/features/transcoder/generate-link-dialog.tsx`, only while
+the dialog is open. It is not a separate gateway field: one request aliases
+[`container_listStack`](/docs/run-app/stack#stack-list) once per usable
+`cloud_storage_cache` subscription (`s0`, `s1`, …), without a `pager`. The
+console keeps only stacks whose `serviceReference` lists the video's bucket
+(in `bucket_ids`, or in `buckets` by `id` or `name`), and uses
+`serviceReference._id` (falling back to `serviceReferenceId`) as the
+`storageCacheId` for [Generate Streaming URL](#generate-streaming-url). It
+uses `errorPolicy: "all"`, so one failing subscription still leaves the
+others' stacks.
+</Note>
+
+### Arguments
+
+Per alias; see [Stack List](/docs/run-app/stack#stack-list) for the full
+operation.
+
+| Name             | Type                   | Required |
+| ---------------- | ---------------------- | -------- |
+| `productId`      | `String`               | No       |
+| `subscriptionId` | `String`               | No       |
+| `pager`          | `container_PagerInput` | No       |
+
+<Note>
+The console declares its variables as `String!` while the schema's
+`subscriptionId` argument is nullable `String`; it never sends `productId` or
+`pager`.
+</Note>
+
+### Variables
+
+```json
+{
+  "s0": "string",
+  "s1": "string"
+}
+```
+
+### Request
+
+Shown for two subscriptions; the console builds one alias per subscription.
+
+```graphql
+query Container_listLinkStacks($s0: String!, $s1: String!) {
+  s0: container_listStack(subscriptionId: $s0) {
+    stacks {
+      id
+      stackName
+      serviceReferenceId
+      serviceReference
+    }
+  }
+  s1: container_listStack(subscriptionId: $s1) {
+    stacks {
+      id
+      stackName
+      serviceReferenceId
+      serviceReference
+    }
+  }
+}
+```
+
+### Response
+
+`stacks` is `[container_StackResponse!]!`. `id` is `ID!`, `stackName` is
+`String!`, `serviceReferenceId` is `String` and `serviceReference` is the
+`container_JSON` scalar.
+
+```json
+{
+  "data": {
+    "s0": {
+      "stacks": [
+        {
+          "id": "ID",
+          "stackName": "String",
+          "serviceReferenceId": "String",
+          "serviceReference": "container_JSON"
+        }
+      ]
+    },
+    "s1": {
+      "stacks": []
+    }
+  }
+}
+```
+
+---
+
+## Generate Streaming URL
+
+**Mutation** · `s3_transcoder_generateStreamingUrl`
+
+Generates streaming URLs for the flavors of one or more transcoded videos,
+served through a storage cache.
+
+<Note>
+Called by the Stream console
+(`src/modules/transcoder/mutation/useGenerateStreamUrl.ts`) from
+`src/components/features/transcoder/transcode-preview.tsx`. It sends one video
+(`videoIds: [item.id]`) and the chosen stack's storage cache ID, and reads
+`[0].flavors[].streamingUrl`. When a flavor already has a URL the dialog says
+the new URL replaces it.
+</Note>
+
+### Arguments
+
+| Name             | Type        | Required |
+| ---------------- | ----------- | -------- |
+| `videoIds`       | `[String!]` | Yes      |
+| `storageCacheId` | `String`    | Yes      |
+| `tokenTTLs`      | `Int`       | No       |
+
+<Note>
+`tokenTTLs` exists only in the schema; the Stream console never sends it, and
+no source describes it.
+</Note>
+
+### Variables
+
+```json
+{
+  "videoIds": ["string"],
+  "storageCacheId": "string"
+}
+```
+
+### Request
+
+```graphql
+mutation S3_transcoder_generateStreamingUrl($videoIds: [String!]!, $storageCacheId: String!) {
+  s3_transcoder_generateStreamingUrl(videoIds: $videoIds, storageCacheId: $storageCacheId) {
+    id
+    flavors {
+      id
+      flavorName
+      format
+      resolution
+      status
+      fileLocation
+      variants {
+        width
+        height
+        bitrate
+        name
+      }
+      streamingUrl
+    }
+  }
+}
+```
+
+### Response
+
+Returns `[s3_transcoder_Video!]` (the list itself is nullable). See the
+[field tables](#s3_transcoder_video) above.
+
+```json
+{
+  "data": {
+    "s3_transcoder_generateStreamingUrl": [
+      {
+        "id": "ID",
+        "flavors": [
+          {
+            "id": "ID",
+            "flavorName": "String",
+            "format": ["HLS | DASH | MP4"],
+            "resolution": ["String"],
+            "status": "PENDING | TRANSCODING | COMPLETED | FAILED | QUEUED | DELETED | REMOVED",
+            "fileLocation": "String",
+            "variants": [
+              {
+                "width": "Int",
+                "height": "Int",
+                "bitrate": "Int",
+                "name": "String"
+              }
+            ],
+            "streamingUrl": "String"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+---
+
+## Reprocess Transcoded Video
+
+**Mutation** · `s3_transcoder_reprocessTranscodeVideo`
+
+Queues a transcoded video to be transcoded again.
+
+<Note>
+Called by the Stream console
+(`src/modules/transcoder/mutation/useRetryTranscodeVideo.ts`) from the
+**Retry** button in `src/routes/dashboard/transcoder/$transcoderId.tsx`, with
+the row's `id` and `subscriptionId`. The success toast reads "Video is queued
+to transcode again". When `success` is `true` the hook evicts the cached
+`s3_transcoder_listTranscodeLogHistory` field.
+</Note>
+
+### Arguments
+
+| Name             | Type     | Required |
+| ---------------- | -------- | -------- |
+| `videoId`        | `String` | Yes      |
+| `subscriptionId` | `String` | Yes      |
+
+### Variables
+
+```json
+{
+  "videoId": "string",
+  "subscriptionId": "string"
+}
+```
+
+### Request
+
+```graphql
+mutation S3_transcoder_reprocessTranscodeVideo($videoId: String!, $subscriptionId: String!) {
+  s3_transcoder_reprocessTranscodeVideo(videoId: $videoId, subscriptionId: $subscriptionId) {
+    message
+    success
+  }
+}
+```
+
+### Response
+
+Returns `s3_transcoder_CommonResponse` (nullable).
+
+```json
+{
+  "data": {
+    "s3_transcoder_reprocessTranscodeVideo": {
+      "message": "String",
+      "success": "Boolean"
+    }
+  }
+}
+```
+
+---
+
+## Delete Transcoded Video
+
+**Mutation** · `s3_transcoder_deleteTranscodeVideo`
+
+Deletes a transcoded video.
+
+<Note>
+Called by the Stream console
+(`src/modules/transcoder/mutation/useDeleteTranscoderVideo.ts`) from the
+delete button in `src/routes/dashboard/transcoder/$transcoderId.tsx`, with the
+row's `id` and `subscriptionId`. The success toast reads "Video is deleted
+successfully". Unlike reprocess, the hook evicts the cached
+`s3_transcoder_listTranscodeLogHistory` field whenever a response arrives,
+without checking `success`.
+</Note>
+
+### Arguments
+
+| Name             | Type     | Required |
+| ---------------- | -------- | -------- |
+| `videoId`        | `String` | Yes      |
+| `subscriptionId` | `String` | Yes      |
+
+### Variables
+
+```json
+{
+  "videoId": "string",
+  "subscriptionId": "string"
+}
+```
+
+### Request
+
+```graphql
+mutation S3_transcoder_deleteTranscodeVideo($videoId: String!, $subscriptionId: String!) {
+  s3_transcoder_deleteTranscodeVideo(videoId: $videoId, subscriptionId: $subscriptionId) {
+    message
+    success
+  }
+}
+```
+
+### Response
+
+Returns `s3_transcoder_CommonResponse` (nullable).
+
+```json
+{
+  "data": {
+    "s3_transcoder_deleteTranscodeVideo": {
+      "message": "String",
+      "success": "Boolean"
+    }
+  }
+}
+```

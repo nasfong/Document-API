@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A documentation site for Sabay Cloud Service APIs. Content is static MDX in the
+A documentation site for Cloud+ Service APIs. Content is static MDX in the
 repo — there is deliberately **no database, CMS, auth, or content API**. Pages
 are written by hand and committed.
 
@@ -133,6 +133,15 @@ Article-level typography lives in the `PROSE` constant in `docs.$.tsx`. Note
 that chained variants like `prose-pre:code:bg-transparent` do **not** compile —
 use a plain `.docs-prose pre code` rule in the stylesheet instead.
 
+Every fenced block renders through
+[CodeBlock.tsx](app/components/docs/CodeBlock.tsx) (the `pre` override in
+`mdx-components.tsx`): a header row with the language badge and a Copy button,
+then the code. `<code>` is the scroll container, not `<pre>`, so the header
+stays put when a long line scrolls. Don't float the button over the code: it
+permanently hid the end of a long first line. A new fence language gets its
+badge text in `LANGUAGE_LABELS`; unlisted ones show uppercased. Copy falls
+back to `execCommand` because the clipboard API is missing on plain-http hosts.
+
 ### shadcn/ui
 
 Components are vendored into [app/components/ui/](app/components/ui/) by the
@@ -167,10 +176,48 @@ The standing rules, from the repo owner:
   markdown bleed like `C**ontainer_stop**`, spelling, duplicated blocks.
 - **Never silently reconcile** a contradiction. Show both forms and flag the
   difference in a `<Note>` or `<Warning>`. Existing examples: `resource` vs
-  `resources`, `name` vs `bucketName`, and the gateway host differing between
-  the Run-App and Storage sources (`cloud-gateway` vs `cloudgateway`).
+  `resources`, `name` vs `bucketName`, and the gateway host spelling
+  (`cloud-gateway` vs `cloudgateway`) in `storage/index.mdx`.
 - **Never publish real credentials.** `storage/credentials.mdx` has placeholder
   keys; the source document's values were redacted.
+
+### Checking against the live schema
+
+The APIs are served by one GraphQL gateway:
+`https://cloud-gateway.sabay.com/graphql` (Apollo Server). When documenting an
+operation, check its names and types against the gateway instead of relying only
+on the Notion export.
+
+**Get the schema from the testing gateway.**
+`https://cloud-gateway.testing.sabay.com/graphql` has introspection enabled and
+returns the full schema in a single `__schema` query, with no auth needed.
+Use it first. It has names and types but **no descriptions**, so descriptions
+still come only from a source document. Testing can differ from production.
+
+Introspection is **disabled on production** (`__schema` / `__type` return
+`INTROSPECTION_DISABLED`). For a one-off check that a name or type matches
+production, send a single validation-error request. Don't script bulk probing
+of production to rebuild the schema; use the testing gateway for that.
+
+Save the introspection result to the scratchpad and filter it by prefix (`db_`,
+`s3_`, `invoice_`, ...). Walk from each root field's arguments and return type
+to collect every input, object and enum type it reaches.
+
+Rules:
+
+- **Only ever send `__schema` / `__typename` queries or requests that fail
+  validation.** Never send a real query or mutation to either gateway. A valid
+  mutation creates, deletes or stops real resources. Never attach credentials.
+- **The schema outranks the source for names and types, not for behavior.** If
+  the Notion export and the gateway disagree (field name, nullability, `!`,
+  argument name), document what the gateway accepts and flag the difference in a
+  `<Note>`. Don't reconcile it silently. Descriptions, semantics and auth
+  behavior still come only from the source document. The schema doesn't give
+  you permission to invent prose around a field the source never mentions.
+- This host is `cloud-gateway`. An earlier Storage source spelled it
+  `cloudgateway`; the verified source settles it as `cloud-gateway` (checked
+  against the frontend and the schema), and the `<Note>` in
+  `storage/index.mdx` records the old spelling. Use `cloud-gateway` everywhere.
 
 Per-operation structure, used consistently:
 
@@ -197,5 +244,19 @@ Explicitly out of scope: database, admin dashboard, CMS, authentication, user
 permissions, draft/publish workflow, version history, rollback, a backend API,
 and OpenAPI generation.
 
-`getting-started/introduction.mdx` and `database/introduction.mdx` are still
-placeholder content with invented examples, awaiting real source documents.
+`getting-started/introduction.mdx` summarizes what each service can do, using
+only operations already documented in the section pages, with links to their
+anchors. When you add or rename an operation page, update its entry there too.
+
+The `database/` section was built from the testing gateway's introspected
+schema (2026-09-23). There's no source document, so its tables have no
+Description column, its sample responses are generated from the schema (each
+value is the field's type, not real data), and auth is marked
+"not yet documented".
+
+When an operation has no real sample response, generate one from the testing
+schema using the page's own Request selection, with type names as values
+(`"ID!"`, `"String"`), and say so above the block. Don't make up realistic
+values. Shared types and enums live in `database/types.mdx`. The
+section has no `index.mdx`, so link to `/docs/database/introduction`, not
+`/docs/database`.

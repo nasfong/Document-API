@@ -1,0 +1,116 @@
+---
+title: Pay As You Go
+description: The productId / appCode arguments on Run-App operations, as the gateway schema defines them.
+order: 5
+---
+
+# Pay As You Go
+
+Besides the [Subscription flow](/docs/run-app#subscription-vs-pay-as-you-go)
+documented on the other Run-App pages, the gateway schema gives most stack and
+service operations two more optional arguments, `productId` and `appCode`. The
+other pages in this section call this the Pay As You Go flow.
+
+<Warning>
+This page is **schema-only**. There is no source document for this flow, and
+neither `app.web.cloud.sabay.com` (commit `878bc9ee`) nor
+`app.web.livestream-console.sabay.com` (commit `6bd5dfa`) sends `productId` or
+`appCode`. Names and types below come from the testing gateway schema
+(2026-11-19). What the arguments mean, which values are accepted and how usage
+is billed are **not documented**. Don't build on this flow without confirming it
+with the backend team.
+</Warning>
+
+All requests go to the [Run-App gateway](/docs/run-app#graphql-gateway) and need
+the [authentication headers](/docs/run-app#authentication).
+
+## Operations that accept these arguments
+
+Every argument below is optional in the schema. `subscriptionId` is optional on
+all of them too, which is what would let a call name a product instead of a
+subscription.
+
+| Operation                  | Kind     | `productId` | `appCode`           | Documented at                                             |
+| -------------------------- | -------- | ----------- | ------------------- | --------------------------------------------------------- |
+| `container_createStack`    | Mutation | `String`    | `container_AppCode` | [Create Stack](/docs/run-app/stack#create-stack)          |
+| `container_updateStack`    | Mutation | `String`    | `container_AppCode` | [Update Stack](/docs/run-app/stack#update-stack)          |
+| `container_deployStackById` | Mutation | `String`   | `container_AppCode` | [Pull & Deploy Stack](/docs/run-app/stack#pull--deploy-stack) |
+| `container_startStackById` | Mutation | `String`    | —                   | [Start Stack](/docs/run-app/stack#start-stack)            |
+| `container_stopStackById`  | Mutation | `String`    | —                   | [Stop Stack](/docs/run-app/stack#stop-stack)              |
+| `container_deleteStackById` | Mutation | `String`   | —                   | [Remove Stack](/docs/run-app/stack#remove-stack)          |
+| `container_listStack`      | Query    | `String`    | —                   | [Stack List](/docs/run-app/stack#stack-list)              |
+| `container_getStackById`   | Query    | `String`    | —                   | [Stack Information](/docs/run-app/stack#stack-information) |
+| `container_listService`    | Query    | `String`    | —                   | [Service](/docs/run-app/service)                          |
+| `container_listResource`   | Query    | `String`    | —                   | [Resource & Policy](/docs/run-app/resource-policy)        |
+| `container_countStack`     | Query    | `String`    | —                   | Not documented elsewhere                                  |
+
+Each operation's other arguments, request and response are on the page linked
+in the last column. They are the same in both flows.
+
+### `container_countStack`
+
+This query appears only here because no frontend calls it. Its arguments, from
+the schema:
+
+| Name            | Type      | Required |
+| --------------- | --------- | -------- |
+| `serviceCode`   | `String!` | Yes      |
+| `mysabayUserId` | `Float!`  | Yes      |
+| `productId`     | `String`  | No       |
+| `subscriptionId` | `String` | No       |
+
+It returns `container_JSON!`, an arbitrary JSON value whose shape the schema
+doesn't define.
+
+## `container_AppCode`
+
+The enum `appCode` takes:
+
+| Value        |
+| ------------ |
+| `ERP`        |
+| `ESCHOOL`    |
+| `CMS`        |
+| `SABAY_ONE`  |
+| `SABAY_NEWS` |
+| `MYSABAY`    |
+
+<Note>
+The values name applications, not plans or billing modes. The schema doesn't say
+how an `appCode` changes a stack.
+</Note>
+
+## In responses
+
+A stack returned by `container_createStack`, `container_listStack` or
+`container_getStackById` (`container_StackResponse`) has these fields, all
+nullable:
+
+| Field            | Type     |
+| ---------------- | -------- |
+| `subscriptionId` | `String` |
+| `productId`      | `String` |
+| `planType`       | `String` |
+
+The web app selects `productId` and `planType` in some queries but never reads
+them. The schema doesn't list values for `planType`.
+
+## Billing
+
+The invoice type enum `sb_BillingType` has a `PayAsYouGo` value, and an invoice
+carries a `stackId`. The web app lists such invoices under the "Pay As You Go"
+type filter on its billing page, but it never creates them. How usage is metered and when these invoices are issued
+isn't documented.
+
+## Open questions
+
+These need an answer from the backend team before this flow can be documented
+properly:
+
+- What `productId` refers to (a store product, a plan?) and where a caller gets
+  it.
+- Whether a Pay As You Go call should leave out `subscriptionId`, and what
+  happens when both are sent.
+- What `appCode` does, and which operations require it in practice.
+- What `planType` values exist.
+- How `PayAsYouGo` invoices are calculated and issued.

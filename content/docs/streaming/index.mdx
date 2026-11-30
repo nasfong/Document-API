@@ -1,0 +1,687 @@
+---
+title: Overview
+description: Serve the videos in your Storage buckets through a cached streaming stack.
+---
+
+# Streaming
+
+**Streaming** (service code `cloud_storage_cache`, also called *Storage Cache*)
+serves the videos in your Storage buckets straight to your players, cached
+close to your viewers. Each Streaming is a container stack that points at one or
+more of your buckets and gets a base URL, an optional custom domain and a user
+key. Its operations use the `storage_cache_` prefix, and its stacks are read
+back through the container service's `container_` list queries.
+
+<Note>
+There is no source document for this section. Names and types are taken from
+the testing gateway schema (2026-11-19). What each operation is used for is
+taken from how the two web apps call it: `app.web.livestream-console.sabay.com`
+(commit `6bd5dfa`), which manages Streaming, and `app.web.cloud.sabay.com`
+(commit `878bc9ee`), which sells the plans and lists them. Sample responses are
+generated from the schema: each value shows the field's type, not real data.
+</Note>
+
+## Streaming vs Live Streaming
+
+These are two separate products with separate subscriptions:
+
+| Product                                           | Service code          | Operations         | What it does in the web apps                                 |
+| ------------------------------------------------- | --------------------- | ------------------ | ------------------------------------------------------------ |
+| **Streaming** (this page)                         | `cloud_storage_cache` | `storage_cache_*`  | Serves videos already stored in your buckets                 |
+| [Live Streaming](/docs/streaming/live-streaming)  | `cloud_streaming`     | `streaming_*`      | Broadcast rooms and watch them live                          |
+
+Streaming is built on Storage: it works on files in your buckets. The live
+console's own descriptions are "serve videos through streaming stacks" for
+Streaming and "broadcast rooms and watch them live" for Live Stream.
+
+## GraphQL Gateway
+
+```text
+https://cloud-gateway.sabay.com/graphql
+```
+
+## Authentication
+
+Every request must carry both headers. See
+[Authentication](/docs/getting-started/authentication).
+
+| Header          | Value            |
+| --------------- | ---------------- |
+| `service-code`  | `cloud_user`     |
+| `Authorization` | `Bearer {token}` |
+
+<Warning>
+Replace `{token}` with your own access token. Never commit tokens to source
+control.
+</Warning>
+
+## Subscription requirement
+
+The operations the web apps call all take the id of a `cloud_storage_cache`
+subscription (`subscriptionId`).
+
+- **A Storage plan comes first.** The cloud dashboard won't sell a Streaming
+  plan until the account holds a `cloud_s3` subscription ("Subscribe to Storage
+  before Streaming"). It checks with one
+  [`sb_listSubscription`](/docs/subscriptions/subscriptions#list-subscriptions)
+  call for `["cloud_s3", "cloud_storage_cache"]`.
+- **The free plan is one-off.** Once the account already holds a Streaming
+  subscription, the dashboard hides free Streaming plans; the way on is an
+  upgrade.
+- **One stack per subscription.** The live console treats a subscription as
+  holding a single Streaming: its **Edit Streaming** button edits the first
+  stack in the list.
+- **Usable statuses.** The console lets you create or edit a Streaming only
+  when the subscription is `ACTIVE`, `SCHEDULE_CANCEL` or `PENDING_SUSPEND`. A
+  `CANCELLED` or `SUSPENDED` one can still be browsed. See
+  [Subscription status](/docs/subscriptions#subscription-status).
+- **Bucket limit.** The plan JSON's `maxBucketLimit` caps how many buckets the
+  console lets you pick, unless `isMaxBucketUnlimited` is true.
+
+## How the consoles use it
+
+**Cloud dashboard** (`app.web.cloud.sabay.com`):
+
+- Lists Streaming subscriptions at **Storage → Streaming**. Selecting one opens
+  it in the live console at `/dashboard/streaming/{subscriptionId}`.
+- On the subscription cards, shows each subscription's stacks (name and bucket
+  count) with [List Streaming](#list-streaming). It skips this for `SUSPENDED`
+  and `PENDING_SUSPEND` subscriptions.
+- Filters invoices by Streaming with the enum name `CLOUD_STORAGE_CACHE`.
+
+**Live console** (`app.web.livestream-console.sabay.com`):
+
+1. `/dashboard/streaming` lists the `cloud_storage_cache` subscriptions with
+   `sb_listSubscription`. With none, it shows a "no subscription" screen.
+2. `/dashboard/streaming/{subscriptionId}` reads the subscription with
+   [`sb_getSubscriptionById`](/docs/subscriptions/subscriptions#get-subscription)
+   and treats it as not found unless its `serviceCode` is
+   `cloud_storage_cache`.
+3. It lists the stacks with [List Streaming](#list-streaming), shows each one's
+   name, status, created date, base URL (`serviceReference.storage_cache_url`),
+   user key (`serviceReference.user_key`, masked) and buckets, and a **Domain**
+   tab with the generated domain and the CNAME record for a custom domain.
+4. **Create Streaming** / **Edit Streaming** call
+   [Create Streaming](#create-streaming) and
+   [Update Streaming](#update-streaming). **Generate new key** calls
+   [Generate User Key](#generate-user-key).
+5. A usage panel reads `sb_summaryUsageByUser` with
+   `serviceCode: "cloud_storage_cache"` and the subscription id (see
+   [Bucket Usage](/docs/storage/usage#bucket-usage)).
+6. Status changes arrive over WebSocket (see
+   [Realtime events](#realtime-events)).
+
+## Stack status
+
+A stack's `status` is an `Int`. The live console labels it:
+
+| `status` | Label in the console | `container_Status` name (events) |
+| -------- | -------------------- | -------------------------------- |
+| `1`      | Running              | `ACTIVE`                         |
+| `2`      | Stop                 | `INACTIVE`                       |
+| `3`      | Processing           | `PROCESSING`                     |
+| `4`      | Created              | `CREATED`                        |
+| `5`      | —                    | `REMOVED`                        |
+| `6`      | Failed               | `FAILED`                         |
+
+<Note>
+The numbers come from the frontend, not the schema: the console's
+`STREAMING_STATUS` map (`1`, `3`, `4`, `6`) and its map from event names to
+numbers (`ACTIVE: 1` ... `FAILED: 6`). Any number not in the first map is shown
+as "Stop". A `REMOVED` event drops the stack from the list instead of setting a
+status.
+</Note>
+
+## `serviceReference`
+
+A Streaming's own settings sit in the stack's `serviceReference`, a JSON scalar
+(`container_JSON` / `storage_cache_JSON`) that can't be sub-selected. Keys the
+web apps read:
+
+| Key                 | Meaning in the web apps                                             |
+| ------------------- | ------------------------------------------------------------------- |
+| `_id`               | The Streaming's id; the `id` that update and generate-key take      |
+| `name`              | Streaming name                                                      |
+| `buckets`           | `[{ id, name }]`, the buckets it serves                             |
+| `bucket_ids`        | Bucket list; may hold bucket names instead of ids                   |
+| `storage_cache_url` | Base URL players fetch from                                         |
+| `user_key`          | User key, shown masked                                              |
+| `forward_auth_url`  | Declared in the frontend types; never displayed                     |
+
+<Note>
+The JSON keys are `snake_case` (`storage_cache_url`, `user_key`,
+`bucket_ids`), while the typed `storage_cache_StorageCache` object returned by
+[Get Streaming](#get-streaming) uses `camelCase` (`storageCacheURL`, `userKey`,
+`bucketIds`). Both web apps also note that `bucket_ids` may list bucket
+**names**, so they match a bucket by id or by name.
+</Note>
+
+## Create Streaming
+
+**Mutation** · `storage_cache_createStorageCache`
+
+Creates a Streaming stack in a subscription, serving the given buckets. Called
+by the live console's **Create Streaming** dialog.
+
+### Arguments
+
+| Name   | Type                                     | Required | Description               |
+| ------ | ---------------------------------------- | -------- | ------------------------- |
+| `data` | `storage_cache_CreateStorageCacheInput!` | Yes      | The Streaming to create   |
+
+### `data`
+
+| Field               | Type         | Required | Description                                                                 |
+| ------------------- | ------------ | -------- | --------------------------------------------------------------------------- |
+| `name`              | `String!`    | Yes      | Name; the console allows lowercase letters, digits, `_` and `-`             |
+| `bucketIds`         | `[String!]!` | Yes      | Ids of the buckets to serve; the console requires at least one              |
+| `forwardAuthURL`    | `String`     | No       | Not sent by the web app                                                     |
+| `isEnableOwnDomain` | `Boolean`    | No       | `true` to serve from your own domain ("Use my own domain")                  |
+| `domainName`        | `String`     | No       | Your domain, e.g. `stream.example.com`; the console sends `""` when off     |
+| `subscriptionId`    | `String`     | No       | The `cloud_storage_cache` subscription id                                   |
+
+<Note>
+The schema makes `subscriptionId` optional; the console always sends it.
+`forwardAuthURL` is in the schema but not in the frontend's input type.
+</Note>
+
+### Variables
+
+```json
+{
+  "data": {
+    "subscriptionId": "String",
+    "name": "my-streaming",
+    "bucketIds": ["String"],
+    "isEnableOwnDomain": false,
+    "domainName": ""
+  }
+}
+```
+
+### Request
+
+```graphql
+mutation Storage_cache_createStorageCache($data: storage_cache_CreateStorageCacheInput!) {
+  storage_cache_createStorageCache(data: $data) {
+    id
+    serviceCode
+    serviceReferenceId
+    subscriptionId
+    productId
+    mysabayUserId
+    stackName
+    planType
+    status
+    serviceReference
+  }
+}
+```
+
+### Response
+
+The return type is `storage_cache_StorageCacheStackResponse` (nullable here).
+
+```json
+{
+  "data": {
+    "storage_cache_createStorageCache": {
+      "id": "ID!",
+      "serviceCode": "String!",
+      "serviceReferenceId": "String",
+      "subscriptionId": "String",
+      "productId": "ID",
+      "mysabayUserId": "Int!",
+      "stackName": "String!",
+      "planType": "String!",
+      "status": "Int!",
+      "serviceReference": "storage_cache_JSON"
+    }
+  }
+}
+```
+
+### `storage_cache_StorageCacheStackResponse`
+
+| Field                | Type                              | Description                                          |
+| -------------------- | --------------------------------- | ---------------------------------------------------- |
+| `id`                 | `ID!`                             | Stack id                                             |
+| `serviceCode`        | `String!`                         | Service code                                         |
+| `serviceReferenceId` | `String`                          | The Streaming's id (same as `serviceReference._id`)  |
+| `subscriptionId`     | `String`                          | Subscription id                                      |
+| `productId`          | `ID`                              | Not read by the web app                              |
+| `mysabayUserId`      | `Int!`                            | Owner's user id                                      |
+| `stackName`          | `String!`                         | Stack name                                           |
+| `planType`           | `String!`                         | Not read by the web app                              |
+| `status`             | `Int!`                            | See [Stack status](#stack-status)                    |
+| `environment`        | `[storage_cache_Environment!]`    | `{ envKey: String, envValue: String }`; not selected |
+| `createdAt`          | `Float!`                          | Not selected by the web app                          |
+| `updatedAt`          | `Float!`                          | Not selected by the web app                          |
+| `numberOfService`    | `Int!`                            | Not selected by the web app                          |
+| `serviceReference`   | `storage_cache_JSON`              | See [`serviceReference`](#servicereference)          |
+| `services`           | `[storage_cache_JSON!]`           | Not selected by the web app                          |
+
+After it succeeds the console refetches the stack list.
+
+## Update Streaming
+
+**Mutation** · `storage_cache_updateStorageCache`
+
+Changes a Streaming's name, buckets or domain. Called by the live console's
+**Edit Streaming** dialog, which sends the whole form again.
+
+### Arguments
+
+| Name   | Type                                     | Required | Description               |
+| ------ | ---------------------------------------- | -------- | ------------------------- |
+| `data` | `storage_cache_UpdateStorageCacheInput!` | Yes      | The new settings          |
+
+### `data`
+
+Same fields as [Create Streaming](#create-streaming), plus `id`:
+
+| Field               | Type         | Required | Description                                                                   |
+| ------------------- | ------------ | -------- | ----------------------------------------------------------------------------- |
+| `id`                | `String!`    | Yes      | The Streaming's `serviceReference._id` (falls back to `serviceReferenceId`)   |
+| `name`              | `String!`    | Yes      | Name                                                                          |
+| `bucketIds`         | `[String!]!` | Yes      | Ids of the buckets to serve                                                   |
+| `forwardAuthURL`    | `String`     | No       | Not sent by the web app                                                       |
+| `isEnableOwnDomain` | `Boolean`    | No       | `true` to serve from your own domain                                          |
+| `domainName`        | `String`     | No       | Your domain; `""` when off                                                    |
+| `subscriptionId`    | `String`     | No       | The `cloud_storage_cache` subscription id                                     |
+
+<Note>
+`id` is **not** the stack's `id`. The console keys the update on the
+Streaming's own id, `serviceReference._id`.
+</Note>
+
+### Variables
+
+```json
+{
+  "data": {
+    "id": "String",
+    "subscriptionId": "String",
+    "name": "my-streaming",
+    "bucketIds": ["String"],
+    "isEnableOwnDomain": true,
+    "domainName": "stream.example.com"
+  }
+}
+```
+
+### Request
+
+```graphql
+mutation Storage_cache_updateStorageCache($data: storage_cache_UpdateStorageCacheInput!) {
+  storage_cache_updateStorageCache(data: $data) {
+    id
+    serviceCode
+    serviceReferenceId
+    subscriptionId
+    productId
+    mysabayUserId
+    stackName
+    planType
+    status
+  }
+}
+```
+
+### Response
+
+The return type is `storage_cache_StorageCacheStackResponse` (nullable here); see
+[the table above](#storage_cache_storagecachestackresponse).
+
+```json
+{
+  "data": {
+    "storage_cache_updateStorageCache": {
+      "id": "ID!",
+      "serviceCode": "String!",
+      "serviceReferenceId": "String",
+      "subscriptionId": "String",
+      "productId": "ID",
+      "mysabayUserId": "Int!",
+      "stackName": "String!",
+      "planType": "String!",
+      "status": "Int!"
+    }
+  }
+}
+```
+
+## Generate User Key
+
+**Mutation** · `storage_cache_generateUserKey`
+
+Replaces a Streaming's user key. The console asks first: "If you Confirm you
+need to replace new key in your Streaming". The new key is read back from the
+stack list (`serviceReference.user_key`), which the console refetches.
+
+### Arguments
+
+| Name             | Type      | Required | Description                                                           |
+| ---------------- | --------- | -------- | --------------------------------------------------------------------- |
+| `id`             | `String!` | Yes      | The Streaming's `serviceReference._id` (falls back to `serviceReferenceId`) |
+| `subscriptionId` | `String`  | No       | The stack's `subscriptionId`                                          |
+
+### Variables
+
+```json
+{
+  "storageCacheGenerateUserKeyId": "String",
+  "subscriptionId": "String"
+}
+```
+
+<Note>
+`storageCacheGenerateUserKeyId` is only the web app's variable name; the
+argument it fills is `id`.
+</Note>
+
+### Request
+
+```graphql
+mutation Storage_cache_generateUserKey($storageCacheGenerateUserKeyId: String!, $subscriptionId: String) {
+  storage_cache_generateUserKey(id: $storageCacheGenerateUserKeyId, subscriptionId: $subscriptionId)
+}
+```
+
+### Response
+
+```json
+{
+  "data": {
+    "storage_cache_generateUserKey": "Boolean!"
+  }
+}
+```
+
+## Get Streaming
+
+**Query** · `storage_cache_getStorageCacheById`
+
+Returns one Streaming by its id.
+
+<Note>
+Neither web app calls this query. It is documented from the schema only, so
+there is no description of its arguments' meaning beyond their names. Note the
+argument spelling `mysabayUserID` (capital `ID`), unlike the `mysabayUserId`
+response fields elsewhere.
+</Note>
+
+### Arguments
+
+| Name             | Type      | Required |
+| ---------------- | --------- | -------- |
+| `mysabayUserID`  | `Int!`    | Yes      |
+| `storageCacheId` | `String!` | Yes      |
+
+### Variables
+
+```json
+{
+  "mysabayUserID": "Int!",
+  "storageCacheId": "String!"
+}
+```
+
+### Request
+
+```graphql
+query Storage_cache_getStorageCacheById($mysabayUserID: Int!, $storageCacheId: String!) {
+  storage_cache_getStorageCacheById(mysabayUserID: $mysabayUserID, storageCacheId: $storageCacheId) {
+    id
+    mysabayUserId
+    name
+    storageCacheURL
+    userKey
+    bucketIds
+  }
+}
+```
+
+### Response
+
+The return type is `storage_cache_StorageCache` (nullable here).
+
+```json
+{
+  "data": {
+    "storage_cache_getStorageCacheById": {
+      "id": "ID!",
+      "mysabayUserId": "Int!",
+      "name": "String!",
+      "storageCacheURL": "String",
+      "userKey": "String",
+      "bucketIds": ["ID!"]
+    }
+  }
+}
+```
+
+## List Streaming
+
+**Query** · `container_listStack`
+
+Lists the Streaming stacks in a subscription. Both web apps send this as an
+operation named `Container_listStreaming`.
+
+<Note>
+There is no `container_listStreaming` field on the gateway.
+`Container_listStreaming` is the operation name the web apps give their
+request; the field it calls is the container service's `container_listStack`,
+the same query Run App uses ([Stack List](/docs/run-app/stack#stack-list)).
+Passing a `cloud_storage_cache` subscription id returns that subscription's
+Streaming stacks.
+</Note>
+
+### Arguments
+
+| Name             | Type                   | Required | Description                                 |
+| ---------------- | ---------------------- | -------- | ------------------------------------------- |
+| `subscriptionId` | `String`               | No       | The `cloud_storage_cache` subscription id   |
+| `pager`          | `container_PagerInput` | No       | `{ page: Int!, limit: Int! }`; not sent by the web apps |
+| `productId`      | `String`               | No       | Not sent by the web apps                    |
+
+<Note>
+The schema makes `subscriptionId` optional; both web apps declare it as
+`String!` in their operation and skip the query when there is no id.
+</Note>
+
+### Variables
+
+```json
+{
+  "subscriptionId": "String"
+}
+```
+
+### Request
+
+```graphql
+query Container_listStreaming($subscriptionId: String!, $pager: container_PagerInput) {
+  container_listStack(subscriptionId: $subscriptionId, pager: $pager) {
+    stacks {
+      id
+      stackId
+      serviceCode
+      serviceReferenceId
+      subscriptionId
+      stackName
+      status
+      services {
+        domain {
+          domainGenerated
+          domainVerified
+          domainName
+          containerPort
+        }
+      }
+      createdAt
+      updatedAt
+      serviceReference
+    }
+  }
+}
+```
+
+### Response
+
+The return type is `container_ListStackResponse` (nullable here).
+
+```json
+{
+  "data": {
+    "container_listStack": {
+      "stacks": [
+        {
+          "id": "ID!",
+          "stackId": "Int",
+          "serviceCode": "String!",
+          "serviceReferenceId": "String",
+          "subscriptionId": "String",
+          "stackName": "String!",
+          "status": "Int!",
+          "services": [
+            {
+              "domain": {
+                "domainGenerated": "String",
+                "domainVerified": "Boolean",
+                "domainName": "String",
+                "containerPort": "Int"
+              }
+            }
+          ],
+          "createdAt": "Float!",
+          "updatedAt": "Float!",
+          "serviceReference": "container_JSON"
+        }
+      ]
+    }
+  }
+}
+```
+
+### Fields the web apps read
+
+| Field                       | Type             | Description                                                                 |
+| --------------------------- | ---------------- | --------------------------------------------------------------------------- |
+| `id`                        | `ID!`            | Stack id                                                                    |
+| `serviceReferenceId`        | `String`         | The Streaming's id; realtime events refer to the stack by this              |
+| `subscriptionId`            | `String`         | Subscription id; sent back to [Generate User Key](#generate-user-key)        |
+| `stackName`                 | `String!`        | Shown as "Stack Name"; a fallback name on the dashboard                     |
+| `status`                    | `Int!`           | See [Stack status](#stack-status)                                           |
+| `createdAt`                 | `Float!`         | Shown as "Created"                                                          |
+| `services[].domain.domainGenerated` | `String` | The generated (public) domain, and the CNAME target for a custom domain     |
+| `services[].domain.domainName`      | `String` | Your custom domain, if any                                                  |
+| `services[].domain.domainVerified`  | `Boolean`| `false` while your custom domain's CNAME is not resolved yet                |
+| `serviceReference`          | `container_JSON` | See [`serviceReference`](#servicereference)                                 |
+
+`container_ListStackResponse` also has `pagination` (`container_Pagination`),
+which the web apps don't select. The full `container_StackResponse` and
+`container_ServiceResponse` types are on the Run App pages.
+
+<Note>
+Frontend types differ from the schema here: both web apps type `stackId` as a
+string (schema: `Int`) and `createdAt` / `updatedAt` as strings (schema:
+`Float!`).
+</Note>
+
+## List Streaming Domain
+
+**Query** · `container_listService`
+
+Reads the domain settings on a Streaming stack's services. Both web apps define
+this as an operation named `Container_listStreamingDomain`.
+
+<Note>
+There is no `container_listStreamingDomain` field on the gateway;
+`Container_listStreamingDomain` is the operation name, and the field is the
+container service's `container_listService`
+([Service List](/docs/run-app/service#service-list) in Run App). Neither web
+app currently calls this hook: the live console reads domains from
+`services[].domain` in [List Streaming](#list-streaming) instead.
+</Note>
+
+### Arguments
+
+| Name             | Type                   | Required | Description                               |
+| ---------------- | ---------------------- | -------- | ----------------------------------------- |
+| `stackId`        | `String!`              | Yes      | The stack                                 |
+| `subscriptionId` | `String`               | No       | The `cloud_storage_cache` subscription id |
+| `productId`      | `String`               | No       | Not sent by the web apps                  |
+| `pager`          | `container_PagerInput` | No       | Not sent by the web apps                  |
+
+<Note>
+The schema makes `subscriptionId` optional; the web apps' operation declares it
+`String!`.
+</Note>
+
+### Variables
+
+```json
+{
+  "stackId": "String!",
+  "subscriptionId": "String"
+}
+```
+
+### Request
+
+```graphql
+query Container_listStreamingDomain($stackId: String!, $subscriptionId: String!) {
+  container_listService(stackId: $stackId, subscriptionId: $subscriptionId) {
+    services {
+      domain {
+        domainName
+        containerPort
+        domainVerified
+        domainGenerated
+      }
+    }
+  }
+}
+```
+
+### Response
+
+The return type is `container_ListServiceResponse` (nullable here).
+
+```json
+{
+  "data": {
+    "container_listService": {
+      "services": [
+        {
+          "domain": {
+            "domainName": "String",
+            "containerPort": "Int",
+            "domainVerified": "Boolean",
+            "domainGenerated": "String"
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+## Realtime events
+
+The live console follows deploy progress over WebSocket with the
+`container_storageCacheActionReceived` subscription, filtered by
+`storageCacheIds` and/or `subscriptionIds` (both `[String!]`). Each event
+carries an `action` (`container_ActionType`), a `status` (`container_Status`),
+a `message` and the affected `storageCacheIds`. The console shows the message
+as a toast and updates the matching stack's `status` in place; it finds the
+stack by `serviceReferenceId`, since events carry the Streaming's id, not the
+stack's. See [Realtime events](/docs/getting-started/realtime-events) for the
+connection and the full payload.
+
+<Note>
+The schema has a `Subscription` type holding this field, but its introspection
+names no subscription root, so it isn't reachable over HTTP. The payload also
+has `cacheMetadata`, which the console doesn't select.
+</Note>

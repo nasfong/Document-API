@@ -1,0 +1,692 @@
+---
+title: Real-time Events
+description: Subscribe over WebSocket to learn when stack, database, storage cache, transcoder and VPS actions finish.
+---
+
+# Real-time Events
+
+Many mutations only confirm that a request was **accepted**. The outcome of a
+deploy, a database provisioning or a transcode arrives later as an event on a
+GraphQL subscription. This page covers how to connect and what each
+subscription sends.
+
+<Note>
+There is no source document for this page. Operation names, arguments and
+types come from the testing gateway's introspected schema (2026-11-19).
+Connection and console behavior comes from the two frontends:
+`app.web.cloud.sabay.com` (commit `878bc9ee`) and
+`app.web.livestream-console.sabay.com` (commit `6bd5dfa`). Event payload
+samples are generated from the schema: each value shows the field's type, not
+real data.
+</Note>
+
+## WebSocket connection
+
+Subscriptions use a separate WebSocket connection. Queries and mutations still
+go over HTTP to the [gateway](/docs/getting-started/authentication#graphql-gateway).
+
+```text
+wss://cloud-gateway.sabay.com/graphql
+```
+
+This is the production gateway, the same host that serves queries and
+mutations over HTTPS. It accepted a `graphql-transport-ws` WebSocket handshake
+on 2026-11-30. The testing environment is at
+`wss://cloud-gateway.testing.sabay.com/graphql`.
+
+| Setting  | Value                                                                  |
+| -------- | ---------------------------------------------------------------------- |
+| Protocol | `graphql-ws` (the `graphql-transport-ws` subprotocol), not `subscriptions-transport-ws` |
+| Client   | `createClient` from `graphql-ws` (v6), wrapped in Apollo's `GraphQLWsLink` |
+| Routing  | Apollo `split`: every `subscription` operation goes to the WebSocket; everything else goes over HTTP |
+
+Neither frontend writes the production WebSocket URL in its source (checked
+again at `app.web.cloud.sabay.com` commit `40e3ab2d`). Each one reads it from a
+runtime variable and falls back to the **testing** gateway:
+
+| Frontend                                | Runtime variable              | Fallback                                        |
+| --------------------------------------- | ----------------------------- | ----------------------------------------------- |
+| `app.web.cloud.sabay.com`               | `RUNTIME_GATEWAY_GQL_WS_URL`  | `wss://cloud-gateway.testing.sabay.com/graphql` |
+| `app.web.livestream-console.sabay.com`  | `RUNTIME_GRAPHQL_WS_URL`      | `wss://cloud-gateway.testing.sabay.com/graphql` |
+
+<Warning>
+The deployment files disagree on the host. `app.web.livestream-console.sabay.com`
+sets `GRAPHQL_WS_URL=wss://gateway.testing.sabay.com/graphql` (no `cloud-`) in
+`build-docker/docker-stack.yml` and `include.mk`, but
+`wss://cloud-gateway.testing.sabay.com/graphql` in `docker-compose.yml` and as
+the code default. `app.web.cloud.sabay.com` also defines a second, unused
+`RUNTIME_GRAPHQL_WS_URL` defaulting to `wss://gateway.testing.sabay.com/graphql`;
+its subscriptions use `RUNTIME_GATEWAY_GQL_WS_URL`.
+</Warning>
+
+## Connection parameters
+
+There are no HTTP headers on a WebSocket. Authentication is sent once, in the
+`connectionParams` of the `connection_init` message. Both frontends send
+exactly:
+
+```json
+{
+  "Authorization": "Bearer {token}",
+  "service-code": "cloud_user"
+}
+```
+
+These are the same two values as the
+[request headers](/docs/getting-started/authentication#request-headers).
+No VPS headers (`x-vps-project-id`, `x-vps-subscription-id`) are sent, even
+for `instance_watchOperation`.
+
+<Note>
+The frontends compute `connectionParams` with a function, so they are read
+again on every reconnect and a socket that comes back after a new sign-in
+presents the current token. When no token is stored the value is
+`"Bearer "` (empty token).
+</Note>
+
+<Warning>
+Replace `{token}` with your own access token. Never commit tokens to source
+control.
+</Warning>
+
+## Reconnection
+
+Both frontends configure the `graphql-ws` client the same way
+(`src/lib/apollo/client.ts`):
+
+| Option            | Value       | Effect                                                                                     |
+| ----------------- | ----------- | ------------------------------------------------------------------------------------------ |
+| `keepAlive`       | `10_000`    | Ping every 10 s, so a silently dropped socket (sleeping laptop, idle NAT or proxy) is noticed in seconds |
+| `retryAttempts`   | `Infinity`  | Keep reconnecting instead of giving up after the default five attempts                      |
+| `connectionParams`| function    | Re-read on every reconnect (see above)                                                     |
+
+On a `pageshow` event with `event.persisted` (the page was restored from the
+browser's back-forward cache) the client calls `wsClient.terminate()`, which
+discards the dead socket and reconnects, re-establishing every subscription.
+
+Whether the gateway replays events missed while the socket was down is not
+documented. `app.web.cloud.sabay.com` does not rely on it: without live
+updates its pages keep working, and statuses arrive on the next query instead.
+
+## Shared types
+
+All four `container_` subscriptions share these enums.
+
+**`container_Status`** — the event's `status`:
+
+`ACTIVE`, `INACTIVE`, `PROCESSING`, `CREATED`, `REMOVED`, `FAILED`
+
+**`container_ActionType`** — the event's `action`:
+
+`CREATE`, `UPDATE`, `DEPLOY`, `DELETE`, `START`, `STOP`, `RESTART`
+
+`container_DateTimeISO` is a date-time string. Every `container_` subscription
+returns a non-null payload (`!`), and every filter argument is optional.
+
+<Note>
+`app.web.cloud.sabay.com` deliberately does **not** select `action` for
+stack and database events. Comments in `useStackActionRecieved.ts` and
+`useDatabaseActionReceived.ts` say `container_ActionType` has no `RESTART`
+member, so restarting a stack made the server fail to serialise the event
+("cannot represent value: RESTART") and the whole payload was lost. The
+testing gateway's enum (2026-11-19) **does** include `RESTART`. Whether the
+production enum does is not known. Leaving `action` out of the selection set
+avoids the problem either way.
+</Note>
+
+## Stack Action Received
+
+**Subscription** · `container_stackActionReceived`
+
+Reports the progress and outcome of stack and service actions (create,
+deploy, start, stop, restart, delete, and per-service actions). See
+[Asynchronous actions](/docs/run-app#asynchronous-actions) on the Run-App
+overview.
+
+### Arguments
+
+| Name              | Type        | Required | Description                         |
+| ----------------- | ----------- | -------- | ----------------------------------- |
+| `stackIds`        | `[String!]` | No       | Only events for these stacks        |
+| `subscriptionIds` | `[String!]` | No       | Only events for these subscriptions |
+
+<Note>
+`app.web.cloud.sabay.com` declares both variables but subscribes **without
+any variables**, so it receives every stack event the gateway sends it.
+</Note>
+
+### Request
+
+The selection used by `app.web.cloud.sabay.com`
+(`src/modules/run-app/subscription/useStackActionRecieved.ts`):
+
+```graphql
+subscription Container_stackActionReceived(
+  $stackIds: [String!]
+  $subscriptionIds: [String!]
+) {
+  container_stackActionReceived(
+    stackIds: $stackIds
+    subscriptionIds: $subscriptionIds
+  ) {
+    subscriptionIds
+    stackIds
+    status
+    message
+    timestamp
+    error {
+      message
+      code
+    }
+    metadata {
+      networkName
+      serviceCount
+      deploymentId
+      domainName
+      serviceId
+    }
+  }
+}
+```
+
+### Event payload
+
+The return type is `container_StackActionEventPayload!`. All schema fields are
+shown, including `action`, which the frontend does not select.
+
+```json
+{
+  "data": {
+    "container_stackActionReceived": {
+      "subscriptionIds": ["ID!"],
+      "stackIds": ["ID!"],
+      "action": "container_ActionType!",
+      "status": "container_Status!",
+      "message": "String!",
+      "timestamp": "container_DateTimeISO!",
+      "error": {
+        "message": "String!",
+        "code": "String"
+      },
+      "metadata": {
+        "networkName": "String",
+        "serviceCount": "Float",
+        "deploymentId": "String",
+        "domainName": "String",
+        "serviceId": "ID"
+      }
+    }
+  }
+}
+```
+
+`error` (`container_StackActionError`) and `metadata`
+(`container_StackActionMetadata`) are nullable. `metadata.serviceId` is set
+when the action was on one service rather than the whole stack.
+
+<Note>
+The filter arguments are `[String!]`, but the payload's `stackIds` and
+`subscriptionIds` are `[ID!]!`.
+</Note>
+
+### How the console reacts
+
+Subscribed by **`app.web.cloud.sabay.com`** in
+`src/components/providers/cloud-events-provider.tsx`. The provider wraps the
+signed-in layouts (`src/components/layout/layout.tsx` and
+`standalone-layout.tsx`) and sits above the router, so an action started on
+one page still reports after you navigate elsewhere.
+
+- **Status mapping.** The event status is written into the cached row's
+  numeric `status`: `ACTIVE` → `1`, `INACTIVE` → `2`, `PROCESSING` → `3`,
+  `CREATED` → `4`, `REMOVED` → `5`, `FAILED` → `6` (see
+  [Status codes](/docs/run-app#status-codes)).
+- **Stack vs service.** When `metadata.serviceId` is set, only that service's
+  cached rows get the new status; the stack's own status is left alone. When it
+  is not set, every stack in `stackIds` (`container_StackResponse`) is updated,
+  `PROCESSING` included. A `REMOVED` stack is evicted from the cache.
+- **Services refetch.** On any non-`PROCESSING` event the cached
+  `container_listService` and `container_getServiceById` entries for those
+  stacks (and for `serviceId`) are dropped, so open lists and service pages
+  refetch.
+- **Toasts.** One toast per thing acted on (per service when `serviceId` is
+  set, otherwise per set of stacks). `PROCESSING` shows the event's `message`
+  (or "Working on your stack…"); the final event replaces that toast. `FAILED`
+  is a red toast shown for 8 s, with `error.message` as its description when it
+  differs from `message`; other toasts last 4.5 s. When `message` is empty,
+  built-in text is used, such as "Stack is running" or "Service stopped".
+- **Errors.** No `onError` handler: a dropped socket or reconnect is not shown
+  to the user.
+
+## Database Action Received
+
+**Subscription** · `container_databaseActionReceived`
+
+Reports provisioning, backup on/off, restore and other database instance
+actions. See [Asynchronous lifecycle](/docs/database/introduction#asynchronous-lifecycle).
+
+### Arguments
+
+| Name              | Type    | Required | Description                               |
+| ----------------- | ------- | -------- | ----------------------------------------- |
+| `dbInstanceIds`   | `[ID!]` | No       | Only events for these database instances  |
+| `subscriptionIds` | `[ID!]` | No       | Only events for these subscriptions       |
+
+<Note>
+Unlike the other `container_` subscriptions, these arguments are `[ID!]`, not
+`[String!]`. `app.web.cloud.sabay.com` subscribes without any variables.
+</Note>
+
+### Request
+
+The selection used by `app.web.cloud.sabay.com`
+(`src/modules/run-app/subscription/useDatabaseActionReceived.ts`):
+
+```graphql
+subscription Container_databaseActionReceived(
+  $dbInstanceIds: [ID!]
+  $subscriptionIds: [ID!]
+) {
+  container_databaseActionReceived(
+    dbInstanceIds: $dbInstanceIds
+    subscriptionIds: $subscriptionIds
+  ) {
+    subscriptionIds
+    dbInstanceIds
+    name
+    status
+    message
+    timestamp
+    error {
+      message
+      code
+    }
+  }
+}
+```
+
+### Event payload
+
+The return type is `container_DatabaseActionEventPayload!`. All schema fields
+are shown; the frontend does not select `action`, `dbBackupEnabled`,
+`connectionInfo` or `databaseSpecs`.
+
+```json
+{
+  "data": {
+    "container_databaseActionReceived": {
+      "subscriptionIds": ["ID!"],
+      "dbInstanceIds": ["ID!"],
+      "name": "String!",
+      "action": "container_ActionType!",
+      "status": "container_Status!",
+      "message": "String!",
+      "dbBackupEnabled": "Boolean",
+      "timestamp": "container_DateTimeISO",
+      "connectionInfo": {
+        "adminUrl": ["String!"],
+        "ipWhiteList": "String",
+        "publicPort": "Float",
+        "dbHost": ["String!"]
+      },
+      "databaseSpecs": {
+        "dbVersion": "Int!",
+        "cpus": "String!",
+        "memory": "String!",
+        "databaseEngine": "container_DatabaseEngine!"
+      },
+      "error": {
+        "message": "String!",
+        "code": "String"
+      }
+    }
+  }
+}
+```
+
+`connectionInfo` (`container_ConnectionInfo`), `databaseSpecs`
+(`container_DatabaseSpecification`) and `error` (`container_DatabaseError`)
+are nullable. In `connectionInfo`, `adminUrl` and `dbHost` are `[String!]!`.
+
+**`container_DatabaseEngine`**: `MONGO`, `POSTGRES`, `MYSQL`, `MARIADB`
+
+<Note>
+`timestamp` is nullable here but `container_DateTimeISO!` on every other
+`container_` event. `container_DatabaseEngine` uses different values from the
+database API's [`db_DbEngine`](/docs/database/types#db_dbengine) (`MySQL`,
+`MongoDB`, `PostgreSQL`, `MariaDB`).
+</Note>
+
+### How the console reacts
+
+Subscribed by **`app.web.cloud.sabay.com`** in
+`src/components/providers/cloud-events-provider.tsx`, alongside the stack
+subscription.
+
+- **Status mapping.** For each ID in `dbInstanceIds`, the cached
+  `db_DatabaseInstanceResponse` row's `status` is set: `ACTIVE` → `Running`,
+  `PROCESSING` → `Processing`, `INACTIVE` → `Failed`. `CREATED` and `FAILED`
+  have no mapping and leave the status as it was. `REMOVED` evicts the row.
+- **Refetch.** On any non-`PROCESSING` event the cached
+  `db_listDbInstancesByUser` and `db_getUserDbInstanceById` results are
+  evicted, so the instance list and detail refetch (the event does not carry
+  the changed backup or connection details the UI shows).
+- **Toasts.** Same rules as stack events, one toast per set of
+  `dbInstanceIds`, with fallback text such as "Working on your database…",
+  "Database is ready" or "Database action failed".
+
+## Storage Cache Action Received
+
+**Subscription** · `container_storageCacheActionReceived`
+
+Reports actions on storage cache (streaming) stacks.
+
+### Arguments
+
+| Name              | Type        | Required | Description                              |
+| ----------------- | ----------- | -------- | ---------------------------------------- |
+| `storageCacheIds` | `[String!]` | No       | Only events for these storage caches     |
+| `subscriptionIds` | `[String!]` | No       | Only events for these subscriptions      |
+
+### Request
+
+The selection used by `app.web.livestream-console.sabay.com`
+(`src/modules/streaming/subscription/useStorageCacheActionReceived.ts`). The
+console subscribes without any variables.
+
+```graphql
+subscription Container_storageCacheActionReceived(
+  $storageCacheIds: [String!]
+  $subscriptionIds: [String!]
+) {
+  container_storageCacheActionReceived(
+    storageCacheIds: $storageCacheIds
+    subscriptionIds: $subscriptionIds
+  ) {
+    subscriptionIds
+    storageCacheIds
+    action
+    status
+    message
+    timestamp
+    error {
+      message
+      code
+    }
+  }
+}
+```
+
+### Event payload
+
+The return type is `container_StorageCacheEventPayload!`. The frontend does
+not select `cacheMetadata`.
+
+```json
+{
+  "data": {
+    "container_storageCacheActionReceived": {
+      "subscriptionIds": ["ID!"],
+      "storageCacheIds": ["ID!"],
+      "action": "container_ActionType!",
+      "status": "container_Status!",
+      "message": "String!",
+      "timestamp": "container_DateTimeISO!",
+      "error": {
+        "message": "String!",
+        "code": "String"
+      },
+      "cacheMetadata": [
+        {
+          "userNetworkName": "String!",
+          "configName": "String!",
+          "bucketNames": ["String!"],
+          "upstreamName": "String!",
+          "storageCacheUrl": "String!",
+          "storageCacheSize": "String!",
+          "storageCacheId": "String!",
+          "forwardAuthUrl": "String!",
+          "dirMount": "String!",
+          "multiWorkers": "Boolean!",
+          "stackId": "String!",
+          "portainerStackId": "Int!",
+          "generatedDomain": "String!",
+          "deployNode": "String"
+        }
+      ]
+    }
+  }
+}
+```
+
+`error` (`container_StorageCacheActionError`) is nullable. `cacheMetadata` is
+`[container_CacheConfigPayload!]` (the list itself is nullable);
+`bucketNames` is `[String!]!`.
+
+<Note>
+This is the only `container_` event whose `action` the frontend selects. The
+same `action` enum caveat applies (see [Shared types](#shared-types)).
+</Note>
+
+### How the console reacts
+
+Subscribed by **`app.web.livestream-console.sabay.com`** in
+`src/components/providers/cloud-events-provider.tsx`, which wraps the router in
+`src/main.tsx`.
+
+- **Finding the row.** An event carries the storage cache's own ID, but the
+  console shows the stack that references it. The row is the cached
+  `container_StackResponse` whose `serviceReferenceId` equals the ID in
+  `storageCacheIds`.
+- **Status mapping.** Same numeric mapping as stacks: `ACTIVE` → `1`,
+  `INACTIVE` → `2`, `PROCESSING` → `3`, `CREATED` → `4`, `REMOVED` → `5`,
+  `FAILED` → `6`. A `REMOVED` row is evicted.
+- **`PROCESSING` is ignored** entirely (no toast, no cache write), because the
+  optimistic UI already shows the work started.
+- **Toasts.** `FAILED` shows an error toast with `message` (or "Action
+  failed") and `error.message` as its description. Any other status shows a
+  success toast with `message`, if there is one.
+- **Errors.** Subscription errors go to `createApolloErrorHandler("Storage cache subscription error")`,
+  which shows an error toast.
+
+`app.web.cloud.sabay.com` also defines this subscription
+(`src/modules/run-app/subscription/useStorageCacheActionReceived.ts`, same
+selection) but never subscribes to it. Its provider leaves it out on purpose so
+the same action is not reported twice.
+
+## Transcoder Action Received
+
+**Subscription** · `container_transcoderActionReceived`
+
+Reports transcoder actions. See the [Transcoder](/docs/transcoder) overview.
+
+### Arguments
+
+| Name              | Type        | Required | Description                          |
+| ----------------- | ----------- | -------- | ------------------------------------ |
+| `transcoderIds`   | `[String!]` | No       | Only events for these transcoders    |
+| `subscriptionIds` | `[String!]` | No       | Only events for these subscriptions  |
+
+### Request
+
+The selection used by `app.web.livestream-console.sabay.com`
+(`src/modules/transcoder/subscription/useTranscoderActionReceived.ts`). The
+console subscribes without any variables.
+
+```graphql
+subscription Container_transcoderActionReceived(
+  $transcoderIds: [String!]
+  $subscriptionIds: [String!]
+) {
+  container_transcoderActionReceived(
+    transcoderIds: $transcoderIds
+    subscriptionIds: $subscriptionIds
+  ) {
+    subscriptionIds
+    transcoderIds
+    status
+    message
+    timestamp
+    error {
+      message
+      code
+    }
+  }
+}
+```
+
+### Event payload
+
+The return type is `container_TranscoderActionEventPayload!`. The frontend
+does not select `videos` or `action`.
+
+```json
+{
+  "data": {
+    "container_transcoderActionReceived": {
+      "subscriptionIds": ["ID!"],
+      "transcoderIds": ["ID!"],
+      "videos": [
+        {
+          "video_id": "String!",
+          "format": "String!"
+        }
+      ],
+      "action": "container_ActionType!",
+      "status": "container_Status!",
+      "message": "String!",
+      "timestamp": "container_DateTimeISO!",
+      "error": {
+        "message": "String!",
+        "code": "String"
+      }
+    }
+  }
+}
+```
+
+`videos` is `[container_TranscoderVideoInfo!]!`. `error`
+(`container_TranscoderActionError`) is nullable.
+
+### How the console reacts
+
+Subscribed by **`app.web.livestream-console.sabay.com`** in
+`src/components/providers/cloud-events-provider.tsx`.
+
+- **Status.** For each ID in `transcoderIds`, the cached
+  `s3_transcoder_Video` row with that ID gets the event status upper-cased,
+  stored as-is (for example `ACTIVE`). A `REMOVED` row is evicted.
+- **Refetch.** On any non-`PROCESSING` event the cached
+  `s3_transcoder_listTranscodeLogHistory` and
+  `s3_transcoder_getTranscodeLogHistory` results are evicted, so the transcode
+  history refetches with its new outputs and streaming URLs.
+- **`PROCESSING` is ignored**, and toasts follow the same rules as storage
+  cache events. Errors go to
+  `createApolloErrorHandler("Transcoder subscription error")`.
+
+`app.web.cloud.sabay.com` defines this subscription too
+(`src/modules/run-app/subscription/useTranscoderActionReceived.ts`, same
+selection) but does not subscribe to it.
+
+## Watch Operation
+
+**Subscription** · `instance_watchOperation`
+
+Streams a VPS background operation's state and steps. See
+[Async operation model](/docs/vps#async-operation-model). A dedicated VPS
+operations reference page does not exist yet.
+
+### Arguments
+
+| Name    | Type                                   | Required | Description             |
+| ------- | -------------------------------------- | -------- | ----------------------- |
+| `input` | `instance_WatchOperationRequest_Input` | No       | Which operation to watch |
+
+### `input`
+
+| Field         | Type     | Required | Description                                          |
+| ------------- | -------- | -------- | ---------------------------------------------------- |
+| `operationId` | `String` | No       | The `operation.id` returned by a VPS mutation        |
+
+### Request
+
+Defined in `app.web.cloud.sabay.com`
+(`src/modules/vps/subscription/useSubscribeWatchOperation.ts`):
+
+```graphql
+subscription Instance_watchOperation(
+  $input: instance_WatchOperationRequest_Input
+) {
+  instance_watchOperation(input: $input) {
+    operation {
+      id
+      instanceId
+      kind
+      state
+      steps {
+        ordinal
+        phase
+        state
+      }
+      errorCode
+      errorMessage
+      createdAt
+      startedAt
+      completedAt
+    }
+  }
+}
+```
+
+### Variables
+
+```json
+{
+  "input": { "operationId": "{operationId}" }
+}
+```
+
+### Event payload
+
+The return type is `instance_WatchOperationResponse` (nullable). Every field
+is nullable.
+
+```json
+{
+  "data": {
+    "instance_watchOperation": {
+      "operation": {
+        "id": "String",
+        "instanceId": "String",
+        "kind": "instance_OperationKind",
+        "state": "instance_OperationState",
+        "steps": [
+          {
+            "ordinal": "Int",
+            "phase": "instance_OperationPhase",
+            "state": "instance_StepState"
+          }
+        ],
+        "errorCode": "String",
+        "errorMessage": "String",
+        "createdAt": "google__protobuf__Timestamp",
+        "startedAt": "google__protobuf__Timestamp",
+        "completedAt": "google__protobuf__Timestamp"
+      }
+    }
+  }
+}
+```
+
+The enum values are listed under [VPS enums](/docs/vps#enums).
+
+### How the console reacts
+
+**Defined but unused.** `useSubscribeWatchOperation` skips the subscription
+until it has an `operationId`, but no component calls it. The console follows
+VPS operations by polling the activity log instead (see
+[Async operation model](/docs/vps#async-operation-model)).
+
+Like every subscription, it goes over the same WebSocket with only
+`Authorization` and `service-code` in `connectionParams`; the VPS headers used
+by VPS HTTP operations are not sent.

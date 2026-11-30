@@ -1,0 +1,1712 @@
+---
+title: Live Streaming
+description: Rooms, hosts, source broadcasts, recordings and analytics for the Live Stream service.
+order: 1
+---
+
+# Live Streaming
+
+Live Streaming (service code `cloud_streaming`, shown as **Live Stream** in the
+web apps) broadcasts live video to an audience. Its operations use the
+`streaming_` prefix. A subscription gets a **host**; on the host you create
+**rooms**. A room gives an encoder ingest URLs to publish to and gives viewers
+egress URLs to play from, and can instead play a stored file out as a **source
+broadcast**. Each broadcast is a **stream session** with view metrics, and a
+room can keep **recordings** of its streams in a storage bucket. Host-level
+**usage** and **analytics** cover the whole subscription.
+
+This is a different product from [Streaming](/docs/streaming)
+(`cloud_storage_cache`), which has its own page.
+
+<Note>
+There is no source document for this page. Names and types are taken from the
+testing gateway schema (2026-11-19), and what each operation is used for is
+taken from how the Live Stream console (`app.web.livestream-console.sabay.com`,
+commit `6bd5dfa`) calls it. Sample responses are generated from the schema: each
+value shows the field's type, not real data.
+</Note>
+
+## GraphQL Gateway
+
+```text
+https://cloud-gateway.sabay.com/graphql
+```
+
+<Note>
+The console reads its gateway URL from runtime configuration and falls back to
+the testing host, `https://cloud-gateway.testing.sabay.com/graphql`.
+</Note>
+
+## Authentication
+
+Every request carries both headers. See
+[Authentication](/docs/getting-started/authentication).
+
+| Header          | Value            |
+| --------------- | ---------------- |
+| `service-code`  | `cloud_user`     |
+| `Authorization` | `Bearer {token}` |
+
+The console sends `service-code: cloud_user` on every request, not
+`cloud_streaming`; the service code only appears as a subscription filter (see
+below). It sends the same two values as WebSocket connection parameters, but no
+`streaming_` operation is a subscription.
+
+<Warning>
+Replace `{token}` with your own access token. Never commit tokens, stream keys
+or signing secrets to source control.
+</Warning>
+
+## Subscription requirement
+
+Every operation works within one Live Stream subscription. The console finds it
+first with
+[`sb_listSubscription`](/docs/subscriptions/subscriptions#list-subscriptions),
+filtering on `serviceCode: ["cloud_streaming"]`, and uses the first one whose
+status is Active, Scheduled to Cancel or Pending Suspend. With none, it shows a
+"no subscription" screen instead of any Live Stream page. That subscription's
+`id` is the `subscriptionId` the operations below take.
+
+The subscription's host must also be ready. Before the room list loads, the
+console calls [List Hosts](#list-hosts) and picks the host whose
+`subscriptionId` matches. While that host is `PROCESSING` it shows a "Host Still
+Processing" screen and polls every 10 seconds until the status changes.
+
+<Note>
+The console skips `streaming_listRooms` and `streaming_getHostAnalytics` when
+there is no Live Stream subscription, because the server rejects an empty
+`subscriptionId` instead of returning an empty result.
+</Note>
+
+## List Rooms
+
+**Query** · `streaming_listRooms`
+
+Returns one page of a subscription's rooms. The console's room list uses it
+(and shows each room's first stream status, unless that is `UNLISTED`), and the
+dashboard asks for a single row to read `pagination.total` as the room count.
+The Cloud+ web app (`app.web.cloud.sabay.com`) uses it the same way for its Live
+Stream card.
+
+### Arguments
+
+| Name     | Type                         | Required | Description        |
+| -------- | ---------------------------- | -------- | ------------------ |
+| `filter` | `streaming_RoomFilterInput!` | Yes      | Which rooms        |
+| `page`   | `streaming_PaginationInput`  | No       | Page and page size |
+
+### `filter`
+
+| Field            | Type                      | Required | Description                                   |
+| ---------------- | ------------------------- | -------- | --------------------------------------------- |
+| `type`           | `streaming_RoomTypeEnum!` | Yes      | `LIVE` or `VOD`. Both web apps send `LIVE`    |
+| `subscriptionId` | `streaming_ObjectID!`     | Yes      | The Live Stream subscription's `id`           |
+
+### `page`
+
+| Field   | Type  | Required | Description                         |
+| ------- | ----- | -------- | ----------------------------------- |
+| `page`  | `Int` | No       | Page number; the console starts at 1 |
+| `limit` | `Int` | No       | Rows per page; the console uses 10  |
+
+<Note>
+The Cloud+ web app (commit `878bc9ee`) passes its page size in a variable named
+`pager`, but its operation declares `$page`, so that page size never reaches
+the server.
+</Note>
+
+### Variables
+
+```json
+{
+  "filter": { "type": "LIVE", "subscriptionId": "{subscriptionId}" },
+  "page": { "page": 1, "limit": 10 }
+}
+```
+
+### Request
+
+```graphql
+query Streaming_listRooms($filter: streaming_RoomFilterInput!, $page: streaming_PaginationInput) {
+  streaming_listRooms(filter: $filter, page: $page) {
+    documents {
+      id
+      hostId
+      userId
+      name
+      type
+      displayName
+      status
+      connection {
+        ingests { protocol urls servers }
+        egresses { protocol urls servers token }
+      }
+      configuration {
+        transcoding { enabled resolutions { value isSelect } }
+        bucket { id name }
+        vod { enabled bucketPath }
+        recordingMP4 { enabled bucketPath }
+      }
+      publishAccessAuth { enabled hasSecret }
+      playAccessAuth { enabled hasSecret expirationMinutes expired }
+      streams { id hostId roomId userId name status createdAt updatedAt }
+      createdAt
+      updatedAt
+    }
+    pagination { currentPage lastPage from to perPage total }
+  }
+}
+```
+
+### Response
+
+The return type is `streaming_ListRoomResponse!`. Room fields are described in
+[`streaming_RoomResponse`](#types-and-enums).
+
+```json
+{
+  "data": {
+    "streaming_listRooms": {
+      "documents": [
+        {
+          "id": "streaming_ObjectID!",
+          "hostId": "streaming_ObjectID!",
+          "userId": "streaming_Int64!",
+          "name": "String!",
+          "type": "streaming_RoomTypeEnum!",
+          "displayName": "String!",
+          "status": "streaming_RoomStatusEnum!",
+          "connection": {
+            "ingests": [
+              {
+                "protocol": "String!",
+                "urls": "[String!]!",
+                "servers": "[String!]!"
+              }
+            ],
+            "egresses": [
+              {
+                "protocol": "String!",
+                "urls": "[String!]!",
+                "servers": "[String!]!",
+                "token": "String"
+              }
+            ]
+          },
+          "configuration": {
+            "transcoding": {
+              "enabled": "Boolean!",
+              "resolutions": [
+                {
+                  "value": "String!",
+                  "isSelect": "Boolean!"
+                }
+              ]
+            },
+            "bucket": {
+              "id": "streaming_ObjectID!",
+              "name": "String!"
+            },
+            "vod": {
+              "enabled": "Boolean!",
+              "bucketPath": "String"
+            },
+            "recordingMP4": {
+              "enabled": "Boolean!",
+              "bucketPath": "String"
+            }
+          },
+          "publishAccessAuth": {
+            "enabled": "Boolean!",
+            "hasSecret": "Boolean!"
+          },
+          "playAccessAuth": {
+            "enabled": "Boolean!",
+            "hasSecret": "Boolean!",
+            "expirationMinutes": "Int!",
+            "expired": "Boolean!"
+          },
+          "streams": [
+            {
+              "id": "streaming_ObjectID!",
+              "hostId": "streaming_ObjectID!",
+              "roomId": "streaming_ObjectID!",
+              "userId": "streaming_Int64!",
+              "name": "String!",
+              "status": "streaming_StreamStatusEnum!",
+              "createdAt": "streaming_Int64!",
+              "updatedAt": "streaming_Int64"
+            }
+          ],
+          "createdAt": "streaming_Int64!",
+          "updatedAt": "streaming_Int64"
+        }
+      ],
+      "pagination": {
+        "currentPage": "Int!",
+        "lastPage": "Int!",
+        "from": "Int!",
+        "to": "Int!",
+        "perPage": "Int!",
+        "total": "Int!"
+      }
+    }
+  }
+}
+```
+
+## Get Room
+
+**Query** · `streaming_getRoom`
+
+Returns one room. The console's room page is built from it: the Title,
+resolution and recording settings, the connection information and the source
+broadcast panel. It is the only query the console uses that selects
+`sourceBroadcast`.
+
+### Arguments
+
+| Name | Type                  | Required | Description |
+| ---- | --------------------- | -------- | ----------- |
+| `id` | `streaming_ObjectID!` | Yes      | Room id     |
+
+### Variables
+
+```json
+{ "streamingGetRoomId": "{roomId}" }
+```
+
+### Request
+
+```graphql
+query Streaming_getRoom($streamingGetRoomId: streaming_ObjectID!) {
+  streaming_getRoom(id: $streamingGetRoomId) {
+    id
+    hostId
+    userId
+    name
+    type
+    displayName
+    status
+    connection {
+      ingests { protocol urls servers }
+      egresses { protocol urls servers token }
+    }
+    configuration {
+      transcoding { enabled resolutions { value isSelect } }
+      bucket { id name }
+      vod { enabled bucketPath }
+      recordingMP4 { enabled bucketPath }
+    }
+    publishAccessAuth { enabled hasSecret }
+    playAccessAuth { enabled hasSecret expirationMinutes secret expired }
+    streams { id hostId roomId userId name status createdAt updatedAt }
+    sourceBroadcast { id sourcePath status scheduledAt startedAt errorMessage }
+    createdAt
+    updatedAt
+  }
+}
+```
+
+### Response
+
+The return type is `streaming_RoomResponse` (nullable).
+
+```json
+{
+  "data": {
+    "streaming_getRoom": {
+      "id": "streaming_ObjectID!",
+      "hostId": "streaming_ObjectID!",
+      "userId": "streaming_Int64!",
+      "name": "String!",
+      "type": "streaming_RoomTypeEnum!",
+      "displayName": "String!",
+      "status": "streaming_RoomStatusEnum!",
+      "connection": {
+        "ingests": [
+          {
+            "protocol": "String!",
+            "urls": "[String!]!",
+            "servers": "[String!]!"
+          }
+        ],
+        "egresses": [
+          {
+            "protocol": "String!",
+            "urls": "[String!]!",
+            "servers": "[String!]!",
+            "token": "String"
+          }
+        ]
+      },
+      "configuration": {
+        "transcoding": {
+          "enabled": "Boolean!",
+          "resolutions": [
+            {
+              "value": "String!",
+              "isSelect": "Boolean!"
+            }
+          ]
+        },
+        "bucket": {
+          "id": "streaming_ObjectID!",
+          "name": "String!"
+        },
+        "vod": {
+          "enabled": "Boolean!",
+          "bucketPath": "String"
+        },
+        "recordingMP4": {
+          "enabled": "Boolean!",
+          "bucketPath": "String"
+        }
+      },
+      "publishAccessAuth": {
+        "enabled": "Boolean!",
+        "hasSecret": "Boolean!"
+      },
+      "playAccessAuth": {
+        "enabled": "Boolean!",
+        "hasSecret": "Boolean!",
+        "expirationMinutes": "Int!",
+        "secret": "String",
+        "expired": "Boolean!"
+      },
+      "streams": [
+        {
+          "id": "streaming_ObjectID!",
+          "hostId": "streaming_ObjectID!",
+          "roomId": "streaming_ObjectID!",
+          "userId": "streaming_Int64!",
+          "name": "String!",
+          "status": "streaming_StreamStatusEnum!",
+          "createdAt": "streaming_Int64!",
+          "updatedAt": "streaming_Int64"
+        }
+      ],
+      "sourceBroadcast": {
+        "id": "streaming_ObjectID!",
+        "sourcePath": "String!",
+        "status": "streaming_SourceBroadcastStatusEnum!",
+        "scheduledAt": "streaming_Int64",
+        "startedAt": "streaming_Int64",
+        "errorMessage": "String"
+      },
+      "createdAt": "streaming_Int64!",
+      "updatedAt": "streaming_Int64"
+    }
+  }
+}
+```
+
+<Note>
+The schema makes `streaming_getRoom` nullable, but the console reads
+`streaming_getRoom.configuration` without checking for `null`.
+</Note>
+
+## List Room Events
+
+**Query** · `streaming_listRoomEvents`
+
+Returns one page of a room's activity log, which the console shows on the room's
+Log tab ("Everything this room has done, newest first"). It shows `title` as
+given, since the server already words it for display.
+
+### Arguments
+
+| Name     | Type                        | Required | Description        |
+| -------- | --------------------------- | -------- | ------------------ |
+| `roomId` | `streaming_ObjectID!`       | Yes      | Room id            |
+| `page`   | `streaming_PaginationInput` | No       | Page and page size |
+
+### Variables
+
+```json
+{
+  "roomId": "{roomId}",
+  "page": { "page": 1, "limit": 10 }
+}
+```
+
+### Request
+
+```graphql
+query Streaming_listRoomEvents($roomId: streaming_ObjectID!, $page: streaming_PaginationInput) {
+  streaming_listRoomEvents(roomId: $roomId, page: $page) {
+    documents {
+      id
+      type
+      title
+      detail
+      actorName
+      changeId
+      createdAt
+    }
+    pagination { currentPage lastPage from to perPage total }
+  }
+}
+```
+
+### Response
+
+The return type is `streaming_RoomEventListResponse!`.
+
+```json
+{
+  "data": {
+    "streaming_listRoomEvents": {
+      "documents": [
+        {
+          "id": "streaming_ObjectID!",
+          "type": "streaming_RoomEventTypeEnum!",
+          "title": "String!",
+          "detail": "String",
+          "actorName": "String",
+          "changeId": "streaming_ObjectID",
+          "createdAt": "streaming_Int64!"
+        }
+      ],
+      "pagination": {
+        "currentPage": "Int!",
+        "lastPage": "Int!",
+        "from": "Int!",
+        "to": "Int!",
+        "perPage": "Int!",
+        "total": "Int!"
+      }
+    }
+  }
+}
+```
+
+### `streaming_RoomEventResponse`
+
+| Field       | Type                          | Description                                                |
+| ----------- | ----------------------------- | ---------------------------------------------------------- |
+| `id`        | `streaming_ObjectID!`         |                                                            |
+| `type`      | `streaming_RoomEventTypeEnum!` | What happened (see [Room event types](#room-event-types)) |
+| `title`     | `String!`                     | Display text, already worded by the server                 |
+| `detail`    | `String`                      |                                                            |
+| `actorName` | `String`                      |                                                            |
+| `changeId`  | `streaming_ObjectID`          |                                                            |
+| `createdAt` | `streaming_Int64!`            | Epoch milliseconds                                         |
+
+## Create Room
+
+**Mutation** · `streaming_createRoom`
+
+Creates a room on the subscription's host. The console's create-room dialog
+asks for a room name, offers only the `LIVE` type, and takes `hostId` from
+[List Hosts](#list-hosts) (the host whose `subscriptionId` matches). On success
+it says "The room is ready to stream."
+
+### Arguments
+
+| Name    | Type                         | Required |
+| ------- | ---------------------------- | -------- |
+| `input` | `streaming_CreateRoomInput!` | Yes      |
+
+### `input`
+
+| Field            | Type                      | Required | Description                         |
+| ---------------- | ------------------------- | -------- | ----------------------------------- |
+| `hostId`         | `streaming_ObjectID!`     | Yes      | The subscription's host id          |
+| `subscriptionId` | `streaming_ObjectID!`     | Yes      | The Live Stream subscription's `id` |
+| `name`           | `String!`                 | Yes      | Room name                           |
+| `type`           | `streaming_RoomTypeEnum!` | Yes      | `LIVE` or `VOD`                     |
+
+<Note>
+The dialog also contains a disabled second room type whose value is `VDO`,
+which is not a `streaming_RoomTypeEnum` value (the schema has `VOD`). It is
+commented out of the type picker, so only `LIVE` is ever sent.
+</Note>
+
+### Variables
+
+```json
+{
+  "input": {
+    "hostId": "{hostId}",
+    "subscriptionId": "{subscriptionId}",
+    "name": "My first room",
+    "type": "LIVE"
+  }
+}
+```
+
+### Request
+
+```graphql
+mutation Streaming_createRoom($input: streaming_CreateRoomInput!) {
+  streaming_createRoom(input: $input) {
+    id
+    name
+    status
+    updatedAt
+  }
+}
+```
+
+### Response
+
+The return type is `streaming_RoomResponse` (nullable), so any room field can
+be selected.
+
+```json
+{
+  "data": {
+    "streaming_createRoom": {
+      "id": "streaming_ObjectID!",
+      "name": "String!",
+      "status": "streaming_RoomStatusEnum!",
+      "updatedAt": "streaming_Int64"
+    }
+  }
+}
+```
+
+## Update Room
+
+**Mutation** · `streaming_updateRoom`
+
+Changes a room's settings. Every field of `input` is optional. The console calls
+it from several places on the room page:
+
+- **Save** on the Overview panel sends `name`, `streamStatus`, `bucketId`,
+  `resolutions`, `recordingVOD` and `recordingMP4` together.
+- The recording toggles, the bucket picker and the recording folders save on
+  their own, with the same full set.
+- The publish and playback signing blocks send only `publishAccessAuth` or only
+  `playAccessAuth`.
+
+Only the last call made is kept: the console aborts any earlier request still
+pending, and because each form submission resends the whole set, the last one
+overwrites whatever an aborted one had applied.
+
+### Arguments
+
+| Name    | Type                         | Required | Description |
+| ------- | ---------------------------- | -------- | ----------- |
+| `id`    | `streaming_ObjectID!`        | Yes      | Room id     |
+| `input` | `streaming_UpdateRoomInput!` | Yes      | Changes     |
+
+### `input`
+
+| Field               | Type                                  | Required | Description |
+| ------------------- | ------------------------------------- | -------- | ----------- |
+| `name`              | `String`                              | No       | Room name (the console's "Title" field) |
+| `streamStatus`      | `streaming_StreamStatusEnum`          | No       | The console sends the first stream's current status back unchanged; its Status control is disabled |
+| `resolutions`       | `[String!]`                           | No       | Selected transcoding resolutions, taken from the `value`s in `configuration.transcoding.resolutions` |
+| `bucketId`          | `streaming_ObjectID`                  | No       | Storage bucket recordings are kept in (an `id` from [List Buckets](/docs/storage/buckets#list-buckets)) |
+| `recordingVOD`      | `streaming_RoomConfigVODInput`        | No       | VOD (HLS) recording on or off |
+| `recordingMP4`      | `streaming_RoomConfigRecordingMP4Input` | No     | MP4 recording on or off |
+| `publishAccessAuth` | `streaming_RoomPublishAccessAuthInput` | No      | Require a signed ingest URL |
+| `playAccessAuth`    | `streaming_RoomPlayAccessAuthInput`   | No       | Require signed playback (egress) URLs |
+
+### `recordingVOD` / `recordingMP4`
+
+| Field        | Type       | Required | Description |
+| ------------ | ---------- | -------- | ----------- |
+| `enabled`    | `Boolean!` | Yes      | Keep this kind of recording |
+| `bucketPath` | `String!`  | Yes      | Folder inside the bucket. When enabled with an empty folder, the console sends `recordingVOD` or `recordingMP4`; when disabled it sends `""` |
+
+<Note>
+The schema requires both `enabled` and `bucketPath` in these two inputs, while
+the console's `UpdateRoomInput` type marks both optional. The console always
+sends both.
+</Note>
+
+The console's room settings disable recording until a bucket is chosen, and
+lock the recording and signing settings while the room's stream is `LIVE`.
+
+### `publishAccessAuth`
+
+| Field     | Type      | Required | Description |
+| --------- | --------- | -------- | ----------- |
+| `enabled` | `Boolean` | No       | Require a signed ingest URL |
+| `secret`  | `String`  | No       | New signing secret |
+
+### `playAccessAuth`
+
+| Field               | Type      | Required | Description |
+| ------------------- | --------- | -------- | ----------- |
+| `enabled`           | `Boolean` | No       | Require signed playback URLs |
+| `secret`            | `String`  | No       | New signing secret |
+| `expirationMinutes` | `Int`     | No       | How long an issued playback link stays valid |
+
+How the console uses the signing inputs:
+
+- Turning signing on for a room with no secret yet sends a newly generated
+  `secret` with `enabled: true`, because, per the console, the API rejects
+  `enabled` without one.
+- "Generate new secret" sends `enabled: true` and a new `secret`. The old
+  publish URL, or every signed playback link already handed out, stops working.
+- `secret` is left out when it isn't being changed.
+- The publish secret is write-only: responses only report `hasSecret`. The
+  playback secret can be read back in `playAccessAuth.secret`.
+- Per the console, every write makes the server issue a fresh playback token, so its
+  "Generate new url" button resends the current values to get a new URL.
+
+### Variables
+
+```json
+{
+  "streamingUpdateRoomId": "{roomId}",
+  "input": {
+    "name": "My first room",
+    "streamStatus": "UNLISTED",
+    "bucketId": "{bucketId}",
+    "resolutions": ["{resolution}"],
+    "recordingVOD": { "enabled": true, "bucketPath": "recordingVOD" },
+    "recordingMP4": { "enabled": false, "bucketPath": "" }
+  }
+}
+```
+
+### Request
+
+```graphql
+mutation Streaming_updateRoom($streamingUpdateRoomId: streaming_ObjectID!, $input: streaming_UpdateRoomInput!) {
+  streaming_updateRoom(id: $streamingUpdateRoomId, input: $input) {
+    id
+    hostId
+    userId
+    name
+    type
+    displayName
+    status
+    connection {
+      ingests { protocol urls servers }
+      egresses { protocol urls servers token }
+    }
+    configuration {
+      transcoding { enabled resolutions { value isSelect } }
+      bucket { id name }
+      vod { enabled bucketPath }
+      recordingMP4 { enabled bucketPath }
+    }
+    publishAccessAuth { enabled hasSecret }
+    playAccessAuth { enabled hasSecret expirationMinutes secret expired }
+    streams { id hostId roomId userId name status createdAt updatedAt }
+    createdAt
+    updatedAt
+  }
+}
+```
+
+### Response
+
+The return type is `streaming_RoomResponse` (nullable), the updated room.
+
+```json
+{
+  "data": {
+    "streaming_updateRoom": {
+      "id": "streaming_ObjectID!",
+      "hostId": "streaming_ObjectID!",
+      "userId": "streaming_Int64!",
+      "name": "String!",
+      "type": "streaming_RoomTypeEnum!",
+      "displayName": "String!",
+      "status": "streaming_RoomStatusEnum!",
+      "connection": {
+        "ingests": [
+          {
+            "protocol": "String!",
+            "urls": "[String!]!",
+            "servers": "[String!]!"
+          }
+        ],
+        "egresses": [
+          {
+            "protocol": "String!",
+            "urls": "[String!]!",
+            "servers": "[String!]!",
+            "token": "String"
+          }
+        ]
+      },
+      "configuration": {
+        "transcoding": {
+          "enabled": "Boolean!",
+          "resolutions": [
+            {
+              "value": "String!",
+              "isSelect": "Boolean!"
+            }
+          ]
+        },
+        "bucket": {
+          "id": "streaming_ObjectID!",
+          "name": "String!"
+        },
+        "vod": {
+          "enabled": "Boolean!",
+          "bucketPath": "String"
+        },
+        "recordingMP4": {
+          "enabled": "Boolean!",
+          "bucketPath": "String"
+        }
+      },
+      "publishAccessAuth": {
+        "enabled": "Boolean!",
+        "hasSecret": "Boolean!"
+      },
+      "playAccessAuth": {
+        "enabled": "Boolean!",
+        "hasSecret": "Boolean!",
+        "expirationMinutes": "Int!",
+        "secret": "String",
+        "expired": "Boolean!"
+      },
+      "streams": [
+        {
+          "id": "streaming_ObjectID!",
+          "hostId": "streaming_ObjectID!",
+          "roomId": "streaming_ObjectID!",
+          "userId": "streaming_Int64!",
+          "name": "String!",
+          "status": "streaming_StreamStatusEnum!",
+          "createdAt": "streaming_Int64!",
+          "updatedAt": "streaming_Int64"
+        }
+      ],
+      "createdAt": "streaming_Int64!",
+      "updatedAt": "streaming_Int64"
+    }
+  }
+}
+```
+
+## Delete Room
+
+**Mutation** · `streaming_deleteRoom`
+
+Deletes a room. In the console it is the room list's delete action, which then
+says "Its settings and history are gone."
+
+### Arguments
+
+| Name | Type                  | Required | Description |
+| ---- | --------------------- | -------- | ----------- |
+| `id` | `streaming_ObjectID!` | Yes      | Room id     |
+
+### Variables
+
+```json
+{ "streamingDeleteRoomId": "{roomId}" }
+```
+
+### Request
+
+```graphql
+mutation Streaming_deleteRoom($streamingDeleteRoomId: streaming_ObjectID!) {
+  streaming_deleteRoom(id: $streamingDeleteRoomId)
+}
+```
+
+### Response
+
+The return type is `Boolean!`.
+
+```json
+{
+  "data": {
+    "streaming_deleteRoom": "Boolean!"
+  }
+}
+```
+
+## Start Source Broadcast
+
+**Mutation** · `streaming_startSourceBroadcast`
+
+Plays a file from a bucket out to a room instead of an encoder, now or at a
+scheduled time. In the console this is the room's "Source" feed: viewers see the
+file exactly as if an encoder were broadcasting it. The console disables it
+while another stream is on air from an encoder.
+
+### Arguments
+
+| Name          | Type                  | Required | Description |
+| ------------- | --------------------- | -------- | ----------- |
+| `roomId`      | `streaming_ObjectID!` | Yes      | Room id |
+| `sourcePath`  | `String!`             | Yes      | `s3://bucket-name/path/to/file`. A recording's MP4 or VOD `path` from [List Recordings](#list-recordings) is accepted too |
+| `scheduledAt` | `streaming_Int64`     | No       | Start time in epoch milliseconds. Leave it out to start now |
+
+The console only accepts a path matching `s3://bucket/key` and only a scheduled
+time in the future. For an HLS source (`.m3u8`) it warns that the file must be in
+a public bucket, because the room fetches each segment directly.
+
+### Variables
+
+```json
+{
+  "roomId": "{roomId}",
+  "sourcePath": "s3://my-bucket/recordings/opening.mp4",
+  "scheduledAt": 1795000000000
+}
+```
+
+### Request
+
+```graphql
+mutation Streaming_startSourceBroadcast(
+  $roomId: streaming_ObjectID!
+  $sourcePath: String!
+  $scheduledAt: streaming_Int64
+) {
+  streaming_startSourceBroadcast(roomId: $roomId, sourcePath: $sourcePath, scheduledAt: $scheduledAt) {
+    id
+    sourcePath
+    status
+    scheduledAt
+    startedAt
+    errorMessage
+  }
+}
+```
+
+### Response
+
+The return type is `streaming_SourceBroadcastResponse!`.
+
+```json
+{
+  "data": {
+    "streaming_startSourceBroadcast": {
+      "id": "streaming_ObjectID!",
+      "sourcePath": "String!",
+      "status": "streaming_SourceBroadcastStatusEnum!",
+      "scheduledAt": "streaming_Int64",
+      "startedAt": "streaming_Int64",
+      "errorMessage": "String"
+    }
+  }
+}
+```
+
+### `streaming_SourceBroadcastResponse`
+
+| Field          | Type                                   | Description |
+| -------------- | -------------------------------------- | ----------- |
+| `id`           | `streaming_ObjectID!`                  | |
+| `sourcePath`   | `String!`                              | The file being played |
+| `status`       | `streaming_SourceBroadcastStatusEnum!` | See [Source broadcast status](#source-broadcast-status) |
+| `scheduledAt`  | `streaming_Int64`                      | Scheduled start, epoch milliseconds |
+| `startedAt`    | `streaming_Int64`                      | When it went on air, epoch milliseconds |
+| `errorMessage` | `String`                               | Why it failed; the console shows it as is |
+
+The room's current source broadcast is also returned in
+[Get Room](#get-room) as `sourceBroadcast`. After starting or cancelling, the
+console re-reads the room and its event log, and does the same after an error,
+since a rejection (for example "already on air") usually means the page was out
+of date. The console shows the server's error message verbatim, since it
+explains a bad path, a private bucket for HLS or a room already on air.
+
+## Cancel Source Broadcast
+
+**Mutation** · `streaming_cancelSourceBroadcast`
+
+Stops a room's source broadcast or cancels its schedule. The console offers it
+("Stop" or "Cancel schedule") while the broadcast is `PENDING`, `STARTING` or
+`RUNNING`. Stopping ends playback for everyone watching; per the console, a
+recording, if the room keeps one, is still saved.
+
+### Arguments
+
+| Name     | Type                  | Required | Description |
+| -------- | --------------------- | -------- | ----------- |
+| `roomId` | `streaming_ObjectID!` | Yes      | Room id     |
+
+### Variables
+
+```json
+{ "roomId": "{roomId}" }
+```
+
+### Request
+
+```graphql
+mutation Streaming_cancelSourceBroadcast($roomId: streaming_ObjectID!) {
+  streaming_cancelSourceBroadcast(roomId: $roomId)
+}
+```
+
+### Response
+
+The return type is `Boolean!`.
+
+```json
+{
+  "data": {
+    "streaming_cancelSourceBroadcast": "Boolean!"
+  }
+}
+```
+
+## Get Latest Stream Session
+
+**Query** · `streaming_getLatestStreamSessionByStreamId`
+
+Returns the most recent session of a stream, with its view counts and metrics.
+The console's room page passes the id of the room's first stream
+(`streams[0].id` from [Get Room](#get-room)) and shows Current Views, Total
+Views, Average Duration and a views chart from it.
+
+### Arguments
+
+| Name       | Type                  | Required | Description                     |
+| ---------- | --------------------- | -------- | ------------------------------- |
+| `streamId` | `streaming_ObjectID!` | Yes      | Stream id (not the room id)     |
+
+### Variables
+
+```json
+{ "streamId": "{streamId}" }
+```
+
+### Request
+
+```graphql
+query Streaming_getLatestStreamSessionByStreamId($streamId: streaming_ObjectID!) {
+  streaming_getLatestStreamSessionByStreamId(streamId: $streamId) {
+    id
+    streamId
+    roomId
+    userId
+    startedAt
+    endedAt
+    currentViews
+    totalViews
+    averageDuration
+    metrics {
+      id
+      streamSessionId
+      streamId
+      userId
+      timestamp
+      totalViews
+      createdAt
+    }
+    createdAt
+    updatedAt
+  }
+}
+```
+
+### Response
+
+The return type is `streaming_StreamSessionResponse` (nullable; the console
+treats `null` as no session yet).
+
+```json
+{
+  "data": {
+    "streaming_getLatestStreamSessionByStreamId": {
+      "id": "streaming_ObjectID!",
+      "streamId": "streaming_ObjectID!",
+      "roomId": "streaming_ObjectID!",
+      "userId": "streaming_Int64!",
+      "startedAt": "streaming_Int64!",
+      "endedAt": "streaming_Int64",
+      "currentViews": "streaming_Int64!",
+      "totalViews": "streaming_Int64!",
+      "averageDuration": "streaming_Int64!",
+      "metrics": [
+        {
+          "id": "streaming_ObjectID!",
+          "streamSessionId": "streaming_ObjectID!",
+          "streamId": "streaming_ObjectID!",
+          "userId": "streaming_Int64!",
+          "timestamp": "streaming_Int64!",
+          "totalViews": "streaming_Int64!",
+          "createdAt": "streaming_Int64!"
+        }
+      ],
+      "createdAt": "streaming_Int64!",
+      "updatedAt": "streaming_Int64"
+    }
+  }
+}
+```
+
+| Field             | Type                                    | Description |
+| ----------------- | --------------------------------------- | ----------- |
+| `startedAt`       | `streaming_Int64!`                      | Session start |
+| `endedAt`         | `streaming_Int64`                       | `null` while the session is running |
+| `currentViews`    | `streaming_Int64!`                      | Shown as Current Views |
+| `totalViews`      | `streaming_Int64!`                      | Shown as Total Views |
+| `averageDuration` | `streaming_Int64!`                      | Shown as Average Duration; the console reads it as milliseconds |
+| `metrics`         | `[streaming_StreamSessionMetricResponse!]!` | `timestamp` / `totalViews` points for the views chart |
+
+## List Hosts
+
+**Query** · `streaming_listHostsByUser`
+
+Returns the signed-in user's hosts. The console calls it with no arguments and
+picks the host whose `subscriptionId` matches the Live Stream subscription. It
+uses that host's `id` as `hostId` for [Create Room](#create-room), and its
+`status` to decide whether rooms can be shown yet (see
+[Subscription requirement](#subscription-requirement)).
+
+### Arguments
+
+| Name     | Type                        | Required | Description |
+| -------- | --------------------------- | -------- | ----------- |
+| `filter` | `streaming_HostFilterInput` | No       | Not sent by the console |
+
+### `filter`
+
+| Field            | Type                 | Required |
+| ---------------- | -------------------- | -------- |
+| `id`             | `streaming_ObjectID` | No       |
+| `subscriptionId` | `streaming_ObjectID` | No       |
+
+### Request
+
+```graphql
+query Streaming_listHostsByUser {
+  streaming_listHostsByUser {
+    documents {
+      id
+      subscriptionId
+      userId
+      name
+      hostNames
+      status
+      createdAt
+      updatedAt
+    }
+  }
+}
+```
+
+### Response
+
+The return type is `streaming_ListHostResponse!`. It has no `pagination`.
+
+```json
+{
+  "data": {
+    "streaming_listHostsByUser": {
+      "documents": [
+        {
+          "id": "streaming_ObjectID!",
+          "subscriptionId": "streaming_ObjectID!",
+          "userId": "streaming_Int64!",
+          "name": "String!",
+          "hostNames": "[String!]!",
+          "status": "streaming_HostStatusEnum!",
+          "createdAt": "streaming_Int64!",
+          "updatedAt": "streaming_Int64"
+        }
+      ]
+    }
+  }
+}
+```
+
+### `streaming_HostResponse`
+
+| Field            | Type                                 | Description |
+| ---------------- | ------------------------------------ | ----------- |
+| `id`             | `streaming_ObjectID!`                | Host id, the `hostId` rooms take |
+| `subscriptionId` | `streaming_ObjectID!`                | Subscription the host belongs to |
+| `userId`         | `streaming_Int64!`                   | |
+| `name`           | `String!`                            | |
+| `hostNames`      | `[String!]!`                         | |
+| `status`         | `streaming_HostStatusEnum!`          | `PROCESSING` while being provisioned (see [Host status](#host-status)) |
+| `specification`  | `streaming_HostSpecificationResponse!` | Plan limits. Not selected by the console |
+| `createdAt`      | `streaming_Int64!`                   | |
+| `updatedAt`      | `streaming_Int64`                    | |
+
+`streaming_HostSpecificationResponse` has these fields, all non-null:
+`watchTrafficLimit`, `watchTrafficUnit`, `watchTrafficUnitPrice`, `maxRooms`,
+`maxConcurrentStreams`, `maxViewersPerStream`, `liveStreamDurationLimit`,
+`liveStreamDurationLimitUnit`, `liveStreamDurationLimitUnitPrice`, `dvrLimit`
+and `dvrUnit`. The units are `String!` and the rest are `Int!`.
+
+## Get Host Usage
+
+**Query** · `streaming_getHostUsage`
+
+Returns how much of the plan a subscription has used. The console's Plan page
+shows watch traffic and live stream duration as progress rings against their
+limits. The room list and the dashboard also show these figures.
+
+### Arguments
+
+| Name     | Type                              | Required |
+| -------- | --------------------------------- | -------- |
+| `filter` | `streaming_HostUsageFilterInput!` | Yes      |
+
+### `filter`
+
+| Field            | Type                  | Required | Description                         |
+| ---------------- | --------------------- | -------- | ----------------------------------- |
+| `subscriptionId` | `streaming_ObjectID!` | Yes      | The Live Stream subscription's `id` |
+
+### Variables
+
+```json
+{ "filter": { "subscriptionId": "{subscriptionId}" } }
+```
+
+### Request
+
+```graphql
+query Streaming_getHostUsage($filter: streaming_HostUsageFilterInput!) {
+  streaming_getHostUsage(filter: $filter) {
+    id
+    hostId
+    userId
+    watchTrafficProgress {
+      currentUsage
+      maxUsage
+      usageUnit
+      hasOverUsage
+      overUsagePrice
+      trendPercentage
+    }
+    liveStreamDurationProgress {
+      currentUsage
+      maxUsage
+      usageUnit
+      hasOverUsage
+      overUsagePrice
+      trendPercentage
+    }
+    maxRooms
+    maxConcurrentStreams
+    maxViewersPerStream
+  }
+}
+```
+
+### Response
+
+The return type is `streaming_HostUsageResponse` (nullable).
+
+```json
+{
+  "data": {
+    "streaming_getHostUsage": {
+      "id": "streaming_ObjectID!",
+      "hostId": "streaming_ObjectID!",
+      "userId": "streaming_Int64!",
+      "watchTrafficProgress": {
+        "currentUsage": "Float!",
+        "maxUsage": "Int!",
+        "usageUnit": "String!",
+        "hasOverUsage": "Boolean!",
+        "overUsagePrice": "Int!",
+        "trendPercentage": "Float!"
+      },
+      "liveStreamDurationProgress": {
+        "currentUsage": "Float!",
+        "maxUsage": "Int!",
+        "usageUnit": "String!",
+        "hasOverUsage": "Boolean!",
+        "overUsagePrice": "Int!",
+        "trendPercentage": "Float!"
+      },
+      "maxRooms": "Int!",
+      "maxConcurrentStreams": "Int!",
+      "maxViewersPerStream": "Int!"
+    }
+  }
+}
+```
+
+### `streaming_HostUsageCircularProgressResponse`
+
+The shape of `watchTrafficProgress` and `liveStreamDurationProgress`.
+
+| Field             | Type       | Description |
+| ----------------- | ---------- | ----------- |
+| `currentUsage`    | `Float!`   | Used so far |
+| `maxUsage`        | `Int!`     | Plan limit. The console shows a negative value as "Unlimited" |
+| `usageUnit`       | `String!`  | Unit of both numbers |
+| `hasOverUsage`    | `Boolean!` | |
+| `overUsagePrice`  | `Int!`     | |
+| `trendPercentage` | `Float!`   | |
+
+## Get Host Analytics
+
+**Query** · `streaming_getHostAnalytics`
+
+Returns audience analytics for a subscription over a date range. The console's
+Analytics page offers the last 3 months, 30 days or 7 days and shows four boxes
+(Total Views, Watch Minute, Average Duration, Growth Rate) and a daily viewers
+chart. The dashboard shows the last 3 months.
+
+### Arguments
+
+| Name     | Type                                  | Required |
+| -------- | ------------------------------------- | -------- |
+| `filter` | `streaming_HostAnalyticsFilterInput!` | Yes      |
+
+### `filter`
+
+| Field            | Type                  | Required | Description                         |
+| ---------------- | --------------------- | -------- | ----------------------------------- |
+| `subscriptionId` | `streaming_ObjectID!` | Yes      | The Live Stream subscription's `id` |
+| `startDate`      | `streaming_Int64!`    | Yes      | Range start, epoch milliseconds     |
+| `endDate`        | `streaming_Int64!`    | Yes      | Range end, epoch milliseconds       |
+
+### Variables
+
+```json
+{
+  "filter": {
+    "subscriptionId": "{subscriptionId}",
+    "startDate": 1787184000000,
+    "endDate": 1795132799999
+  }
+}
+```
+
+### Request
+
+```graphql
+query Streaming_getHostAnalytics($filter: streaming_HostAnalyticsFilterInput!) {
+  streaming_getHostAnalytics(filter: $filter) {
+    hostId
+    userId
+    totalViews { value unit trendPercentage }
+    watchMinutes { value unit trendPercentage }
+    averageDuration { value unit trendPercentage }
+    growthRate { value unit trendPercentage }
+    viewerMetrics { date value }
+  }
+}
+```
+
+### Response
+
+The return type is `streaming_HostAnalyticsResponse` (nullable). It also has an
+`id: streaming_ObjectID!` field, which the console doesn't select.
+
+```json
+{
+  "data": {
+    "streaming_getHostAnalytics": {
+      "hostId": "streaming_ObjectID!",
+      "userId": "streaming_Int64!",
+      "totalViews": {
+        "value": "streaming_Int64!",
+        "unit": "String!",
+        "trendPercentage": "Float!"
+      },
+      "watchMinutes": {
+        "value": "streaming_Int64!",
+        "unit": "String!",
+        "trendPercentage": "Float!"
+      },
+      "averageDuration": {
+        "value": "streaming_Int64!",
+        "unit": "String!",
+        "trendPercentage": "Float!"
+      },
+      "growthRate": {
+        "value": "streaming_Int64!",
+        "unit": "String!",
+        "trendPercentage": "Float!"
+      },
+      "viewerMetrics": [
+        {
+          "date": "streaming_Int64!",
+          "value": "streaming_Int64!"
+        }
+      ]
+    }
+  }
+}
+```
+
+Each box (`totalViews`, `watchMinutes`, `averageDuration`, `growthRate`) is a
+`streaming_HostAnalyticsBoxResponse`: a `value`, the `unit` the console displays
+next to it, and a `trendPercentage`. `viewerMetrics` are daily points; per the
+console, each `date` is UTC midnight in epoch milliseconds.
+
+## List Recordings
+
+**Query** · `streaming_listRecordings`
+
+Returns one page of recordings. The console's Recorded page lists all of them
+with a name search; a room's Log tab lists only that room's.
+
+### Arguments
+
+| Name     | Type                             | Required | Description        |
+| -------- | -------------------------------- | -------- | ------------------ |
+| `filter` | `streaming_RecordingFilterInput` | No       | Which recordings   |
+| `page`   | `streaming_PaginationInput`      | No       | Page and page size |
+
+### `filter`
+
+| Field    | Type                 | Required | Description |
+| -------- | -------------------- | -------- | ----------- |
+| `roomId` | `streaming_ObjectID` | No       | Only this room's recordings |
+| `search` | `String`             | No       | Name search. The console leaves it out rather than send an empty string |
+
+There is no `subscriptionId` in this filter.
+
+### Variables
+
+```json
+{
+  "filter": { "search": "launch" },
+  "page": { "page": 1, "limit": 10 }
+}
+```
+
+### Request
+
+```graphql
+query Streaming_listRecordings($filter: streaming_RecordingFilterInput, $page: streaming_PaginationInput) {
+  streaming_listRecordings(filter: $filter, page: $page) {
+    documents {
+      id
+      name
+      roomId
+      startedAt
+      durationMs
+      outputs {
+        kind
+        path
+        sizeBytes
+      }
+    }
+    pagination { currentPage lastPage from to perPage total }
+  }
+}
+```
+
+### Response
+
+The return type is `streaming_RecordingListResponse!`.
+
+```json
+{
+  "data": {
+    "streaming_listRecordings": {
+      "documents": [
+        {
+          "id": "streaming_ObjectID!",
+          "name": "String!",
+          "roomId": "streaming_ObjectID!",
+          "startedAt": "streaming_Int64!",
+          "durationMs": "streaming_Int64",
+          "outputs": [
+            {
+              "kind": "streaming_RecordingOutputKindEnum!",
+              "path": "String!",
+              "sizeBytes": "streaming_Int64"
+            }
+          ]
+        }
+      ],
+      "pagination": {
+        "currentPage": "Int!",
+        "lastPage": "Int!",
+        "from": "Int!",
+        "to": "Int!",
+        "perPage": "Int!",
+        "total": "Int!"
+      }
+    }
+  }
+}
+```
+
+### `streaming_RecordingResponse`
+
+| Field        | Type                          | Description |
+| ------------ | ----------------------------- | ----------- |
+| `id`         | `streaming_ObjectID!`         | Recording id |
+| `name`       | `String!`                     | |
+| `roomId`     | `streaming_ObjectID!`         | Room it was recorded in |
+| `startedAt`  | `streaming_Int64!`            | Epoch milliseconds |
+| `durationMs` | `streaming_Int64`             | Length in milliseconds; `null` while the recording is still being finalised |
+| `outputs`    | `[streaming_RecordingOutput!]!` | One entry per kind kept |
+
+### `streaming_RecordingOutput`
+
+| Field       | Type                                  | Description |
+| ----------- | ------------------------------------- | ----------- |
+| `kind`      | `streaming_RecordingOutputKindEnum!`  | `MP4` or `VOD` |
+| `path`      | `String!`                             | `s3://bucket/key`, usable as a [source broadcast](#start-source-broadcast) `sourcePath` |
+| `sizeBytes` | `streaming_Int64`                     | Size in bytes, when reported |
+
+## Get Recording Play URL
+
+**Query** · `streaming_getRecordingPlayUrl`
+
+Returns a signed, short-lived URL to play a recording. The console fetches it
+each time the player opens and never caches it. It only plays recordings that
+have an `MP4` output: per the console, a VOD's signed link covers the playlist
+but not the segments it points to, so a VOD-only recording doesn't load.
+
+### Arguments
+
+| Name | Type                  | Required | Description  |
+| ---- | --------------------- | -------- | ------------ |
+| `id` | `streaming_ObjectID!` | Yes      | Recording id |
+
+### Variables
+
+```json
+{ "id": "{recordingId}" }
+```
+
+### Request
+
+```graphql
+query Streaming_getRecordingPlayUrl($id: streaming_ObjectID!) {
+  streaming_getRecordingPlayUrl(id: $id)
+}
+```
+
+### Response
+
+The return type is `String!`.
+
+```json
+{
+  "data": {
+    "streaming_getRecordingPlayUrl": "String!"
+  }
+}
+```
+
+## Get Recording Download URL
+
+**Query** · `streaming_getRecordingDownloadUrl`
+
+Returns a signed, short-lived URL to download a recording. The console fetches
+it when Download is clicked, uses it straight away and saves the file as
+`{name}.mp4`.
+
+### Arguments
+
+| Name | Type                  | Required | Description  |
+| ---- | --------------------- | -------- | ------------ |
+| `id` | `streaming_ObjectID!` | Yes      | Recording id |
+
+### Variables
+
+```json
+{ "id": "{recordingId}" }
+```
+
+### Request
+
+```graphql
+query Streaming_getRecordingDownloadUrl($id: streaming_ObjectID!) {
+  streaming_getRecordingDownloadUrl(id: $id)
+}
+```
+
+### Response
+
+The return type is `String!`.
+
+```json
+{
+  "data": {
+    "streaming_getRecordingDownloadUrl": "String!"
+  }
+}
+```
+
+## Delete Recording
+
+**Mutation** · `streaming_deleteRecording`
+
+Deletes a recording's stored video. The room is kept ("The stored video is gone.
+The room is kept.").
+
+### Arguments
+
+| Name | Type                  | Required | Description  |
+| ---- | --------------------- | -------- | ------------ |
+| `id` | `streaming_ObjectID!` | Yes      | Recording id |
+
+### Variables
+
+```json
+{ "id": "{recordingId}" }
+```
+
+### Request
+
+```graphql
+mutation Streaming_deleteRecording($id: streaming_ObjectID!) {
+  streaming_deleteRecording(id: $id)
+}
+```
+
+### Response
+
+The return type is `Boolean!`.
+
+```json
+{
+  "data": {
+    "streaming_deleteRecording": "Boolean!"
+  }
+}
+```
+
+## Types and enums
+
+### `streaming_RoomResponse`
+
+| Field               | Type                                       | Description |
+| ------------------- | ------------------------------------------ | ----------- |
+| `id`                | `streaming_ObjectID!`                      | Room id |
+| `hostId`            | `streaming_ObjectID!`                      | Host the room runs on |
+| `userId`            | `streaming_Int64!`                         | |
+| `name`              | `String!`                                  | |
+| `type`              | `streaming_RoomTypeEnum!`                  | `LIVE` or `VOD` |
+| `displayName`       | `String!`                                  | Name the console shows (it falls back to `name`) |
+| `status`            | `streaming_RoomStatusEnum!`                | See [Room status](#room-status) |
+| `connection`        | `streaming_RoomConnectionResponse!`        | Ingest and egress endpoints |
+| `configuration`     | `streaming_RoomConfigurationResponse!`     | Transcoding, bucket and recording settings |
+| `streams`           | `[streaming_StreamResponse!]!`             | The console reads the first entry as the room's stream |
+| `publishAccessAuth` | `streaming_RoomPublishAccessAuthResponse!` | `enabled`, `hasSecret` (both `Boolean!`). The secret itself is never returned |
+| `playAccessAuth`    | `streaming_RoomPlayAccessAuthResponse!`    | See below |
+| `sourceBroadcast`   | `streaming_SourceBroadcastResponse`        | Current or last [source broadcast](#start-source-broadcast) |
+| `createdAt`         | `streaming_Int64!`                         | |
+| `updatedAt`         | `streaming_Int64`                          | |
+
+### `connection`
+
+`ingests` (`[streaming_RoomConnectionIngestResponse!]!`) are where an encoder
+publishes; `egresses` (`[streaming_RoomConnectionEgressResponse!]!`) are where
+viewers play. Both list one entry per `protocol` (`String!`), and the console
+shows a tab per protocol.
+
+| Field      | Type         | Description |
+| ---------- | ------------ | ----------- |
+| `protocol` | `String!`    | |
+| `servers`  | `[String!]!` | Plain endpoints; what the console shows when signing is off |
+| `urls`     | `[String!]!` | The same endpoints carrying the signature or token; the console shows them when signing is on |
+| `sig`      | `String`     | Ingest only: the publish signature, when signed ingest is on |
+| `token`    | `String`     | Egress only: a signed JWT the server minted, present only while signing is on |
+
+<Note>
+Neither web app selects `sig`. The console also reads an SRT `passphrase` on
+each ingest, which its own code notes is "in the design but not in the schema
+yet". The testing gateway schema has no `passphrase` field, so it can't be
+selected.
+</Note>
+
+### `playAccessAuth`
+
+| Field               | Type       | Description |
+| ------------------- | ---------- | ----------- |
+| `enabled`           | `Boolean!` | Signed playback is required |
+| `hasSecret`         | `Boolean!` | A secret is stored |
+| `secret`            | `String`   | The playback secret; `null` until one is set |
+| `expirationMinutes` | `Int!`     | Lifetime of an issued playback link |
+| `expired`           | `Boolean!` | The issued token has aged out; the console offers a new link rather than a new secret |
+
+### `configuration`
+
+| Field          | Type                                        | Description |
+| -------------- | ------------------------------------------- | ----------- |
+| `transcoding`  | `streaming_RoomConfigTranscodingResponse!`  | `enabled: Boolean!` and `resolutions`, a list of `value: String!` / `isSelect: Boolean!`: every resolution offered and whether it is selected |
+| `bucket`       | `streaming_RoomConfigBucketResponse`        | `id`, `name` of the recording bucket, or `null` |
+| `vod`          | `streaming_RoomConfigVODResponse!`          | `enabled: Boolean!`, `bucketPath: String` |
+| `recordingMP4` | `streaming_RoomConfigRecordingMP4Response!` | `enabled: Boolean!`, `bucketPath: String` |
+
+### `streaming_StreamResponse`
+
+| Field       | Type                          |
+| ----------- | ----------------------------- |
+| `id`        | `streaming_ObjectID!`         |
+| `hostId`    | `streaming_ObjectID!`         |
+| `roomId`    | `streaming_ObjectID!`         |
+| `userId`    | `streaming_Int64!`            |
+| `name`      | `String!`                     |
+| `status`    | `streaming_StreamStatusEnum!` |
+| `createdAt` | `streaming_Int64!`            |
+| `updatedAt` | `streaming_Int64`             |
+
+### `streaming_PaginationInput` / `streaming_PaginationResponse`
+
+The input takes `page` and `limit` (both `Int`, optional). The response has
+`currentPage`, `lastPage`, `from`, `to`, `perPage` and `total`, all `Int!`.
+
+### Scalars
+
+| Scalar               | Meaning |
+| -------------------- | ------- |
+| `streaming_ObjectID` | An id string |
+| `streaming_Int64`    | A 64-bit integer. Times (`createdAt`, `startedAt`, `scheduledAt`, analytics `startDate` / `endDate`, ...) are epoch milliseconds as the console uses them |
+
+<Note>
+The schema doesn't define the wire format of `streaming_Int64`. The console's
+own types are inconsistent: event, recording and source broadcast times are
+typed as numbers, while room and stream `createdAt` / `updatedAt` and `userId`
+are typed as strings.
+</Note>
+
+### Room status
+
+`streaming_RoomStatusEnum`: `PROCESSING`, `RUNNING`, `FAILED`.
+
+### Stream status
+
+`streaming_StreamStatusEnum`: `PROCESSING`, `UNLISTED`, `LIVE`, `SCHEDULE`,
+`FAILED`. The room list hides `UNLISTED` and shows the room status instead.
+
+### Host status
+
+`streaming_HostStatusEnum`: `PROCESSING`, `RUNNING`, `SUSPENDED`, `CANCELLED`,
+`FAILED`. The console treats every status except `PROCESSING` as ready.
+
+### Room types
+
+`streaming_RoomTypeEnum`: `LIVE`, `VOD`.
+
+### Source broadcast status
+
+`streaming_SourceBroadcastStatusEnum`: `PENDING`, `STARTING`, `RUNNING`,
+`COMPLETED`, `FAILED`, `CANCELLED`.
+
+| Status      | In the console |
+| ----------- | -------------- |
+| `PENDING`   | Scheduled; can be cancelled |
+| `STARTING`  | "the room is fetching the file"; can be stopped |
+| `RUNNING`   | On air from the source; can be stopped |
+| `FAILED`    | "The last source broadcast failed", with `errorMessage` |
+| `COMPLETED` | Not shown specially; a new source can be started |
+| `CANCELLED` | Not shown specially; a new source can be started |
+
+### Recording output kinds
+
+`streaming_RecordingOutputKindEnum`: `MP4`, `VOD`.
+
+### Room event types
+
+`streaming_RoomEventTypeEnum`: `ROOM_CREATED`, `ROOM_READY`,
+`ROOM_PROVISION_FAILED`, `ROOM_DELETED`, `ROOM_RENAMED`, `RESOLUTIONS_CHANGED`,
+`BUCKET_CHANGED`, `RECORDING_VOD_CHANGED`, `RECORDING_MP4_CHANGED`,
+`PUBLISH_AUTH_CHANGED`, `PLAY_AUTH_CHANGED`, `INGEST_ENDPOINT_ISSUED`,
+`STREAM_STARTED`, `STREAM_ENDED`, `ENCODER_REJECTED`, `SOURCE_SCHEDULED`,
+`SOURCE_CANCELLED`, `SOURCE_FAILED`, `RECORDING_SAVED`, `RECORDING_FAILED`.
+
+<Note>
+The testing schema also defines `streaming_SummaryHostUsageFilterInput`,
+`streaming_SummaryHostUsageResponse`, `streaming_TotalUsageResponse`,
+`streaming_UpdateHostStatusInput`, `streaming_ResourceTypeEnum` and
+`streaming_DateTime`, but no query or mutation uses them, so they are not
+documented here.
+</Note>
