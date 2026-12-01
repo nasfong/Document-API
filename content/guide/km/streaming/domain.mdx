@@ -1,0 +1,92 @@
+---
+title: បន្ថែម Domain ផ្ទាល់ខ្លួនរបស់អ្នក
+description: ភ្ជាប់ឈ្មោះ Domain របស់អ្នកទៅសេវា Streaming។
+order: 4
+---
+
+អ្នកអាចប្រើ Domain ផ្ទាល់ខ្លួន ដូចជា `www.example.com` សម្រាប់សេវា Streaming។ អ្នកបន្ថែមវានៅក្នុង Cloud+ រួចបន្ថែម DNS Record នៅអ្នកផ្តល់សេវា DNS របស់អ្នក។
+
+## ជំហាន 1៖ បន្ថែម Domain ទៅសេវា Streaming
+
+អ្នកអាចធ្វើវានៅពេលបង្កើតសេវា ឬនៅពេលក្រោយ។
+
+**នៅពេលបង្កើតសេវា៖**
+
+1. នៅលើផ្ទាំង **Streaming** ចុច **CREATE STREAMING**។
+2. បញ្ចូលព័ត៌មាន Streaming បើក **Your Domain** រួចបញ្ចូល Domain របស់អ្នក។
+3. ចុច **Create**។
+
+សូមមើល[បង្កើតសេវា Streaming](/guide/km/streaming/create-streaming)។
+
+<Screenshot
+  src="/guide-img/streaming/08-domain-create-form.webp"
+  alt="ទម្រង់ Create Streaming ដែលបានបើក Your Domain"
+  caption="បើក Your Domain នៅពេលអ្នកបង្កើតសេវា។"
+/>
+
+**សម្រាប់សេវាដែលមានស្រាប់៖**
+
+1. នៅលើកាត Streaming បើកម៉ឺនុយចំណុចបី រួចចុច **Edit**។
+2. បើក **Your Domain** រួចបញ្ចូល Domain របស់អ្នក។
+3. ចុច **Edit**។
+
+<Screenshot
+  src="/guide-img/streaming/09-edit-menu.webp"
+  alt="ម៉ឺនុយចំណុចបីនៅលើធាតុ Streaming ដែលមាន Edit"
+  caption="បើកម៉ឺនុយចំណុចបី រួចចុច Edit។"
+/>
+
+<Screenshot
+  src="/guide-img/streaming/10-domain-edit-form.webp"
+  alt="ទម្រង់ Edit ដែលបានបើក Your Domain"
+  caption="បើក Your Domain រួចបញ្ចូល Domain របស់អ្នក។"
+/>
+
+## ជំហាន 2៖ ចម្លង CNAME
+
+នៅលើផ្ទាំង **Streaming** នៅជាប់ **DNS: CNAME** ចុចរូបចម្លង។
+
+<Screenshot
+  src="/guide-img/streaming/11-copy-cname.webp"
+  alt="ប្រអប់ DNS CNAME ដែលមានរូបចម្លង"
+  caption="ចម្លងតម្លៃ CNAME។"
+/>
+
+<Note>មគ្គុទ្ទេសក៍ចាស់ចម្លង CNAME ពីប្រអប់ **Base URL** ឬដោយសង្កត់លើរូបតំណាងក្នុងអេក្រង់ **Edit**។ ផ្ទាំង Streaming បច្ចុប្បន្នបង្ហាញប្រអប់ **DNS: CNAME** ដែលមានរូបចម្លង ដូច្នេះជំហានទាំងនេះប្រើវា។ សូមប្រើតម្លៃដែលអ្នកចម្លងពីសេវារបស់អ្នកផ្ទាល់។ មគ្គុទ្ទេសក៍ចាស់ផ្តល់ `abc123.sabay.com.` ជាឧទាហរណ៍នៃទម្រង់ប៉ុណ្ណោះ។</Note>
+
+## ជំហាន 3៖ បន្ថែម Record នៅអ្នកផ្តល់សេវា DNS
+
+នៅអ្នកផ្តល់សេវា DNS របស់អ្នក (ឧទាហរណ៍ Cloudflare) បន្ថែម Record ដោយប្រើការកំណត់ទាំងនេះ៖
+
+| ការកំណត់ | តម្លៃ |
+| --- | --- |
+| Type | `CNAME` |
+| Name | `@` សម្រាប់ Root Domain ឬ Subdomain ដូចជា `www` |
+| Target | តម្លៃ CNAME ដែលអ្នកបានចម្លង |
+| Proxy status | **DNS only** (បិទ Proxy ឬពពកពណ៌ប្រផេះ បើអ្នកប្រើ Cloudflare) |
+
+<Screenshot
+  src="/guide-img/streaming/12-dns-record.webp"
+  alt="ការបន្ថែម CNAME Record នៅអ្នកផ្តល់សេវា DNS"
+  caption="បន្ថែម CNAME Record។"
+/>
+
+បន្ទាប់ពីរក្សាទុក CNAME Record ថ្មីនឹងបង្ហាញក្នុងតារាង DNS របស់អ្នក។
+
+<Screenshot
+  src="/guide-img/streaming/13-dns-table.webp"
+  alt="តារាង DNS ដែលបង្ហាញ CNAME Record ថ្មី"
+  caption="Record ថ្មីក្នុងតារាង DNS។"
+/>
+
+## ជំហាន 4៖ រង់ចាំ
+
+ការផ្លាស់ប្តូរ DNS ជាធម្មតាចំណាយពេល 5–30 នាទី។ ក្នុងករណីខ្លះវាចំណាយពេលរហូតដល់ 24 ម៉ោងទើបដំណើរការគ្រប់ទីកន្លែង។
+
+<Note>ជំហាន DNS កើតឡើងនៅអ្នកផ្តល់សេវា DNS របស់អ្នក មិនមែននៅក្នុង Dashboard Cloud+ ទេ ដូច្នេះវាមកពីមគ្គុទ្ទេសក៍ចាស់។</Note>
+
+## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
+
+- [បង្កើតសេវា Streaming](/guide/km/streaming/create-streaming)
+- [គ្រប់គ្រងសេវា Streaming](/guide/km/streaming/manage-streaming)
+- [ទិដ្ឋភាពទូទៅនៃ Streaming](/guide/km/streaming)

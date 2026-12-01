@@ -1,0 +1,76 @@
+---
+title: Create a database
+description: Choose an engine, a version and a password for a new database instance.
+order: 2
+---
+
+Follow these steps to create a database instance.
+
+<VideoGuide
+  title="Create a database"
+  description="See how to create your first database."
+  src="/guide-video/database/create-database.mp4"
+  poster="/guide-video/database/create-database.jpg"
+  captions={[
+    { lang: "en", label: "English", src: "/guide-video/database/create-database.en.vtt" },
+    { lang: "km", label: "ខ្មែរ", src: "/guide-video/database/create-database.km.vtt" },
+  ]}
+/>
+
+## Before you start
+
+You need an active [Database plan](/guide/en/database/plan) with a cluster available.
+
+## Open the form
+
+1. Click **Cloud**, then open your **Database** card.
+2. Click the link in the message that says you don't have an instance yet. This opens the **Create Database** form.
+
+<Screenshot
+  src="/guide-img/database/create-form.webp"
+  alt="The Create Database form"
+  caption="The Create Database form. Create stays greyed out until the required fields are filled in."
+/>
+
+## Fill in the form
+
+| Field | What to enter |
+| --- | --- |
+| DB Type | Click **MySQL**, **MongoDB**, **PostgreSQL** or **MariaDB**. |
+| Name | A name for your instance. |
+| Version | Choose a version. The list depends on the DB Type you picked. |
+| IP Whitelists | Optional. Tick **Enable**, type an IP address and press **Enter**. Only addresses on the list can connect. |
+| Back Up | Optional. Tick **Enable** and choose a backup option. See [Backup, restore and history](/guide/en/database/backup-restore). |
+| DB Administrator | The administrator account. It is **root**. |
+| Password | Choose a password for the administrator. |
+
+<Screenshot
+  src="/guide-img/database/create-filled.webp"
+  alt="The Create Database form with IP whitelist, backup option and password filled in"
+  caption="IP Whitelists and Back Up turned on, with the password rules shown."
+/>
+
+### Password rules
+
+While you type, a box lists what your password needs:
+
+- At least one number
+- At least one uppercase letter
+- At least one lowercase letter
+- At least 8 characters
+- No special characters
+
+A strength bar shows how strong it is.
+
+<Warning>Remember your database password. Cloud+ is not responsible for it.</Warning>
+
+## Create it
+
+Click **Create**. When the details are accepted, a summary screen appears. Click **DB Home** to finish.
+
+<Note>The summary screen after **Create** was not captured, because this account has a single cluster and a created instance can't be removed from the dashboard. The step comes from the earlier guide.</Note>
+
+## Related guides
+
+- [Update a database](/guide/en/database/update-database)
+- [Plans](/guide/en/database/plan)

@@ -1,0 +1,106 @@
+---
+title: ភ្ជាប់ Bucket និងផ្ទុកឯកសារ
+description: ផ្ទុកឯកសារឡើង Bucket របស់អ្នកពីកម្មវិធី Node.js។
+order: 7
+---
+
+Bucket របស់អ្នកត្រូវគ្នាជាមួយ S3 ដូច្នេះអ្នកអាចប្រើ AWS SDK ស្តង់ដារ។ ឧទាហរណ៍នេះផ្ទុកឯកសារឡើងដោយប្រើ Node.js។
+
+## មុនពេលចាប់ផ្តើម
+
+- [Bucket](/guide/km/storage/create-bucket) មួយ។
+- **Access Key** និង **Secret Key** របស់អ្នកពីទំព័រ Storage។
+- បានដំឡើង [Node.js](https://nodejs.org)។
+
+<Warning>កុំដាក់ Key របស់អ្នកក្នុងកូដ ឬក្នុង Version Control។ ជំហានខាងក្រោមរក្សាទុកវាក្នុងឯកសារ `.env`។</Warning>
+
+## ជំហាន
+
+### 1. បង្កើត `package.json`
+
+```json
+{
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.842.0",
+    "@aws-sdk/s3-request-presigner": "^3.842.0",
+    "dotenv": "^17.1.0",
+    "mime-types": "^3.0.1"
+  }
+}
+```
+
+### 2. ដំឡើង Package
+
+```bash
+npm install
+```
+
+### 3. បង្កើត `.env`
+
+ជំនួសតម្លៃដោយ Key និងឈ្មោះ Bucket របស់អ្នក។
+
+```bash
+AWS_ACCESS_KEY_ID=your-access-key
+AWS_SECRET_ACCESS_KEY=your-secret-key
+AWS_REGION=us-east-1
+S3_BUCKET_NAME=your-bucket-name
+S3_ENDPOINT=https://fsgw.sabay.com
+```
+
+### 4. បង្កើត `s3Config.js`
+
+```javascript
+import { S3Client } from "@aws-sdk/client-s3";
+import dotenv from "dotenv";
+dotenv.config();
+
+export const s3 = new S3Client({
+  region: process.env.AWS_REGION,
+  credentials: {
+    accessKeyId: process.env.AWS_ACCESS_KEY_ID,
+    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
+  },
+  endpoint: process.env.S3_ENDPOINT, // custom S3 server URL
+  forcePathStyle: true, // required for S3-compatible services
+});
+```
+
+### 5. បង្កើត `uploadFile.js`
+
+```javascript
+import { PutObjectCommand } from "@aws-sdk/client-s3";
+import fs from "fs";
+import mime from "mime-types";
+import { s3 } from "./s3Config.js";
+
+const filePath = "test.jpg";
+
+const fileContent = fs.readFileSync(filePath);
+const contentType = mime.lookup(filePath) || "application/octet-stream";
+
+const result = await s3.send(
+  new PutObjectCommand({
+    Bucket: process.env.S3_BUCKET_NAME,
+    Key: "uploads/" + filePath,
+    Body: fileContent,
+    ContentType: contentType,
+  })
+);
+
+console.log("Upload successful:", result);
+```
+
+### 6. ដំណើរការវា
+
+```bash
+node uploadFile.js
+```
+
+នៅពេលដំណើរការបាន អ្នកនឹងឃើញ `Upload successful`។
+
+<Note>`S3_ENDPOINT` ក្នុងឧទាហរណ៍នេះគឺជាអាសយដ្ឋានពីមគ្គុទ្ទេសក៍ចាស់។ សូមពិនិត្យ **Bucket URL** ដែលបង្ហាញក្នុង Dashboard របស់អ្នក។</Note>
+
+## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
+
+- [Sub-user និង Access Key](/guide/km/storage/users)
+- [កំណត់ Bucket ជា Public ឬ Private ដោយប្រើកូដ](/guide/km/storage/public-private-code)

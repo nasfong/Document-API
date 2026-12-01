@@ -3,7 +3,9 @@ import { Link } from "react-router";
 import type { MDXComponents } from "mdx/types";
 
 import { CodeBlock } from "~/components/docs/CodeBlock";
+import { Screenshot, VideoGuide } from "~/components/docs/guide-components";
 import { Alert, AlertDescription, AlertTitle } from "~/components/ui/alert";
+import { useStrings } from "~/lib/i18n";
 import { isModifiedClick, scrollToHash } from "~/lib/scroll-to-hash";
 import { cn } from "~/lib/utils";
 
@@ -33,10 +35,11 @@ function Callout({
 
 /** Callout used in MDX as `<Note>...</Note>`. */
 export function Note({ children }: CalloutProps) {
+  const t = useStrings();
   return (
     <Callout
       className="border-primary/50 bg-primary/5 [&>svg]:text-primary"
-      label="Note"
+      label={t.note}
       icon={<Info />}
     >
       {children}
@@ -46,10 +49,11 @@ export function Note({ children }: CalloutProps) {
 
 /** Callout used in MDX as `<Warning>...</Warning>`. */
 export function Warning({ children }: CalloutProps) {
+  const t = useStrings();
   return (
     <Callout
       className="border-l-amber-500 bg-amber-500/5 [&>svg]:text-amber-600 dark:[&>svg]:text-amber-400"
-      label="Heads up"
+      label={t.warning}
       icon={<TriangleAlert />}
     >
       {children}
@@ -101,4 +105,7 @@ export const mdxComponents: MDXComponents = {
   table: Table,
   Note,
   Warning,
+  // User-guide components (content/guide).
+  Screenshot,
+  VideoGuide,
 };

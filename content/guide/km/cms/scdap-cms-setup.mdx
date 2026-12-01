@@ -1,0 +1,448 @@
+---
+title: "SCDAP CMS: រៀបចំ Menu, Tag និង Source"
+description: បង្កើត និងមើល Menu, Tag, Source Type, Language និង Source ក្នុង SCDAP CMS។
+order: 21
+---
+
+មុនពេលបង្កើតមាតិកា សូមរៀបចំធាតុសំខាន់ៗរបស់គេហទំព័រអ្នក គឺ **Menu**, **Tag**, **Source Type**, **Language** និង **Source**។ មគ្គុទ្ទេសក៍នេះបង្ហាញរបៀបបង្កើត និងមើលនីមួយៗ។
+
+<VideoGuide
+  title="SCDAP CMS: រៀបចំ Menu, Tag និង Source"
+  description="មើលរបៀបបង្កើត Menu, Tag, Source Type, Language និង Source។"
+/>
+
+## ម៉ឺនុយ (Menu)
+
+**Menu** ជាការអនុញ្ញាតឱ្យអ្នករៀបចំប្រព័ន្ធ (navigation) របស់គេហទំព័រ (News Website) ដោយបន្ថែមផ្នែកផ្សេងៗជាជម្រើសក្នុងម៉ឺនុយ (Menu)។ អ្នកប្រើប្រាស់អាចចុចលើវាដើម្បីរកមើលមាតិកា (Content) តាមប្រធានបទបានយ៉ាងងាយស្រួល។
+
+ឧទាហរណ៍៖
+
+- កម្សាន្ត (Entertainment)
+- បច្ចេកវិទ្យា (Technology)
+- ជីវិតនិងសង្គម (Life and Society)
+- កីឡា (Sports)
+
+<Note>មុនពេលបន្ថែមមាតិកាថ្មី អ្នកត្រូវតែមាន Menu យ៉ាងហោចណាស់មួយ។ សូមមើល[បង្កើតមាតិកាថ្មី](/guide/km/cms/scdap-cms-content)។</Note>
+
+### បង្កើត Menu ថ្មី
+
+1. នៅក្នុងផ្នែកចំហៀង (Sidebar) ចុចរបារទម្លាក់ចុះ (dropdown) **Settings** រួចជ្រើសរើស **Menus**។
+2. បន្ទាប់មកចុច **Add New**។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/003-menus-add-new.webp"
+  alt="Dropdown Settings ដែលបានជ្រើសរើស Menus និងប៊ូតុង Add New"
+  caption="បើក Settings, Menus រួចចុច Add New។"
+/>
+
+3. ផ្តល់ព័ត៌មានលម្អិតដែលត្រូវការក្នុងទម្រង់ បន្ទាប់មកចុច **Add** ដើម្បីរក្សាទុក Menu ថ្មី។
+
+| វាល (Field Name) | សេចក្ដីពិពណ៌នា (Description) |
+| --- | --- |
+| Parent | ជាធម្មតា `Main-Item` គឺជាម៉ឺនុយថ្នាក់លើ (top-level)។ បើជ្រើសរើសម៉ឺនុយមេ (any Menu) ដើម្បីធ្វើជា Sub Menu។ |
+| Menu Type | (ចាំបាច់ត្រូវបញ្ចូល) ជ្រើសរើសរវាង៖ `category`, `tag`, ឬ `link`។ |
+| Content Type | ជាធម្មតា `Article`។ បញ្ជាក់ពីប្រភេទ content។ |
+| Name | ម៉ឺនុយជាភាសាខ្មែរ ឬភាសាដើមរបស់អ្នក។ (Menu label) |
+| English Name | ជាភាសាអង់គ្លេស សម្រាប់ multilingual support។ |
+| Slug | ជាជម្រើស។ ជា URL-friendly name (ឧ. `news-technology`)។ |
+| URL | ចាំបាច់សម្រាប់ `link` type ប៉ុណ្ណោះ (`Menu Type: link`)។ អាចប្រើ URL ពេញ (`https://site.com`) ឬ relative (`/about`)។ |
+| Icon | ជាជម្រើស។ បញ្ចូល image path។ |
+| Order | ប្រើសម្រាប់តម្រៀប (sorting)។ |
+
+<Note>មគ្គុទ្ទេសក៍ជាភាសាអង់គ្លេសពិពណ៌នាថា **Icon** អាចជា font icon class ឬ image path ហើយ **Order** ជាលេខតូចជាងមានទីតាំងខ្ពស់ជាង។</Note>
+
+### ប្រភេទម៉ឺនុយ (Menu Type)
+
+ឧទាហរណ៍៖ ប្រភេទម៉ឺនុយផ្សេងៗ (Menu Type Differences)
+
+| ម៉ឺនុយ (Menu) | ប្រភេទម៉ឺនុយ (Menu Type) | គោលបំណង (Purpose) |
+| --- | --- | --- |
+| កម្សាន្ត (Entertainment) | Category | ប្រើសម្រាប់រៀបចំមាតិកាជាក្រុមប្រធានបទ |
+| ចរាចរណ៍ (Traffic) | Link | តំណទៅកាន់ទំព័រមួយជាក់លាក់ ឬតំណភ្ជាប់ក្រៅ (internal/external link)។ |
+| ប្រវត្តិសាស្រ្ត (History) | Tag | ប្រមូលមាតិកាពាក់ព័ន្ធពីជាច្រើន menus ដោយប្រើ tag |
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/004-menu-type-examples.webp"
+  alt="ឧទាហរណ៍ម៉ឺនុយដែលប្រើប្រភេទ Category, Link និង Tag"
+  caption="ឧទាហរណ៍នៃប្រភេទម៉ឺនុយទាំងបី។"
+/>
+
+### ប្រភេទម៉ឺនុយ Category
+
+ការប្រើប្រាស់ប្រភេទម៉ឺនុយ `Category` ដើម្បីរៀបចំមាតិកា។ អ្នកអាចប្រើម៉ឺនុយដែលមានប្រភេទ `Category` ដើម្បីបែងចែក និងបង្ហាញមាតិកាដែលជាប់នឹងផ្នែក ឬប្រភេទប្រធានបទមួយច្បាស់លាស់។
+
+វាត្រូវបានប្រើសម្រាប់បែងចែកមាតិកាទៅក្នុងផ្នែកធំៗដូចជា កីឡា (Sports), បច្ចេកវិទ្យា (Technology) និង កម្សាន្ត (Entertainment)។
+
+មាតិកាទាំងឡាយដែលបានដាក់ក្នុង `category-Menu` នឹងត្រូវបង្ហាញនៅម៉ឺនុយនោះ ដោយជួយឲ្យអ្នកប្រើប្រាស់អាចរកមើលតាមប្រធានបទបានយ៉ាងងាយស្រួល។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/005-menu-category.webp"
+  alt="ម៉ឺនុយ Category ដែលបង្ហាញមាតិកា"
+  caption="ម៉ឺនុយ Category បង្ហាញមាតិកាដែលបានដាក់ក្នុងវា។"
+/>
+
+### ប្រភេទម៉ឺនុយ Link
+
+ការប្រើប្រាស់ប្រភេទម៉ឺនុយ `link` ដើម្បីបញ្ជូនអ្នកប្រើទៅកាន់តំណដែលបានភ្ជាប់ (internal/external URLs)។ ម៉ឺនុយដែលមានប្រភេទ `link` ត្រូវបានប្រើសម្រាប់បញ្ជូនអ្នកប្រើទៅកាន់ URL ខាងក្រៅឬខាងក្នុង នៅពេលចុចលើម៉ឺនុយ (Menu)។ វាមិនបង្ហាញមាតិកាដោយផ្ទាល់ ដូចជា `tag` ឬ `category` ទេ។
+
+| លក្ខណៈ (Feature) | តម្លៃ (Value) |
+| --- | --- |
+| គោលបំណង | បើក URL ជាក់លាក់ (internal/external) |
+| បង្ហាញមាតិកា? | ទេ។ មិនបង្ហាញ content |
+| ឧទាហរណ៍ | តំណទៅទំព័រចុះឈ្មោះ៖ `https://event.com/register` |
+| ការកំណត់ | បញ្ចូល URL ត្រឹមត្រូវនៅក្នុង menu form |
+| ករណីប្រើប្រាស់ | បញ្ជូនទៅ URL នៅពេលចុច |
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/006-menu-link.webp"
+  alt="ឧទាហរណ៍ម៉ឺនុយប្រភេទ Link"
+  caption="ឧទាហរណ៍ម៉ឺនុយប្រភេទ Link។"
+/>
+
+### ប្រភេទម៉ឺនុយ Tag
+
+ការប្រើប្រាស់ប្រភេទម៉ឺនុយ `tag` ដើម្បីដាក់មាតិកាជាក្រុម (មាតិកាអាចជា Menu-Category ខុសគ្នា)។ អ្នកអាចប្រើម៉ឺនុយដែលមានប្រភេទ `tag` ដើម្បីប្រមូល និងបង្ហាញមាតិកាដែលមាន tag ដូចគ្នា ទោះបីមាតិកានោះនៅក្នុង menu ឬ category ផ្សេងៗគ្នាក៏ដោយ។
+
+មុនពេលអ្នកអាចបង្កើត Menu (Menu Type: `tag`) អ្នកត្រូវតែមាន Tag ឬបង្កើត Tag ជាមុនសិន ([ចុចទីនេះ](#tag))។
+
+ឧទាហរណ៍៖ អ្នកមានគេហទំព័រព័ត៌មានមួយដែលមានម៉ឺនុយជាច្រើនដូចជា កីឡា (Sports) និង បច្ចេកវិទ្យា (Technology)។ ឥឡូវនេះ អ្នកចង់បង្កើតម៉ឺនុយថ្មីឈ្មោះ **ប្រវត្តិសាស្រ្ត** ដែលប្រើប្រភេទ **Menu Type: `tag`** ដើម្បីបង្ហាញអត្ថបទដែលពាក់ព័ន្ធនឹងប្រវត្តិសាស្រ្ត ទោះបីនៅក្នុង `category` ផ្សេងៗគ្នាក៏ដោយ។
+
+- អត្ថបទទី១ ដែលមានម៉ឺនុយ Menu កីឡា (Sports)
+- អត្ថបទទី២ ដែលមានម៉ឺនុយ Menu បច្ចេកវិទ្យា (Technology)
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/007-menu-tag-example.webp"
+  alt="ម៉ឺនុយថ្មីប្រភេទ Tag ឈ្មោះ ប្រវត្តិសាស្រ្ត"
+  caption="ម៉ឺនុយថ្មីដែលមានប្រភេទ Tag។"
+/>
+
+អ្វីដែលត្រូវធ្វើ៖
+
+1. ទៅកាន់មាតិកា អត្ថបទទី១ និង អត្ថបទទី២ ដែលអ្នកចង់បញ្ចូលក្នុងម៉ឺនុយតែមួយ។
+2. ចុច **Edit** ដើម្បីកែសម្រួល។
+3. នៅក្នុង **Tags** បញ្ចូល tag ដែលមានតម្លៃ **ប្រវត្តិសាស្រ្ត** ឬដូច tag ដែលមានតម្លៃដូចគ្នារបស់ម៉ឺនុយ (ម៉ឺនុយដែលបានបង្កើតកំណត់ជាប្រភេទ `tag`, `Menu-type: tag`)។
+4. បន្ទាប់មកចុច **Update**។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/008-menu-tag-edit.webp"
+  alt="ការកែសម្រួលមាតិកា និងបញ្ចូល tag ដែលត្រូវគ្នា"
+  caption="បញ្ចូល tag ដែលត្រូវគ្នានៅក្នុង Tags។"
+/>
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/009-menu-tag-update.webp"
+  alt="ការចុច Update បន្ទាប់ពីបញ្ចូល tag"
+  caption="ចុច Update ដើម្បីរក្សាទុកមាតិកា។"
+/>
+
+មើលគេហទំព័របន្ទាប់ពីបច្ចុប្បន្នភាព (**Update**)។ បន្ទាប់ពីអ្នកបានដាក់ tag នៅក្នុងមាតិកាអត្ថបទទាំងពីរខាងលើ ដោយប្រើ tag **ប្រវត្តិសាស្រ្ត** ដែលត្រូវនឹងម៉ឺនុយ (Menu ដែលបានកំណត់ជា `Menu Type: tag`) មាតិកាទាំងនោះនឹងត្រូវបង្ហាញជាក្រុមនៅក្រោមម៉ឺនុយនោះដោយស្វ័យប្រវត្តិ។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/010-menu-tag-site.webp"
+  alt="ម៉ឺនុយនៅលើគេហទំព័របង្ហាញមាតិកាដែលដាក់ជាក្រុម"
+  caption="មាតិកាដែលមាន tag បង្ហាញនៅក្រោមម៉ឺនុយ Tag។"
+/>
+
+<Note>មគ្គុទ្ទេសក៍ជាភាសាអង់គ្លេសមិនបានលើកឡើងថាត្រូវមាន Tag ជាមុនសិនមុនបង្កើតម៉ឺនុយប្រភេទ `tag` ទេ។</Note>
+
+### ប្រៀបធៀប Menu Type: Category, Link និង Tag
+
+| លក្ខណៈពិសេស | Category | Link | Tag |
+| --- | --- | --- | --- |
+| គោលបំណងសំខាន់ | រៀបចំមាតិកាជាក្រុម | តំណភ្ជាប់ទៅ URL ខាងក្រៅ/ខាងក្នុង (internal/external URLs) | បង្ហាញមាតិកាច្រើនតាម tag ពី category ផ្សេងៗ |
+| បង្ហាញមាតិកា | បង្ហាញមាតិកាតាម category | មិនបង្ហាញទេ។ មានតែ redirect | បង្ហាញមាតិកាតាម tag ពីជាច្រើន category |
+| ឧទាហរណ៍ | `Technology` បង្ហាញអត្ថបទបច្ចេកវិទ្យា | `https://event.com/register` ជា external link | `Tag: sports-star` ប្រមូលអត្ថបទកីឡាពេញទាំង site |
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/011-menu-type-compare.webp"
+  alt="តារាងប្រៀបធៀបប្រភេទម៉ឺនុយ Category, Link និង Tag"
+  caption="ប្រៀបធៀបប្រភេទម៉ឺនុយ។"
+/>
+
+### មើលម៉ឺនុយទាំងអស់ (List of Menus)
+
+1. នៅក្នុងផ្នែកចំហៀង (Sidebar) ចុចរបារទម្លាក់ចុះ (dropdown) **Settings** រួចជ្រើសរើស **Menus**។
+2. បន្ទាប់មកចុច **All**។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/012-menus-all.webp"
+  alt="Dropdown Settings ដែលមាន Menus និងជម្រើស All"
+  caption="បើក Settings, Menus រួចចុច All។"
+/>
+
+មើលបញ្ជីម៉ឺនុយ (Menu) ដែលអ្នកបានបញ្ចូលទាំងអស់។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/013-menus-list.webp"
+  alt="បញ្ជីម៉ឺនុយដែលអ្នកបានបញ្ចូល"
+  caption="បញ្ជីម៉ឺនុយដែលអ្នកបានបញ្ចូល។"
+/>
+
+មើលបញ្ជីម៉ឺនុយ (Menu) នៅក្នុង News Website (`Domain` ឬ `Generated Domain`)។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/014-menus-on-news.webp"
+  alt="ម៉ឺនុយនៅលើ News Website"
+  caption="ម៉ឺនុយនៅលើ News Website។"
+/>
+
+### ជម្រើស (Options)
+
+ជម្រើស ឬមុខងារដែលអ្នកអាចអនុវត្តលើម៉ឺនុយ Menu បាន៖
+
+- **Publish / Unpublished**៖ បង្ហាញ ឬលាក់មុខម៉ឺនុយពីគេហទំព័រ **News Website**។
+- **Edit**៖ កែប្រែព័ត៌មានលម្អិតរបស់ម៉ឺនុយ Menu ដូចជា ឈ្មោះ ប្រភេទ (category, tag, link) ឬផ្សេងៗ។
+- **Delete**៖ លុបម៉ឺនុយចេញពី **News Website**។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/015-menu-options.webp"
+  alt="បញ្ជីម៉ឺនុយដែលមានជម្រើស Publish, Edit និង Delete"
+  caption="ជម្រើសសម្រាប់ម៉ឺនុយនីមួយៗ។"
+/>
+
+### រូបតំណាងម៉ឺនុយ (Icon Menu)
+
+អ្នកអាចបន្ថែម **រូបតំណាងម៉ឺនុយ** ដោយបញ្ចូល **URL រូបភាព** ពីបណ្ដាញ Media Site (Media Site URL)។
+
+- បើអ្នកចុចប្រអប់ **Icon** រូបតំណាងនឹងបង្ហាញនៅម៉ឺនុយក្នុងផ្នែកព័ត៌មាន (**News Website**)។
+- បើអ្នកមិនចុចប្រអប់ **Icon** រូបតំណាងនឹងមិនបង្ហាញទេ។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/016-menu-icon.webp"
+  alt="ទម្រង់ម៉ឺនុយដែលមាន URL រូបភាព និងប្រអប់ Icon"
+  caption="បញ្ចូល URL រូបភាព ហើយចុចប្រអប់ Icon។"
+/>
+
+## Tag
+
+**Tag** ជួយក្នុងការបែងចែកមាតិកាឲ្យច្បាស់លាស់ និងបត់បែនជាង Category។ វាត្រូវបានប្រើសម្រាប់ការស្វែងរក ការធ្វើចម្រោះ (Filter content) និងការដាក់ជាក្រុមអត្ថបទដែលស្រដៀងគ្នា (ប្រើប្រាស់ tag ដូចគ្នា)។ អ្នកអាចផ្ដល់ច្រើន tags ទៅអត្ថបទមួយ ដើម្បីឲ្យងាយស្រួលក្នុងការស្វែងរក។
+
+ឧទាហរណ៍ Tag៖
+
+- វីដេអូឃ្លីប (Video clip)
+- អត្ថបទសំខាន់ (Featured article)
+- ចំណេះដឹងខ្លី (Short knowledge)
+
+### បង្កើត Tag ថ្មី (Add New Tag)
+
+1. នៅក្នុងផ្នែកចំហៀង (Sidebar) ចុចរបារទម្លាក់ចុះ (dropdown) **Tags**។
+2. បន្ទាប់មកចុច **Add New**។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/017-tags-add-new.webp"
+  alt="Dropdown Tags ដែលមាន Add New"
+  caption="បើក Tags រួចចុច Add New។"
+/>
+
+3. បញ្ចូលព័ត៌មានតាមដែលត្រូវការ ហើយចុច **Add** ដើម្បីរក្សាទុក Tag។
+
+| វាល | ការពិពណ៌នា |
+| --- | --- |
+| Name | ឈ្មោះនៃ tag (ឧ. "Technology", "Breaking News") |
+| Slug | ឈ្មោះ URL-friendly (ឧ. `technology`, `breaking-news`) |
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/018-tag-form.webp"
+  alt="ទម្រង់បង្កើត Tag ដែលមាន Name និង Slug"
+  caption="បញ្ចូល Name និង Slug រួចចុច Add។"
+/>
+
+### មើល Tag ទាំងអស់ (View All Tags)
+
+1. នៅក្នុងផ្នែកចំហៀង (Sidebar) ចុចរបារទម្លាក់ចុះ (dropdown) **Tags**។
+2. បន្ទាប់មកចុច **All Tags**។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/019-tags-all.webp"
+  alt="Dropdown Tags ដែលមានជម្រើស All Tags"
+  caption="បើក Tags រួចចុច All Tags។"
+/>
+
+អ្នកអាចមើលបញ្ជី Tag ទាំងអស់ដែលបានបន្ថែម។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/020-tags-list.webp"
+  alt="បញ្ជី Tag ដែលអ្នកបានបន្ថែម"
+  caption="បញ្ជី Tag ដែលអ្នកបានបន្ថែម។"
+/>
+
+Tag ដែលបានបន្ថែម ក៏បង្ហាញនៅពេលអ្នកបង្កើត Content ថ្មី។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/021-tags-in-content.webp"
+  alt="វាល Tags នៅក្នុងទម្រង់មាតិកាដែលបង្ហាញ Tag របស់អ្នក"
+  caption="Tag របស់អ្នកក្នុងទម្រង់មាតិកាថ្មី។"
+/>
+
+## ប្រភេទរបស់ Source (Source Type)
+
+ប្រភេទនៃប្រភព (Type of Source)។ វាជួយកំណត់សម្គាល់ពីប្រភេទផ្សេងៗរបស់ប្រភព (Source) ដែលត្រូវបង្ហាញ ឬត្រូវបានប្រើប្រាស់ដើម្បីកំណត់ ដកស្រង់ចេញពីប្រភពណាមួយក្នុងប្រព័ន្ធ។
+
+ឧទាហរណ៍របស់ Source Type៖
+
+- ឈ្មោះ (name): **partner**
+- ការពិពណ៌នា (Explain): មាតិកាដែលមានប្រភពមកពីឬផ្ដល់ដោយការសហការជាមួយដៃគូខាងក្រៅ អ្នកឧបត្ថម្ភ ឬអង្គភាពផ្សេងៗ
+
+### បង្កើតប្រភេទនៃប្រភពថ្មី (Add Type)
+
+1. នៅក្នុងផ្នែកចំហៀង (Sidebar) ចុចរបារទម្លាក់ចុះ (dropdown) **Type**។
+2. បន្ទាប់មកចុច **Add New**។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/022-type-add-new.webp"
+  alt="Dropdown Type ដែលមាន Add New"
+  caption="បើក Type រួចចុច Add New។"
+/>
+
+3. បញ្ចូលព័ត៌មានប្រភេទរបស់មាតិកា និងចុចលើប៊ូតុង **Add** ដើម្បីរក្សាទុក។
+
+| វាល | ការពិពណ៌នា |
+| --- | --- |
+| Name | ឈ្មោះរបស់ Source type |
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/023-type-form.webp"
+  alt="ទម្រង់បង្កើត Type ដែលមានវាល Name"
+  caption="បញ្ចូល Name រួចចុច Add។"
+/>
+
+### មើលប្រភេទទាំងអស់ (View All Types)
+
+1. នៅក្នុងផ្នែកចំហៀង (Sidebar) ចុចរបារទម្លាក់ចុះ (dropdown) **Type**។
+2. បន្ទាប់មកចុច **All**។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/024-type-all.webp"
+  alt="Dropdown Type ដែលមានជម្រើស All"
+  caption="បើក Type រួចចុច All។"
+/>
+
+មើលបញ្ជីនៃប្រភេទ (Type of Source) ដែលអ្នកបានកំណត់។ ប្រភេទទាំងនេះអាចប្រើបាននៅពេលបង្កើតប្រភព (Source)។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/025-type-list.webp"
+  alt="បញ្ជី Source Type ដែលអ្នកបានកំណត់"
+  caption="បញ្ជី Source Type។"
+/>
+
+## ភាសា (Languages)
+
+ការកំណត់ភាសា ដែលមាតិកា ឬប្រព័ន្ធអាចប្រើបានជាមួយ។ វាអនុញ្ញាតឲ្យគ្រប់គ្រងមាតិកាជាភាសាច្រើន និងធ្វើមូលដ្ឋានីយកម្ម។
+
+ឧទាហរណ៍របស់ Language៖
+
+- ភាសា (Language): **Khmer**
+- លេខកូដ (Code): `kh`
+
+### បង្កើតភាសាថ្មី (Add Language)
+
+1. នៅក្នុងផ្នែកចំហៀង (Sidebar) ចុចរបារទម្លាក់ចុះ (dropdown) **Languages**។
+2. បន្ទាប់មកចុច **Add New**។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/026-language-add-new.webp"
+  alt="Dropdown Languages ដែលមាន Add New"
+  caption="បើក Languages រួចចុច Add New។"
+/>
+
+3. បញ្ចូលព័ត៌មានរបស់ភាសា រួចចុចលើប៊ូតុង **Add** ដើម្បីរក្សាទុក។
+
+| វាល | ការពិពណ៌នា |
+| --- | --- |
+| ឈ្មោះ (Name) | ឈ្មោះពេញនៃភាសា (ឧ. Khmer, English, Chinese) |
+| លេខកូដ (Code) | លេខកូដ ISO សម្រាប់ភាសា (ឧ. `kh`, `en`, `zh`) |
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/027-language-form.webp"
+  alt="ទម្រង់បង្កើតភាសាដែលមានឈ្មោះ និងលេខកូដ"
+  caption="បញ្ចូលឈ្មោះ និងលេខកូដភាសា រួចចុច Add។"
+/>
+
+<Note>មគ្គុទ្ទេសក៍ជាភាសាអង់គ្លេសដាក់ឈ្មោះវាលទាំងពីរនេះថា **Language Name** និង **Language Code**។</Note>
+
+### មើលភាសាទាំងអស់ (View All Languages)
+
+1. នៅក្នុងផ្នែកចំហៀង (Sidebar) ចុចរបារទម្លាក់ចុះ (dropdown) **Languages**។
+2. បន្ទាប់មកចុច **All**។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/028-languages-all.webp"
+  alt="Dropdown Languages ដែលមានជម្រើស All"
+  caption="បើក Languages រួចចុច All។"
+/>
+
+មើលបញ្ជីនៃភាសា (languages) ដែលអាចប្រើបានសម្រាប់បង្កើតមាតិកា។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/029-languages-list.webp"
+  alt="បញ្ជីភាសា"
+  caption="បញ្ជីភាសា។"
+/>
+
+## ប្រភព (Source)
+
+ប្រភពបង្ហាញពីទីកន្លែងដែលមាតិកាមានប្រភពមកពី ឬត្រូវបានយោង។ វាមានប្រយោជន៍សម្រាប់ការអះអាង ជាពិសេសក្នុងអត្ថបទព័ត៌មាន ឬអត្ថបទជ្រើសរើស។ វាជួយរក្សាបាននូវភាពអាចទុកចិត្ត និងភាពថ្លៃថ្នូរ នៅពេលដែលមាតិកាត្រូវបានដកស្រង់ ឬសង្ខេប។
+
+ឧទាហរណ៍របស់ Source៖
+
+- Source: **Sabay News**
+- URL: [https://news.sabay.com.kh/](https://news.sabay.com.kh/)
+
+### បង្កើតប្រភពថ្មី (Add Source)
+
+1. នៅក្នុងផ្នែកចំហៀង (Sidebar) ចុចរបារទម្លាក់ចុះ (dropdown) **Sources**។
+2. បន្ទាប់មកចុច **Add New**។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/030-source-add-new.webp"
+  alt="Dropdown Sources ដែលមាន Add New"
+  caption="បើក Sources រួចចុច Add New។"
+/>
+
+3. បញ្ចូលព័ត៌មានរបស់ប្រភព (Source) រួចចុចលើប៊ូតុង **Add** ដើម្បីរក្សាទុក។
+
+| វាល | ការពិពណ៌នា |
+| --- | --- |
+| ភាសា (Languages) | ជ្រើសរើសភាសាដែលប្រភពមាន (ឧ. Khmer, English) |
+| ប្រភេទរបស់ប្រភព (Source Type) | កំណត់ប្រភេទរបស់ប្រភព (ឧ. `cooperate`, មានន័យថា "corporate" ឬ "partner") |
+| ឈ្មោះ (Name) | ឈ្មោះប្រភពមាតិកា (ឧ. Sabay News ។ល។) |
+| URL | គេហទំព័រផ្លូវការ ឬតំណភ្ជាប់ទៅកាន់ប្រភព (ឧ. `https://example.com`) |
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/031-source-form.webp"
+  alt="ទម្រង់បង្កើតប្រភពដែលមានភាសា ប្រភេទប្រភព ឈ្មោះ និង URL"
+  caption="បំពេញព័ត៌មានប្រភព រួចចុច Add។"
+/>
+
+### មើលប្រភពទាំងអស់ (View All Sources)
+
+1. នៅក្នុងផ្នែកចំហៀង (Sidebar) ចុចរបារទម្លាក់ចុះ (dropdown) **Sources**។
+2. បន្ទាប់មកចុច **All**។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/032-sources-all.webp"
+  alt="Dropdown Sources ដែលមានជម្រើស All"
+  caption="បើក Sources រួចចុច All។"
+/>
+
+មើលបញ្ជីរបស់ sources ដែលអ្នកបានបន្ថែម។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/033-sources-list.webp"
+  alt="បញ្ជី Source ដែលអ្នកបានបន្ថែម"
+  caption="បញ្ជី Source ដែលអ្នកបានបន្ថែម។"
+/>
+
+Source ដែលអ្នកបានបន្ថែម ក៏បង្ហាញនៅពេលអ្នកបន្ថែម Content ថ្មី។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/034-sources-in-content.webp"
+  alt="វាល Source នៅក្នុងទម្រង់មាតិកាដែលបង្ហាញ Source របស់អ្នក"
+  caption="Source របស់អ្នកក្នុងទម្រង់មាតិកាថ្មី។"
+/>
+
+## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
+
+- [SCDAP CMS: ទិដ្ឋភាពទូទៅ](/guide/km/cms/scdap-cms)
+- [SCDAP CMS: បង្កើតមាតិកា](/guide/km/cms/scdap-cms-content)
+- [SCDAP CMS: ដំណើរការស្ថានភាពមាតិកា](/guide/km/cms/scdap-cms-workflow)

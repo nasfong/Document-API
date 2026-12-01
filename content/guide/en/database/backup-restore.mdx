@@ -1,0 +1,58 @@
+---
+title: Backup, restore and history
+description: Turn on automatic backups, restore from one, and review what happened.
+order: 5
+---
+
+Backups save your database automatically, so you can go back to an earlier copy.
+
+## Choose a backup option
+
+When you turn on **Back Up**, the form shows these options:
+
+<Screenshot
+  src="/guide-img/database/create-filled.webp"
+  alt="The Back Up options in the Create Database form"
+  caption="The Back Up options."
+/>
+
+| Option | Price |
+| --- | --- |
+| Basic: once daily backup, kept for 7 days | 350 BG |
+| Standard | 850 BG |
+| Premium | 1,450 BG |
+| Enterprise | 3,150 BG |
+
+Basic automatically saves your database once a day and keeps each backup for 7 days.
+
+<Note>The earlier guide describes choosing **Daily** or **Hourly**. The current form shows the options above, so follow what your screen shows.</Note>
+
+## Turn on backup for an existing instance
+
+1. On your instance, click the **Edit** icon.
+2. Tick **Enable Backup** and choose your option.
+3. Click **Update**.
+4. Click **Subscribe Now** to confirm the service.
+5. A message says backup is enabled. Wait until the status returns to **Running**.
+
+## Restore a database
+
+Once the status is **Running**, the backup features are available.
+
+1. Open the list of backups for your plan.
+2. Click **Restore** next to the backup you want.
+3. A window shows the file name, date, time and size. Click **Restore** to confirm.
+4. A message tells you the restore worked.
+
+<Warning>Restoring replaces your current data with the backup you pick. Check the date and time first.</Warning>
+
+## View the history
+
+Click **History** to see a log of earlier actions. A window shows the details of your restore activity.
+
+<Note>These steps come from the earlier guide, because they need an existing instance with a paid backup subscription. They were not run again.</Note>
+
+## Related guides
+
+- [Update a database](/guide/en/database/update-database)
+- [Plans](/guide/en/database/plan)

@@ -1,0 +1,71 @@
+---
+title: Create a transcoder
+description: Choose where your videos are, where results go, and which formats and resolutions you want.
+order: 2
+---
+
+Follow these steps to create a transcoder.
+
+<VideoGuide
+  title="Create a transcoder"
+  description="See how to set up a transcoder."
+  src="/guide-video/transcoder/create-transcoder.mp4"
+  poster="/guide-video/transcoder/create-transcoder.jpg"
+  captions={[
+    { lang: "en", label: "English", src: "/guide-video/transcoder/create-transcoder.en.vtt" },
+    { lang: "km", label: "ខ្មែរ", src: "/guide-video/transcoder/create-transcoder.km.vtt" },
+  ]}
+/>
+
+## Before you start
+
+- An active [Transcoder plan](/guide/en/transcoder/plan).
+- A [bucket](/guide/en/storage/create-bucket) with your videos in a folder.
+
+## Open the form
+
+1. Click **Cloud**, open your **Storage** card, then click the **Transcoder** tab.
+2. Click **Create Transcoder**, the round button at the bottom right.
+
+<Screenshot
+  src="/guide-img/transcoder/create-form.webp"
+  alt="The Create Transcoder form"
+  caption="The Create Transcoder form. The price estimate is on the right."
+/>
+
+## Fill in the form
+
+| Field | What to enter |
+| --- | --- |
+| Transcoder Name | A name for the transcoder. |
+| Call-Back URL | The web address to notify when work happens. |
+| Bucket | Select the bucket that holds your videos, then enter at least one path (for example `/docs-demo/`). Click **+** to add more paths and the bin icon to remove one. |
+| Destination | Select the bucket and enter the path where the results are stored. |
+| Transcode | Tick **DASH**, **HLS** or both. |
+| Resolution | Tick **FHD**, **HD**, **SD** or any mix. |
+| Delete Original after Transcode | Optional. Removes the source video once it is converted. |
+
+On the right, **Estimate Total** shows the cost per minute and updates as you choose. **Detail** lists the price of each resolution, for example FHD 500, HD 400 and SD 300 KHR per minute. Click **BG Pricing Note** for the Business Gold pricing.
+
+<Screenshot
+  src="/guide-img/transcoder/create-filled.webp"
+  alt="The Create Transcoder form filled in"
+  caption="A filled-in form: HLS and SD selected, with the estimate on the right."
+/>
+
+<Warning>You are charged per minute of video you transcode, at the prices shown in **Detail**.</Warning>
+
+## Create it
+
+Click **Create**. A success screen shows your transcoder's name, bearer token, callback URL, bucket, destination, formats, resolutions and estimate. Click **Transcode Home** to go back, or **Add More Transcoder** to create another.
+
+<Screenshot
+  src="/guide-img/transcoder/create-success.webp"
+  alt="The Transcoder Created Successfully screen"
+  caption="Transcoder Created Successfully."
+/>
+
+## Related guides
+
+- [Manage a transcoder](/guide/en/transcoder/manage-transcoder)
+- [Plans and pricing](/guide/en/transcoder/plan)

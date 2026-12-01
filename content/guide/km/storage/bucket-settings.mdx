@@ -1,0 +1,71 @@
+---
+title: ការកំណត់ Bucket
+description: កំណត់ Bucket ជា Public ឬ Private និងគ្រប់គ្រង Policy និង CORS។
+order: 4
+---
+
+Bucket នីមួយៗមានការកំណត់ថាអ្នកណាអាចអានឯកសាររបស់វា និងគេហទំព័រណាអាចប្រើវាបាន។
+
+## បើកការកំណត់របស់ Bucket
+
+1. ចុច **Cloud** រួចបើកកាត **Storage** របស់អ្នក។
+2. នៅលើកាតរបស់ Bucket ចុចរូប **ហ្គៀរ**។
+
+ទំព័រ **Setting** មានបីផ្នែក៖ **Bucket Privacy**, **Bucket Policy** និង **CORS Configuration**។ ផ្នែកនីមួយៗមានប៊ូតុង **Edit**។
+
+<Screenshot
+  src="/guide-img/storage/bucket-setting.webp"
+  alt="ទំព័រ Setting របស់ Bucket"
+  caption="ទំព័រ Setting របស់ Bucket។"
+/>
+
+## កំណត់ Bucket ជា Public ឬ Private
+
+1. នៅជាប់ **Bucket Privacy** ចុច **Edit**។
+2. ជ្រើសរើសមួយក្នុងចំណោម៖
+   - **Private**៖ មានតែអ្នក និង Sub-user របស់អ្នកប៉ុណ្ណោះដែលអាចចូលប្រើវត្ថុ។
+   - **Public**៖ អ្នកណាដែលមាន URL របស់វត្ថុអាចអានវាបាន។
+3. ចុច **Save**។
+
+<Screenshot
+  src="/guide-img/storage/edit-privacy.webp"
+  alt="ផ្ទាំង Bucket Privacy"
+  caption="ជ្រើសរើស Private ឬ Public រួចចុច Save។"
+/>
+
+<Warning>Bucket ដែលជា **Public** អាចត្រូវបានអានដោយអ្នកណាដែលមានតំណភ្ជាប់ឯកសារ។ កុំដាក់ឯកសារឯកជននៅក្នុងវា។</Warning>
+
+## កែ Bucket Policy
+
+Bucket Policy គឺជាឯកសារ JSON ដែលផ្តល់ ឬដាក់កម្រិតសិទ្ធិលើ Bucket។
+
+1. នៅជាប់ **Bucket Policy** ចុច **Edit**។
+2. កែ JSON រួចចុច **Save**។
+
+<Screenshot
+  src="/guide-img/storage/edit-policy.webp"
+  alt="ផ្ទាំង Bucket Policy"
+  caption="កែ Policy ជា JSON។"
+/>
+
+## កំណត់ CORS
+
+CORS អនុញ្ញាតឱ្យទំព័របណ្តាញនៅដែនផ្សេងប្រើឯកសារក្នុង Bucket នេះ។
+
+1. នៅជាប់ **CORS Configuration** ចុច **Edit**។
+2. ចុច **Add Origin** រួចបញ្ចូលអាសយដ្ឋានគេហទំព័រដែលត្រូវអនុញ្ញាតឱ្យប្រើ Bucket។
+3. កំណត់ **Access Control Max Age** (គិតជាវិនាទី)។
+4. ធីកប្រអប់ **Allowed Method** ដែលអ្នកត្រូវការ៖ **GET**, **PUT**, **POST**, **DELETE** ឬ **HEAD**។
+5. ចុច **Add Header** ដើម្បីបន្ថែម **Allowed Header** ណាមួយ។
+6. ចុច **Save**។
+
+<Screenshot
+  src="/guide-img/storage/edit-cors.webp"
+  alt="ផ្ទាំង CORS Configuration"
+  caption="ផ្ទាំង CORS Configuration។"
+/>
+
+## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
+
+- [កំណត់ Bucket ជា Public ឬ Private ដោយប្រើកូដ](/guide/km/storage/public-private-code)
+- [Sub-user និង Access Key](/guide/km/storage/users)

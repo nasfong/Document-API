@@ -1,0 +1,43 @@
+---
+title: Sub-user និង Access Key
+description: ផ្តល់សិទ្ធិមានកម្រិតទៅមនុស្ស ឬកម្មវិធីផ្សេងលើ Bucket ជាក់លាក់។
+order: 5
+---
+
+**Sub-user** មាន Access Key ផ្ទាល់ខ្លួនជាមួយសិទ្ធិមានកម្រិតលើ Bucket ដែលអ្នកជ្រើសរើស។ ប្រើ Sub-user ដើម្បីកុំឱ្យអ្នកត្រូវចែក Key មេរបស់អ្នក។
+
+## មើល Sub-user របស់អ្នក
+
+1. ចុច **Cloud** រួចបើកកាត **Storage** របស់អ្នក។
+2. ចុចផ្ទាំង **User Management**។
+
+តារាងបង្ហាញ Sub-user នីមួយៗជាមួយ **Name**, **Bucket** ដែលវាអាចចូលប្រើ, **Permission** សម្រាប់ Bucket នីមួយៗ និង **Key** របស់វា។ ប្រើ **View Key** ដើម្បីមើល Key។
+
+<Screenshot
+  src="/guide-img/storage/user-management.webp"
+  alt="ផ្ទាំង User Management"
+  caption="ផ្ទាំង User Management។"
+/>
+
+កម្រិតសិទ្ធិដែលអ្នកឃើញគឺ **read-only**, **write-only**, **read-write** និង **full-access**។
+
+## បន្ថែម Sub-user
+
+1. នៅផ្ទាំង **User Management** ចុច **Add User**។
+2. នៅក្នុងផ្ទាំង **Add Sub-user S3** បញ្ចូល **Access Key Name**។
+3. ក្រោម **Bucket & Permission** ស្វែងរក Bucket រួចជ្រើសរើសវា។ វាបង្ហាញក្នុងតារាងក្រោមប្រអប់ស្វែងរក។
+4. ជ្រើសរើស **Permission** សម្រាប់ Bucket នោះ។ ធ្វើដូចគ្នាសម្រាប់ Bucket ផ្សេងទៀត។
+5. ចុច **Save**។
+
+<Screenshot
+  src="/guide-img/storage/add-user.webp"
+  alt="ផ្ទាំង Add Sub-user S3"
+  caption="បន្ថែម Sub-user ហើយជ្រើសរើស Bucket ដែលវាអាចប្រើ។"
+/>
+
+<Warning>សូមចាត់ទុក Key នីមួយៗដូចពាក្យសម្ងាត់។ អ្នកណាដែលមានវា អាចប្រើសិទ្ធិដែលអ្នកបានផ្តល់ឱ្យ។</Warning>
+
+## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
+
+- [ការកំណត់ Bucket](/guide/km/storage/bucket-settings)
+- [ភ្ជាប់ Bucket និងផ្ទុកឯកសារ](/guide/km/storage/connect-bucket)

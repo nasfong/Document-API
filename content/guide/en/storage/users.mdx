@@ -1,0 +1,43 @@
+---
+title: Sub-users and access keys
+description: Give other people or apps limited access to specific buckets.
+order: 5
+---
+
+A **sub-user** gets its own access key with limited permissions on the buckets you choose. Use sub-users so you don't have to share your main keys.
+
+## See your sub-users
+
+1. Click **Cloud**, then open your **Storage** card.
+2. Click the **User Management** tab.
+
+The table lists each sub-user with its **Name**, the **Bucket**s it can reach, its **Permission** for each bucket and its **Key**. Use **View Key** to see the key.
+
+<Screenshot
+  src="/guide-img/storage/user-management.webp"
+  alt="The User Management tab"
+  caption="The User Management tab."
+/>
+
+The permission levels you can see are **read-only**, **write-only**, **read-write** and **full-access**.
+
+## Add a sub-user
+
+1. On the **User Management** tab, click **Add User**.
+2. In the **Add Sub-user S3** window, enter an **Access Key Name**.
+3. Under **Bucket & Permission**, search for a bucket and select it. It appears in the table below the search box.
+4. Choose the **Permission** for that bucket. Repeat for other buckets.
+5. Click **Save**.
+
+<Screenshot
+  src="/guide-img/storage/add-user.webp"
+  alt="The Add Sub-user S3 window"
+  caption="Add a sub-user and choose which buckets it can use."
+/>
+
+<Warning>Treat each key like a password. Anyone who has it can use the permissions you gave it.</Warning>
+
+## Related guides
+
+- [Bucket settings](/guide/en/storage/bucket-settings)
+- [Connect a bucket and upload files](/guide/en/storage/connect-bucket)

@@ -1,0 +1,74 @@
+---
+title: "Manage a stack: deploy, edit, start, stop and remove"
+description: Use the three-dot menu to run, change or delete a stack.
+order: 3
+---
+
+Every stack card has a three-dot menu with its actions.
+
+## Open the menu
+
+1. Click **Cloud**, then open your **Run App** card.
+2. On the stack's card, click the **three dots**.
+
+<Screenshot
+  src="/guide-img/run-app/stack-menu.webp"
+  alt="The stack menu showing Deploy, Pull and Restart, Edit, Start, Stop and Remove"
+  caption="The stack menu. Actions that don't apply yet are greyed out."
+/>
+
+| Action | What it does |
+| --- | --- |
+| **Deploy** | Starts a stack you created but haven't deployed. |
+| **Pull & Restart** | Pulls the latest image and restarts the stack. |
+| **Edit** | Opens the stack so you can change it. |
+| **Start** and **Stop** | Start or stop a stack. |
+| **Remove** | Deletes the stack. |
+
+## See a stack's services
+
+Click a stack's name to open it. The page lists each service with its **Status**, and the domain name and **DNS: CNAME** when you have set a domain.
+
+<Screenshot
+  src="/guide-img/run-app/stack-detail.webp"
+  alt="The stack page listing its services"
+  caption="A stack's page lists its services and their status."
+/>
+
+## Edit a stack
+
+1. Open the three-dot menu and click **Edit**.
+2. Change what you need. The form is the same as when you [created the stack](/guide/en/run-app/create-stack).
+3. Click **Save** to keep your changes, or **Pull & Update** to save and update the running stack.
+
+<Screenshot
+  src="/guide-img/run-app/edit.webp"
+  alt="The Edit Stack page"
+  caption="The Edit Stack page."
+/>
+
+## Remove a stack
+
+<Warning>Removing a stack deletes it. This cannot be undone.</Warning>
+
+1. Open the three-dot menu and click **Remove**.
+2. In **Confirm Delete**, check the stack name, then click **Delete**.
+
+<Screenshot
+  src="/guide-img/run-app/remove-dialog.webp"
+  alt="The Confirm Delete window for a stack"
+  caption="Confirm Delete shows which stack you are removing."
+/>
+
+The stack disappears from the list, and your CPU and RAM usage goes back down.
+
+<Screenshot
+  src="/guide-img/run-app/list-after.webp"
+  alt="The Stack List after the stack is removed"
+  caption="The Stack List after the stack is removed."
+/>
+
+## Related guides
+
+- [Create a stack](/guide/en/run-app/create-stack)
+- [Add your own domain](/guide/en/run-app/domain)

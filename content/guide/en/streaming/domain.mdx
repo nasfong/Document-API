@@ -1,0 +1,92 @@
+---
+title: Add your own domain
+description: Point your own domain name at a streaming service.
+order: 4
+---
+
+You can use your own domain, such as `www.example.com`, for a streaming service. You add it in Cloud+, then add a DNS record at your DNS provider.
+
+## Step 1: add the domain to the streaming service
+
+You can do this when you create the service or later.
+
+**When you create the service:**
+
+1. On the **Streaming** tab, click **CREATE STREAMING**.
+2. Enter the streaming information, turn on **Your Domain** and enter your domain.
+3. Click **Create**.
+
+See [Create a streaming service](/guide/en/streaming/create-streaming).
+
+<Screenshot
+  src="/guide-img/streaming/08-domain-create-form.webp"
+  alt="The Create Streaming form with Your Domain turned on"
+  caption="Turn on Your Domain while you create the service."
+/>
+
+**For an existing service:**
+
+1. On the streaming card, open the three-dot menu and click **Edit**.
+2. Turn on **Your Domain** and enter your domain.
+3. Click **Edit**.
+
+<Screenshot
+  src="/guide-img/streaming/09-edit-menu.webp"
+  alt="The three-dot menu on a streaming item with Edit"
+  caption="Open the three-dot menu and click Edit."
+/>
+
+<Screenshot
+  src="/guide-img/streaming/10-domain-edit-form.webp"
+  alt="The Edit form with Your Domain turned on"
+  caption="Turn on Your Domain and enter your domain."
+/>
+
+## Step 2: copy the CNAME
+
+On the **Streaming** tab, next to **DNS: CNAME**, click the copy icon.
+
+<Screenshot
+  src="/guide-img/streaming/11-copy-cname.webp"
+  alt="The DNS CNAME box with the copy icon"
+  caption="Copy the CNAME value."
+/>
+
+<Note>The earlier guide copies the CNAME from the **Base URL** field, or by holding on an icon in the **Edit** screen. The current Streaming tab shows a **DNS: CNAME** box with a copy icon, so these steps use that. Use the value you copy from your own service. The earlier guide gives `abc123.sabay.com.` only as an example of its shape.</Note>
+
+## Step 3: add a record at your DNS provider
+
+At your DNS provider (for example Cloudflare), add a record with these settings:
+
+| Setting | Value |
+| --- | --- |
+| Type | `CNAME` |
+| Name | `@` for your root domain, or a subdomain such as `www` |
+| Target | The CNAME value you copied |
+| Proxy status | **DNS only** (turn the proxy off, the gray cloud, if you use Cloudflare) |
+
+<Screenshot
+  src="/guide-img/streaming/12-dns-record.webp"
+  alt="Adding a CNAME record at a DNS provider"
+  caption="Add the CNAME record."
+/>
+
+After you save, the new CNAME record appears in your DNS table.
+
+<Screenshot
+  src="/guide-img/streaming/13-dns-table.webp"
+  alt="The DNS table showing the new CNAME record"
+  caption="The new record in the DNS table."
+/>
+
+## Step 4: wait
+
+DNS changes usually take 5–30 minutes. In some cases they take up to 24 hours to work everywhere.
+
+<Note>The DNS steps happen at your DNS provider, not in the Cloud+ dashboard, so they come from the earlier guide.</Note>
+
+## Related guides
+
+- [Create a streaming service](/guide/en/streaming/create-streaming)
+- [Manage a streaming service](/guide/en/streaming/manage-streaming)
+- [Streaming overview](/guide/en/streaming)

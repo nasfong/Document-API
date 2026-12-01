@@ -1,0 +1,58 @@
+---
+title: "Plan៖ ជាវ និងបន្ថែម Plan"
+description: ជាវ Plan Database ឬបន្ថែម Plan មួយទៀត។
+order: 3
+---
+
+Plan Database របស់អ្នកកំណត់ចំនួន CPU, RAM និងទំហំផ្ទុកដែល Instance របស់អ្នកទទួលបាន ព្រមទាំងចំនួន Cluster ដែលអ្នកអាចដំណើរការ។
+
+## បន្ថែម Plan ថ្មី
+
+1. ចុច **Cloud** រួចបើកកាត **Database** របស់អ្នក។
+2. ចុច **New Plan** នៅជ្រុងខាងលើខាងស្តាំ។
+3. ជ្រើសរើស Plan រួចចុច **Next**។
+
+ទំព័របង្ហាញថាមាន Database អ្វីខ្លះ៖ MySQL, MongoDB, MariaDB និង PostgreSQL។
+
+<Screenshot
+  src="/guide-img/database/new-plan.webp"
+  alt="ទំព័រ Add Database Plan បង្ហាញបញ្ជី Plan"
+  caption="ជ្រើសរើស Plan ដែលស័ក្តិសមនឹងអាជីវកម្មរបស់អ្នក។"
+/>
+
+Plan នៅពេលសរសេរឯកសារនេះ៖
+
+| Plan | តម្លៃក្នុងមួយខែ | CPU | RAM | Storage | Cluster |
+| --- | --- | --- | --- | --- | --- |
+| Starter | KHR 60,000 | 1 core | 1 GB | 15 GB | 1 |
+| Basic | KHR 100,000 | 1 core | 2 GB | 60 GB | 1 |
+| Standard | KHR 240,000 | 2 core | 4 GB | 60 GB | 1 |
+| Premium | KHR 480,000 | 4 core | 8 GB | 120 GB | 1 |
+| Pro | KHR 1,560,000 | 8 core | 16 GB | 150 GB | 2 |
+| Enterprise | KHR 1,610,000 | 12 core | 64 GB | 200 GB | 2 |
+
+កាតនីមួយៗក៏បង្ហាញតម្លៃក្នុងមួយ Cluster ផងដែរ។ សូមពិនិត្យអេក្រង់ Plan សម្រាប់តួលេខជាក់លាក់នៃ Plan ដែលអ្នកជ្រើស។
+
+<Note>តម្លៃ និងដែនកំណត់អាចផ្លាស់ប្តូរ។ អេក្រង់ Plan តែងបង្ហាញតម្លៃបច្ចុប្បន្ន។</Note>
+
+## ជាវ Plan
+
+បើអ្នកមិនទាន់មាន Plan Database ជំហានមានដូចខាងក្រោម៖
+
+1. **Account Verification**។ បញ្ចប់ការផ្ទៀងផ្ទាត់ រួចចុច **Next**។
+2. **Select a Plan**។ ជ្រើសរើស Plan ដែលស័ក្តិសមនឹងគម្រោងរបស់អ្នក។
+3. **Configure Clusters**។ កំណត់ចំនួន Cluster ដែលអ្នកត្រូវការ រួចចុច **Next**។ មគ្គុទ្ទេសក៍ចាស់ថា Plan នីមួយៗរួមបញ្ចូល 1 Cluster ហើយ Cluster បន្ថែមមានតម្លៃ 100 SC ឬ 100 KHR ក្នុងមួយ។ សូមពិនិត្យអេក្រង់ ព្រោះតម្លៃដែលបង្ហាញលើកាត Plan ខុសគ្នា។
+4. **Payment**។ បញ្ជាក់ Plan របស់អ្នក រួចចុច **Pay Now**។
+5. **Database information**។ បំពេញទម្រង់ រួចចុច **Create**។ សូមមើល[បង្កើត Database](/guide/km/database/create-database)។
+
+បើសមតុល្យរបស់អ្នកមិនគ្រប់គ្រាន់ ផ្ទាំងលោតឡើងនឹងនាំអ្នកទៅទំព័រ Reload។
+
+<Note>ជំហានទូទាត់មិនត្រូវបានសាកល្បងឡើងវិញទេ ព្រោះវាប្រើសមតុល្យរបស់អ្នក។ ពួកវាមកពីមគ្គុទ្ទេសក៍ចាស់។</Note>
+
+## Plan ច្រើន
+
+នៅពេលអ្នកជាវ Plan Database ច្រើនជាងមួយ ទំព័រ Database ផ្លាស់ប្តូរដើម្បីរាយ Plan នីមួយៗ ដើម្បីឱ្យអ្នកបើក Plan ដែលអ្នកចង់បាន។
+
+## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
+
+- [បង្កើត Database](/guide/km/database/create-database)

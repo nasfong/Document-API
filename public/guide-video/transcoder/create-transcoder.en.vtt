@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:04.655
+Click Create Transcoder.
+
+00:00:05.005 --> 00:00:09.023
+Name your transcoder.
+
+00:00:09.373 --> 00:00:13.548
+Enter the call-back URL.
+
+00:00:13.898 --> 00:00:18.811
+Choose the bucket and the path of your videos.
+
+00:00:19.161 --> 00:00:24.144
+Choose where the results are stored.
+
+00:00:24.494 --> 00:00:29.703
+Pick DASH or HLS and the resolutions you want. The price estimate updates.
+
+00:00:30.053 --> 00:00:34.750
+Click Create.
+
+00:00:35.100 --> 00:00:39.309
+Your transcoder is ready.
