@@ -1,0 +1,76 @@
+---
+title: បង្កើត Database
+description: ជ្រើសរើស Engine Version និងពាក្យសម្ងាត់សម្រាប់ Database Instance ថ្មី។
+order: 2
+---
+
+សូមធ្វើតាមជំហានទាំងនេះដើម្បីបង្កើត Database Instance។
+
+<VideoGuide
+  title="បង្កើត Database"
+  description="មើលរបៀបបង្កើត Database ដំបូងរបស់អ្នក។"
+  src="/guide-video/database/create-database.mp4"
+  poster="/guide-video/database/create-database.jpg"
+  captions={[
+    { lang: "en", label: "English", src: "/guide-video/database/create-database.en.vtt" },
+    { lang: "km", label: "ខ្មែរ", src: "/guide-video/database/create-database.km.vtt" },
+  ]}
+/>
+
+## មុនពេលចាប់ផ្តើម
+
+អ្នកត្រូវមាន [Plan Database](/guide/km/database/plan) ដែលកំពុងដំណើរការ និងមាន Cluster ទំនេរ។
+
+## បើកទម្រង់
+
+1. ចុច **Cloud** រួចបើកកាត **Database** របស់អ្នក។
+2. ចុចតំណក្នុងសារដែលប្រាប់ថាអ្នកមិនទាន់មាន Instance។ វានឹងបើកទម្រង់ **Create Database**។
+
+<Screenshot
+  src="/guide-img/database/create-form.webp"
+  alt="ទម្រង់ Create Database"
+  caption="ទម្រង់ Create Database។ ប៊ូតុង Create នៅពណ៌ប្រផេះរហូតដល់អ្នកបំពេញវាលដែលចាំបាច់។"
+/>
+
+## បំពេញទម្រង់
+
+| វាល | អ្វីដែលត្រូវបញ្ចូល |
+| --- | --- |
+| DB Type | ចុច **MySQL**, **MongoDB**, **PostgreSQL** ឬ **MariaDB**។ |
+| Name | ឈ្មោះសម្រាប់ Instance របស់អ្នក។ |
+| Version | ជ្រើសរើស Version។ បញ្ជីអាស្រ័យលើ DB Type ដែលអ្នកបានជ្រើស។ |
+| IP Whitelists | ជម្រើស។ ធីក **Enable** វាយអាសយដ្ឋាន IP រួចចុច **Enter**។ មានតែអាសយដ្ឋានក្នុងបញ្ជីប៉ុណ្ណោះដែលអាចភ្ជាប់បាន។ |
+| Back Up | ជម្រើស។ ធីក **Enable** ហើយជ្រើសរើសជម្រើស Backup។ សូមមើល [Backup, Restore និង History](/guide/km/database/backup-restore)។ |
+| DB Administrator | គណនីអ្នកគ្រប់គ្រង។ វាគឺ **root**។ |
+| Password | ជ្រើសរើសពាក្យសម្ងាត់សម្រាប់អ្នកគ្រប់គ្រង។ |
+
+<Screenshot
+  src="/guide-img/database/create-filled.webp"
+  alt="ទម្រង់ Create Database ដែលបានបំពេញ IP Whitelist ជម្រើស Backup និងពាក្យសម្ងាត់"
+  caption="បានបើក IP Whitelists និង Back Up ព្រមទាំងបង្ហាញច្បាប់ពាក្យសម្ងាត់។"
+/>
+
+### ច្បាប់ពាក្យសម្ងាត់
+
+ពេលអ្នកវាយ ប្រអប់មួយរាយអ្វីដែលពាក្យសម្ងាត់របស់អ្នកត្រូវការ៖
+
+- យ៉ាងតិចមួយលេខ
+- យ៉ាងតិចមួយអក្សរធំ
+- យ៉ាងតិចមួយអក្សរតូច
+- យ៉ាងតិច 8 តួអក្សរ
+- មិនមានតួអក្សរពិសេស
+
+របារកម្លាំងបង្ហាញថាវាខ្លាំងប៉ុណ្ណា។
+
+<Warning>សូមចងចាំពាក្យសម្ងាត់ Database របស់អ្នក។ Cloud+ មិនទទួលខុសត្រូវចំពោះវាទេ។</Warning>
+
+## បង្កើតវា
+
+ចុច **Create**។ នៅពេលព័ត៌មានត្រូវបានទទួលយក អេក្រង់សង្ខេបនឹងបង្ហាញ។ ចុច **DB Home** ដើម្បីបញ្ចប់។
+
+<Note>អេក្រង់សង្ខេបបន្ទាប់ពី **Create** មិនត្រូវបានថតទេ ព្រោះគណនីនេះមាន Cluster តែមួយ ហើយ Instance ដែលបានបង្កើតមិនអាចលុបចេញពី Dashboard បានទេ។ ជំហាននេះមកពីមគ្គុទ្ទេសក៍ចាស់។</Note>
+
+## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
+
+- [ធ្វើបច្ចុប្បន្នភាព Database](/guide/km/database/update-database)
+- [Plan](/guide/km/database/plan)

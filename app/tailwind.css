@@ -244,3 +244,31 @@ h4:hover > .heading-anchor {
 .docs-code-language {
   @apply text-[11px] font-medium tracking-wider text-slate-500 uppercase;
 }
+
+/* Khmer text: prefer fonts that ship with the OS, and give the script a little
+ * more line height so the stacked vowel and consonant marks don't collide. */
+:lang(km) {
+  font-family:
+    "Noto Sans Khmer", "Khmer OS Battambang", "Khmer Sangam MN", "Leelawadee UI",
+    system-ui, sans-serif;
+}
+.docs-prose:lang(km) {
+  line-height: 1.9;
+}
+
+/* Section switch (Service Docs <-> Guideline Docs): the header stays put and
+   the page cross-fades. Outside @layer on purpose, like the other custom CSS. */
+::view-transition-group(docs-header) {
+  animation-duration: 0s;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.18s;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

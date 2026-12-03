@@ -1,0 +1,61 @@
+---
+title: Storage overview
+description: What Storage is and how to find your buckets.
+order: 1
+---
+
+**Storage** gives you S3-compatible buckets on Sabay infrastructure. Use a bucket to keep files such as images, documents, backups and website assets, and reach them from your own apps.
+
+## Key topics
+
+- [Create a bucket](/guide/en/storage/create-bucket)
+- [Delete a bucket](/guide/en/storage/delete-bucket)
+- [Bucket settings: privacy, policy and CORS](/guide/en/storage/bucket-settings)
+- [Sub-users and access keys](/guide/en/storage/users)
+- [Plans: subscribe and upgrade](/guide/en/storage/plan)
+- [Connect a bucket and upload files with code](/guide/en/storage/connect-bucket)
+- [Make a bucket public or private with code](/guide/en/storage/public-private-code)
+
+<VideoGuide
+  title="Getting started with Storage"
+  description="A walkthrough of creating your first bucket."
+  src="/guide-video/storage/overview.mp4"
+  poster="/guide-video/storage/overview.jpg"
+  captions={[
+    { lang: "en", label: "English", src: "/guide-video/storage/overview.en.vtt" },
+    { lang: "km", label: "ខ្មែរ", src: "/guide-video/storage/overview.km.vtt" },
+  ]}
+/>
+
+## Open Storage
+
+1. Sign in, then click **Cloud** on the Home page.
+2. Open your **Storage** card.
+
+You land on the **Bucket List** tab.
+
+<Screenshot
+  src="/guide-img/storage/bucket-list.webp"
+  alt="The Storage page showing the Bucket List tab"
+  caption="The Bucket List tab: your usage on the left, and a card for each bucket."
+/>
+
+## What you see on this page
+
+| Area | What it shows |
+| --- | --- |
+| Tabs | **Bucket List**, **Transcoder**, **Streaming** and **User Management**. |
+| **Plan Setting** | Your current Storage plan, with a way to upgrade it. |
+| Usage | How much **Size** and **Data Transfer** you have used this billing period. |
+| Username, Access Key, Secret Key | The credentials your apps use to connect. Use the eye icon to show or hide them. |
+| **Console** | Opens the storage console in a new window. |
+| Bucket cards | The name and URL of each bucket. Use the copy icon to copy the URL, the gear icon for [bucket settings](/guide/en/storage/bucket-settings), and the red bin icon to [delete](/guide/en/storage/delete-bucket) it. |
+| **Create Bucket** | The round button at the bottom right. |
+
+<Warning>Your Access Key and Secret Key give full access to your storage. Never share them or paste them into public places.</Warning>
+
+## Related guides
+
+- [Create a bucket](/guide/en/storage/create-bucket)
+- [Transcoder](/guide/en/transcoder)
+- [Streaming](/guide/en/streaming)

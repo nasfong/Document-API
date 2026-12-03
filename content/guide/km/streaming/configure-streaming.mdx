@@ -1,0 +1,293 @@
+---
+title: "កំណត់រចនាសម្ព័ន្ធ Streaming៖ បង្កើត និងសាកល្បង"
+description: បម្លែងលទ្ធផល Transcoder ទៅជា Streaming URL ដែលអាចចាក់បាន និងការពារដោយ JWT token រួចសាកល្បងវា។
+order: 6
+---
+
+មគ្គុទ្ទេសក៍នេះបង្ហាញអ្នកពីរបៀបបម្លែង **លទ្ធផល Transcoder** ទៅជា **Streaming URL ដែលអាចចាក់បាន** ដែលត្រូវបានការពារដោយ **JWT token** និងរបៀបសាកល្បងវា។
+
+## មុនពេលចាប់ផ្តើម
+
+- បង្ហោះវីដេអូរបស់អ្នកទៅ Bucket។ សូមមើល [Storage](/guide/km/storage)។
+- ត្រូវប្រាកដថាអ្នកមានសិទ្ធិប្រើសេវា Transcode ហើយបានបម្លែងវីដេអូរបស់អ្នករួចហើយ។ សូមមើល [Transcoder](/guide/km/transcoder)។
+- បង្កើតសេវា Streaming។ សូមមើល[បង្កើតសេវា Streaming](/guide/km/streaming/create-streaming)។
+
+## ជំហាន 1៖ យល់ដឹងអំពី Full Streaming URL
+
+ដើម្បីបង្កើត **Full Streaming URL** អ្នកត្រូវការបីផ្នែក៖
+
+1. **Streaming Base URL**
+2. **Transcoder Path**
+3. **Streaming Token**
+
+ដាក់វារួមគ្នាតាមទម្រង់នេះ៖
+
+```text
+{Streaming-Base-URL}/{Streaming-Token}/{Transcoder-Path}
+```
+
+<Screenshot
+  src="/guide-img/streaming/config/01-url-parts.webp"
+  alt="ដ្យាក្រាមនៃបីផ្នែករបស់ Full Streaming URL"
+  caption="បីផ្នែក៖ Streaming Base URL, Transcoder Path និង Streaming Token។"
+/>
+
+## ជំហាន 2៖ បង្កើត Full Streaming URL
+
+### 1. ចម្លង Streaming Base URL
+
+1. ចុច **Cloud** បើកកាត **Storage** រួចចុចផ្ទាំង **Streaming**។
+2. នៅលើធាតុ Streaming របស់អ្នក ចុច **Copy icon** ដើម្បីចម្លង **Base URL**។
+
+ឧទាហរណ៍ Base URL៖
+
+```text
+https://1fva91mecbzq0p.sabay.com
+```
+
+<Screenshot
+  src="/guide-img/streaming/config/02-copy-base-url.webp"
+  alt="ផ្ទាំង Streaming ដែលមានរូបចម្លងសម្រាប់ Base URL"
+  caption="ចុច Copy icon ដើម្បីចម្លង Base URL។"
+/>
+
+<Screenshot
+  src="/guide-img/streaming/config/03-base-url-diagram.webp"
+  alt="ដ្យាក្រាមបង្ហាញ Base URL ជាផ្នែកដំបូងនៃ URL"
+  caption="Base URL គឺជាផ្នែកដំបូងនៃ URL។"
+/>
+
+### 2. បន្ថែម Transcoder Path
+
+1. ចូលទៅផ្ទាំង **Transcoder**។
+2. ចុចម៉ឺនុយចំណុចបីលើធាតុ Transcoder របស់អ្នក រួចជ្រើសរើស **History**។
+
+<Screenshot
+  src="/guide-img/streaming/config/04-transcoder-history.webp"
+  alt="ម៉ឺនុយនៃធាតុ Transcoder ដែលមាន History"
+  caption="បើកម៉ឺនុយ រួចជ្រើសរើស History។"
+/>
+
+3. អ្នកនឹងឃើញបញ្ជីឯកសារដែលបានបង្ហោះ ហើយត្រៀមរួចសម្រាប់ការបម្លែង។ ចុច **Icon** ដើម្បីមើលព័ត៌មានលម្អិត។
+
+<Screenshot
+  src="/guide-img/streaming/config/05-history-list.webp"
+  alt="បញ្ជីប្រវត្តិនៃឯកសារដែលបានបង្ហោះ"
+  caption="ចុច Icon ដើម្បីមើលព័ត៌មានលម្អិត។"
+/>
+
+4. ឯកសារនីមួយៗបង្ហាញ **directory** គុណភាពដែលបានជ្រើសរើស និងទម្រង់ Transcode។ ចុច **Copy icon** ដើម្បីចម្លង Path របស់ឯកសារ។ ឧទាហរណ៍ ឯកសារគឺ `master.m3u8`។
+
+<Screenshot
+  src="/guide-img/streaming/config/06-file-details.webp"
+  alt="ព័ត៌មានលម្អិតរបស់ឯកសារ ដែលមាន directory និង Copy icon"
+  caption="ចុច Copy icon ដើម្បីចម្លង Path។"
+/>
+
+តំណដែលអ្នកចម្លងគឺ Transcoder Link។ ឧទាហរណ៍៖
+
+```text
+https://fsgw.sabay.com/BucketName/video/__transcoded__/FileName/master.m3u8
+```
+
+ដើម្បីទទួលបាន **Transcoder Path** សូមលុប base URL (`https://fsgw.sabay.com/`) ចេញពី Transcoder Link។ អ្វីដែលនៅសល់គឺ Transcoder Path៖
+
+```text
+BucketName/video/__transcoded__/FileName/master.m3u8
+```
+
+<Screenshot
+  src="/guide-img/streaming/config/07-path-diagram.webp"
+  alt="ដ្យាក្រាមបង្ហាញការលុប base URL ចេញពី Transcoder Link ដើម្បីទុក Transcoder Path"
+  caption="លុប base URL ដើម្បីទទួលបាន Transcoder Path។"
+/>
+
+បន្ទាប់មក អ្នកបន្ថែម Token ដើម្បីអាចចូលប្រើ Stream បាន។ ទម្រង់ដែលមាន Token គឺ៖
+
+```text
+https://1fva91mecbzq0p.sabay.com/{token}/BucketName/video/__transcoded__/FileName/master.m3u8
+```
+
+### 3. បន្ថែម Streaming Token
+
+#### ជំហានរង 1៖ យក Secret Key របស់អ្នក
+
+នៅលើផ្ទាំង **Streaming** ចុច **Copy key icon** លើធាតុ Streaming របស់អ្នក ដើម្បីចម្លង Secret Key របស់អ្នក។
+
+<Screenshot
+  src="/guide-img/streaming/config/08-copy-key.webp"
+  alt="ធាតុ Streaming ដែលមាន Copy key icon"
+  caption="ចុច Copy key icon។"
+/>
+
+<Warning>Key របស់អ្នកជាអាថ៌កំបាំង។ កុំចែករំលែក ឬផ្សព្វផ្សាយវា។ ឧទាហរណ៍នៅទំព័រនេះប្រើអក្សរជំនួស ដូចជា `your-secret-key`។</Warning>
+
+#### ជំហានរង 2៖ បង្កើត JWT
+
+ប្រើ [JWT Token](https://jwt.io/) ដើម្បីបង្កើត Token៖
+
+1. ជ្រើសរើស **JWT Encoder**។
+2. បិទភ្ជាប់ Secret Key ដែលអ្នកបានចម្លងពី **Streaming** (`your-secret-key`)។
+3. ចម្លង Token ដែលបានបង្កើត។
+
+<Screenshot
+  src="/guide-img/streaming/config/09-jwt-encoder.webp"
+  alt="JWT Encoder នៅលើ jwt.io"
+  caption="បង្កើត Token ក្នុង JWT Encoder។"
+/>
+
+#### ជំហានរង 3៖ បន្ថែម Token ទៅ URL
+
+បិទភ្ជាប់ Token រវាង Base URL និង Transcoder Path៖
+
+```text
+https://1fva91mecbzq0p.sabay.com/{token}/BucketName/video/__transcoded__/FileName/master.m3u8
+```
+
+<Screenshot
+  src="/guide-img/streaming/config/10-token-diagram.webp"
+  alt="ដ្យាក្រាមនៃ URL ដែលមាន Token នៅកណ្តាល"
+  caption="Token ស្ថិតនៅរវាង Base URL និង Transcoder Path។"
+/>
+
+តំណពេញលេញរបស់អ្នកមើលទៅដូចនេះ ដែល `your-token` គឺជា Token ដែលអ្នកបានបង្កើត៖
+
+```text
+https://1fva91mecbzq0p.sabay.com/your-token/BucketName/video/__transcoded__/FileName/master.m3u8
+```
+
+## ជំហាន 3៖ សាកល្បង Streaming របស់អ្នក
+
+អ្នកអាចសាកល្បងតំណពេញលេញតាមពីរវិធី។
+
+### វិធីទី 1៖ សាកល្បងជាមួយឧបករណ៍សាកល្បង Sabay Streaming
+
+វិធីលឿនបំផុតគឺប្រើឧបករណ៍សាកល្បង Sabay Streaming ដែលមានស្រាប់។
+
+1. បើក [Sabay Streaming - Modern Media Player](http://streamingservice-56q91meqump1e.sabay.com/)។
+2. បិទភ្ជាប់ **Full Streaming URL** របស់អ្នកក្នុង **Media URL**។
+
+### វិធីទី 2៖ សាកល្បងក្នុងកូដជាមួយ Shaka Player
+
+អ្នកក៏អាចសាកល្បង Streaming URL របស់អ្នកជាមួយ JWT token ក្នុងទំព័រ HTML សាមញ្ញដែលប្រើ Shaka Player។ វាពិនិត្យថាការចាក់ដំណើរការបានជាមួយការផ្ទៀងផ្ទាត់ Token។ ដើម្បីមើលជាមុនថាកូដដំណើរការយ៉ាងដូចម្តេច សូមមើល[ការបង្ហាញផ្ទាល់](https://shakaindex-56q91mequ9q7z.sabay.com/)។
+
+1. រក្សាទុកកូដខាងក្រោមជាឯកសារ HTML។
+2. ជំនួសតម្លៃ `host` ដោយ **Streaming Base URL**។
+3. ជំនួសតម្លៃ `token` ដោយ **Streaming Token**។
+4. ជំនួសតម្លៃ `path` ដោយ **Transcoder Path**។
+5. បើកឯកសារ HTML ក្នុង Browser របស់អ្នក។ ប្រសិនបើ Token និង URL ត្រឹមត្រូវ វីដេអូនឹងចាក់។
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Streaming Test with Token</title>
+  <style>
+    body {
+      margin: 0;
+      display: grid;
+      place-items: center;
+      height: 100vh;
+      background: #f0f0f0;
+      font-family: Arial, sans-serif;
+    }
+    video {
+      width: 80%;
+      max-width: 800px;
+      background: #000;
+    }
+  </style>
+  <!-- Shaka Player for HLS/DASH -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/shaka-player/4.9.6/shaka-player.compiled.min.js"></script>
+</head>
+
+<body>
+  <video id="v" controls crossorigin="anonymous"></video>
+  <script>
+    // Hardcoded values for host, token, and path (Replace these with real values)
+    const host = '';
+    const token = '';
+    const path = '';
+
+    // Construct the final URL
+    const finalUrl = constructUrl(host, token, path);
+    console.log('Final URL:', finalUrl);
+
+    // Start playback with the constructed URL
+    start(finalUrl, token);
+
+    function constructUrl(host, token, path) {
+      if (!host) return '';
+      // Normalize host
+      host = host.replace(/\/+$/, '');
+      if (!path) path = '';
+      // Ensure path starts with '/'
+      if (path && !path.startsWith('/')) path = '/' + path;
+      // If token is provided, append it to the URL
+      if (token) {
+        return host + '/' + encodeURIComponent(token) + path;
+      }
+      return host + path;
+    }
+
+    // --- Player logic ---
+    async function start(mediaUrl, token) {
+      const videoEl = document.getElementById('v');
+      const video = document.getElementById('v');
+
+      if (mediaUrl.endsWith('.mp4')) {
+        // Direct MP4: append token as query param
+        const url = new URL(mediaUrl);
+        video.src = url.toString();
+
+        video.addEventListener('error', e => {
+          console.error('MP4 playback error:', e);
+        });
+
+        console.log('Playing MP4 with token:', video.src);
+
+      } else {
+        // HLS (.m3u8) or DASH (.mpd) -> use Shaka Player
+        if (!shaka.Player.isBrowserSupported()) {
+          console.error('Shaka Player is not supported in this browser.');
+          return;
+        }
+
+        const player = new shaka.Player(video);
+
+        // Add token to every request (for playlist + media chunks)
+        player.getNetworkingEngine().registerRequestFilter((type, request) => {
+          request.uris = request.uris.map(u => {
+            const url = new URL(u, location.href);
+            url.searchParams.set('token', token); // Optionally pass token as query parameter
+            return url.toString();
+          });
+        });
+
+        player.addEventListener('error', e => {
+          console.warn('Shaka Player error:', e.detail);
+        });
+
+        try {
+          await player.load(mediaUrl);
+          console.log('Adaptive streaming loaded with token:', mediaUrl);
+        } catch (err) {
+          console.error('Shaka Player load failed:', err);
+        }
+      }
+    }
+
+  </script>
+</body>
+</html>
+```
+
+<Note>ឧបករណ៍សាកល្បង និងការបង្ហាញផ្ទាល់ជាទំព័រដាច់ដោយឡែក ដែលមិនត្រូវបានបើកឡើងវិញសម្រាប់មគ្គុទ្ទេសក៍នេះទេ។ មគ្គុទ្ទេសក៍នេះក៏មិនបានដំណើរការជំហានទាំងនេះឡើងវិញនៅលើ Dashboard បច្ចុប្បន្នដែរ។ ពួកវាមកពីមគ្គុទ្ទេសក៍ Config Streaming ចាស់។</Note>
+
+## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
+
+- [បង្កើតសេវា Streaming](/guide/km/streaming/create-streaming)
+- [គ្រប់គ្រងសេវា Streaming](/guide/km/streaming/manage-streaming)
+- [Storage](/guide/km/storage)
+- [Transcoder](/guide/km/transcoder)

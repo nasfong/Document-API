@@ -1,0 +1,71 @@
+---
+title: បង្កើត Transcoder
+description: ជ្រើសរើសកន្លែងដែលវីដេអូរបស់អ្នកនៅ កន្លែងដាក់លទ្ធផល និងទ្រង់ទ្រាយ ព្រមទាំងភាពច្បាស់ដែលអ្នកចង់បាន។
+order: 2
+---
+
+សូមធ្វើតាមជំហានទាំងនេះដើម្បីបង្កើត Transcoder។
+
+<VideoGuide
+  title="បង្កើត Transcoder"
+  description="មើលរបៀបរៀបចំ Transcoder។"
+  src="/guide-video/transcoder/create-transcoder.mp4"
+  poster="/guide-video/transcoder/create-transcoder.jpg"
+  captions={[
+    { lang: "en", label: "English", src: "/guide-video/transcoder/create-transcoder.en.vtt" },
+    { lang: "km", label: "ខ្មែរ", src: "/guide-video/transcoder/create-transcoder.km.vtt" },
+  ]}
+/>
+
+## មុនពេលចាប់ផ្តើម
+
+- [Plan Transcoder](/guide/km/transcoder/plan) ដែលកំពុងដំណើរការ។
+- [Bucket](/guide/km/storage/create-bucket) ដែលមានវីដេអូរបស់អ្នកក្នុង Folder មួយ។
+
+## បើកទម្រង់
+
+1. ចុច **Cloud** បើកកាត **Storage** របស់អ្នក រួចចុចផ្ទាំង **Transcoder**។
+2. ចុច **Create Transcoder** ជាប៊ូតុងមូលនៅជ្រុងខាងក្រោមខាងស្តាំ។
+
+<Screenshot
+  src="/guide-img/transcoder/create-form.webp"
+  alt="ទម្រង់ Create Transcoder"
+  caption="ទម្រង់ Create Transcoder។ ការប៉ាន់ស្មានតម្លៃនៅខាងស្តាំ។"
+/>
+
+## បំពេញទម្រង់
+
+| វាល | អ្វីដែលត្រូវបញ្ចូល |
+| --- | --- |
+| Transcoder Name | ឈ្មោះសម្រាប់ Transcoder។ |
+| Call-Back URL | អាសយដ្ឋានគេហទំព័រដែលត្រូវជូនដំណឹងនៅពេលមានការងារកើតឡើង។ |
+| Bucket | ជ្រើសរើស Bucket ដែលមានវីដេអូរបស់អ្នក រួចបញ្ចូល Path យ៉ាងតិចមួយ (ឧទាហរណ៍ `/docs-demo/`)។ ចុច **+** ដើម្បីបន្ថែម Path ច្រើនទៀត និងរូបធុងសំរាមដើម្បីលុបមួយ។ |
+| Destination | ជ្រើសរើស Bucket ហើយបញ្ចូល Path ដែលលទ្ធផលត្រូវរក្សាទុក។ |
+| Transcode | ធីក **DASH**, **HLS** ឬទាំងពីរ។ |
+| Resolution | ធីក **FHD**, **HD**, **SD** ឬចម្រុះ។ |
+| Delete Original after Transcode | ជម្រើស។ លុបវីដេអូដើមបន្ទាប់ពីបម្លែងរួច។ |
+
+នៅខាងស្តាំ **Estimate Total** បង្ហាញតម្លៃក្នុងមួយនាទី ហើយធ្វើបច្ចុប្បន្នភាពតាមការជ្រើសរើសរបស់អ្នក។ **Detail** រាយតម្លៃនៃភាពច្បាស់នីមួយៗ ឧទាហរណ៍ FHD 500, HD 400 និង SD 300 KHR ក្នុងមួយនាទី។ ចុច **BG Pricing Note** ដើម្បីមើលតម្លៃជា Business Gold។
+
+<Screenshot
+  src="/guide-img/transcoder/create-filled.webp"
+  alt="ទម្រង់ Create Transcoder ដែលបានបំពេញ"
+  caption="ទម្រង់ដែលបានបំពេញ៖ បានជ្រើស HLS និង SD ជាមួយការប៉ាន់ស្មាននៅខាងស្តាំ។"
+/>
+
+<Warning>អ្នកត្រូវបង់ប្រាក់ក្នុងមួយនាទីនៃវីដេអូដែលអ្នកបម្លែង តាមតម្លៃដែលបង្ហាញក្នុង **Detail**។</Warning>
+
+## បង្កើតវា
+
+ចុច **Create**។ អេក្រង់ជោគជ័យបង្ហាញឈ្មោះ Transcoder របស់អ្នក Bearer Token Callback URL Bucket Destination ទ្រង់ទ្រាយ ភាពច្បាស់ និងការប៉ាន់ស្មានតម្លៃ។ ចុច **Transcode Home** ដើម្បីត្រឡប់ក្រោយ ឬ **Add More Transcoder** ដើម្បីបង្កើតមួយទៀត។
+
+<Screenshot
+  src="/guide-img/transcoder/create-success.webp"
+  alt="អេក្រង់ Transcoder Created Successfully"
+  caption="Transcoder Created Successfully។"
+/>
+
+## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
+
+- [គ្រប់គ្រង Transcoder](/guide/km/transcoder/manage-transcoder)
+- [Plan និងតម្លៃ](/guide/km/transcoder/plan)

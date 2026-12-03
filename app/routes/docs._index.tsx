@@ -13,8 +13,8 @@ import {
 import { getNavigation } from "~/lib/docs";
 
 export const meta: MetaFunction = () => [
-  { title: "Cloud Service Docs" },
-  { name: "description", content: "Documentation for our Cloud Service." },
+  { title: "Cloud+ Service Docs" },
+  { name: "description", content: "Documentation for our Cloud+ Service." },
 ];
 
 export function loader() {
@@ -26,9 +26,9 @@ export default function DocsIndex() {
 
   return (
     <div className="max-w-4xl">
-      <h1 className="text-3xl font-bold tracking-tight">Cloud Service Docs</h1>
+      <h1 className="text-3xl font-bold tracking-tight">Cloud+ Service Docs</h1>
       <p className="text-muted-foreground mt-3 text-lg">
-        Guides and references for building on our Cloud Service.
+        Guides and references for building on our Cloud+ Service.
       </p>
 
       <div className="mt-10 grid gap-4 sm:grid-cols-2">

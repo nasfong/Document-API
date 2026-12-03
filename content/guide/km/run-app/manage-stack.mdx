@@ -1,0 +1,74 @@
+---
+title: "គ្រប់គ្រង Stack៖ Deploy, Edit, Start, Stop និង Remove"
+description: ប្រើម៉ឺនុយចំណុចបីដើម្បីដំណើរការ ផ្លាស់ប្តូរ ឬលុប Stack។
+order: 3
+---
+
+កាត Stack នីមួយៗមានម៉ឺនុយចំណុចបីជាមួយសកម្មភាពរបស់វា។
+
+## បើកម៉ឺនុយ
+
+1. ចុច **Cloud** រួចបើកកាត **Run App** របស់អ្នក។
+2. នៅលើកាតរបស់ Stack ចុច **ចំណុចបី**។
+
+<Screenshot
+  src="/guide-img/run-app/stack-menu.webp"
+  alt="ម៉ឺនុយ Stack បង្ហាញ Deploy, Pull & Restart, Edit, Start, Stop និង Remove"
+  caption="ម៉ឺនុយ Stack។ សកម្មភាពដែលមិនទាន់អាចប្រើបានមានពណ៌ប្រផេះ។"
+/>
+
+| សកម្មភាព | មុខងារ |
+| --- | --- |
+| **Deploy** | ចាប់ផ្តើម Stack ដែលអ្នកបានបង្កើតប៉ុន្តែមិនទាន់ Deploy។ |
+| **Pull & Restart** | ទាញ Image ចុងក្រោយ ហើយចាប់ផ្តើម Stack ឡើងវិញ។ |
+| **Edit** | បើក Stack ដើម្បីឱ្យអ្នកអាចផ្លាស់ប្តូរ។ |
+| **Start** និង **Stop** | ចាប់ផ្តើម ឬបញ្ឈប់ Stack។ |
+| **Remove** | លុប Stack។ |
+
+## មើលសេវារបស់ Stack
+
+ចុចឈ្មោះរបស់ Stack ដើម្បីបើកវា។ ទំព័របង្ហាញសេវានីមួយៗជាមួយ **Status** ហើយបង្ហាញឈ្មោះ Domain និង **DNS: CNAME** នៅពេលអ្នកបានកំណត់ Domain។
+
+<Screenshot
+  src="/guide-img/run-app/stack-detail.webp"
+  alt="ទំព័រ Stack បង្ហាញបញ្ជីសេវារបស់វា"
+  caption="ទំព័ររបស់ Stack បង្ហាញសេវា និងស្ថានភាពរបស់វា។"
+/>
+
+## កែ Stack
+
+1. បើកម៉ឺនុយចំណុចបី រួចចុច **Edit**។
+2. ផ្លាស់ប្តូរអ្វីដែលអ្នកត្រូវការ។ ទម្រង់ដូចគ្នានឹងពេលអ្នក[បង្កើត Stack](/guide/km/run-app/create-stack)។
+3. ចុច **Save** ដើម្បីរក្សាការផ្លាស់ប្តូរ ឬ **Pull & Update** ដើម្បីរក្សាទុក និងធ្វើបច្ចុប្បន្នភាព Stack ដែលកំពុងដំណើរការ។
+
+<Screenshot
+  src="/guide-img/run-app/edit.webp"
+  alt="ទំព័រ Edit Stack"
+  caption="ទំព័រ Edit Stack។"
+/>
+
+## លុប Stack
+
+<Warning>ការ Remove Stack គឺជាការលុបវា។ វាមិនអាចត្រឡប់វិញបានទេ។</Warning>
+
+1. បើកម៉ឺនុយចំណុចបី រួចចុច **Remove**។
+2. នៅក្នុង **Confirm Delete** ពិនិត្យឈ្មោះ Stack រួចចុច **Delete**។
+
+<Screenshot
+  src="/guide-img/run-app/remove-dialog.webp"
+  alt="ផ្ទាំង Confirm Delete សម្រាប់ Stack"
+  caption="Confirm Delete បង្ហាញ Stack ដែលអ្នកកំពុងលុប។"
+/>
+
+Stack បាត់ពីបញ្ជី ហើយការប្រើ CPU និង RAM របស់អ្នកថយចុះវិញ។
+
+<Screenshot
+  src="/guide-img/run-app/list-after.webp"
+  alt="Stack List បន្ទាប់ពីលុប Stack"
+  caption="Stack List បន្ទាប់ពីលុប Stack។"
+/>
+
+## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
+
+- [បង្កើត Stack](/guide/km/run-app/create-stack)
+- [បន្ថែម Domain ផ្ទាល់ខ្លួន](/guide/km/run-app/domain)

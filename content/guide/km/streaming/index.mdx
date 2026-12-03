@@ -1,0 +1,67 @@
+---
+title: ទិដ្ឋភាពទូទៅនៃ Streaming
+description: ផ្សព្វផ្សាយមេឌៀរបស់អ្នកពី Bucket ដោយប្រើសេវា Streaming និង Base URL។
+order: 1
+---
+
+**Streaming** ផ្សព្វផ្សាយមេឌៀដែលរក្សាទុកក្នុង Bucket របស់អ្នកទៅកាន់អ្នកមើលរបស់អ្នក។ សេវា Streaming ភ្ជាប់ទៅ Bucket របស់អ្នក ហើយផ្តល់ **Base URL** ឱ្យអ្នកប្រើក្នុង Player ឬកម្មវិធីរបស់អ្នក។
+
+## ប្រធានបទសំខាន់ៗ
+
+- [បង្កើតសេវា Streaming](/guide/km/streaming/create-streaming)
+- [គ្រប់គ្រងសេវា Streaming](/guide/km/streaming/manage-streaming)៖ បង្កើត Key ថ្មី កែសម្រួល និងមូលហេតុដែលមិនអាចលុបបាន
+- [បន្ថែម Domain ផ្ទាល់ខ្លួនរបស់អ្នក](/guide/km/streaming/domain)
+- [Plan និងការជាវ](/guide/km/streaming/plan)
+- [កំណត់រចនាសម្ព័ន្ធ Streaming៖ បង្កើត និងសាកល្បង](/guide/km/streaming/configure-streaming)
+
+## មុនពេលចាប់ផ្តើម
+
+- អ្នកត្រូវមាន Plan **Streaming** ដែលកំពុងប្រើប្រាស់។ សូមមើល [Plan និងការជាវ](/guide/km/streaming/plan)។
+- អ្នកត្រូវមាន [Bucket](/guide/km/storage) យ៉ាងហោចណាស់មួយ។
+
+<VideoGuide
+  title="ចាប់ផ្តើមជាមួយ Streaming"
+  description="ការណែនាំជាជំហានៗអំពីទំព័រ Streaming។"
+  src="/guide-video/streaming/overview.mp4"
+  poster="/guide-video/streaming/overview.jpg"
+  captions={[
+    { lang: "en", label: "English", src: "/guide-video/streaming/overview.en.vtt" },
+    { lang: "km", label: "ខ្មែរ", src: "/guide-video/streaming/overview.km.vtt" },
+  ]}
+/>
+
+## បើកផ្ទាំង Streaming
+
+1. ចុច **Cloud**។
+2. បើកកាត **Storage**។
+3. ចុចផ្ទាំង **Streaming**។
+
+<Screenshot
+  src="/guide-img/streaming/streaming-list.webp"
+  alt="ផ្ទាំង Streaming បង្ហាញការប្រើប្រាស់ តម្លៃ DNS CNAME និងបញ្ជី Streaming"
+  caption="ផ្ទាំង Streaming។"
+/>
+
+## អ្វីដែលទំព័របង្ហាញ
+
+| ផ្នែក | អ្វីដែលវាបង្ហាញ |
+| --- | --- |
+| **Usage** | **Data Transfer** របស់អ្នក ឧទាហរណ៍ 0 GB ក្នុងចំណោម 40 GB។ |
+| **DNS: CNAME** | ប្រអប់តម្លៃដែលមានរូបចម្លង។ អ្នកប្រើវានៅពេល[បន្ថែម Domain ផ្ទាល់ខ្លួន](/guide/km/streaming/domain)។ |
+| **Streaming List** | កាតមួយសម្រាប់សេវា Streaming នីមួយៗ។ |
+
+កាតនីមួយៗក្នុង **Streaming List** បង្ហាញ៖
+
+- **ឈ្មោះ** របស់សេវា។
+- **Status** ឧទាហរណ៍ **Running**។
+- ឈ្មោះ **Bucket** ដែលបានភ្ជាប់។
+- **Base URL**។
+- **Key** ដែលត្រូវបានលាក់។
+
+នៅខាងលើស្តាំមានប៊ូតុង **NEW PLAN**។ នៅខាងក្រោមស្តាំមានប៊ូតុងមូល **CREATE STREAMING**។
+
+## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
+
+- [បង្កើតសេវា Streaming](/guide/km/streaming/create-streaming)
+- [Storage](/guide/km/storage)
+- [Transcoder](/guide/km/transcoder)

@@ -1,0 +1,67 @@
+---
+title: Streaming overview
+description: Deliver your media from a bucket with a streaming service and a Base URL.
+order: 1
+---
+
+**Streaming** delivers media stored in your buckets to your viewers. A streaming service connects to your buckets and gives you a **Base URL** that you use in your player or app.
+
+## Key topics
+
+- [Create a streaming service](/guide/en/streaming/create-streaming)
+- [Manage a streaming service](/guide/en/streaming/manage-streaming): generate a new key, edit, and why you can't delete
+- [Add your own domain](/guide/en/streaming/domain)
+- [Plans and subscriptions](/guide/en/streaming/plan)
+- [Configure streaming: build and test](/guide/en/streaming/configure-streaming)
+
+## Before you start
+
+- You need an active **Streaming** plan. See [Plans and subscriptions](/guide/en/streaming/plan).
+- You need at least one [bucket](/guide/en/storage).
+
+<VideoGuide
+  title="Getting started with Streaming"
+  description="A walkthrough of the Streaming page."
+  src="/guide-video/streaming/overview.mp4"
+  poster="/guide-video/streaming/overview.jpg"
+  captions={[
+    { lang: "en", label: "English", src: "/guide-video/streaming/overview.en.vtt" },
+    { lang: "km", label: "ខ្មែរ", src: "/guide-video/streaming/overview.km.vtt" },
+  ]}
+/>
+
+## Open the Streaming tab
+
+1. Click **Cloud**.
+2. Open the **Storage** card.
+3. Click the **Streaming** tab.
+
+<Screenshot
+  src="/guide-img/streaming/streaming-list.webp"
+  alt="The Streaming tab showing the usage, the DNS CNAME value and the streaming list"
+  caption="The Streaming tab."
+/>
+
+## What the page shows
+
+| Area | What it shows |
+| --- | --- |
+| **Usage** | Your **Data Transfer**, for example 0 GB of 40 GB. |
+| **DNS: CNAME** | A value box with a copy icon. You use it when you [add your own domain](/guide/en/streaming/domain). |
+| **Streaming List** | One card for each streaming service. |
+
+Each card in the **Streaming List** shows:
+
+- The service **name**.
+- The **Status**, for example **Running**.
+- The connected **Bucket** names.
+- The **Base URL**.
+- The **Key**, which is hidden.
+
+At the top right there is a **NEW PLAN** button. At the bottom right there is a round **CREATE STREAMING** button.
+
+## Related guides
+
+- [Create a streaming service](/guide/en/streaming/create-streaming)
+- [Storage](/guide/en/storage)
+- [Transcoder](/guide/en/transcoder)

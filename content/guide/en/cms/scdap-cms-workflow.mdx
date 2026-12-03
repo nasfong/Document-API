@@ -1,0 +1,422 @@
+---
+title: "SCDAP CMS: content workflow"
+description: Move content through Draft, review and publication, and learn the Redo, Delete, Edit and Trash actions.
+order: 23
+---
+
+Every piece of content goes through a queue before it is published. This guide explains the status flow, which actions you can use at each status, and how to use Redo, Delete, Edit and Trash.
+
+<VideoGuide
+  title="SCDAP CMS: content workflow"
+  description="See how content moves from Draft to Published."
+/>
+
+## Content status flow
+
+After you save new content, it moves to **Contents** (All Contents). Clicking **Queue for header** moves it to the **Queue Header Pending** step.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/052-queue-for-header.webp"
+  alt="The Queue for header button in the Action section"
+  caption="Click Queue for header to move content to Queue Header Pending."
+/>
+
+During the `Queue` process in the **Action** section, your content moves through these levels:
+
+| Status | What it means |
+| --- | --- |
+| Draft | Content you create and edit before it enters the approval workflow. |
+| Queue Revise Draft | The content requires revision and has been returned to the draft. |
+| Queue Header Pending | The content is waiting for review. |
+| Queue Header Approved | The header review is complete and approved. |
+| Queue Publication Approval | The content is waiting for final approval before publication. |
+| Published | The content is approved and published, and is now live. |
+
+The normal route looks like this:
+
+```text
+Draft -> Queue Header Pending -> Queue Header Approved -> Queue Publication Approval -> Published
+```
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/053-queue-process.webp"
+  alt="The queue process from Draft to Publication"
+  caption="The queue process."
+/>
+
+<Note>The source notes use a few different names for the same statuses: **Queue Publication Pending** and **Queue Pub. Approval** for Queue Publication Approval, **Queue Header Approval** for Queue Header Approved, and **Publication** or **Publications** for Published. This guide uses the names in the table above, in the same order as the flow.</Note>
+
+### How content moves
+
+1. **Start in Draft.** Create and edit content in the **Draft** stage. Use the **Action** section to send it to **Queue Header Pending**.
+2. **Request changes: Queue Revise Draft.** If changes are requested with the **Redo** function, the content is sent to **Queue Revise Draft** for revision. Use the **Action** section to send it to **Queue Header Pending**.
+3. **Submit for header review: Queue Header Pending.** From **Draft** or **Queue Revise Draft**, the content is submitted to **Queue Header Pending** for the header team to review. Use the **Action** section to send it to **Queue Header Approved**.
+4. **Header approved: Queue Header Approved.** When the header team approves, the content moves to **Queue Header Approved**. Use the **Action** section to send it to **Queue Publication Approval**.
+5. **Final review: Queue Publication Approval.** After header approval, the content is sent to **Queue Publication Approval** for the final publishing check. Use the **Action** section to publish it.
+6. **Go live: Published.** When the final review is approved, the content is **Published** and goes live on the news website.
+7. **Redo at any step.** At any stage except **Draft** and **Queue Revise Draft**, you can use **Redo** to send the content back for revision.
+
+## Actions by status
+
+Use this checklist to see what you can do at each status.
+
+| Status | Edit | Delete | Next step | Redo |
+| --- | --- | --- | --- | --- |
+| Draft | Yes | Yes | Submit to Queue Header Pending | Not available |
+| Queue Revise Draft | Yes | Yes | Submit to Queue Header Pending | Not available |
+| Queue Header Pending | Yes | Yes | Approve to Queue Header Approved | Yes, to any previous queue |
+| Queue Header Approved | Yes | Yes | Submit to Queue Publication Approval | Yes, to any previous queue |
+| Queue Publication Approval | Yes | Yes | Publish | Yes, to any previous queue |
+| Published (live) | Yes | Yes | None | Yes, to any previous queue |
+
+## Move content to the next status
+
+At most statuses the steps are the same. In the **Action** section you click the button for the next status, a confirmation popup appears, and you click **OK**.
+
+### Draft to Queue Header Pending
+
+These actions let you manage and prepare your content before it enters the approval workflow.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/054-draft-action.webp"
+  alt="The Action section for content in Draft"
+  caption="Content in Draft."
+/>
+
+1. In the **Action** section, click the **Queue Header Pending** button. A confirmation popup appears.
+2. Click **OK** to continue. Your content is submitted for header review and moves into the approval queue.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/055-draft-confirm.webp"
+  alt="The confirmation popup with the OK button"
+  caption="Click OK to confirm."
+/>
+
+3. After you confirm, your content moves from **Draft** to **Queue Header Pending**.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/056-draft-moved.webp"
+  alt="The content after moving from Draft"
+  caption="The content moves to the next status."
+/>
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/057-draft-header-pending.webp"
+  alt="The content in Queue Header Pending status"
+  caption="The content is now in Queue Header Pending."
+/>
+
+<Note>Make sure your content is complete and reviewed before you submit it.</Note>
+
+### Queue Revise Draft to Queue Header Pending
+
+These actions let you revise and resubmit content after it was returned for edits or improvements.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/058-revise-action.webp"
+  alt="The Action section for content in Queue Revise Draft"
+  caption="Content in Queue Revise Draft."
+/>
+
+1. In the **Action** section, click the **Queue Revise Draft** button. A confirmation popup appears.
+2. Click **OK** to continue. Your revised content goes back into the approval queue for header review.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/059-revise-confirm.webp"
+  alt="The confirmation popup with the OK button"
+  caption="Click OK to confirm."
+/>
+
+3. After you confirm, your content moves from **Queue Revise Draft** to **Queue Header Pending**.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/060-revise-moved.webp"
+  alt="The content after moving from Queue Revise Draft"
+  caption="The content moves to the next status."
+/>
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/061-revise-header-pending.webp"
+  alt="The content in Queue Header Pending status"
+  caption="The content is ready for the next step."
+/>
+
+<Note>Make sure all feedback and required changes are done before you resubmit. The Khmer version of this guide names the button in step 1 **Queue Header Pending**. In both versions the content moves from Queue Revise Draft to Queue Header Pending.</Note>
+
+### Queue Header Pending to Queue Header Approved
+
+These actions let you manage content during the approval workflow.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/062-header-pending-action.webp"
+  alt="The Action section for content in Queue Header Pending"
+  caption="Content in Queue Header Pending."
+/>
+
+1. In the **Action** section, click the **Queue for Header Approved** button. A confirmation popup appears.
+2. Click **OK** to continue. The queue status of your content is updated.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/063-header-pending-confirm.webp"
+  alt="The confirmation popup with the OK button"
+  caption="Click OK to confirm."
+/>
+
+3. After you confirm, your content moves to the next status in the queue.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/064-header-pending-moved.webp"
+  alt="The content after moving to the next status"
+  caption="The content moves to the next status."
+/>
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/065-header-approved-status.webp"
+  alt="The content in Queue Header Approved status"
+  caption="The content is now in Queue Header Approved."
+/>
+
+<Note>Always track the current status of your content to stay up to date.</Note>
+
+### Queue Header Approved to Queue Publication Approval
+
+These actions let you continue with content that the header reviewer has reviewed and approved.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/066-header-approved-action.webp"
+  alt="The Action section for content in Queue Header Approved"
+  caption="Content in Queue Header Approved."
+/>
+
+1. In the **Action** section, click the **Submit to Queue Publication Approval** button. A confirmation popup appears.
+2. Click **OK** to confirm. This sends the content to the final review stage before publication.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/067-header-approved-confirm.webp"
+  alt="The confirmation popup with the OK button"
+  caption="Click OK to confirm."
+/>
+
+3. After you confirm, your content moves from **Queue Header Approved** to **Queue Publication Approval**.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/068-header-approved-moved.webp"
+  alt="The content after moving from Queue Header Approved"
+  caption="The content moves to the next status."
+/>
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/069-pub-approval-status.webp"
+  alt="The content in Queue Publication Approval status"
+  caption="The content is ready for final review."
+/>
+
+<Note>Always double-check your content before you send it for publication approval. The Khmer version of this guide names the button in step 1 **Queue Publication Approval**.</Note>
+
+### Queue Publication Approval to Published
+
+These actions let you give the final approval and publish the content so it goes live on the news site.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/070-pub-approval-action.webp"
+  alt="The Action section for content in Queue Publication Approval"
+  caption="Content in Queue Publication Approval."
+/>
+
+1. Click **Submit to Queue Publication Approval**.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/071-pub-approval-submit.webp"
+  alt="The Submit to Queue Publication Approval button"
+  caption="Click the submit button."
+/>
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/072-pub-approval-form.webp"
+  alt="The publish form after clicking the button"
+  caption="The publish form."
+/>
+
+2. Check the **Timestamp** and **Shareable** boxes, then click **PUBLISH**.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/073-publish-options.webp"
+  alt="The Timestamp and Shareable boxes with the PUBLISH button"
+  caption="Check Timestamp and Shareable, then click PUBLISH."
+/>
+
+- **Timestamp** records the date and time of specific actions or changes made to the content.
+- **Shareable** decides whether a content, for example an article, can be shared with other applications.
+
+3. Your content is published and moves to the **Published** status.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/074-published.webp"
+  alt="The content in Published status"
+  caption="The content is published."
+/>
+
+## Redo
+
+During the queue process, if your content is incomplete or has mistakes, you can use **Redo** to correct or update it.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/075-redo-action.webp"
+  alt="The Redo option in the Action section"
+  caption="The Redo action."
+/>
+
+1. Set the **Status** of the queue.
+2. Click **SUBMIT**.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/076-redo-status.webp"
+  alt="The Redo form with the Status of the queue"
+  caption="Set the Status of the queue."
+/>
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/077-redo-submit.webp"
+  alt="The Redo form with the SUBMIT button"
+  caption="Click SUBMIT."
+/>
+
+<Note>Redo works only backward. You can send content back to any previous queue, for example from Queue Publication Approval back to Queue Revise Draft. You cannot send it forward. For example, you cannot redo from Queue Header Pending directly to Queue Publication Approval.</Note>
+
+## Delete
+
+During the queue process, in the **Action** section, if your content has errors or is no longer needed, you can use **Delete** to remove it.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/078-delete-action.webp"
+  alt="The Delete option in the Action section"
+  caption="The Delete action."
+/>
+
+When you click **Delete**, the CMS asks you to confirm before it temporarily removes the content.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/079-delete-confirm.webp"
+  alt="The confirmation message before deleting content"
+  caption="Confirm to delete the content."
+/>
+
+<Warning>Delete moves the content to Trash. It is not removed permanently yet: from Trash you can restore it or delete it permanently. See [Trash](#trash).</Warning>
+
+## Edit
+
+During the queue process, in the **Action** section, your content may need changes. Use **Edit** to make them.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/080-edit-action.webp"
+  alt="The Edit option in the Action section"
+  caption="The Edit action."
+/>
+
+1. Click the **Edit** icon to update the content directly.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/081-edit-icon.webp"
+  alt="The content form opened for editing"
+  caption="Edit the content directly."
+/>
+
+2. When you finish, choose **Update** to save your changes, or **Update & Exit** to save and return to the content list.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/082-edit-update.webp"
+  alt="The Update and Update & Exit buttons"
+  caption="Click Update or Update & Exit."
+/>
+
+## Trash
+
+**Trash** lists the content you deleted. These items were moved to Trash but not yet permanently removed.
+
+### View trashed content
+
+1. In the sidebar, click the **Settings** dropdown and select **Trash**.
+2. Click **All Trash**.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/083-trash-all.webp"
+  alt="The Settings dropdown with Trash and All Trash"
+  caption="Open Settings, then Trash, then click All Trash."
+/>
+
+<Note>The Khmer version of this guide says to click **Trash** in the sidebar and then **All Trash**, without the **Settings** dropdown.</Note>
+
+3. View the list of deleted content. You can do two things with trashed content:
+
+- **Restore**: recover the content and return it to its previous state.
+- **Delete**: permanently delete the content from the system.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/084-trash-list.webp"
+  alt="The list of trashed content with Restore and Delete icons"
+  caption="The list of trashed content."
+/>
+
+<Note>The Khmer version of this guide says Restore returns the content to its original location.</Note>
+
+### Delete trashed content
+
+Click the **Delete** icon. The CMS asks you to confirm before it permanently removes the content.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/085-trash-delete.webp"
+  alt="The confirmation message before permanently deleting content"
+  caption="Confirm to delete the content permanently."
+/>
+
+<Warning>Deleting content from Trash is permanent. This action cannot be undone.</Warning>
+
+### Restore trashed content
+
+Click the **Restore** icon. The CMS recovers the content and returns it.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/086-trash-restore.webp"
+  alt="The Restore icon in the trashed content list"
+  caption="Click the Restore icon."
+/>
+
+After the content is restored, you see this message: **Content has been restored successfully!**
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/087-restore-success.webp"
+  alt="The message Content has been restored successfully"
+  caption="The content is restored."
+/>
+
+## View published content
+
+When your content has the **Published** status, visit the news website to see it.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/088-view-site.webp"
+  alt="The news website"
+  caption="Visit the news website."
+/>
+
+- **View after publishing:** see the final version of your content after it is published.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/089-view-published.webp"
+  alt="The published content on the news website"
+  caption="The published content."
+/>
+
+- **View details of published content:** click the content after it is published.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/090-view-details.webp"
+  alt="The details page of the published content"
+  caption="The details of the published content."
+/>
+
+## Related guides
+
+- [SCDAP CMS: add content](/guide/en/cms/scdap-cms-content)
+- [SCDAP CMS: manage users and roles](/guide/en/cms/scdap-cms-users)
+- [SCDAP CMS: demo website](/guide/en/cms/scdap-cms-demo)

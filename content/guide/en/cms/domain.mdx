@@ -1,0 +1,41 @@
+---
+title: Add your own domain
+description: Point your own domain name at your CMS.
+order: 4
+---
+
+You can use your own domain for your CMS. You add it in Cloud+, then add a DNS record at your DNS provider.
+
+## Step 1: add the domain
+
+You can add it when you create the CMS, or later when you edit it.
+
+1. In the **Fill CMS Information** form, enter your domain in **Domain**. See [Create a CMS](/guide/en/cms/create-cms).
+2. Click **Create**.
+
+## Step 2: copy the generated domain
+
+After the CMS is created, click the copy icon next to **Generated Domain**. You need this value for your DNS record.
+
+## Step 3: add a record at your DNS provider
+
+At your DNS provider (for example Cloudflare), add a record with these settings:
+
+| Setting | Value |
+| --- | --- |
+| Type | `CNAME` |
+| Name | `@` for your root domain, or a subdomain such as `www` |
+| Target | The Generated Domain you copied |
+| Proxy status | **DNS only** (turn the proxy off if you use Cloudflare) |
+
+After you save, the new CNAME record appears in your DNS table.
+
+## Step 4: wait
+
+DNS changes usually take 5–30 minutes. In some cases they take up to 24 hours to work everywhere.
+
+<Note>These steps come from the earlier guide, because they happen at your DNS provider and need a created CMS.</Note>
+
+## Related guides
+
+- [Edit a CMS](/guide/en/cms/edit-cms)

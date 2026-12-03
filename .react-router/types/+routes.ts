@@ -14,6 +14,20 @@ type Pages = {
   "/": {
     params: {};
   };
+  "/guide": {
+    params: {};
+  };
+  "/guide/:lang": {
+    params: {
+      "lang": string;
+    };
+  };
+  "/guide/:lang/*": {
+    params: {
+      "lang": string;
+      "*": string;
+    };
+  };
   "/docs": {
     params: {};
   };
@@ -32,7 +46,23 @@ type Pages = {
 type RouteFiles = {
   "root.tsx": {
     id: "root";
-    page: "/" | "/docs" | "/docs/*" | "/*";
+    page: "/" | "/guide" | "/guide/:lang" | "/guide/:lang/*" | "/docs" | "/docs/*" | "/*";
+  };
+  "routes/guide._index.tsx": {
+    id: "routes/guide._index";
+    page: "/guide";
+  };
+  "routes/guide.$lang.tsx": {
+    id: "routes/guide.$lang";
+    page: "/guide/:lang" | "/guide/:lang/*";
+  };
+  "routes/guide.$lang._index.tsx": {
+    id: "routes/guide.$lang._index";
+    page: "/guide/:lang";
+  };
+  "routes/guide.$lang.$.tsx": {
+    id: "routes/guide.$lang.$";
+    page: "/guide/:lang/*";
   };
   "routes/_index.tsx": {
     id: "routes/_index";
@@ -58,6 +88,10 @@ type RouteFiles = {
 
 type RouteModules = {
   "root": typeof import("./app/root.tsx");
+  "routes/guide._index": typeof import("./app/routes/guide._index.tsx");
+  "routes/guide.$lang": typeof import("./app/routes/guide.$lang.tsx");
+  "routes/guide.$lang._index": typeof import("./app/routes/guide.$lang._index.tsx");
+  "routes/guide.$lang.$": typeof import("./app/routes/guide.$lang.$.tsx");
   "routes/_index": typeof import("./app/routes/_index.tsx");
   "routes/docs": typeof import("./app/routes/docs.tsx");
   "routes/docs._index": typeof import("./app/routes/docs._index.tsx");

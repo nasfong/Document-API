@@ -1,0 +1,137 @@
+---
+title: Create a stack
+description: Set up a new stack with one or more services, then save or deploy it.
+order: 2
+---
+
+A **stack** is a group of services that run your application together. This guide goes through the whole Create Run App form.
+
+<VideoGuide
+  title="Create a stack"
+  description="See how to create and deploy your first stack."
+  src="/guide-video/run-app/create-stack.mp4"
+  poster="/guide-video/run-app/create-stack.jpg"
+  captions={[
+    { lang: "en", label: "English", src: "/guide-video/run-app/create-stack.en.vtt" },
+    { lang: "km", label: "ខ្មែរ", src: "/guide-video/run-app/create-stack.km.vtt" },
+  ]}
+/>
+
+## Before you start
+
+- An active [Run App plan](/guide/en/run-app/plan).
+- The container image you want to run. It must support `linux/amd64`.
+
+## Open the form
+
+1. Click **Cloud**, then open your **Run App** card.
+2. On the **Stack List** tab, click **Create Stack**.
+
+The **Create Run App** form opens.
+
+## 1. Name your stack
+
+| Field | What to enter |
+| --- | --- |
+| Stack Name | The name of your stack. |
+| Shared Env | Variables shared by every service. Enter a **Key** and **Value**, or click **Upload Variable From Env File**. **Download Sample Env File** gives you an example. |
+
+## 2. Choose how to enter your services
+
+Pick one of three tabs:
+
+- **Form**: fill in the fields. Best if you are new.
+- **Editor (Beta)**: write or paste a `.yaml` file.
+- **Upload (Beta)**: upload a `.yaml` or `.yml` file.
+
+## 3. Fill in the Form
+
+Each service has three tabs: **Service Info**, **Environment** and **Policy & Resource**.
+
+### Service Info
+
+<Screenshot
+  src="/guide-img/run-app/form-service.webp"
+  alt="The Service Info tab of the Create Run App form"
+  caption="The Service Info tab."
+/>
+
+| Field | What to enter |
+| --- | --- |
+| Service Name | The name of your service. |
+| Domain Name | A **Host Name** (for example `myapp.example.com`) and the **Container Port** your app listens on. |
+| Container Image | The path of the image to run, for example `registry.hub.docker.com/library/busybox:latest`. |
+| Registry Authentication | **Public** for a public image, **Private** for a private one, or **Default**. |
+| Entrypoint | Optional. The command the container starts with. |
+| Depend On | Optional. Select other services that must start first. |
+
+<Warning>Only `linux/amd64` images are supported. Build your image with `--platform linux/amd64`.</Warning>
+
+### Environment
+
+Enter a **Key** and **Value** for variables that only this service needs.
+
+<Screenshot
+  src="/guide-img/run-app/form-environment.webp"
+  alt="The Environment tab"
+  caption="The Environment tab."
+/>
+
+### Policy & Resource
+
+These are filled in for you, and you can change them.
+
+<Screenshot
+  src="/guide-img/run-app/form-policy.webp"
+  alt="The Policy and Resource tab"
+  caption="The Policy & Resource tab."
+/>
+
+| Field | What it does |
+| --- | --- |
+| Restart Condition | When the service should restart. The default is **ANY**. |
+| Restart Delay | How long to wait before a restart. |
+| Restart Max Attempts | How many times to try restarting. |
+| Restart Windows | The time window those attempts are counted in. |
+| Replicas | How many copies of the service run. |
+| CPU and Memory | How much CPU and memory the service can use, for example **0.5 CPU** and **0.5 GB**. |
+
+Click **Add Service** if your stack needs more than one service.
+
+## Or use the Editor or Upload
+
+**Editor (Beta)** shows a template you can edit, and accepts `.yaml` files.
+
+<Screenshot
+  src="/guide-img/run-app/editor.webp"
+  alt="The Editor tab with a YAML template"
+  caption="The Editor tab starts with a template."
+/>
+
+**Upload (Beta)** lets you upload a `.yaml` or `.yml` file instead.
+
+<Screenshot
+  src="/guide-img/run-app/upload.webp"
+  alt="The Upload tab"
+  caption="The Upload tab."
+/>
+
+## 4. Create or deploy
+
+<Screenshot
+  src="/guide-img/run-app/form-filled.webp"
+  alt="The Create Run App form with a stack name, service and image entered"
+  caption="A filled-in form."
+/>
+
+- Click **Create** to save the stack without starting it. It appears in the Stack List with the status **Created**.
+- Click **Create & Deploy** to save it and start it straight away.
+
+<Note>Your plan's CPU and RAM usage goes up as soon as the stack is created, even before it is deployed.</Note>
+
+Wait until the stack's status shows **Running**.
+
+## Related guides
+
+- [Manage a stack](/guide/en/run-app/manage-stack)
+- [Add your own domain](/guide/en/run-app/domain)

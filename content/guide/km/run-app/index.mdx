@@ -1,0 +1,59 @@
+---
+title: ទិដ្ឋភាពទូទៅនៃ Run App
+description: បង្ហោះកម្មវិធី Docker របស់អ្នកនៅលើ Cloud+។
+order: 1
+---
+
+**Run App** គឺជាសេវាបង្ហោះ Docker។ ប្រើវាដើម្បីបង្ហោះគេហទំព័រ Web App និងសេវា Backend របស់អ្នក។ Container របស់អ្នកត្រូវបានដាក់ជាក្រុមក្នុង **Stack** ហើយ Stack នីមួយៗមានសេវាមួយ ឬច្រើន។
+
+## ប្រធានបទសំខាន់ៗ
+
+- [បង្កើត Stack](/guide/km/run-app/create-stack)
+- [គ្រប់គ្រង Stack៖ Deploy, Edit, Start, Stop និង Remove](/guide/km/run-app/manage-stack)
+- [បន្ថែម Domain ផ្ទាល់ខ្លួនរបស់អ្នក](/guide/km/run-app/domain)
+- [Registry Authentication](/guide/km/run-app/registry)
+- [Plan៖ ជាវ និងដំឡើង](/guide/km/run-app/plan)
+
+<VideoGuide
+  title="ចាប់ផ្តើមជាមួយ Run App"
+  description="ការណែនាំអំពី Stack និង Plan របស់អ្នក។"
+  src="/guide-video/run-app/overview.mp4"
+  poster="/guide-video/run-app/overview.jpg"
+  captions={[
+    { lang: "en", label: "English", src: "/guide-video/run-app/overview.en.vtt" },
+    { lang: "km", label: "ខ្មែរ", src: "/guide-video/run-app/overview.km.vtt" },
+  ]}
+/>
+
+## មុនពេលចាប់ផ្តើម
+
+- អ្នកត្រូវមាន Plan Run App ដែលកំពុងដំណើរការ។ សូមមើល [Plan](/guide/km/run-app/plan)។
+- Container Image របស់អ្នកត្រូវតែគាំទ្រ Platform `linux/amd64`។
+
+## បើក Run App
+
+1. ចូលគណនី រួចចុច **Cloud** នៅទំព័រ Home។
+2. បើកកាត **Run App** របស់អ្នក។
+
+អ្នកនឹងឃើញផ្ទាំង **Stack List**។
+
+<Screenshot
+  src="/guide-img/run-app/stack-list.webp"
+  alt="ទំព័រ Run App បង្ហាញបញ្ជី Stack"
+  caption="ផ្ទាំង Stack List៖ ការប្រើ CPU និង RAM នៅខាងឆ្វេង និងកាតសម្រាប់ Stack នីមួយៗ។"
+/>
+
+## អ្វីដែលអ្នកឃើញនៅទំព័រនេះ
+
+| ផ្នែក | អ្វីដែលបង្ហាញ |
+| --- | --- |
+| ផ្ទាំងផ្សេងៗ | **Stack List** និង **Registry Authentication**។ |
+| **Plan Setting** និង **New Plan** | មើល Plan របស់អ្នក ឬបន្ថែម Plan មួយទៀត។ |
+| ការប្រើប្រាស់ | ចំនួន **CPU** និង **RAM** ដែល Stack របស់អ្នកប្រើពី Plan។ |
+| កាត Stack | ឈ្មោះ **Status** (ដូចជា **Running** ឬ **Created**) និង **Number of Service(s)** របស់ Stack នីមួយៗ។ ចុចចំណុចបីនៅលើកាតដើម្បីមើលសកម្មភាព។ |
+| **Create Stack** | ប៊ូតុងមូលនៅជ្រុងខាងក្រោមខាងស្តាំ។ |
+
+## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
+
+- [បង្កើត Stack](/guide/km/run-app/create-stack)
+- [Storage](/guide/km/storage)

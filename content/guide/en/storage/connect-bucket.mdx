@@ -1,0 +1,106 @@
+---
+title: Connect a bucket and upload files
+description: Upload a file to your bucket from a Node.js program.
+order: 7
+---
+
+Your bucket is S3-compatible, so you can use the standard AWS SDK. This example uploads a file with Node.js.
+
+## Before you start
+
+- A [bucket](/guide/en/storage/create-bucket).
+- Your **Access Key** and **Secret Key** from the Storage page.
+- [Node.js](https://nodejs.org) installed.
+
+<Warning>Keep your keys out of your code and out of version control. The steps below store them in a `.env` file.</Warning>
+
+## Steps
+
+### 1. Create `package.json`
+
+```json
+{
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.842.0",
+    "@aws-sdk/s3-request-presigner": "^3.842.0",
+    "dotenv": "^17.1.0",
+    "mime-types": "^3.0.1"
+  }
+}
+```
+
+### 2. Install the packages
+
+```bash
+npm install
+```
+
+### 3. Create `.env`
+
+Replace the values with your own keys and bucket name.
+
+```bash
+AWS_ACCESS_KEY_ID=your-access-key
+AWS_SECRET_ACCESS_KEY=your-secret-key
+AWS_REGION=us-east-1
+S3_BUCKET_NAME=your-bucket-name
+S3_ENDPOINT=https://fsgw.sabay.com
+```
+
+### 4. Create `s3Config.js`
+
+```javascript
+import { S3Client } from "@aws-sdk/client-s3";
+import dotenv from "dotenv";
+dotenv.config();
+
+export const s3 = new S3Client({
+  region: process.env.AWS_REGION,
+  credentials: {
+    accessKeyId: process.env.AWS_ACCESS_KEY_ID,
+    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
+  },
+  endpoint: process.env.S3_ENDPOINT, // custom S3 server URL
+  forcePathStyle: true, // required for S3-compatible services
+});
+```
+
+### 5. Create `uploadFile.js`
+
+```javascript
+import { PutObjectCommand } from "@aws-sdk/client-s3";
+import fs from "fs";
+import mime from "mime-types";
+import { s3 } from "./s3Config.js";
+
+const filePath = "test.jpg";
+
+const fileContent = fs.readFileSync(filePath);
+const contentType = mime.lookup(filePath) || "application/octet-stream";
+
+const result = await s3.send(
+  new PutObjectCommand({
+    Bucket: process.env.S3_BUCKET_NAME,
+    Key: "uploads/" + filePath,
+    Body: fileContent,
+    ContentType: contentType,
+  })
+);
+
+console.log("Upload successful:", result);
+```
+
+### 6. Run it
+
+```bash
+node uploadFile.js
+```
+
+When it works you see `Upload successful`.
+
+<Note>The `S3_ENDPOINT` in this example is the address from the earlier guide. Check the **Bucket URL** shown in your own dashboard.</Note>
+
+## Related guides
+
+- [Sub-users and access keys](/guide/en/storage/users)
+- [Make a bucket public or private with code](/guide/en/storage/public-private-code)

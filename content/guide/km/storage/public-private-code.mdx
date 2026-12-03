@@ -1,0 +1,124 @@
+---
+title: កំណត់ Bucket ជា Public ឬ Private ដោយប្រើកូដ
+description: ប្តូរ Bucket រវាង Public និង Private ពី Script Node.js។
+order: 8
+---
+
+អ្នកអាចប្តូរ Privacy របស់ Bucket នៅក្នុង Dashboard។ សូមមើល[ការកំណត់ Bucket](/guide/km/storage/bucket-settings)។ បើអ្នកចង់ធ្វើវាពីកូដ Script នេះមានពាក្យបញ្ជាពីរ៖
+
+- `node index.js public` ធ្វើឱ្យ Bucket ជា Public។
+- `node index.js private` ធ្វើឱ្យវាជា Private។
+
+## មុនពេលចាប់ផ្តើម
+
+- បានដំឡើង [Node.js](https://nodejs.org)។
+- **Access Key**, **Secret Key** និងឈ្មោះ Bucket របស់អ្នក។
+- AWS SDK ដែលដំឡើងដោយ៖
+
+```bash
+npm install aws-sdk
+```
+
+<Warning>សូមប្រើ Key ផ្ទាល់ខ្លួនរបស់អ្នកក្នុង Script ហើយកុំចែករំលែកឯកសារនេះ។ Bucket ដែលជា **Public** អនុញ្ញាតឱ្យអ្នកណាក៏អាចអានឯកសាររបស់វា។</Warning>
+
+## បង្កើត `index.js`
+
+ជំនួសតម្លៃគំរូនៅផ្នែកខាងលើ។
+
+```javascript
+/**
+ * S3 Bucket Access Control Tool
+ * Usage: node index.js [public|private]
+ */
+
+import AWS from "aws-sdk";
+
+const ENDPOINT = "https://fsgw.sabay.com";
+const ACCESS_KEY_ID = "your-access-key";
+const SECRET_ACCESS_KEY = "your-secret-key";
+const BUCKET_NAME = "your-bucket-name";
+
+const s3 = new AWS.S3({
+  accessKeyId: ACCESS_KEY_ID,
+  secretAccessKey: SECRET_ACCESS_KEY,
+  endpoint: ENDPOINT,
+  s3ForcePathStyle: true,
+  signatureVersion: "v4",
+});
+
+const publicPolicy = {
+  Version: "2012-10-17",
+  Statement: [
+    {
+      Effect: "Allow",
+      Principal: "*",
+      Action: ["s3:GetObject"],
+      Resource: `arn:aws:s3:::${BUCKET_NAME}/*`,
+    },
+  ],
+};
+
+async function makePublic() {
+  try {
+    await s3
+      .putBucketPolicy({ Bucket: BUCKET_NAME, Policy: JSON.stringify(publicPolicy) })
+      .promise();
+    await s3
+      .putPublicAccessBlock({
+        Bucket: BUCKET_NAME,
+        PublicAccessBlockConfiguration: {
+          BlockPublicAcls: false,
+          IgnorePublicAcls: false,
+          BlockPublicPolicy: false,
+          RestrictPublicBuckets: false,
+        },
+      })
+      .promise();
+    console.log("SUCCESS: Bucket is now PUBLIC");
+  } catch (err) {
+    console.error("Error:", err.message);
+  }
+}
+
+async function makePrivate() {
+  try {
+    await s3.deleteBucketPolicy({ Bucket: BUCKET_NAME }).promise();
+    await s3
+      .putPublicAccessBlock({
+        Bucket: BUCKET_NAME,
+        PublicAccessBlockConfiguration: {
+          BlockPublicAcls: true,
+          IgnorePublicAcls: true,
+          BlockPublicPolicy: true,
+          RestrictPublicBuckets: true,
+        },
+      })
+      .promise();
+    console.log("SUCCESS: Bucket is now PRIVATE");
+  } catch (err) {
+    if (err.code === "NoSuchBucketPolicy") {
+      console.log("Bucket is already private (no policy found)");
+    } else {
+      console.error("Error:", err.message);
+    }
+  }
+}
+
+const mode = process.argv[2];
+if (mode === "public") makePublic();
+else if (mode === "private") makePrivate();
+else console.log("Usage: node index.js [public|private]");
+```
+
+## ដំណើរការវា
+
+```bash
+node index.js public
+node index.js private
+```
+
+<Note>Script ក្នុងមគ្គុទ្ទេសក៍ចាស់បានបិទការពិនិត្យ TLS Certificate។ យើងបានដកចេញនៅទីនេះ ព្រោះវាធ្វើឱ្យការតភ្ជាប់មិនសូវមានសុវត្ថិភាព។</Note>
+
+## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
+
+- [ការកំណត់ Bucket](/guide/km/storage/bucket-settings)

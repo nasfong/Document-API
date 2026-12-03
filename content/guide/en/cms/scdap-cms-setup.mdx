@@ -1,0 +1,441 @@
+---
+title: "SCDAP CMS: set up menus, tags and sources"
+description: Add and view menus, tags, source types, languages and sources in SCDAP CMS.
+order: 21
+---
+
+Before you add content, set up the building blocks of your website: **Menus**, **Tags**, **Source Types**, **Languages** and **Sources**. This guide shows how to add each one and how to view them.
+
+<VideoGuide
+  title="SCDAP CMS: set up menus, tags and sources"
+  description="See how to add menus, tags, source types, languages and sources."
+/>
+
+## Menus
+
+**Menus** organize the navigation of your website. You add content categories as menu items, and visitors click them to browse content by topic.
+
+Example menus:
+
+- កម្សាន្ត (Entertainment)
+- បច្ចេកវិទ្យា (Technology)
+- ជីវិតនិងសង្គម (Life and Society)
+- កីឡា (Sports)
+
+<Note>You need at least one menu before you can [add new content](/guide/en/cms/scdap-cms-content).</Note>
+
+### Add a menu
+
+1. In the sidebar, click the **Settings** dropdown and select **Menus**.
+2. Click **Add New**.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/003-menus-add-new.webp"
+  alt="The Settings dropdown with Menus selected, and the Add New button"
+  caption="Open Settings, then Menus, then click Add New."
+/>
+
+3. Fill in the menu information in the form, then click **Add** to save the new menu.
+
+| Field | What to enter |
+| --- | --- |
+| Parent | `Main-Item` is the default for top-level items. Select a parent menu for nesting. |
+| Menu Type | Required. Choose `category`, `link` or `tag`. |
+| Content Type | Usually `Article`. It determines what kind of content is linked. |
+| Name | The menu label in your main language, for example Khmer. |
+| English Name | The English version, for multilingual support. |
+| Slug | Optional. A URL-friendly name, for example `news-technology`. |
+| URL | Required for the `link` type. It can be absolute or relative, for example `https://site.com` or `/about`. |
+| Icon | Optional. A font icon class or an image path. |
+| Order | Used for sorting. A lower number means a higher position. |
+
+<Note>The Khmer version of this guide describes **Icon** as an image path only, and describes **Order** only as used for sorting.</Note>
+
+### Choose a menu type
+
+The **Menu Type** decides what a menu does.
+
+| Feature | Category | Link | Tag |
+| --- | --- | --- | --- |
+| Main purpose | Organize content under a defined section. | Redirect to an internal or external URL. | Group and display content by tag across different categories. |
+| Shows content? | Yes. It shows categorized content. | No. It only redirects. | Yes. It dynamically shows tagged content. |
+| Example | `Category: Technology` shows only tech articles. | `https://event.com/register` opens an external event registration page. | `Tag: sports-star` gathers sports content from multiple sources. |
+
+Here is how three example menus use the types:
+
+| Menu | Menu Type | Purpose |
+| --- | --- | --- |
+| កម្សាន្ត (Entertainment) | Category | Organizes the main content structure. Used for primary content grouping. |
+| ចរាចរណ៍ (Traffic) | Link | Points to a specific page or an external source, internal or external. |
+| ប្រវត្តិសាស្រ្ត (History) | Tag | Groups related content across different categories for easier filtering. |
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/004-menu-type-examples.webp"
+  alt="Example menus using the Category, Link and Tag menu types"
+  caption="Examples of the three menu types."
+/>
+
+### Menu type: Category
+
+Use a menu of type `category` to group and display content that belongs to one category. This is typically used for broad sections such as កីឡា (Sports), បច្ចេកវិទ្យា (Technology) and កម្សាន្ត (Entertainment).
+
+All content assigned to that category appears under the matching **Category** menu, so visitors can browse by topic.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/005-menu-category.webp"
+  alt="A Category menu showing its content"
+  caption="A Category menu shows the content assigned to it."
+/>
+
+### Menu type: Link
+
+Use a menu of type `link` to send visitors to an internal or external URL when they click the menu. It does not collect or display content the way `tag` and `category` menus do.
+
+| Feature | Value |
+| --- | --- |
+| Purpose | Open a specific internal or external URL. |
+| Displays content? | No. |
+| Example | A link to a form: `https://event.com/register`. |
+| Setup | Enter a valid URL in the menu form. |
+| Behavior | Redirects on click. |
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/006-menu-link.webp"
+  alt="An example of a Link menu"
+  caption="An example of a Link menu."
+/>
+
+### Menu type: Tag
+
+Use a menu of type `tag` to collect and display content that shares the same tag, no matter which main menu the content belongs to.
+
+For example, your news website has the menus កីឡា (Sports) and បច្ចេកវិទ្យា (Technology). You want a new menu called **ប្រវត្តិសាស្រ្ត** (menu type `tag`) that shows selected articles from different menus.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/007-menu-tag-example.webp"
+  alt="A new menu of type Tag called History"
+  caption="A new menu with the Tag menu type."
+/>
+
+To group content under that menu:
+
+1. Go to any content you want to include.
+2. Click **Edit**.
+3. In the **Tags** field, add the tag that matches the **slug** of the target menu, the one set to **Menu Type: `tag`**.
+4. Click **Update**.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/008-menu-tag-edit.webp"
+  alt="Editing a content and adding the matching tag"
+  caption="Add the matching tag in the Tags field."
+/>
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/009-menu-tag-update.webp"
+  alt="Updating the content after adding the tag"
+  caption="Click Update to save the content."
+/>
+
+Then view the updated website. The content you tagged with the matching **tag** now shows grouped under that menu.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/010-menu-tag-site.webp"
+  alt="The website menu showing grouped tagged content"
+  caption="The tagged content appears under the Tag menu."
+/>
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/011-menu-tag-site-2.webp"
+  alt="The grouped content shown on the website"
+  caption="The grouped content on the website."
+/>
+
+<Note>The Khmer version of this guide adds that you must have a **Tag**, or create one first, before you can create a menu of type `tag`. See [Tags](#tags) on this page.</Note>
+
+### View all menus
+
+1. In the sidebar, click the **Settings** dropdown and select **Menus**.
+2. Click **All**.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/012-menus-all.webp"
+  alt="The Settings dropdown with Menus and the All option"
+  caption="Open Settings, then Menus, then click All."
+/>
+
+The list shows the menus you have added.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/013-menus-list.webp"
+  alt="The list of menus you added"
+  caption="The list of menus you added."
+/>
+
+You can also view the list of menus on the news website.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/014-menus-on-news.webp"
+  alt="The menus shown on the news website"
+  caption="The menus on the news website."
+/>
+
+### Menu options
+
+You can do the following on a menu:
+
+- **Publish / Unpublished**: show or hide the menu item on the live site without deleting it.
+- **Edit**: update the menu item details, such as the name and the type (category, tag, link).
+- **Delete**: remove the menu item from the navigation structure.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/015-menu-options.webp"
+  alt="The menu list with the Publish, Edit and Delete options"
+  caption="The options for each menu."
+/>
+
+### Add a menu icon
+
+You can add a **Menu Icon** by filling in the **Image URL** from the Media Site.
+
+- If you check the **Icon** box, the icon is shown next to the menu on the news website.
+- If you do not check the **Icon** box, the icon is not shown on the news website.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/016-menu-icon.webp"
+  alt="The menu form with the Image URL and the Icon box"
+  caption="Enter the Image URL and check the Icon box."
+/>
+
+## Tags
+
+**Tags** classify content more specifically and flexibly than categories. They are used for searching, filtering and grouping similar articles. You can assign several tags to one article so it is easier to find.
+
+Example tags:
+
+- វីដេអូឃ្លីប (Video clip)
+- អត្ថបទសំខាន់ (Featured article)
+- ចំណេះដឹងខ្លី (Short knowledge)
+
+### Add a tag
+
+1. In the sidebar, click the **Tags** dropdown.
+2. Click **Add New**.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/017-tags-add-new.webp"
+  alt="The Tags dropdown with Add New"
+  caption="Open Tags, then click Add New."
+/>
+
+3. Enter the tag details, then click **Add** to save the tag.
+
+| Field | What to enter |
+| --- | --- |
+| Name | The name of the tag, for example "Technology" or "Breaking News". |
+| Slug | A URL-friendly version of the tag name, for example `technology` or `breaking-news`. |
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/018-tag-form.webp"
+  alt="The Add Tag form with Name and Slug"
+  caption="Enter the Name and Slug, then click Add."
+/>
+
+### View all tags
+
+1. In the sidebar, click the **Tags** dropdown.
+2. Click **All**.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/019-tags-all.webp"
+  alt="The Tags dropdown with the All option"
+  caption="Open Tags, then click All."
+/>
+
+The list shows the tags you added.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/020-tags-list.webp"
+  alt="The list of tags you added"
+  caption="The list of tags you added."
+/>
+
+The tags you added also appear when you add new content.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/021-tags-in-content.webp"
+  alt="The Tags field on the content form listing your tags"
+  caption="Your tags in the new content form."
+/>
+
+## Source Types
+
+The **Source Type** defines the category or structure of a **Source**. It helps decide how content behaves, displays or is filtered across the system.
+
+Example:
+
+- Type: **partner**
+- Description: content that comes from, or is provided in partnership with, external collaborators, sponsors or organizations.
+
+### Add a source type
+
+1. In the sidebar, click the **Type** dropdown.
+2. Click **Add New**.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/022-type-add-new.webp"
+  alt="The Type dropdown with Add New"
+  caption="Open Type, then click Add New."
+/>
+
+3. Enter the details, then click **Add** to save.
+
+| Field | What to enter |
+| --- | --- |
+| Name | The name of the **Source** type. |
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/023-type-form.webp"
+  alt="The Add Type form with the Name field"
+  caption="Enter the Name, then click Add."
+/>
+
+### View all source types
+
+1. In the sidebar, click the **Type** dropdown.
+2. Click **All**.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/024-type-all.webp"
+  alt="The Type dropdown with the All option"
+  caption="Open Type, then click All."
+/>
+
+The list shows the types you have defined. They are available when you create or filter content.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/025-type-list.webp"
+  alt="The list of source types you defined"
+  caption="The list of source types."
+/>
+
+## Languages
+
+The **Languages** setting defines the languages that your content or system supports. It lets you manage content in several languages and localize it.
+
+Example:
+
+- Language: **Khmer**
+- Code: `kh`
+
+### Add a language
+
+1. In the sidebar, click the **Languages** dropdown.
+2. Click **Add New**.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/026-language-add-new.webp"
+  alt="The Languages dropdown with Add New"
+  caption="Open Languages, then click Add New."
+/>
+
+3. Enter the language details, then click **Add** to save.
+
+| Field | What to enter |
+| --- | --- |
+| Language Name | The full name of the language, for example Khmer, English or Chinese. |
+| Language Code | The ISO code for the language, for example `kh`, `en` or `zh`. |
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/027-language-form.webp"
+  alt="The Add Language form with name and code"
+  caption="Enter the language name and code, then click Add."
+/>
+
+<Note>The Khmer version of this guide labels these two fields **Name** and **Code**.</Note>
+
+### View all languages
+
+1. In the sidebar, click the **Languages** dropdown.
+2. Click **All**.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/028-languages-all.webp"
+  alt="The Languages dropdown with the All option"
+  caption="Open Languages, then click All."
+/>
+
+The list shows the languages available for content creation.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/029-languages-list.webp"
+  alt="The list of languages"
+  caption="The list of languages."
+/>
+
+## Sources
+
+The **Source** shows where content came from or was referenced. It is useful for citations, especially in news or curated articles. It helps keep credibility and transparency when content is quoted or summarized.
+
+Example:
+
+- Source: **Sabay News**
+- URL: [https://news.sabay.com.kh/](https://news.sabay.com.kh/)
+
+### Add a source
+
+1. In the sidebar, click the **Sources** dropdown.
+2. Click **Add New**.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/030-source-add-new.webp"
+  alt="The Sources dropdown with Add New"
+  caption="Open Sources, then click Add New."
+/>
+
+3. Enter the source details, then click **Add** to save.
+
+| Field | What to enter |
+| --- | --- |
+| Languages | Select the language or languages this source supports, for example Khmer or English. |
+| Source Type | The type of the source, for example `cooperate`, which could mean "corporate" or "partner". |
+| Name | The name of the content source, for example CNN or Sabay News. |
+| URL | The official website or link of the source, for example `https://example.com`. |
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/031-source-form.webp"
+  alt="The Add Source form with languages, source type, name and URL"
+  caption="Fill in the source details, then click Add."
+/>
+
+### View all sources
+
+1. In the sidebar, click the **Sources** dropdown.
+2. Click **All**.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/032-sources-all.webp"
+  alt="The Sources dropdown with the All option"
+  caption="Open Sources, then click All."
+/>
+
+The list shows the sources you added.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/033-sources-list.webp"
+  alt="The list of sources you added"
+  caption="The list of sources you added."
+/>
+
+The sources you added also appear when you add new content.
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/034-sources-in-content.webp"
+  alt="The Source field on the content form listing your sources"
+  caption="Your sources in the new content form."
+/>
+
+## Related guides
+
+- [SCDAP CMS: overview](/guide/en/cms/scdap-cms)
+- [SCDAP CMS: add content](/guide/en/cms/scdap-cms-content)
+- [SCDAP CMS: content workflow](/guide/en/cms/scdap-cms-workflow)

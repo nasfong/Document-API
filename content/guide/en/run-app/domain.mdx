@@ -1,0 +1,48 @@
+---
+title: Add your own domain
+description: Point your own domain name at a Run App stack.
+order: 4
+---
+
+You can use your own domain, such as `www.example.com`, for a stack. You add it in Cloud+, then add a DNS record at your DNS provider.
+
+## Step 1: add the domain to the stack
+
+You can do this when you create the stack or later.
+
+**When you create the stack:** in the **Service Info** tab, enter your **Host Name** and **Container Port**, then click **Create & Deploy**. See [Create a stack](/guide/en/run-app/create-stack).
+
+**For an existing stack:**
+
+1. Open the stack's three-dot menu and click **Edit**.
+2. Enter your domain in **Host Name**.
+3. Click **Save**, or **Pull & Update** to update the running stack.
+
+## Step 2: copy the CNAME
+
+1. Click the stack's name to open it.
+2. Make sure the service's status is **Running**. The CNAME only works while it is running.
+3. Next to **DNS: CNAME**, click the copy icon.
+
+## Step 3: add a record at your DNS provider
+
+At your DNS provider (for example Cloudflare), add a record with these settings:
+
+| Setting | Value |
+| --- | --- |
+| Type | `CNAME` |
+| Name | `@` for your root domain, or a subdomain such as `www` |
+| Target | The CNAME value you copied |
+| Proxy status | **DNS only** (turn the proxy off if you use Cloudflare) |
+
+After you save, the new CNAME record appears in your DNS table.
+
+## Step 4: wait
+
+DNS changes usually take 5–30 minutes. In some cases they take up to 24 hours to work everywhere.
+
+<Note>The DNS steps come from the earlier guide, because they happen at your DNS provider and not in the dashboard.</Note>
+
+## Related guides
+
+- [Manage a stack](/guide/en/run-app/manage-stack)

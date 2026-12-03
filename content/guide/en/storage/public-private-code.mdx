@@ -1,0 +1,124 @@
+---
+title: Make a bucket public or private with code
+description: Switch a bucket between public and private from a Node.js script.
+order: 8
+---
+
+You can change a bucket's privacy in the dashboard. See [Bucket settings](/guide/en/storage/bucket-settings). If you prefer to do it from code, this script has two commands:
+
+- `node index.js public` makes the bucket public.
+- `node index.js private` makes it private.
+
+## Before you start
+
+- [Node.js](https://nodejs.org) installed.
+- Your **Access Key**, **Secret Key** and bucket name.
+- The AWS SDK, installed with:
+
+```bash
+npm install aws-sdk
+```
+
+<Warning>Use your own keys in the script, and never share the file. A **public** bucket lets anyone read its files.</Warning>
+
+## Create `index.js`
+
+Replace the placeholders at the top.
+
+```javascript
+/**
+ * S3 Bucket Access Control Tool
+ * Usage: node index.js [public|private]
+ */
+
+import AWS from "aws-sdk";
+
+const ENDPOINT = "https://fsgw.sabay.com";
+const ACCESS_KEY_ID = "your-access-key";
+const SECRET_ACCESS_KEY = "your-secret-key";
+const BUCKET_NAME = "your-bucket-name";
+
+const s3 = new AWS.S3({
+  accessKeyId: ACCESS_KEY_ID,
+  secretAccessKey: SECRET_ACCESS_KEY,
+  endpoint: ENDPOINT,
+  s3ForcePathStyle: true,
+  signatureVersion: "v4",
+});
+
+const publicPolicy = {
+  Version: "2012-10-17",
+  Statement: [
+    {
+      Effect: "Allow",
+      Principal: "*",
+      Action: ["s3:GetObject"],
+      Resource: `arn:aws:s3:::${BUCKET_NAME}/*`,
+    },
+  ],
+};
+
+async function makePublic() {
+  try {
+    await s3
+      .putBucketPolicy({ Bucket: BUCKET_NAME, Policy: JSON.stringify(publicPolicy) })
+      .promise();
+    await s3
+      .putPublicAccessBlock({
+        Bucket: BUCKET_NAME,
+        PublicAccessBlockConfiguration: {
+          BlockPublicAcls: false,
+          IgnorePublicAcls: false,
+          BlockPublicPolicy: false,
+          RestrictPublicBuckets: false,
+        },
+      })
+      .promise();
+    console.log("SUCCESS: Bucket is now PUBLIC");
+  } catch (err) {
+    console.error("Error:", err.message);
+  }
+}
+
+async function makePrivate() {
+  try {
+    await s3.deleteBucketPolicy({ Bucket: BUCKET_NAME }).promise();
+    await s3
+      .putPublicAccessBlock({
+        Bucket: BUCKET_NAME,
+        PublicAccessBlockConfiguration: {
+          BlockPublicAcls: true,
+          IgnorePublicAcls: true,
+          BlockPublicPolicy: true,
+          RestrictPublicBuckets: true,
+        },
+      })
+      .promise();
+    console.log("SUCCESS: Bucket is now PRIVATE");
+  } catch (err) {
+    if (err.code === "NoSuchBucketPolicy") {
+      console.log("Bucket is already private (no policy found)");
+    } else {
+      console.error("Error:", err.message);
+    }
+  }
+}
+
+const mode = process.argv[2];
+if (mode === "public") makePublic();
+else if (mode === "private") makePrivate();
+else console.log("Usage: node index.js [public|private]");
+```
+
+## Run it
+
+```bash
+node index.js public
+node index.js private
+```
+
+<Note>The earlier guide's script turned off TLS certificate checking. That is left out here, because it makes the connection less safe.</Note>
+
+## Related guides
+
+- [Bucket settings](/guide/en/storage/bucket-settings)

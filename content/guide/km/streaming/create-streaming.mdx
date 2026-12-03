@@ -1,0 +1,77 @@
+---
+title: បង្កើតសេវា Streaming
+description: បង្កើតសេវា Streaming ពី Bucket ហើយទទួលបាន Base URL របស់វា។
+order: 2
+---
+
+សេវា Streaming ភ្ជាប់ទៅ Bucket ហើយផ្តល់ **Base URL** សម្រាប់ Player ឬកម្មវិធីរបស់អ្នក។ អ្នកអាចបង្កើតវាពីផ្ទាំង **Streaming**។
+
+## មុនពេលចាប់ផ្តើម
+
+- អ្នកត្រូវមាន [Bucket](/guide/km/storage)។
+- អ្នកត្រូវមាន Plan **Streaming** ដែលនៅសល់កន្លែងសម្រាប់សេវាមួយទៀត។ សូមមើល [Plan និងការជាវ](/guide/km/streaming/plan)។
+
+## បង្កើតសេវា
+
+1. ចុច **Cloud** បើកកាត **Storage** រួចចុចផ្ទាំង **Streaming**។
+2. ចុចប៊ូតុងមូល **CREATE STREAMING** នៅខាងក្រោមស្តាំ។
+
+<Screenshot
+  src="/guide-img/streaming/01-create-streaming-button.webp"
+  alt="ប៊ូតុង Create Streaming នៅលើផ្ទាំង Streaming"
+  caption="ចុច CREATE STREAMING។"
+/>
+
+3. បំពេញព័ត៌មាន Streaming៖
+
+| ប្រអប់ | អ្វីដែលត្រូវបញ្ចូល |
+| --- | --- |
+| **Name** | ឈ្មោះរបស់សេវា Streaming របស់អ្នក។ |
+| **Bucket** | ជ្រើសរើស Bucket ដែលត្រូវ Stream។ |
+| **Your Domain** | ស្រេចចិត្ត។ បើកវា ហើយបញ្ចូល Domain ផ្ទាល់ខ្លួនរបស់អ្នក។ សូមមើល[បន្ថែម Domain ផ្ទាល់ខ្លួនរបស់អ្នក](/guide/km/streaming/domain)។ |
+
+<Note>បើអ្នកមិនបើក **Your Domain** ទេ Domain មួយនឹងត្រូវបង្កើតឱ្យអ្នកតាមលំនាំដើម។</Note>
+
+<Screenshot
+  src="/guide-img/streaming/02-create-form.webp"
+  alt="ទម្រង់ Create Streaming ដែលមាន Name, Bucket និង Your Domain"
+  caption="ទម្រង់ព័ត៌មាន Streaming។"
+/>
+
+4. ចុច **Create**។
+
+## ប្រើ Base URL របស់អ្នក
+
+នៅពេលអ្នកបំពេញទម្រង់រួច អេក្រង់មួយនឹងបង្ហាញព័ត៌មានដែលអ្នកបានបញ្ចូល។
+
+1. ចុច **Streaming Home**។
+2. ប្រើ **Base URL** នៃសេវាថ្មីរបស់អ្នកក្នុង Player ឬកម្មវិធីរបស់អ្នក។
+
+<Screenshot
+  src="/guide-img/streaming/03-streaming-home.webp"
+  alt="អេក្រង់ដែលមានព័ត៌មាន Streaming ពេញលេញ និងប៊ូតុង Streaming Home"
+  caption="ចុច Streaming Home ដើម្បីបន្ត។"
+/>
+
+សេវាថ្មីរបស់អ្នកក៏បង្ហាញជាកាតក្នុង **Streaming List** ដែលមាន **Status**, **Bucket**, **Base URL** និង **Key**។ ដើម្បីបង្កើតតំណពេញលេញដែលអាចចាក់បាន សូមមើល[កំណត់រចនាសម្ព័ន្ធ Streaming៖ បង្កើត និងសាកល្បង](/guide/km/streaming/configure-streaming)។
+
+## ប្រសិនបើអ្នកដល់ដែនកំណត់
+
+នៅពេលដែនកំណត់របស់ Plan ត្រូវបានដល់ ការចុច **CREATE STREAMING** នឹងបង្ហាញការជូនដំណឹងនេះ៖
+
+> You have reach limit of create Streaming. If you want to add more you can add plan to create more.
+
+ការជូនដំណឹងមានប៊ូតុង **NEW PLAN**។ ចុចវាដើម្បីបន្ថែម Plan រួចបង្កើតសេវារបស់អ្នក។ សូមមើល [Plan និងការជាវ](/guide/km/streaming/plan)។
+
+<Screenshot
+  src="/guide-img/streaming/04-limit-alert.webp"
+  alt="ការជូនដំណឹងដែលបង្ហាញនៅពេលដល់ដែនកំណត់បង្កើត Streaming ជាមួយប៊ូតុង NEW PLAN"
+  caption="ការជូនដំណឹងអំពីដែនកំណត់។"
+/>
+
+## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
+
+- [គ្រប់គ្រងសេវា Streaming](/guide/km/streaming/manage-streaming)
+- [បន្ថែម Domain ផ្ទាល់ខ្លួនរបស់អ្នក](/guide/km/streaming/domain)
+- [Plan និងការជាវ](/guide/km/streaming/plan)
+- [Storage](/guide/km/storage)

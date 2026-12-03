@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { ScrollArea } from "~/components/ui/scroll-area";
 import { isModifiedClick, scrollToHash } from "~/lib/scroll-to-hash";
+import { useStrings } from "~/lib/i18n";
 import { cn } from "~/lib/utils";
 
 type Heading = { id: string; text: string };
@@ -20,6 +21,7 @@ const ACTIVE_OFFSET = 120;
  * loader. Ids are added at build time by rehype-slug.
  */
 export function TableOfContents() {
+  const t = useStrings();
   const [headings, setHeadings] = useState<Heading[]>([]);
   const [activeId, setActiveId] = useState<string>("");
   // Every doc page renders through the same route component, so this component
@@ -110,7 +112,7 @@ export function TableOfContents() {
   return (
     <nav className="text-sm">
       <p className="text-foreground mb-3 text-xs font-semibold tracking-wider uppercase">
-        On this page
+        {t.onThisPage}
       </p>
       <ScrollArea className="max-h-[calc(100vh-12rem)]">
         <ul className="border-border space-y-1.5 border-l">

@@ -1,0 +1,434 @@
+---
+title: "SCDAP CMS: ដំណើរការស្ថានភាពមាតិកា"
+description: ផ្លាស់ប្តូរមាតិកាពី Draft តាមការពិនិត្យរហូតដល់បោះផ្សាយ និងស្វែងយល់អំពីសកម្មភាព Redo, Delete, Edit និង Trash។
+order: 23
+---
+
+មាតិកានីមួយៗត្រូវឆ្លងកាត់ Queue មុនពេលបោះផ្សាយ។ មគ្គុទ្ទេសក៍នេះពន្យល់អំពីដំណើរការស្ថានភាព សកម្មភាពដែលអ្នកអាចប្រើនៅស្ថានភាពនីមួយៗ និងរបៀបប្រើ Redo, Delete, Edit និង Trash។
+
+<VideoGuide
+  title="SCDAP CMS: ដំណើរការស្ថានភាពមាតិកា"
+  description="មើលរបៀបដែលមាតិកាផ្លាស់ពី Draft ទៅ Published។"
+/>
+
+## ដំណើរការស្ថានភាពមាតិកា CMS
+
+បន្ទាប់ពីរក្សាទុករួច មាតិការបស់អ្នកនឹងផ្លាស់ទៅផ្នែក **Contents** (**All Contents**)។ ចុចលើ **Queue for header** នោះវាផ្លាស់ទៅជំហាន **Queue Header Pending**។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/052-queue-for-header.webp"
+  alt="ប៊ូតុង Queue for header"
+  caption="ចុច Queue for header ដើម្បីផ្លាស់ទៅ Queue Header Pending។"
+/>
+
+ក្នុងរយៈពេលដំណើរការ `Queue` ក្នុងផ្នែក **Action** មាតិការបស់អ្នកនឹងផ្លាស់ទៅតាមលំដាប់ queue ដូចខាងក្រោម៖
+
+| ស្ថានភាព | អត្ថន័យ |
+| --- | --- |
+| Draft | មាតិកាដែលអ្នកបង្កើត និងកែសម្រួលមុនពេលចូលទៅក្នុងដំណើរការអនុម័ត (approval workflow)។ |
+| Queue Revise Draft | មាតិកាត្រូវការកែប្រែ និងត្រូវបានត្រឡប់ទៅជាឯកសារព្រាង។ |
+| Queue Header Pending | មាតិកាកំពុងរង់ចាំការពិនិត្យ។ |
+| Queue Header Approved | ការពិនិត្យ Header បានបញ្ចប់ និងយល់ព្រម។ |
+| Queue Publication Approval | មាតិកាកំពុងរង់ចាំការយល់ព្រមចុងក្រោយមុនការចេញផ្សព្វផ្សាយ។ |
+| Published | មាតិកាត្រូវបានយល់ព្រម ផ្សព្វផ្សាយ ហើយឥឡូវនេះបានផ្សាយផ្ទាល់។ |
+
+ដំណើរការធម្មតាមានដូចខាងក្រោម៖
+
+```text
+Draft -> Queue Header Pending -> Queue Header Approved -> Queue Publication Approval -> Published
+```
+
+ដំណើរការ `Queue` ដូចរូបខាងក្រោម៖
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/053-queue-process.webp"
+  alt="ដំណើរការ Queue ពី Draft ទៅ Publication"
+  caption="ដំណើរការ Queue។"
+/>
+
+<Note>ចំណាំប្រភពប្រើឈ្មោះខុសគ្នាបន្តិចបន្តួចសម្រាប់ស្ថានភាពតែមួយ៖ **Queue Publication Pending** និង **Queue Pub. Approval** សម្រាប់ Queue Publication Approval, **Queue Header Approval** សម្រាប់ Queue Header Approved, និង **Publication** ឬ **Publications** សម្រាប់ Published។ មគ្គុទ្ទេសក៍នេះប្រើឈ្មោះក្នុងតារាងខាងលើ តាមលំដាប់ដូចគ្នានឹងដំណើរការ។</Note>
+
+### របៀបដែលមាតិកាផ្លាស់ទី
+
+1. **ចាប់ផ្តើមពី Draft**៖ បង្កើត និងកែសម្រួលមាតិកានៅក្នុងដំណាក់កាល **Draft**។ អ្នកអាចប្រើមុខងារ Action ដើម្បីផ្ញើមាតិកាទៅកាន់ **Queue Header Pending**។
+2. **Request Changes៖ Queue Revise Draft**៖ ប្រសិនបើមានការស្នើសុំកែប្រែ (មុខងារ **Redo**) មាតិកានឹងត្រូវផ្ញើទៅ **Queue Revise Draft** ដើម្បីកែសម្រួលឡើងវិញ។ អ្នកអាចប្រើមុខងារ Action ដើម្បីផ្ញើមាតិកាទៅកាន់ **Queue Header Pending**។
+3. **Queue Header Pending (Submit for Header Review)**៖ ពី **Draft** ឬ **Revise Draft** មាតិកាត្រូវបានបញ្ជូនទៅកាន់ **Queue Header Pending** សម្រាប់ក្រុម Header ពិនិត្យ។ អ្នកអាចប្រើមុខងារ Action ដើម្បីផ្ញើមាតិកាទៅកាន់ **Queue Header Approved**។
+4. **Queue Header Approved (Header Approved)**៖ បន្ទាប់ពីក្រុម Header អនុម័ត មាតិកានឹងផ្លាស់ទីទៅ **Queue Header Approved**។ អ្នកអាចប្រើមុខងារ Action ដើម្បីផ្ញើទៅកាន់ **Queue Publication Approval**។
+5. **Queue Publication Approval (Final Review)**៖ បន្ទាប់ពី Header Approved មាតិកានឹងចូលទៅកាន់ **Queue Publication Approval** សម្រាប់ការត្រួតពិនិត្យចុងក្រោយ មុនបោះផ្សាយលើគេហទំព័រព័ត៌មាន (**News website**)។ អ្នកអាចប្រើមុខងារ Action ដើម្បីបោះផ្សាយទៅកាន់ **Publication**។
+6. **Publication (Go Live → Published)**៖ បើបានអនុម័តក្នុងវគ្គចុងក្រោយ មាតិកានឹងត្រូវ **Published** (ផ្សាយជាសាធារណៈលើគេហទំព័រព័ត៌មាន **News website**)។
+7. **Redo Option (At Any Step)**៖ នៅគ្រប់ដំណាក់កាល (លើកលែង **Queue Revise Draft** និង **Draft**) អ្នកអាចប្រើមុខងារ **Redo** ដើម្បីផ្ញើមាតិកាវិញទៅជំហានមុនសម្រាប់កែសម្រួលឡើងវិញបាន។
+
+## សង្ខេបបញ្ជីត្រួតពិនិត្យសកម្មភាពតាមស្ថានភាព
+
+សូមប្រើបញ្ជីនេះដើម្បីមើលថាអ្នកអាចធ្វើអ្វីបាននៅស្ថានភាពនីមួយៗ។
+
+| ស្ថានភាព | Edit | Delete | ជំហានបន្ទាប់ | Redo |
+| --- | --- | --- | --- | --- |
+| Draft | បាន | បាន | Submit ទៅកាន់ Queue Header Pending | មិនមាន |
+| Queue Revise Draft | បាន | បាន | Submit ទៅកាន់ Queue Header Pending | មិនមាន |
+| Queue Header Pending | បាន | បាន | Approve ទៅកាន់ Queue Header Approved | បាន (ទៅ Queue មុនៗ) |
+| Queue Header Approved | បាន | បាន | Submit ទៅកាន់ Queue Publication Approval | បាន (ទៅ Queue មុនៗ) |
+| Queue Publication Approval | បាន | បាន | Publish ទៅកាន់ Publication | បាន (ទៅ Queue មុនៗ) |
+| Publication (Live) | បាន | បាន | គ្មាន | បាន (ទៅ Queue មុនៗ) |
+
+<Note>ក្នុងតារាងនៃចំណាំភាសាខ្មែរ ជួរ Queue Revise Draft មានសេចក្តីពន្យល់ក្នុងវង់ក្រចកដែលនិយាយថា ដាក់ស្នើទៅ Queue Header Approved។ បន្ទាត់មេ និងផ្នែក Queue Revise Draft ខាងក្រោមនិយាយថា Queue Header Pending ដូច្នេះមគ្គុទ្ទេសក៍នេះប្រើ Queue Header Pending។</Note>
+
+## ផ្លាស់ទីមាតិកាទៅស្ថានភាពបន្ទាប់
+
+នៅភាគច្រើននៃស្ថានភាព ជំហានគឺដូចគ្នា។ នៅក្នុងផ្នែក **Action** អ្នកចុចប៊ូតុងសម្រាប់ស្ថានភាពបន្ទាប់ Popup ផ្ទៀងផ្ទាត់នឹងបង្ហាញ ហើយអ្នកចុច **OK**។
+
+### ពី Draft ទៅ Queue Header Pending
+
+នេះជាមុខងារដែលអនុញ្ញាតឱ្យអ្នកគ្រប់គ្រង និងត្រៀមមាតិការបស់អ្នកមុនពេលបញ្ចូលទៅក្នុង approval workflow។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/054-draft-action.webp"
+  alt="ផ្នែក Action សម្រាប់មាតិកាក្នុង Draft"
+  caption="មាតិកាក្នុង Draft។"
+/>
+
+1. ចុចប៊ូតុង **Queue Header Pending** នៅផ្នែក Action។ Popup នឹងបង្ហាញផ្ទៀងផ្ទាត់។
+2. ចុច **OK** ដើម្បីបន្ត។ បន្ទាប់ពីបញ្ជាក់រួច មាតិការបស់អ្នកនឹងត្រូវបានដាក់ស្នើសម្រាប់ header review ហើយចូលទៅក្នុង approval queue។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/055-draft-confirm.webp"
+  alt="Popup ផ្ទៀងផ្ទាត់ដែលមានប៊ូតុង OK"
+  caption="ចុច OK ដើម្បីបញ្ជាក់។"
+/>
+
+3. បន្ទាប់ពីបញ្ជាក់ action (ឧ. ចុច **OK**) មាតិការបស់អ្នកនឹងត្រូវផ្លាស់ប្តូរពី **Draft** ទៅ **Queue Header Pending**។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/056-draft-moved.webp"
+  alt="មាតិកាបន្ទាប់ពីផ្លាស់ពី Draft"
+  caption="មាតិកាផ្លាស់ទៅស្ថានភាពបន្ទាប់។"
+/>
+
+មាតិការបស់អ្នកឥឡូវនេះមានស្ថានភាព **Queue Header Pending**។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/057-draft-header-pending.webp"
+  alt="មាតិកាក្នុងស្ថានភាព Queue Header Pending"
+  caption="មាតិកាឥឡូវនេះនៅក្នុង Queue Header Pending។"
+/>
+
+<Note>សូមប្រាកដថាមាតិការបស់អ្នកពេញលេញ និងបានពិនិត្យមើលរួចមុនពេលដាក់ស្នើ។</Note>
+
+### ពី Queue Revise Draft ទៅ Queue Header Pending
+
+មុខងារនេះអនុញ្ញាតឱ្យអ្នកកែសម្រួល និងដាក់ស្នើមាតិកាឡើងវិញ បន្ទាប់ពីត្រូវបាន Redo ត្រឡប់មកសម្រាប់កែប្រែ ឬបន្ថែម។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/058-revise-action.webp"
+  alt="ផ្នែក Action សម្រាប់មាតិកាក្នុង Queue Revise Draft"
+  caption="មាតិកាក្នុង Queue Revise Draft។"
+/>
+
+1. ចុចប៊ូតុង **Queue Header Pending** នៅផ្នែក Action។ នឹងបង្ហាញ Popup ដើម្បីផ្ទៀងផ្ទាត់។
+2. ចុច **OK** ដើម្បីបន្ត។ មុខងារនេះបញ្ជូនមាតិកាកែលម្អរបស់អ្នកឡើងវិញទៅក្នុង approval queue សម្រាប់ header review។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/059-revise-confirm.webp"
+  alt="Popup ផ្ទៀងផ្ទាត់ដែលមានប៊ូតុង OK"
+  caption="ចុច OK ដើម្បីបញ្ជាក់។"
+/>
+
+3. បន្ទាប់ពីបញ្ជាក់ (ឧ. ចុច **OK**) មាតិការបស់អ្នកនឹងផ្លាស់ពី **Queue Revise Draft** ទៅ **Queue Header Pending**។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/060-revise-moved.webp"
+  alt="មាតិកាបន្ទាប់ពីផ្លាស់ពី Queue Revise Draft"
+  caption="មាតិកាផ្លាស់ទៅស្ថានភាពបន្ទាប់។"
+/>
+
+មាតិការបស់អ្នកឥឡូវនេះមានស្ថានភាព **Queue Header Pending** រួចរាល់សម្រាប់ជំហានបន្ទាប់ក្នុង approval process។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/061-revise-header-pending.webp"
+  alt="មាតិកាក្នុងស្ថានភាព Queue Header Pending"
+  caption="មាតិការួចរាល់សម្រាប់ជំហានបន្ទាប់។"
+/>
+
+<Note>សូមប្រាកដថា feedback និងការផ្លាស់ប្តូរទាំងអស់ត្រូវបានដោះស្រាយរួចមុនពេលដាក់ស្នើឡើងវិញ។ មគ្គុទ្ទេសក៍ជាភាសាអង់គ្លេសដាក់ឈ្មោះប៊ូតុងក្នុងជំហានទី១ថា **Queue Revise Draft**។ ក្នុងទាំងពីរកំណែ មាតិកាផ្លាស់ពី Queue Revise Draft ទៅ Queue Header Pending។</Note>
+
+### ពី Queue Header Pending ទៅ Queue Header Approved
+
+មុខងារនេះអនុញ្ញាតឱ្យអ្នកគ្រប់គ្រងមាតិការបស់អ្នកនៅក្នុងដំណើរការអនុម័ត (approval workflow)។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/062-header-pending-action.webp"
+  alt="ផ្នែក Action សម្រាប់មាតិកាក្នុង Queue Header Pending"
+  caption="មាតិកាក្នុង Queue Header Pending។"
+/>
+
+1. ចុចប៊ូតុង **Queue for Header Approved** នៅក្នុងផ្នែក Action។ នឹងបង្ហាញ Popup ដើម្បីផ្ទៀងផ្ទាត់។
+2. ចុច **OK** ដើម្បីបន្ត។ បន្ទាប់ពីបញ្ជាក់ ស្ថានភាព Queue នៃមាតិការបស់អ្នកនឹងត្រូវបានធ្វើបច្ចុប្បន្នភាពតាមលំដាប់។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/063-header-pending-confirm.webp"
+  alt="Popup ផ្ទៀងផ្ទាត់ដែលមានប៊ូតុង OK"
+  caption="ចុច OK ដើម្បីបញ្ជាក់។"
+/>
+
+3. បន្ទាប់ពីបញ្ជាក់ (ឧ. ចុច **OK**) មាតិការបស់អ្នកនឹងផ្លាស់ទៅស្ថានភាពបន្ទាប់ក្នុង queue។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/064-header-pending-moved.webp"
+  alt="មាតិកាបន្ទាប់ពីផ្លាស់ទៅស្ថានភាពបន្ទាប់"
+  caption="មាតិកាផ្លាស់ទៅស្ថានភាពបន្ទាប់។"
+/>
+
+មាតិការបស់អ្នកឥឡូវនេះមានស្ថានភាព **Queue Header Approved**។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/065-header-approved-status.webp"
+  alt="មាតិកាក្នុងស្ថានភាព Queue Header Approved"
+  caption="មាតិកាឥឡូវនេះនៅក្នុង Queue Header Approved។"
+/>
+
+<Note>សូមតាមដានស្ថានភាពបច្ចុប្បន្ននៃមាតិការបស់អ្នកជានិច្ច ដើម្បីទទួលបានព័ត៌មានថ្មីៗ។</Note>
+
+### ពី Queue Header Approved ទៅ Queue Publication Approval
+
+មុខងារនេះអនុញ្ញាតឱ្យមាតិកាដំណើរការ ព្រមទាំងត្រូវបានពិនិត្យ និងអនុម័តដោយ header reviewer។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/066-header-approved-action.webp"
+  alt="ផ្នែក Action សម្រាប់មាតិកាក្នុង Queue Header Approved"
+  caption="មាតិកាក្នុង Queue Header Approved។"
+/>
+
+1. ចុចប៊ូតុង **Queue Publication Approval** នៅក្នុងផ្នែក **Action**។ នឹងបង្ហាញ Popup ដើម្បីផ្ទៀងផ្ទាត់។
+2. ចុច **OK** ដើម្បីបញ្ជាក់។ មុខងារនេះនឹងផ្ញើមាតិកាទៅកាន់ជំហានពិនិត្យចុងក្រោយ មុនពេលបោះផ្សាយ (publication)។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/067-header-approved-confirm.webp"
+  alt="Popup ផ្ទៀងផ្ទាត់ដែលមានប៊ូតុង OK"
+  caption="ចុច OK ដើម្បីបញ្ជាក់។"
+/>
+
+3. បន្ទាប់ពីបញ្ជាក់ (ឧ. ចុច **OK**) មាតិការបស់អ្នកនឹងផ្លាស់ពី **Queue Header Approved** ទៅ **Queue Publication Approval**។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/068-header-approved-moved.webp"
+  alt="មាតិកាបន្ទាប់ពីផ្លាស់ពី Queue Header Approved"
+  caption="មាតិកាផ្លាស់ទៅស្ថានភាពបន្ទាប់។"
+/>
+
+មាតិការបស់អ្នកឥឡូវនេះស្ថិតនៅក្នុង **Queue Publication Approval** រៀបចំសម្រាប់ការពិនិត្យចុងក្រោយ មុនពេលបោះផ្សាយ (publication)។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/069-pub-approval-status.webp"
+  alt="មាតិកាក្នុងស្ថានភាព Queue Publication Approval"
+  caption="មាតិការួចរាល់សម្រាប់ការពិនិត្យចុងក្រោយ។"
+/>
+
+<Note>សូមត្រួតពិនិត្យមាតិកាឲ្យបានម៉ត់ចត់មុនពេលផ្ញើសម្រាប់ការអនុម័តបោះផ្សាយ (publication)។ មគ្គុទ្ទេសក៍ជាភាសាអង់គ្លេសដាក់ឈ្មោះប៊ូតុងក្នុងជំហានទី១ថា **Submit to Queue Publication Approval**។</Note>
+
+### ពី Queue Publication Approval ទៅ Published
+
+មុខងារនេះអនុញ្ញាតឱ្យអ្នកអនុម័តចុងក្រោយ (final approval) និង publish មាតិកា ដើម្បីឲ្យវាធ្វើការផ្សាយនៅលើគេហទំព័រព័ត៌មាន (News Website)។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/070-pub-approval-action.webp"
+  alt="ផ្នែក Action សម្រាប់មាតិកាក្នុង Queue Publication Approval"
+  caption="មាតិកាក្នុង Queue Publication Approval។"
+/>
+
+1. ចុចប៊ូតុង **Queue Publication Approval**។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/071-pub-approval-submit.webp"
+  alt="ប៊ូតុង Queue Publication Approval"
+  caption="ចុចប៊ូតុងដាក់ស្នើ។"
+/>
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/072-pub-approval-form.webp"
+  alt="ទម្រង់ publish បន្ទាប់ពីចុចប៊ូតុង"
+  caption="ទម្រង់ publish។"
+/>
+
+2. ចុចធីកលើ **Timestamp** និង **Shareable** បន្ទាប់មកចុច **PUBLISH**។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/073-publish-options.webp"
+  alt="ប្រអប់ Timestamp និង Shareable ជាមួយប៊ូតុង PUBLISH"
+  caption="ធីក Timestamp និង Shareable រួចចុច PUBLISH។"
+/>
+
+- **Timestamp** សំដៅទៅលើកាលបរិច្ឆេទ និងម៉ោងនៃអំពើ ឬការផ្លាស់ប្តូរដែលបានអនុវត្តលើមាតិកា។
+- **Shareable** ជាការកំណត់ថាតើមាតិកាមួយ (ឧ. អត្ថបទ) អាចចែករំលែកជាមួយកម្មវិធីផ្សេងទៀតបានដែរឬទេ។
+
+3. មាតិការបស់អ្នកត្រូវបានបោះផ្សាយ ហើយបានផ្លាស់ទៅស្ថានភាព **Publication**។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/074-published.webp"
+  alt="មាតិកាក្នុងស្ថានភាព Publication"
+  caption="មាតិកាត្រូវបានបោះផ្សាយ។"
+/>
+
+## ត្រួតពិនិត្យធ្វើឡើងវិញ (Redo)
+
+ក្នុងអំឡុងពេលដំណើរការ `Queue` បើមាតិការបស់អ្នកមានកំហុស ឬមិនពេញលេញ អ្នកអាចប្រើ **Redo** ដើម្បីកែសម្រួល ឬធ្វើបច្ចុប្បន្នភាពឡើងវិញ (Correction, Update)។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/075-redo-action.webp"
+  alt="ជម្រើស Redo នៅក្នុងផ្នែក Action"
+  caption="សកម្មភាព Redo។"
+/>
+
+1. កំណត់ **Status** របស់ Queue។
+2. បន្ទាប់មកចុច **SUBMIT** ដើម្បីបញ្ជូន។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/076-redo-status.webp"
+  alt="ទម្រង់ Redo ដែលមាន Status របស់ Queue"
+  caption="កំណត់ Status របស់ Queue។"
+/>
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/077-redo-submit.webp"
+  alt="ទម្រង់ Redo ដែលមានប៊ូតុង SUBMIT"
+  caption="ចុច SUBMIT។"
+/>
+
+<Note>លក្ខខណ្ឌដែលអ្នកត្រូវដឹង៖ Status មានន័យថា អ្នកអាចផ្ញើមាតិកាចូលទៅក្នុង Queue មុនៗវិញបាន (ឧ. ពី Queue Publication Approval ទៅ Queue Revise Draft) ប៉ុន្តែមិនអាចផ្ញើទៅ Queue ខាងមុខបានឡើយ (ឧ. មិនអាច Redo ពី Queue Header Pending ទៅ Queue Publication Approval ត្រង់ៗបានទេ)។</Note>
+
+## លុបមាតិកា (Delete)
+
+ក្នុងអំឡុងដំណើរការ Queue នៅក្នុងផ្នែក **Action** បើមាតិការបស់អ្នកមានកំហុស ឬមិនចាំបាច់ប្រើទៀត អ្នកអាចប្រើមុខងារ **Delete** ដើម្បីលុបវាចេញ។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/078-delete-action.webp"
+  alt="ជម្រើស Delete នៅក្នុងផ្នែក Action"
+  caption="សកម្មភាព Delete។"
+/>
+
+នៅពេលអ្នកចុច **Delete** ប្រព័ន្ធ CMS នឹងសួរអំពីការបញ្ជាក់ មុនពេលលុបមាតិកាចេញជាបណ្ដោះអាសន្ន។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/079-delete-confirm.webp"
+  alt="សារបញ្ជាក់មុនពេលលុបមាតិកា"
+  caption="បញ្ជាក់ដើម្បីលុបមាតិកា។"
+/>
+
+<Warning>Delete ផ្លាស់ទីមាតិកាទៅ Trash។ វាមិនទាន់ត្រូវបានលុបជាអចិន្ត្រៃយ៍ទេ៖ ពី Trash អ្នកអាចស្ដារវាឡើងវិញ ឬលុបវាជាអចិន្ត្រៃយ៍។ សូមមើល[Trash](#trash)។</Warning>
+
+## កែសម្រួលមាតិកា (Edit)
+
+ក្នុងអំឡុងដំណើរការ Queue នៅក្នុងផ្នែក **Action** មាតិការបស់អ្នកអាចត្រូវការកែប្រែ។ អ្នកអាចប្រើ **Edit** ដើម្បីធ្វើការកែប្រែ។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/080-edit-action.webp"
+  alt="ជម្រើស Edit នៅក្នុងផ្នែក Action"
+  caption="សកម្មភាព Edit។"
+/>
+
+1. ចុចលើ **Edit icon** ដើម្បីកែប្រែ update មាតិកាបានដោយផ្ទាល់។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/081-edit-icon.webp"
+  alt="ទម្រង់មាតិកាដែលបានបើកសម្រាប់កែសម្រួល"
+  caption="កែសម្រួលមាតិកាដោយផ្ទាល់។"
+/>
+
+2. បន្ទាប់ពីការកែប្រែ អ្នកអាចជ្រើសយក **Update** ដើម្បីរក្សាទុកការផ្លាស់ប្តូរ ឬ **Update & Exit** ដើម្បីរក្សាទុក ហើយត្រឡប់ទៅ Content List វិញ។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/082-edit-update.webp"
+  alt="ប៊ូតុង Update និង Update & Exit"
+  caption="ចុច Update ឬ Update & Exit។"
+/>
+
+## Trash
+
+ផ្នែកនេះបង្ហាញពីបញ្ជីមាតិកា (List of Contents) ដែលបានលុប (បានផ្លាស់ទីទៅ Trash ប៉ុន្តែមិនទាន់លុបជាអចិន្ត្រៃយ៍ទេ)។
+
+### មើលមាតិកាដែលបានលុប
+
+1. ក្នុងផ្នែកចំហៀង (Sidebar) ចុចលើជម្រើស **Trash**។
+2. បន្ទាប់មក ចុច **All Trash**។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/083-trash-all.webp"
+  alt="ជម្រើស Trash និង All Trash ក្នុងផ្នែកចំហៀង"
+  caption="ចុច Trash រួចចុច All Trash។"
+/>
+
+<Note>មគ្គុទ្ទេសក៍ជាភាសាអង់គ្លេសប្រាប់ឱ្យបើក dropdown **Settings** រួចជ្រើសរើស **Trash** មុនចុច **All Trash**។</Note>
+
+3. មើលបញ្ជីមាតិកាដែលបានលុប។ អ្នកអាចអនុវត្តជម្រើសទាំងពីរលើមាតិកាក្នុង Trash៖
+
+- **Restore**៖ ស្ដារឡើងវិញនូវមាតិកា និងដាក់វាត្រឡប់ទៅស្ថានភាពដើម។
+- **Delete**៖ លុបចោលជាអចិន្ត្រៃយ៍ពីប្រព័ន្ធ។ មិនអាចស្ដារវិញបានទេ។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/084-trash-list.webp"
+  alt="បញ្ជីមាតិកាក្នុង Trash ដែលមានរូប Restore និង Delete"
+  caption="បញ្ជីមាតិកាក្នុង Trash។"
+/>
+
+<Note>មគ្គុទ្ទេសក៍ជាភាសាអង់គ្លេសនិយាយថា Restore ត្រឡប់មាតិកាទៅ previous state។ ចំណាំភាសាខ្មែរនិយាយថា ត្រឡប់ទៅទីតាំងដើម។</Note>
+
+### លុបមាតិកាក្នុង Trash ជាអចិន្ត្រៃយ៍
+
+ចុចលើ **Delete icon**។ ប្រព័ន្ធ CMS នឹងសួរអ្នកសិនមុនពេលលុបមាតិកាចោលជាអចិន្ត្រៃយ៍។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/085-trash-delete.webp"
+  alt="សារបញ្ជាក់មុនពេលលុបមាតិកាជាអចិន្ត្រៃយ៍"
+  caption="បញ្ជាក់ដើម្បីលុបមាតិកាជាអចិន្ត្រៃយ៍។"
+/>
+
+<Warning>ការលុបមាតិកាពី Trash គឺជាអចិន្ត្រៃយ៍។ មិនអាចស្ដារវិញបានទេ។</Warning>
+
+### ស្ដារមាតិកាពី Trash
+
+ចុចលើ **Restore icon**។ ប្រព័ន្ធ CMS នឹងស្ដារមាតិកាឡើងវិញ និងដាក់វាត្រឡប់ទៅទីតាំងដើម។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/086-trash-restore.webp"
+  alt="រូប Restore ក្នុងបញ្ជីមាតិកា Trash"
+  caption="ចុចរូប Restore។"
+/>
+
+បន្ទាប់ពី Restore អ្នកនឹងឃើញសារបញ្ជាក់៖ **Content has been restored successfully!**
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/087-restore-success.webp"
+  alt="សារ Content has been restored successfully"
+  caption="មាតិកាត្រូវបានស្ដារឡើងវិញ។"
+/>
+
+## មើលមាតិកាដែលបានបោះផ្សាយ
+
+នៅពេលមាតិការបស់អ្នកមានស្ថានភាព **Publication** សូមចូលទៅកាន់ website news (Domain or Generated Domain) ដើម្បីមើលមាតិកាផ្សាយ។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/088-view-site.webp"
+  alt="គេហទំព័រព័ត៌មាន"
+  caption="ចូលទៅកាន់គេហទំព័រព័ត៌មាន។"
+/>
+
+**View After Publishing**៖ មើលមាតិការបស់អ្នកបន្ទាប់ពីបានផ្សាយ។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/089-view-published.webp"
+  alt="មាតិកាដែលបានផ្សាយលើគេហទំព័រព័ត៌មាន"
+  caption="មាតិកាដែលបានផ្សាយ។"
+/>
+
+**View Details of Published Content**៖ ចុចលើ **Content** បន្ទាប់ពីបានផ្សាយ ដើម្បីមើលព័ត៌មានលម្អិត។
+
+<Screenshot
+  src="/guide-img/cms/scdap-cms/090-view-details.webp"
+  alt="ទំព័រព័ត៌មានលម្អិតនៃមាតិកាដែលបានផ្សាយ"
+  caption="ព័ត៌មានលម្អិតនៃមាតិកាដែលបានផ្សាយ។"
+/>
+
+## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
+
+- [SCDAP CMS: បង្កើតមាតិកា](/guide/km/cms/scdap-cms-content)
+- [SCDAP CMS: គ្រប់គ្រងអ្នកប្រើប្រាស់ និងតួនាទី](/guide/km/cms/scdap-cms-users)
+- [SCDAP CMS: គេហទំព័រ CMS សាកល្បង](/guide/km/cms/scdap-cms-demo)

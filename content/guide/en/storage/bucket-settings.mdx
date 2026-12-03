@@ -1,0 +1,71 @@
+---
+title: Bucket settings
+description: Set a bucket to public or private, and manage its policy and CORS.
+order: 4
+---
+
+Each bucket has settings for who can read its files and which websites can use them.
+
+## Open a bucket's settings
+
+1. Click **Cloud**, then open your **Storage** card.
+2. On the bucket's card, click the **gear** icon.
+
+The **Setting** page has three sections: **Bucket Privacy**, **Bucket Policy** and **CORS Configuration**. Each has an **Edit** button.
+
+<Screenshot
+  src="/guide-img/storage/bucket-setting.webp"
+  alt="The bucket Setting page"
+  caption="The Setting page of a bucket."
+/>
+
+## Make a bucket public or private
+
+1. Next to **Bucket Privacy**, click **Edit**.
+2. Choose one option:
+   - **Private**: only you and your sub-users can access the objects.
+   - **Public**: anyone with the object URL can read the objects.
+3. Click **Save**.
+
+<Screenshot
+  src="/guide-img/storage/edit-privacy.webp"
+  alt="The Bucket Privacy window"
+  caption="Choose Private or Public, then click Save."
+/>
+
+<Warning>A **Public** bucket can be read by anyone who has a file's link. Don't put private files in it.</Warning>
+
+## Edit the bucket policy
+
+A bucket policy is a JSON document that grants or restricts permissions on the bucket.
+
+1. Next to **Bucket Policy**, click **Edit**.
+2. Edit the JSON, then click **Save**.
+
+<Screenshot
+  src="/guide-img/storage/edit-policy.webp"
+  alt="The Bucket Policy window"
+  caption="Edit the policy as JSON."
+/>
+
+## Set up CORS
+
+CORS lets web pages on other domains use files in this bucket.
+
+1. Next to **CORS Configuration**, click **Edit**.
+2. Click **Add Origin** and enter the website address allowed to use the bucket.
+3. Set **Access Control Max Age** (in seconds).
+4. Tick the **Allowed Method** boxes you need: **GET**, **PUT**, **POST**, **DELETE** or **HEAD**.
+5. Click **Add Header** to add any **Allowed Header**.
+6. Click **Save**.
+
+<Screenshot
+  src="/guide-img/storage/edit-cors.webp"
+  alt="The CORS Configuration window"
+  caption="The CORS Configuration window."
+/>
+
+## Related guides
+
+- [Make a bucket public or private with code](/guide/en/storage/public-private-code)
+- [Sub-users and access keys](/guide/en/storage/users)

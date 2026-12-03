@@ -1,0 +1,77 @@
+---
+title: Create a streaming service
+description: Create a streaming service from a bucket and get its Base URL.
+order: 2
+---
+
+A streaming service connects to a bucket and gives you a **Base URL** for your player or app. You can create one from the **Streaming** tab.
+
+## Before you start
+
+- You need a [bucket](/guide/en/storage).
+- You need a **Streaming** plan with room for another service. See [Plans and subscriptions](/guide/en/streaming/plan).
+
+## Create the service
+
+1. Click **Cloud**, open the **Storage** card, then click the **Streaming** tab.
+2. Click the round **CREATE STREAMING** button at the bottom right.
+
+<Screenshot
+  src="/guide-img/streaming/01-create-streaming-button.webp"
+  alt="The Create Streaming button on the Streaming tab"
+  caption="Click CREATE STREAMING."
+/>
+
+3. Fill in the streaming information:
+
+| Field | What to enter |
+| --- | --- |
+| **Name** | The name of your streaming service. |
+| **Bucket** | Select the bucket to stream from. |
+| **Your Domain** | Optional. Turn it on and enter your own domain. See [Add your own domain](/guide/en/streaming/domain). |
+
+<Note>If you don't turn on **Your Domain**, a domain is generated for you by default.</Note>
+
+<Screenshot
+  src="/guide-img/streaming/02-create-form.webp"
+  alt="The Create Streaming form with Name, Bucket and Your Domain"
+  caption="The streaming information form."
+/>
+
+4. Click **Create**.
+
+## Use your Base URL
+
+When you finish the form, a screen shows the information you entered.
+
+1. Click **Streaming Home**.
+2. Use the **Base URL** of your new service in your player or app.
+
+<Screenshot
+  src="/guide-img/streaming/03-streaming-home.webp"
+  alt="The screen with the completed streaming information and the Streaming Home button"
+  caption="Click Streaming Home to continue."
+/>
+
+Your new service also appears as a card in the **Streaming List** with its **Status**, **Bucket**, **Base URL** and **Key**. To build a full playable link, see [Configure streaming: build and test](/guide/en/streaming/configure-streaming).
+
+## If you reach the limit
+
+When your plan's limit is reached, clicking **CREATE STREAMING** shows this alert:
+
+> You have reach limit of create Streaming. If you want to add more you can add plan to create more.
+
+The alert has a **NEW PLAN** button. Click it to add a plan, then create your service. See [Plans and subscriptions](/guide/en/streaming/plan).
+
+<Screenshot
+  src="/guide-img/streaming/04-limit-alert.webp"
+  alt="The alert shown when the Streaming create limit is reached, with a NEW PLAN button"
+  caption="The limit alert."
+/>
+
+## Related guides
+
+- [Manage a streaming service](/guide/en/streaming/manage-streaming)
+- [Add your own domain](/guide/en/streaming/domain)
+- [Plans and subscriptions](/guide/en/streaming/plan)
+- [Storage](/guide/en/storage)
