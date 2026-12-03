@@ -20,12 +20,13 @@ import {
 import type { NavSection } from "~/lib/docs";
 import { LocaleContext, type Locale } from "~/lib/i18n";
 
+/** Same in both sections, so the header does not move when you switch. */
+const BRAND = "Cloud+ Docs";
+
 type DocsShellProps = {
   sections: NavSection[];
   /** "/docs" or "/guide". */
   basePath: string;
-  /** Header and sheet title. */
-  title: string;
   /** Set for the user guide, which has a language switch. */
   locale?: Locale;
   /** Slugs that exist in the other language. */
@@ -40,17 +41,16 @@ type DocsShellProps = {
 export function DocsShell({
   sections,
   basePath,
-  title,
   locale,
   otherSlugs = [],
 }: DocsShellProps) {
-  const guideHref = locale ? `/guide/${locale}` : "/guide";
+  const guideHref = `/guide/${locale ?? "en"}`;
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   return (
     <LocaleContext.Provider value={locale ?? "en"}>
     <div className="min-h-full" lang={locale}>
-      <header className="bg-background/80 supports-backdrop-filter:bg-background/60 sticky top-0 z-50 w-full border-b backdrop-blur">
+      <header style={{ viewTransitionName: "docs-header" }} className="bg-background/80 supports-backdrop-filter:bg-background/60 sticky top-0 z-50 w-full border-b backdrop-blur">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6">
           {/* Mobile: the whole sidebar in a sheet. Hidden once the real
               sidebar appears at lg. */}
@@ -69,7 +69,7 @@ export function DocsShell({
               <SheetHeader className="border-b">
                 <SheetTitle className="flex items-center gap-2">
                   <CloudCog className="text-primary size-5" />
-                  {title}
+                  {BRAND}
                 </SheetTitle>
               </SheetHeader>
               <div className="px-4 pt-4">
@@ -102,7 +102,7 @@ export function DocsShell({
           <Link to={basePath} className="flex shrink-0 items-center gap-2">
             <CloudCog className="text-primary size-5" />
             <span className="font-semibold max-md:inline md:hidden lg:inline">
-              {title}
+              {BRAND}
             </span>
           </Link>
 
@@ -116,7 +116,13 @@ export function DocsShell({
                 otherSlugs={otherSlugs}
                 className="hidden sm:flex"
               />
-            ) : null}
+            ) : (
+              // Invisible copy of the switch: keeps search and the theme
+              // button in the same place on both sections.
+              <div aria-hidden inert className="pointer-events-none hidden opacity-0 sm:block">
+                <LanguageSwitch locale="en" otherSlugs={[]} />
+              </div>
+            )}
             <Separator orientation="vertical" className="hidden h-6 sm:block" />
             <ThemeToggle />
           </div>

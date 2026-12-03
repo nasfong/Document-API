@@ -2,7 +2,7 @@ import { type LoaderFunctionArgs, useLoaderData } from "react-router";
 
 import { DocsShell } from "~/components/docs/DocsShell";
 import { getGuide, requireLocale } from "~/lib/guide";
-import { STRINGS, type Locale } from "~/lib/i18n";
+import type { Locale } from "~/lib/i18n";
 
 export function loader({ params, request }: LoaderFunctionArgs) {
   const locale = requireLocale(params.lang, request);
@@ -23,7 +23,6 @@ export default function GuideLayout() {
     <DocsShell
       sections={sections}
       basePath={`/guide/${locale}`}
-      title={STRINGS[locale].guideTitle}
       locale={locale}
       otherSlugs={otherSlugs}
     />

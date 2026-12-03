@@ -31,7 +31,7 @@ export function DocsTabs({
   className,
   onNavigate,
   compact = false,
-  guideHref = "/guide",
+  guideHref = "/guide/en",
 }: {
   /** Where the Guideline tab goes: the current guide language. */
   guideHref?: string;
@@ -54,10 +54,18 @@ export function DocsTabs({
           <Link
             key={to}
             to={to === "/guide" ? guideHref : to}
+            // The other section is a separate chunk (all its MDX). Fetch it
+            // in the background so switching never waits on a download, and
+            // cross-fade instead of cutting.
+            prefetch="render"
+            viewTransition
             onClick={onNavigate}
             aria-current={isActive ? "page" : undefined}
             className={cn(
-              "flex min-w-0 flex-1 items-center justify-center gap-2 rounded-md px-3 py-1.5 font-medium whitespace-nowrap transition-colors",
+              "flex min-w-0 items-center justify-center gap-2 rounded-md px-3 py-1.5 font-medium whitespace-nowrap transition-colors",
+              // From md up the header tabs size to their label (no truncation); the
+              // narrow mobile strip and sheet split the width evenly.
+              "flex-1 md:flex-none",
               isActive
                 ? "bg-background text-primary shadow-sm"
                 : "text-muted-foreground hover:text-foreground",

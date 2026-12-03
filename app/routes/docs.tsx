@@ -13,7 +13,6 @@ export default function DocsLayout() {
     <DocsShell
       sections={sections}
       basePath="/docs"
-      title="Cloud+ Service Docs"
     />
   );
 }

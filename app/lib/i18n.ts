@@ -26,7 +26,6 @@ export type Strings = {
   searchDescription: string;
   noResults: string;
   guideRoot: string;
-  userGuide: string;
   guideTitle: string;
   guideIntro: string;
   guideApiHint: string;
@@ -46,13 +45,12 @@ export const STRINGS: Record<Locale, Strings> = {
     previous: "Previous",
     next: "Next",
     onThisPage: "On this page",
-    searchButton: "Search guides…",
-    searchLabel: "Search the guide",
-    searchPlaceholder: "Search the guide…",
-    searchDescription: "Jump to any guide",
+    searchButton: "Search docs…",
+    searchLabel: "Search documentation",
+    searchPlaceholder: "Search documentation…",
+    searchDescription: "Jump to any page",
     noResults: "No results found.",
     guideRoot: "Guide",
-    userGuide: "User Guide",
     guideTitle: "Cloud+ Guideline Docs",
     guideIntro:
       "Friendly, step-by-step guides for using and managing your Cloud+ services in the dashboard.",
@@ -71,13 +69,12 @@ export const STRINGS: Record<Locale, Strings> = {
     previous: "មុន",
     next: "បន្ទាប់",
     onThisPage: "ក្នុងទំព័រនេះ",
-    searchButton: "ស្វែងរកមគ្គុទ្ទេសក៍…",
-    searchLabel: "ស្វែងរកក្នុងមគ្គុទ្ទេសក៍",
-    searchPlaceholder: "ស្វែងរកក្នុងមគ្គុទ្ទេសក៍…",
-    searchDescription: "ចូលទៅកាន់មគ្គុទ្ទេសក៍ណាមួយ",
+    searchButton: "ស្វែងរកឯកសារ…",
+    searchLabel: "ស្វែងរកឯកសារ",
+    searchPlaceholder: "ស្វែងរកឯកសារ…",
+    searchDescription: "ចូលទៅកាន់ទំព័រណាមួយ",
     noResults: "រកមិនឃើញលទ្ធផលទេ។",
     guideRoot: "មគ្គុទ្ទេសក៍",
-    userGuide: "មគ្គុទ្ទេសក៍អ្នកប្រើប្រាស់",
     guideTitle: "Cloud+ Guideline Docs",
     guideIntro:
       "ការណែនាំជាជំហានៗ ងាយស្រួលអាន សម្រាប់ប្រើប្រាស់ និងគ្រប់គ្រងសេវា Cloud+ របស់អ្នកនៅក្នុង Dashboard។",

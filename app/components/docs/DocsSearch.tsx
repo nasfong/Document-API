@@ -33,6 +33,17 @@ export function DocsSearch({
   const isGuide = basePath.startsWith("/guide");
   const t = STRINGS[useContext(LocaleContext)];
 
+  // The shortcut hint: ⌘K on Apple devices, Ctrl K elsewhere. Both keys already
+  // work (see below); this only changes the label. Detected after mount so the
+  // server and first client render agree.
+  const [modKey, setModKey] = useState("⌘");
+  useEffect(() => {
+    const platform =
+      (navigator as Navigator & { userAgentData?: { platform?: string } })
+        .userAgentData?.platform ?? navigator.platform;
+    if (!/mac|iphone|ipad|ipod/i.test(platform)) setModKey("Ctrl");
+  }, []);
+
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "k" && (event.metaKey || event.ctrlKey)) {
@@ -55,14 +66,14 @@ export function DocsSearch({
         variant="outline"
         onClick={() => setOpen(true)}
         aria-label={isGuide ? t.searchLabel : "Search documentation"}
-        className="text-muted-foreground relative h-9 w-9 shrink-0 justify-center px-0 font-normal sm:w-56 sm:justify-start sm:px-3 lg:w-64"
+        className="text-muted-foreground relative h-9 w-9 shrink-0 justify-center px-0 font-normal sm:w-56 sm:justify-start sm:px-3 md:w-9 md:justify-center md:px-0 lg:w-64 lg:justify-start lg:px-3"
       >
         <Search className="size-4" />
-        <span className="hidden sm:inline">
+        <span className="hidden sm:inline md:hidden lg:inline">
           {isGuide ? t.searchButton : "Search docs…"}
         </span>
-        <kbd className="bg-muted pointer-events-none absolute top-1/2 right-1.5 hidden h-5 -translate-y-1/2 items-center gap-0.5 rounded border px-1.5 font-mono text-[10px] font-medium select-none sm:flex">
-          <span className="text-xs">⌘</span>K
+        <kbd className="bg-muted pointer-events-none absolute top-1/2 right-1.5 hidden h-5 -translate-y-1/2 items-center gap-0.5 rounded border px-1.5 font-mono text-[10px] font-medium select-none sm:flex md:hidden lg:flex">
+          <span className={modKey === "⌘" ? "text-xs" : undefined}>{modKey}</span>K
         </kbd>
       </Button>
 

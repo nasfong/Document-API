@@ -37,9 +37,6 @@ export default function GuideIndex() {
 
   return (
     <div className="max-w-4xl" lang={locale}>
-      <Badge variant="secondary" className="mb-3">
-        {t.userGuide}
-      </Badge>
       <h1 className="text-3xl font-bold tracking-tight">{t.guideTitle}</h1>
       <p className="text-muted-foreground mt-3 text-lg">
         {t.guideIntro} {t.guideApiHint}{" "}
