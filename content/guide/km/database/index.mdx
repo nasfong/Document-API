@@ -1,6 +1,6 @@
 ---
 title: ទិដ្ឋភាពទូទៅនៃ Database
-description: ដំណើរការ Database Instance ដែលគ្រប់គ្រងដោយប្រព័ន្ធនៅលើ Cloud+។
+description: ដំណើរការ Database MySQL, MongoDB, PostgreSQL និង MariaDB ដែលគ្រប់គ្រងដោយប្រព័ន្ធនៅលើ Cloud+ ពីទំព័រ Database របស់អ្នក។
 order: 1
 ---
 
@@ -30,16 +30,35 @@ order: 1
 
 ## បើក Database
 
-1. ចូលគណនី រួចចុច **Cloud** នៅទំព័រ Home។
-2. បើកកាត **Database** របស់អ្នក។
+1. ចូលគណនី រួចបើក **Database** នៅម៉ឺនុយខាងឆ្វេង។
+2. ទំព័រ **Database** រាយ **Your Subscriptions**។ កាតនីមួយៗបង្ហាញឈ្មោះ Plan ចំនួនថ្ងៃដែលនៅសល់ **Status**, **Renews On**, **Price**, **CPU**, **RAM**, **Storage** និង **Cluster**។
+3. ចុច **View Instance List** នៅលើកាត ដើម្បីបើក Database របស់អ្នក។
 
-បើអ្នកមិនទាន់មាន Instance អ្នកនឹងឃើញសារប្រាប់ ជាមួយតំណសម្រាប់បង្កើតមួយ។ បើអ្នកមានរួចហើយ Instance របស់អ្នកត្រូវបានរាយនៅទីនេះ។ ចុច **New Plan** នៅជ្រុងខាងលើខាងស្តាំ ដើម្បីបន្ថែម Plan មួយទៀត។
+<Screenshot
+  src="/guide-img/database/subscriptions.webp"
+  alt="ទំព័រ Database ដែលមានកាតការជាវ Database"
+  caption="ការជាវ Database របស់អ្នក។ ចុច View Instance List ដើម្បីបើកមួយ។"
+/>
+
+នៅជ្រុងខាងលើខាងស្តាំនៃទំព័រ អ្នកក៏មាន **Refresh**, **Billing Dashboard** និង **New Subscription** ផងដែរ។ ប្រើ **New Subscription** ដើម្បីបន្ថែម Plan មួយទៀត។
+
+បើការជាវនេះមិនទាន់មាន Instance អ្នកនឹងឃើញ **No Database instance yet** និងប៊ូតុង **Create Database**។
 
 <Screenshot
   src="/guide-img/database/empty.webp"
   alt="ទំព័រ Database មុនពេលបង្កើត Instance"
-  caption="ទំព័រ Database នៅពេលអ្នកមិនទាន់មាន Instance។"
+  caption="ការជាវ Database ដែលមិនទាន់មាន Instance។"
 />
+
+## ទំព័រ Database របស់អ្នក
+
+នៅពេលមាន Instance ឈ្មោះ និងស្ថានភាពរបស់វាបង្ហាញនៅខាងលើទំព័រ ជាមួយកាតការជាវនៅខាងស្តាំ។ Instance មានផ្ទាំងបី៖
+
+| ផ្ទាំង | អ្វីដែលវាបង្ហាញ |
+| --- | --- |
+| **Overview** | **Database Name**, **Engine**, **Cluster**, **CPU**, **Memory** និង **Storage** ប៊ូតុង **Open Admin Tool** និងសេចក្តីសង្ខេប **Access & Backups**។ |
+| **Connection** | របៀបភ្ជាប់ពី Stack នៅក្នុង Cloud+ (**RunApp Connection**) របៀបភ្ជាប់ពីខាងក្រៅ (**External Connection**) និង **IP Whitelist** របស់អ្នក។ |
+| **Backups** | Plan Backup របស់អ្នក និងបញ្ជី Backup។ សូមមើល [Backup, Restore និង History](/guide/km/database/backup-restore)។ |
 
 ## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
 

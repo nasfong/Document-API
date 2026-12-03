@@ -36,8 +36,9 @@ Put them together in this format:
 
 ### 1. Copy the Streaming Base URL
 
-1. Click **Cloud**, open the **Storage** card, then click the **Streaming** tab.
-2. On your streaming item, click the **Copy icon** to copy the **Base URL**.
+1. In the left menu of the Cloud+ console, open **Storage**, then click **Streaming**.
+2. On your plan's card, click **View Streaming**. The Stream console opens in a new tab.
+3. On the **Overview** tab, under **Access**, click the copy icon next to **Base URL**.
 
 Example Base URL:
 
@@ -46,9 +47,9 @@ https://1fva91mecbzq0p.sabay.com
 ```
 
 <Screenshot
-  src="/guide-img/streaming/config/02-copy-base-url.webp"
-  alt="The Streaming tab with the copy icon for the Base URL"
-  caption="Click the Copy icon to copy the Base URL."
+  src="/guide-img/streaming/console-overview.webp"
+  alt="The Overview tab with the Base URL and the User key under Access"
+  caption="Click the copy icon next to Base URL."
 />
 
 <Screenshot
@@ -59,30 +60,11 @@ https://1fva91mecbzq0p.sabay.com
 
 ### 2. Add the Transcoder Path
 
-1. Go to the **Transcoder** tab.
-2. Click the ellipsis menu on your Transcoder item, then select **History**.
+1. In the left menu of the Stream console, click **Transcoder**.
+2. Open the history of your Transcoder service and open your video.
+3. Under **Outputs**, each output of the video shows its file, for example `master.m3u8`, and a streaming URL with a copy icon. Click the copy icon to copy it.
 
-<Screenshot
-  src="/guide-img/streaming/config/04-transcoder-history.webp"
-  alt="The Transcoder item menu with History"
-  caption="Open the menu and select History."
-/>
-
-3. You see a list of uploaded files that are ready for transcoding. Click the **Icon** to view the details.
-
-<Screenshot
-  src="/guide-img/streaming/config/05-history-list.webp"
-  alt="The history list of uploaded files"
-  caption="Click the Icon to view the details."
-/>
-
-4. Each file shows its **directory**, the selected resolution and the transcode format. Click the **Copy icon** to copy the file's path. For example, the file is `master.m3u8`.
-
-<Screenshot
-  src="/guide-img/streaming/config/06-file-details.webp"
-  alt="File details with the directory and the Copy icon"
-  caption="Click the Copy icon to copy the path."
-/>
+If an output says **No streaming URL yet**, generate one first with **Generate streaming link**, then select your streaming service in **Streaming**. See [Transcoder](/guide/en/transcoder) for these steps.
 
 The link you copy is the Transcoder Link. A sample:
 
@@ -90,7 +72,7 @@ The link you copy is the Transcoder Link. A sample:
 https://fsgw.sabay.com/BucketName/video/__transcoded__/FileName/master.m3u8
 ```
 
-To get the **Transcoder Path**, remove the base URL (`https://fsgw.sabay.com/`) from the Transcoder Link. What is left is the Transcoder Path:
+To get the **Transcoder Path**, remove the base URL (`https://fsgw.sabay.com/`) from the Transcoder Link. What is left is the Transcoder Path. If the link you copied has a different host, the Transcoder Path is still everything after the host:
 
 ```text
 BucketName/video/__transcoded__/FileName/master.m3u8
@@ -112,12 +94,12 @@ https://1fva91mecbzq0p.sabay.com/{token}/BucketName/video/__transcoded__/FileNam
 
 #### Sub-step 1: get your secret key
 
-On the **Streaming** tab, click the **Copy key icon** on your streaming item to copy your secret key.
+In the Stream console, open your streaming service. On the **Overview** tab, under **Access**, find **User key**. Click the eye icon to show it, then click the copy icon to copy your secret key.
 
 <Screenshot
-  src="/guide-img/streaming/config/08-copy-key.webp"
-  alt="The streaming item with the Copy key icon"
-  caption="Click the Copy key icon."
+  src="/guide-img/streaming/console-overview.webp"
+  alt="The Overview tab with the User key hidden under Access"
+  caption="The User key is hidden. Use the eye icon to show it and the copy icon to copy it."
 />
 
 <Warning>Your key is a secret. Don't share it or publish it. The examples on this page use placeholders such as `your-secret-key`.</Warning>
@@ -127,7 +109,7 @@ On the **Streaming** tab, click the **Copy key icon** on your streaming item to 
 Use [JWT Token](https://jwt.io/) to generate a token:
 
 1. Select **JWT Encoder**.
-2. Paste the secret key you copied from **Streaming** (`your-secret-key`).
+2. Paste the secret key you copied from **User key** (`your-secret-key`).
 3. Copy the generated token.
 
 <Screenshot
@@ -283,7 +265,7 @@ You can also test your streaming URL with the JWT token in a simple HTML page th
 </html>
 ```
 
-<Note>The test tool and the demo are separate pages that were not re-opened for this guide. This guide also did not re-run these steps on the current dashboard. They come from the earlier Config Streaming guide.</Note>
+<Note>The test tool and the demo are separate pages that were not re-opened for this guide. The token and URL steps after the console steps come from the earlier Config Streaming guide and were not run again.</Note>
 
 ## Related guides
 

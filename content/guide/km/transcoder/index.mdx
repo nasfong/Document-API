@@ -4,12 +4,12 @@ description: បម្លែងវីដេអូនៅក្នុង Bucket �
 order: 1
 ---
 
-**Transcoder** បម្លែងឯកសារមេឌៀឌីជីថល (វីដេអូ ឬសំឡេង) ពីទ្រង់ទ្រាយមួយទៅទ្រង់ទ្រាយមួយទៀត។ ប្រើវាដើម្បីរៀបចំមេឌៀសម្រាប់ Streaming លើគេហទំព័រ និងទូរស័ព្ទ បង្រួមឯកសារ និងបង្កើតភាពច្បាស់ជាច្រើនកម្រិតសម្រាប់ការចាក់ដោយរលូន។
+**Transcoder** បម្លែងឯកសារមេឌៀឌីជីថល (វីដេអូ ឬសំឡេង) ពីទ្រង់ទ្រាយមួយទៅទ្រង់ទ្រាយមួយទៀត។ ប្រើវាដើម្បីរៀបចំមេឌៀសម្រាប់ Streaming លើគេហទំព័រ និងទូរស័ព្ទ បង្រួមឯកសារ និងបង្កើតភាពច្បាស់ជាច្រើនកម្រិតសម្រាប់ការចាក់ដោយរលូន។ នៅក្នុង Cloud+ console វាបម្លែងវីដេអូនៅក្នុង Bucket របស់អ្នកទៅជា Stream HLS និង DASH តាមភាពច្បាស់ដែលអ្នកជ្រើស។
 
 ## ប្រធានបទសំខាន់ៗ
 
 - [បង្កើត Transcoder](/guide/km/transcoder/create-transcoder)
-- [គ្រប់គ្រង Transcoder៖ កែសម្រួល History និងលុប](/guide/km/transcoder/manage-transcoder)
+- [គ្រប់គ្រង Transcoder](/guide/km/transcoder/manage-transcoder)
 - [Plan និងតម្លៃ](/guide/km/transcoder/plan)
 
 <VideoGuide
@@ -25,24 +25,30 @@ order: 1
 
 ## មុនពេលចាប់ផ្តើម
 
-- [Bucket](/guide/km/storage) សម្រាប់ផ្ទុកមេឌៀរបស់អ្នក។ Transcoder អានឯកសារពី Path មួយក្នុង Bucket ហើយសរសេរលទ្ធផលទៅ Path មួយទៀត។
+- [Plan Storage](/guide/km/storage/plan) ដែលកំពុងដំណើរការ និង [Bucket](/guide/km/storage) សម្រាប់ផ្ទុកមេឌៀរបស់អ្នក។ Transcoder ដំណើរការលើឯកសារក្នុង Bucket របស់អ្នក ដូច្នេះអ្នកអាចទិញ Plan Transcoder បានលុះត្រាតែមាន Plan Storage។
 - Plan Transcoder។ សូមមើល [Plan និងតម្លៃ](/guide/km/transcoder/plan)។
 
 ## បើក Transcoder
 
-1. ចូលគណនី រួចចុច **Cloud** នៅទំព័រ Home។
-2. បើកកាត **Storage** របស់អ្នក។
-3. ចុចផ្ទាំង **Transcoder**។
+1. ចូលគណនី Cloud+ console។
+2. នៅម៉ឺនុយខាងឆ្វេង ចុច **Storage** រួចចុច **Transcoder**។
 
-Transcoder នីមួយៗជាកាតមួយ បង្ហាញឈ្មោះ **Bucket** **Format** (DASH, HLS) **Resolution** (FHD, HD, SD) និងតម្លៃ **Estimate Total** ក្នុងមួយនាទី។ ចុច **Plan Setting** ដើម្បីមើល Plan របស់អ្នក។
+បើអ្នកមិនទាន់មាន Plan Transcoder ទំព័របង្ហាញ **No Transcoder subscriptions yet** ហើយមានប៊ូតុង **New Subscription**។
 
 <Screenshot
   src="/guide-img/transcoder/list.webp"
-  alt="ផ្ទាំង Transcoder បង្ហាញបញ្ជី Transcoder"
-  caption="ផ្ទាំង Transcoder៖ មានកាតមួយសម្រាប់ Transcoder នីមួយៗ។"
+  alt="ទំព័រ Transcoder ដែលមានប៊ូតុង Add Transcoder ចំនួន Transcoder អាសយដ្ឋាន Dashboard និងព័ត៌មាន Plan"
+  caption="ទំព័រ Transcoder។"
 />
 
-<Note>អ្នកបង្កើត Transcoder សម្រាប់ Bucket មួយ។ បើអ្នកមាន Bucket ច្រើន អ្នកអាចបង្កើត Transcoder បានច្រើន។</Note>
+## អ្វីដែលអ្នកឃើញនៅទំព័រនេះ
+
+| ផ្នែក | អ្វីដែលបង្ហាញ |
+| --- | --- |
+| **Add Transcoder** | ប៊ូតុងក្នុងបដាពណ៌ខៀវ។ វាបើក Transcoder dashboard ក្នុងផ្ទាំងថ្មី ជាកន្លែងដែលអ្នករៀបចំ Transcoder។ |
+| **Total Transcoders** | ចំនួន Transcoder ដែលអ្នកមាន។ ចុចរូបធ្វើឱ្យស្រស់ដើម្បីធ្វើបច្ចុប្បន្នភាពលេខ។ |
+| **Dashboard URL** | អាសយដ្ឋានរបស់ Transcoder dashboard។ ចុចវាដើម្បីបើកក្នុងផ្ទាំងថ្មី ឬប្រើរូបចម្លង។ |
+| **Subscription** | Plan Transcoder របស់អ្នក៖ ឈ្មោះ ចំនួនថ្ងៃនៅសល់ **Status**, **Renews On**, **Price**, **Resolutions** ដែលវារួមបញ្ចូល និង **Transcode Price** ក្នុងមួយនាទីសម្រាប់ DASH និង HLS។ **Plan Settings** និង **Billing Dashboard** ក៏នៅទីនេះដែរ។ |
 
 ## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
 

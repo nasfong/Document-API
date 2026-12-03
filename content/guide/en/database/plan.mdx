@@ -6,53 +6,54 @@ order: 3
 
 Your Database plan decides how much CPU, RAM and storage your instances get, and how many clusters you can run.
 
-## Add a new plan
+## Subscribe to a plan
 
-1. Click **Cloud**, then open your **Database** card.
-2. Click **New Plan** at the top right.
-3. Choose a plan, then click **Next**.
-
-The page says which databases are available: MySQL, MongoDB, MariaDB and PostgreSQL.
+1. Open **Database** in the left menu.
+2. Click **New Subscription** at the top right. The **Database** plan page opens and lists the plans.
+3. Choose a plan and click **Try Now**.
+4. On **Planning Info** you see the plan you chose. Click **Hide other plans** or **Change Plan** to show the other plans and pick a different one, then click **Continue with** and the plan name.
+5. On the **Database Payment** page, check the **Order Summary**, choose **Khmer Riel** or **Business Gold**, and pay. Only click the pay button when you are ready: it spends your balance.
+6. When the payment goes through, you see **Subscription Active**. Click **Done**, then create your database. See [Create a database](/guide/en/database/create-database).
 
 <Screenshot
   src="/guide-img/database/new-plan.webp"
-  alt="The Add Database Plan page listing plans"
-  caption="Choose the plan that suits your business."
+  alt="The Database plan page listing seven plans"
+  caption="Choose the plan that suits your workload."
 />
 
 Plans at the time of writing:
 
-| Plan | Price per month | CPU | RAM | Storage | Clusters |
-| --- | --- | --- | --- | --- | --- |
-| Starter | KHR 60,000 | 1 core | 1 GB | 15 GB | 1 |
-| Basic | KHR 100,000 | 1 core | 2 GB | 60 GB | 1 |
-| Standard | KHR 240,000 | 2 core | 4 GB | 60 GB | 1 |
-| Premium | KHR 480,000 | 4 core | 8 GB | 120 GB | 1 |
-| Pro | KHR 1,560,000 | 8 core | 16 GB | 150 GB | 2 |
-| Enterprise | KHR 1,610,000 | 12 core | 64 GB | 200 GB | 2 |
+| Plan | Price per month | CPU | RAM | Size | Clusters | Cluster Charge |
+| --- | --- | --- | --- | --- | --- | --- |
+| Student | KHR 18,000 | 0.5 Core | 512 MB | 2 GB | 1 | KHR 16,200 |
+| Starter | KHR 60,000 | 1 Core | 1 GB | 15 GB | 1 | KHR 10,000 |
+| Basic | KHR 100,000 | 1 Core | 2 GB | 60 GB | 1 | KHR 90,000 |
+| Standard | KHR 240,000 | 2 Core | 4 GB | 60 GB | 1 | KHR 228,000 |
+| Premium | KHR 480,000 | 4 Core | 8 GB | 120 GB | 1 | KHR 456,000 |
+| Pro | KHR 1,560,000 | 8 Core | 16 GB | 150 GB | 2 | KHR 760,000 |
+| Enterprise | KHR 1,610,000 | 12 Core | 64 GB | 200 GB | 2 | KHR 10,000 |
 
-Each card also shows a price per cluster. Check the plan screen for the exact figure for the plan you choose.
+Where a card shows a **+** button next to **Clusters**, you can add clusters, and the price updates.
 
-<Note>Prices and limits can change. The plan screen always shows the current ones.</Note>
+<Note>Prices and limits can change. The plan page always shows the current ones.</Note>
 
-## Subscribe to a plan
+## Pay for the plan
 
-If you don't have a Database plan yet, the steps are:
+The **Database Payment** page shows the **Order Summary**: the plan, the number of clusters, the **Sub-total**, **VAT (10%)** and the **Total**. Under **Payment Method** you can pay from your **Khmer Riel** or **Business Gold** balance. The button shows the amount to pay, and a line under it shows which wallet is charged and how much it holds.
 
-1. **Account Verification.** Complete it, then click **Next**.
-2. **Select a Plan.** Choose a plan that fits your project.
-3. **Configure Clusters.** Set how many clusters you need, then click **Next**. The earlier guide says each plan includes 1 cluster and extra ones cost 100 SC or 100 KHR each. Check the screen, because the price shown on the plan cards is different.
-4. **Payment.** Confirm your plan and click **Pay Now**.
-5. **Database information.** Fill in the form and click **Create**. See [Create a database](/guide/en/database/create-database).
+<Screenshot
+  src="/guide-img/database/payment.webp"
+  alt="The Database Payment page with the order summary and the payment methods"
+  caption="Review the order, then pay."
+/>
 
-If your balance is too low, a pop-up sends you to the Reload page.
-
-<Note>The payment steps were not run again for this guide, because they spend your balance. They come from the earlier guide.</Note>
+If your balance is too low, an **Insufficient Balance** window offers a **Top Up** button. See [Reload Coin](/guide/en/reload). If you have not confirmed your phone or email, the plan page shows **Confirm your contact info before subscribing**, so do that first.
 
 ## Several plans
 
-When you subscribe to more than one Database plan, the Database page changes to list each plan so you can open the one you want.
+When you have more than one Database subscription, the **Database** page shows a card for each one, so you can open the one you want with **View Instance List**.
 
 ## Related guides
 
 - [Create a database](/guide/en/database/create-database)
+- [Reload Coin](/guide/en/reload)

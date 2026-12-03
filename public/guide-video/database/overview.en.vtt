@@ -1,13 +1,20 @@
 WEBVTT
 
-00:00:00.200 --> 00:00:05.313
-From the Cloud page, open your Database card.
+00:00:00.400 --> 00:00:05.265
+Open Database in the left menu.
 
-00:00:05.663 --> 00:00:08.717
-If you have no instance yet, you see this message.
+00:00:05.765 --> 00:00:08.810
+Your Subscriptions lists your Database plans, with the days left and the Status.
 
-00:00:09.067 --> 00:00:13.265
-New Plan lets you add another Database plan.
+00:00:09.310 --> 00:00:13.709
+Each card shows the Price, CPU, RAM, Storage and Cluster.
 
-00:00:13.615 --> 00:00:18.926
-Each plan shows its CPU, RAM, storage and clusters. Choose one, then click Next.
+00:00:14.209 --> 00:00:18.309
+Refresh, Billing Dashboard and New Subscription are at the top right.
+
+00:00:18.809 --> 00:00:23.751
+Click View Instance List to open your database.
+
+00:00:24.251 --> 00:00:28.894
+With no instance yet, click Create Database to make one.
+

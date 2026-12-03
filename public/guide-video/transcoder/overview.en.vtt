@@ -1,13 +1,23 @@
 WEBVTT
 
-00:00:00.200 --> 00:00:08.237
-Open your Storage card, then the Transcoder tab.
+00:00:00.401 --> 00:00:04.094
+In the left menu, open Storage, then Transcoder.
 
-00:00:08.587 --> 00:00:12.254
-Each card is a transcoder, with its bucket, formats, resolutions and price estimate.
+00:00:04.594 --> 00:00:08.628
+The banner explains Transcoder and has the Add Transcoder button.
 
-00:00:12.604 --> 00:00:17.527
-Plan Setting shows your Transcoder plan.
+00:00:09.128 --> 00:00:12.276
+Total Transcoders shows how many transcoders you have.
 
-00:00:17.877 --> 00:00:21.392
-Create Transcoder adds a new one.
+00:00:12.776 --> 00:00:16.526
+Dashboard URL is the address of the Transcoder dashboard. Click it to open it in a new tab.
+
+00:00:17.026 --> 00:00:22.009
+The Subscription panel shows your plan, its Status, Renews On and Price.
+
+00:00:22.509 --> 00:00:27.415
+It lists the Resolutions in your plan and the Transcode Price per minute for DASH and HLS.
+
+00:00:27.915 --> 00:00:33.641
+Plan Settings and Billing Dashboard manage your plan and billing.
+

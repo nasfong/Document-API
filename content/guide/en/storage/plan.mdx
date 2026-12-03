@@ -4,67 +4,84 @@ description: Subscribe to a Storage plan, and upgrade it later.
 order: 6
 ---
 
-Your Storage plan decides how many buckets, how much space and how much data transfer you get.
+Your Storage plan decides how much space and how much data transfer you get, and how many buckets you can create.
 
 ## Your current plan
 
-1. Click **Cloud**, then open your **Storage** card.
-2. Click **Plan Setting** at the top right.
+1. In the left menu, click **Storage**, then **Buckets**.
+2. Look at the **Usage** panel on the right.
 
-A window shows your plan, its price and its dates, with an **Upgrade Plan** button.
+It shows your plan's name, the days left, **Status**, **Renews On**, **Price**, **Transfer**, **Size** and **Max Bucket**. Click **Billing Dashboard** to see your invoices.
 
-<Screenshot
-  src="/guide-img/storage/plan-setting.webp"
-  alt="The Storage Plan Setting window"
-  caption="The Storage Plan Setting window."
-/>
+## Plans
 
-## Upgrade your plan
-
-1. In **Storage Plan Setting**, click **Upgrade Plan**.
-2. Choose a plan. Your current plan is marked **Current Plan**.
-3. Click **Next**.
+The plan list has a tab for each service. Its **Storage** tab shows every Storage plan. If you have no Storage plan yet, **New Subscription** on the Storage page takes you there.
 
 <Screenshot
   src="/guide-img/storage/upgrade-plans.webp"
-  alt="The list of Storage plans"
-  caption="Choose the plan you want."
+  alt="The Storage plans: Free Plan, Starter, Basic, Standard, Premium, Pro and Enterprise"
+  caption="The Storage plans, with the other services as tabs above."
 />
 
 Plans at the time of writing:
 
-| Plan | Price per month | Buckets | Transfer | Size |
-| --- | --- | --- | --- | --- |
-| Free | Free | 1 | 1 TB | 1 GB |
-| Starter | KHR 24,000 | 2 | 0.5 TB | 250 GB |
-| Basic | KHR 96,000 | 4 | 2 TB | 250 GB |
-| Standard | KHR 240,000 | 5 | 4 TB | 500 GB |
-| Premium | KHR 360,000 | 10 | 5 TB | 1000 GB |
-| Pro | KHR 600,000 | 20 | 6 TB | 2000 GB |
-| Enterprise | KHR 2,000,000 | 20 | 30 TB | 10000 GB |
+| Plan | Price per month | Transfer | Size |
+| --- | --- | --- | --- |
+| Free Plan | 0 KHR | 1 TB | 1 GB |
+| Starter | 24,000 KHR | 512 GB | 250 GB |
+| Basic | 96,000 KHR | 2 TB | 250 GB |
+| Standard | 240,000 KHR | 4 TB | 500 GB |
+| Premium | 360,000 KHR | 5 TB | 1000 GB |
+| Pro | 600,000 KHR | 6 TB | 1.95 TB |
+| Enterprise | 2,000,000 KHR | 30 TB | 9.77 TB |
 
-<Note>Prices and limits can change. The plan screen always shows the current ones.</Note>
-
-After **Next** you choose when to upgrade:
-
-- **Upgrade Now**: click **Upgrade Now**, then **Pay Now** to confirm payment.
-- **Schedule for Later**: click **Schedule for Later**, pick the upgrade date under **Schedule Upgrade**, click **Next**, then **Confirm**.
-
-<Note>The screens after **Next**, including payment, were not captured, because they spend your balance. The steps come from the earlier guide.</Note>
+<Note>Prices and limits can change. The plan list always shows the current ones. The number of buckets each plan allows is shown as **Max Bucket** in the **Usage** panel once you have the plan.</Note>
 
 ## Subscribe to a plan
 
-If you don't have a Storage plan yet, creating a bucket takes you through these steps:
+If you don't have a Storage plan yet, the Storage page says **No Storage subscriptions yet**.
 
-1. **Account Verification.** Complete verification, then click **Next**.
-2. **Plans.** Choose a plan that fits your project, then click **Next**.
-3. **Payment.** Confirm your plan and click **Pay Now**.
-4. **Bucket information.** Enter the bucket details and click **Create**.
+1. Click **New Subscription** to open the plan list.
+2. Click **Try Now** on the plan you want.
+3. On the **Planning Info** page you can pick a different plan under **Hide other plans**. Click **Continue with** your plan.
 
-If your balance is too low, a pop-up sends you to the Reload page to top up with Sabay Gold or Sabay Coin.
+   <Screenshot
+     src="/guide-img/storage/subscribe-plan.webp"
+     alt="The Planning Info page with the Starter plan selected and the Continue with Starter button"
+     caption="Choose your plan, then click Continue."
+   />
 
-<Note>These subscription steps come from the earlier guide and were not run again, because they spend your balance.</Note>
+4. On the **Storage Payment** page, check the **Order Summary** (sub-total, VAT and **Total**). Under **Payment Method**, choose **Khmer Riel** or **Business Gold**, then click the **Pay** button.
+
+   <Screenshot
+     src="/guide-img/storage/subscribe-payment.webp"
+     alt="The Storage Payment page with the order summary and the Khmer Riel and Business Gold payment methods"
+     caption="Check the order and choose how to pay."
+   />
+
+If your balance is too low, top up first. See [Reload Coin](/guide/en/reload).
+
+## Upgrade your plan
+
+1. On the Storage page, click **Upgrade Plan** in the **Usage** panel.
+2. On the **Upgrade Plan** page, your current plan is marked **Current**. Choose a higher plan. Cheaper plans are greyed out.
+3. Click **Upgrade to** your new plan.
+
+   <Screenshot
+     src="/guide-img/storage/upgrade-plan.webp"
+     alt="The Upgrade Plan page showing the current Enterprise plan and the list of plans"
+     caption="Choose the plan to upgrade to."
+   />
+
+4. In the **Upgrade your plan** window, choose when the upgrade starts, then click **Continue**:
+   - **Upgrade now**: you pay today and the new plan starts right away.
+   - **Schedule for later**: you keep your current plan and pick the date the new one starts.
+
+<Note>The screens after **Continue**, including payment, were not captured, because they spend your balance and the account used for these screenshots is already on the top plan.</Note>
+
+When you are close to a plan limit, the Storage page may show a **Usage Limit Reached** message with an **Upgrade Plan** button.
 
 ## Related guides
 
 - [Create a bucket](/guide/en/storage/create-bucket)
+- [Reload Coin](/guide/en/reload)

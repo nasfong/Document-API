@@ -4,7 +4,7 @@ description: Switch a bucket between public and private from a Node.js script.
 order: 8
 ---
 
-You can change a bucket's privacy in the dashboard. See [Bucket settings](/guide/en/storage/bucket-settings). If you prefer to do it from code, this script has two commands:
+You can change a bucket's privacy in the Cloud+ console with the **Private** / **Public** switch. See [Bucket settings](/guide/en/storage/bucket-settings). If you prefer to do it from code, this script has two commands:
 
 - `node index.js public` makes the bucket public.
 - `node index.js private` makes it private.
@@ -12,7 +12,7 @@ You can change a bucket's privacy in the dashboard. See [Bucket settings](/guide
 ## Before you start
 
 - [Node.js](https://nodejs.org) installed.
-- Your **Access Key**, **Secret Key** and bucket name.
+- Your **Access Key**, **Secret Key** (in the **Access Keys** panel on the Storage page) and your bucket name.
 - The AWS SDK, installed with:
 
 ```bash
@@ -117,7 +117,7 @@ node index.js public
 node index.js private
 ```
 
-<Note>The earlier guide's script turned off TLS certificate checking. That is left out here, because it makes the connection less safe.</Note>
+<Note>This script does not turn off TLS certificate checking, because that would make the connection less safe.</Note>
 
 ## Related guides
 

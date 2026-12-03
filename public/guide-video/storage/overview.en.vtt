@@ -1,16 +1,23 @@
 WEBVTT
 
-00:00:00.200 --> 00:00:04.800
-From the Cloud page, open your Storage card.
+00:00:00.400 --> 00:00:03.998
+In the left menu, open Storage, then Buckets.
 
-00:00:05.150 --> 00:00:08.210
-The Bucket List tab shows your buckets and their URLs.
+00:00:04.498 --> 00:00:08.095
+The Bucket tab lists your buckets and their URLs.
 
-00:00:08.560 --> 00:00:12.141
-On the left you see how much space and data transfer you have used.
+00:00:08.595 --> 00:00:12.095
+Click Create Bucket to add a new bucket.
 
-00:00:12.491 --> 00:00:17.559
-These tabs open Transcoder, Streaming and User Management.
+00:00:12.595 --> 00:00:17.026
+User Management is for sub-users. Storage Console opens the console.
 
-00:00:17.909 --> 00:00:23.489
-Plan Setting shows your current Storage plan.
+00:00:17.526 --> 00:00:21.293
+Usage shows your Storage plan. Click Upgrade Plan to change it.
+
+00:00:21.793 --> 00:00:25.743
+The Size and Transfer gauges show how much you have used.
+
+00:00:26.243 --> 00:00:31.960
+Access Keys holds the keys your apps use to connect.
+

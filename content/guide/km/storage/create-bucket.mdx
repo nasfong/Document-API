@@ -23,55 +23,48 @@ order: 2
 
 ## ជំហាន
 
-1. ចុច **Cloud** រួចបើកកាត **Storage** របស់អ្នក។
-2. នៅផ្ទាំង **Bucket List** ចុច **Create Bucket**។
+1. នៅម៉ឺនុយខាងឆ្វេង ចុច **Storage** រួចចុច **Buckets**។
+2. នៅផ្ទាំង **Bucket** ចុច **Create Bucket**។
 
-<Screenshot
-  src="/guide-img/storage/bucket-list.webp"
-  alt="Bucket List ជាមួយប៊ូតុង Create Bucket នៅជ្រុងខាងក្រោមខាងស្តាំ"
-  caption="ចុច Create Bucket ជាប៊ូតុងមូលនៅជ្រុងខាងក្រោមខាងស្តាំ។"
-/>
+   <Screenshot
+     src="/guide-img/storage/bucket-list.webp"
+     alt="ផ្ទាំង Bucket ជាមួយប៊ូតុង Create Bucket នៅខាងលើបញ្ជី"
+     caption="ចុច Create Bucket នៅក្បែរប្រអប់ស្វែងរក។"
+   />
 
-3. ទម្រង់ **Create Bucket** នឹងបើក។ វាមានវាលពីរ។
+3. ផ្ទាំង **Create Bucket** នឹងបើក។ បញ្ចូល **Bucket Name**។ ផ្ទាំងនេះក៏បង្ហាញ **Project** ដែល Bucket របស់អ្នកស្ថិតនៅក្រោមដែរ។ អ្នកមិនអាចកែវាបានទេ។
 
-<Screenshot
-  src="/guide-img/storage/create-form.webp"
-  alt="ទម្រង់ Create Bucket"
-  caption="ទម្រង់ Create Bucket។"
-/>
+   <Screenshot
+     src="/guide-img/storage/create-form.webp"
+     alt="ផ្ទាំង Create Bucket"
+     caption="ផ្ទាំង Create Bucket។"
+   />
 
-| វាល | អ្វីដែលត្រូវបញ្ចូល |
-| --- | --- |
-| Bucket Name | ឈ្មោះ Bucket របស់អ្នក។ |
-| Project Name | ប្រព័ន្ធបំពេញឱ្យរួចជាស្រេចដោយប្រើឈ្មោះគណនីរបស់អ្នក។ អ្នកមិនអាចកែបានទេ។ |
+   ឈ្មោះ Bucket ត្រូវតាមច្បាប់ទាំងនេះ៖
 
-4. វាយ **Bucket Name** រួចចុច **Create**។
+   - ពី 3 ដល់ 63 តួអក្សរ។
+   - មានតែអក្សរតូច លេខ ចំណុច (.) និងសញ្ញាដាច់ (-) ប៉ុណ្ណោះ។
+   - ចាប់ផ្តើម និងបញ្ចប់ដោយអក្សរ ឬលេខ។
 
-<Screenshot
-  src="/guide-img/storage/create-filled.webp"
-  alt="ទម្រង់ Create Bucket ដែលបានបញ្ចូលឈ្មោះ Bucket"
-  caption="បញ្ចូលឈ្មោះ Bucket រួចចុច Create។"
-/>
+4. ចុច **Create Bucket**។ ប៊ូតុងនៅពណ៌ប្រផេះរហូតដល់ឈ្មោះត្រឹមត្រូវ។
 
-5. អេក្រង់ជោគជ័យបង្ហាញ **Project Name**, **Bucket Name** និង **Bucket URL**។ ចុចរូបចម្លងដើម្បីចម្លង URL។
+   <Screenshot
+     src="/guide-img/storage/create-filled.webp"
+     alt="ផ្ទាំង Create Bucket ដែលបានបញ្ចូលឈ្មោះ Bucket"
+     caption="បញ្ចូលឈ្មោះ Bucket រួចចុច Create Bucket។"
+   />
 
-<Screenshot
-  src="/guide-img/storage/create-success.webp"
-  alt="អេក្រង់ Bucket Created Successfully"
-  caption="Bucket Created Successfully។ ចុច Storage Home ដើម្បីត្រឡប់ក្រោយ ឬ Add More Bucket ដើម្បីបង្កើតបន្ថែម។"
-/>
+5. សារមួយប្រាប់ថា **Bucket is created successfully** ហើយ Bucket ថ្មីបង្ហាញក្នុងបញ្ជីជាមួយ URL របស់វា។ ចុចរូបចម្លងដើម្បីចម្លង URL។
 
-6. ចុច **Storage Home** ដើម្បីត្រឡប់ទៅបញ្ជី Bucket។ Bucket ថ្មីរបស់អ្នកបង្ហាញក្នុងបញ្ជី។
-
-<Screenshot
-  src="/guide-img/storage/list-new.webp"
-  alt="Bucket List ដែលមាន Bucket ថ្មី"
-  caption="Bucket ថ្មីរបស់អ្នកក្នុង Bucket List។"
-/>
+   <Screenshot
+     src="/guide-img/storage/list-new.webp"
+     alt="បញ្ជី Bucket ដែលមាន Bucket ថ្មី"
+     caption="Bucket ថ្មីរបស់អ្នកក្នុងបញ្ជី។"
+   />
 
 <Note>Bucket ថ្មីមានស្ថានភាព **Private**។ ដើម្បីប្តូរ សូមមើល[ការកំណត់ Bucket](/guide/km/storage/bucket-settings)។</Note>
 
-<Warning>Plan នីមួយៗអនុញ្ញាតចំនួន Bucket កំណត់។ បើអ្នកដល់ដែនកំណត់ សូម[ដំឡើង Plan](/guide/km/storage/plan)។</Warning>
+<Warning>Plan នីមួយៗអនុញ្ញាតចំនួន Bucket កំណត់។ នៅពេលអ្នកដល់ដែនកំណត់ ប៊ូតុង **Create Bucket** ប្តូរទៅពណ៌ប្រផេះ ហើយទំព័របង្ហាញចំនួន Bucket ដែល Plan របស់អ្នកមាន។ សូមលុប Bucket មួយ ឬ[ដំឡើង Plan](/guide/km/storage/plan#upgrade-your-plan) ដើម្បីបន្ថែម។</Warning>
 
 ## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
 

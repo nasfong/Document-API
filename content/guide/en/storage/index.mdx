@@ -29,30 +29,30 @@ order: 1
 
 ## Open Storage
 
-1. Sign in, then click **Cloud** on the Home page.
-2. Open your **Storage** card.
+1. Sign in to the Cloud+ console.
+2. In the left menu, click **Storage**. It opens a submenu with **Buckets**, **Transcoder** and **Streaming**.
+3. Click **Buckets**.
 
-You land on the **Bucket List** tab.
+If you have no Storage plan yet, the page says **No Storage subscriptions yet** and offers a **New Subscription** button. See [Plans: subscribe and upgrade](/guide/en/storage/plan).
 
 <Screenshot
   src="/guide-img/storage/bucket-list.webp"
-  alt="The Storage page showing the Bucket List tab"
-  caption="The Bucket List tab: your usage on the left, and a card for each bucket."
+  alt="The Storage page showing the Bucket tab, the Usage panel and the Access Keys"
+  caption="The Storage page: your buckets on the left, usage and access keys on the right."
 />
 
 ## What you see on this page
 
 | Area | What it shows |
 | --- | --- |
-| Tabs | **Bucket List**, **Transcoder**, **Streaming** and **User Management**. |
-| **Plan Setting** | Your current Storage plan, with a way to upgrade it. |
-| Usage | How much **Size** and **Data Transfer** you have used this billing period. |
-| Username, Access Key, Secret Key | The credentials your apps use to connect. Use the eye icon to show or hide them. |
-| **Console** | Opens the storage console in a new window. |
-| Bucket cards | The name and URL of each bucket. Use the copy icon to copy the URL, the gear icon for [bucket settings](/guide/en/storage/bucket-settings), and the red bin icon to [delete](/guide/en/storage/delete-bucket) it. |
-| **Create Bucket** | The round button at the bottom right. |
+| **Storage Console** | A button at the top right that opens the storage console in a new tab. |
+| Tabs | **Bucket** and **User Management**. |
+| Bucket list | Each bucket's name and URL. Use the copy icon to copy the URL, the three-dot menu for **Settings** or **Delete**, and **Create Bucket** to add one. Use the search box to find a bucket by name. |
+| **Usage** | Your Storage plan: its name, days left, **Status**, **Renews On**, **Price**, **Transfer**, **Size** and **Max Bucket**. **Upgrade Plan** is here too. |
+| **Size** and **Transfer** gauges | How much space and data transfer you have used out of your plan's limits. |
+| **Access Keys** | Your account's main **Access Key** and **Secret Key**, which your apps use to connect. Use the eye icon to show or hide a key and the copy icon to copy it. **Generate New Key** replaces the pair. |
 
-<Warning>Your Access Key and Secret Key give full access to your storage. Never share them or paste them into public places.</Warning>
+<Warning>Your Access Key and Secret Key give full access to your storage. Never share them or paste them into public places. **Generate New Key** makes the current keys stop working at once, so apps and scripts that use them will fail until you give them the new pair.</Warning>
 
 ## Related guides
 

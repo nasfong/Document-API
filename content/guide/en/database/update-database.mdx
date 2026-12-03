@@ -1,21 +1,61 @@
 ---
 title: Update a database
-description: Change an instance's IP whitelist or backup setting.
+description: Connect to your database, open the Admin Tool and manage the IP whitelist.
 order: 4
 ---
 
-You can change some settings of a database instance after you create it, such as the IP whitelist and backups.
+After you create an instance, you manage it from its page. The engine, name, version and password are set when you create it. What you change afterwards is who can connect from outside Cloud+, and your backups.
 
-## Steps
+## Open your instance
 
-1. Click **Cloud**, then open your **Database** card.
-2. On your instance, click the **Edit** icon.
-3. Change what you need, for example **IP Whitelists** or **Back Up**.
-4. Click **Update**.
+1. Open **Database** in the left menu.
+2. On your subscription card, click **View Instance List**.
 
-A message tells you the database was updated successfully.
+## Open the Admin Tool
 
-<Note>This guide could not show these screens, because an instance can't be created and removed again from the dashboard. The steps come from the earlier guide.</Note>
+On the **Overview** tab, the **Admin Tool** panel lets you browse your data and run queries in your browser. Click **Open Admin Tool**. It opens in a new tab.
+
+## Connect to your database
+
+The **Connection** tab has two cards:
+
+| Card | Use it when | What it shows |
+| --- | --- | --- |
+| **RunApp Connection** | You connect from a stack running inside Cloud+. | **Host Names**, **Port** and a **Connection String**. |
+| **External Connection** | You connect from outside Cloud+, for example from your own computer. | **Command Lines**, **Port**, **Admin Link** and, for MongoDB, a **URI**. |
+
+Each value has a copy button. Replace `<password>` in a connection string with your own password.
+
+**External Connection** stays locked until at least one IP address is on your whitelist. The card tells you to allow the IP address you will connect from first, and has an **Add IP** button.
+
+## Add an IP address to the whitelist
+
+The **IP Whitelist** card on the **Connection** tab lists the addresses that can reach your database from outside Cloud+.
+
+1. Click **Add** on the **IP Whitelist** card (or **Add IP** on the **External Connection** card).
+2. In **Add Trusted Source**, type an IP address or a CIDR range in **IP Address / CIDR**. You can also click one of the **Examples** to fill it in.
+3. Click **Add**.
+
+| Example | Meaning |
+| --- | --- |
+| `203.0.113.4` | One address |
+| `203.0.113.0/24` | A range |
+| `0.0.0.0/0` | Anyone (public) |
+
+The window rejects a value that is not a valid IP address or range, and an address that is already on the list.
+
+<Warning>`0.0.0.0/0` makes the database public. Anyone on the internet can try to connect, and only the password protects it. Use your own IP address instead if you can.</Warning>
+
+## Remove an IP address
+
+1. On the **IP Whitelist** card, click the remove button next to the address.
+2. In the confirmation, click **Remove**. Connections from that address are blocked.
+
+If it is the last address, nothing outside Cloud+ can connect to the database after you remove it.
+
+## Backups
+
+Turn backups on, pause them and restore from them on the **Backups** tab. See [Backup, restore and history](/guide/en/database/backup-restore).
 
 ## Related guides
 

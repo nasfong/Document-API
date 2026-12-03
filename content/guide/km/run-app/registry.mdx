@@ -8,16 +8,41 @@ order: 5
 
 ## បើកផ្ទាំង
 
-1. ចុច **Cloud** រួចបើកកាត **Run App** របស់អ្នក។
+1. នៅម៉ឺនុយខាងឆ្វេង ចុច **Run App** រួចចុច **View Stack List** លើ Plan របស់អ្នក។
 2. ចុចផ្ទាំង **Registry Authentication**។
 
-បញ្ជីបង្ហាញ Registry នីមួយៗជាមួយ **Registry Provider** និង **Username** ព្រមទាំងប៊ូតុង **Edit** និង **Remove** សម្រាប់ម្នាក់ៗ។ ចុច **Create Registry** ដើម្បីបន្ថែមមួយ។
+បញ្ជីបង្ហាញ Registry នីមួយៗជាមួយ **Registry Name**, **Host** និង **Username**។ ចំណុចបីក្រោម **Action** បើក **Edit** និង **Delete**។ ប្រើប្រអប់ស្វែងរកដើម្បីរក Registry ហើយចុច **Add Registry** ដើម្បីបន្ថែមមួយ។
 
 <Screenshot
   src="/guide-img/run-app/registry.webp"
-  alt="ផ្ទាំង Registry Authentication"
+  alt="ផ្ទាំង Registry Authentication ជាមួយ Registry មួយ"
   caption="ផ្ទាំង Registry Authentication។"
 />
+
+## បន្ថែម Registry
+
+1. ចុច **Add Registry**។
+2. នៅក្នុង **Provider** ជ្រើសរើស Registry របស់អ្នក៖ **Docker**, **AWS ECR**, **Azure**, **Quay.io**, **GitLab**, **Proget** ឬ **Custom Registry**។
+3. បញ្ចូល **Host** ឧទាហរណ៍ `docker.io`។
+4. បញ្ចូលព័ត៌មានចូលប្រើ។ សម្រាប់អ្នកផ្តល់សេវាភាគច្រើន វាគឺ **Username** និង **Access Token** របស់អ្នក។ វាលបន្ថែមអាស្រ័យលើអ្នកផ្តល់សេវា៖
+   - **AWS ECR**៖ **Access Key**, **Secret Key** និង **Region**។
+   - **Quay.io**៖ ក៏មាន **Organization Name** ដែរ។
+   - **Proget**៖ ក៏មាន **Base Url** ដែរ។
+5. ចុច **Create**។ ដើម្បីបិទផ្ទាំងដោយមិនរក្សាទុក ចុច **Cancel**។
+
+<Screenshot
+  src="/guide-img/run-app/registry-add.webp"
+  alt="ផ្ទាំង Create Registry ជាមួយ Provider, Host, Username និង Access Token"
+  caption="ផ្ទាំង Create Registry។"
+/>
+
+<Warning>Access Token របស់អ្នកជាអាថ៌កំបាំង។ កុំចែករំលែក ឬផ្សព្វផ្សាយវា។ ប្រើ Token ដែលអាចអានបានតែ Image ប៉ុណ្ណោះ បើ Registry របស់អ្នកអនុញ្ញាត។</Warning>
+
+## កែ ឬលុប Registry
+
+បើកម៉ឺនុយចំណុចបីរបស់ Registry រួចចុច **Edit** ឬ **Delete**។ អាថ៌កំបាំងសម្រាប់ចូលប្រើមិនត្រូវបានបង្ហាញម្តងទៀតទេ ដូច្នេះសូមបញ្ចូលវាម្តងទៀតពេលអ្នកកែ។
+
+<Warning>សេវាដែលប្រើ Registry ដែលបានលុប អាចបាត់បង់សិទ្ធិចូលប្រើ Image ឯកជនរបស់វា។</Warning>
 
 ## ប្រើ Registry ក្នុង Stack
 

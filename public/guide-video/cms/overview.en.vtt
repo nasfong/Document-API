@@ -1,10 +1,23 @@
 WEBVTT
 
-00:00:00.200 --> 00:00:05.318
-From the Cloud page, open your CMS card.
+00:00:00.400 --> 00:00:05.291
+Open CMS in the left menu.
 
-00:00:05.668 --> 00:00:08.726
-If you have no CMS yet, you see this message.
+00:00:05.791 --> 00:00:09.029
+Your sites is on the left. With no site yet, it says No CMS yet.
 
-00:00:09.076 --> 00:00:12.780
-Click Create to set one up.
+00:00:09.529 --> 00:00:13.094
+Your CMS Subscription is on the right, with the plan name and the days left.
+
+00:00:13.594 --> 00:00:16.727
+The card shows the Status, Renews On and Price.
+
+00:00:17.227 --> 00:00:21.094
+It also shows the CPU, RAM, Size and Max Bucket.
+
+00:00:21.594 --> 00:00:23.944
+Billing Dashboard opens your billing.
+
+00:00:24.444 --> 00:00:29.162
+Click Create CMS to set up your site.
+

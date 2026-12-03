@@ -1,72 +1,128 @@
 ---
 title: "Manage a stack: deploy, edit, start, stop and remove"
-description: Use the three-dot menu to run, change or delete a stack.
+description: Use the stack menu and the stack page to run, change or delete a stack and its services.
 order: 3
 ---
 
-Every stack card has a three-dot menu with its actions.
+You manage a stack from two places: the three-dot menu in the stack list, and the stack's own page.
 
-## Open the menu
+## Open the stack menu
 
-1. Click **Cloud**, then open your **Run App** card.
-2. On the stack's card, click the **three dots**.
+1. In the left menu, click **Run App**, then click **View Stack List** on your plan.
+2. In the stack list, click the **three dots** under **Action** on the stack's row.
 
 <Screenshot
   src="/guide-img/run-app/stack-menu.webp"
-  alt="The stack menu showing Deploy, Pull and Restart, Edit, Start, Stop and Remove"
-  caption="The stack menu. Actions that don't apply yet are greyed out."
+  alt="The stack menu showing View Detail, Edit, Rebuild Stack, Pull and Restart, Stop and Delete"
+  caption="The stack menu."
 />
 
 | Action | What it does |
 | --- | --- |
-| **Deploy** | Starts a stack you created but haven't deployed. |
-| **Pull & Restart** | Pulls the latest image and restarts the stack. |
+| **View Detail** | Opens the stack's page with its services. |
 | **Edit** | Opens the stack so you can change it. |
-| **Start** and **Stop** | Start or stop a stack. |
-| **Remove** | Deletes the stack. |
+| **Deploy** or **Rebuild Stack** | **Deploy** shows for a stack you saved but never deployed. It pulls the images and starts the stack. After the first deploy, it becomes **Rebuild Stack**: it removes the stack and creates it again on the latest images, and the services are down until it finishes. |
+| **Pull & Restart** | Fetches the latest images and restarts the containers. The stack itself stays as it is. It is off until the stack has been deployed once. |
+| **Stop** or **Start** | Only the one that applies shows. **Stop** brings the stack down. **Start** starts a stack that is stopped. |
+| **Delete** | Deletes the stack. |
+
+Some actions are off while the stack is **Processing**. Wait until it settles.
+
+## Stack status
+
+The **Deployment** column shows where your stack is. Hover over the badge for what it means.
+
+| Status | What it means |
+| --- | --- |
+| **Created** | The stack is saved but was never deployed. |
+| **Processing** | The stack is being deployed. |
+| **Deployed** | The stack is deployed. |
+| **Stopped** | The stack is stopped. |
+| **Failed** | The deployment failed. |
+
+<Note>The stack status shows the deployment. Each service inside it has its own status, so a **Deployed** stack doesn't tell you that every container is healthy. Open the stack to check its services.</Note>
 
 ## See a stack's services
 
-Click a stack's name to open it. The page lists each service with its **Status**, and the domain name and **DNS: CNAME** when you have set a domain.
+Click a stack's name, or **View Detail**, to open its page. At the top you see the stack name and its status, with **Edit** and **Delete** buttons.
 
 <Screenshot
   src="/guide-img/run-app/stack-detail.webp"
-  alt="The stack page listing its services"
-  caption="A stack's page lists its services and their status."
+  alt="The stack page with Stack Controls and the list of services"
+  caption="A stack's page: stack controls on top, services below."
 />
+
+- **Stack Controls** has **Rebuild Stack** (or **Deploy**), **Pull & Restart** and **Stop** (or **Start**). They act on every service in the stack at once.
+- **Services** lists each service with its **Service Name**, **Status** (such as **Running**), **Image**, **Domain** and **Replicas**. The three dots under **Actions** open the service's menu.
 
 ## Edit a stack
 
-1. Open the three-dot menu and click **Edit**.
-2. Change what you need. The form is the same as when you [created the stack](/guide/en/run-app/create-stack).
-3. Click **Save** to keep your changes, or **Pull & Update** to save and update the running stack.
+1. Open the three-dot menu and click **Edit**, or click **Edit** on the stack's page.
+2. Change what you need. The **Edit Stack** page is the same as when you [created the stack](/guide/en/run-app/create-stack).
+3. Click **Save** to keep your changes without starting anything, or **Deploy** to save and deploy the stack with them.
+
+## Work with a service
+
+Click a service's name to open it. The page has these controls:
+
+| Button | What it does |
+| --- | --- |
+| **Start** and **Stop** | Start or stop this service. |
+| **Restart** | Restarts the service on the image already on the server. |
+| **Pull & Update** | Fetches the latest image first, then recreates the container. |
 
 <Screenshot
-  src="/guide-img/run-app/edit.webp"
-  alt="The Edit Stack page"
-  caption="The Edit Stack page."
+  src="/guide-img/run-app/service-overview.webp"
+  alt="A service page on the Overview tab with the controls"
+  caption="A service page: controls on top and the Overview tab below."
 />
 
-## Remove a stack
+The tabs show:
 
-<Warning>Removing a stack deletes it. This cannot be undone.</Warning>
-
-1. Open the three-dot menu and click **Remove**.
-2. In **Confirm Delete**, check the stack name, then click **Delete**.
+- **Overview**: the **Resources**, **Registry**, **Domains**, **Container Image** and **Internal Host** of the service.
+- **Domains**: the host name and the generated domain. See [Add your own domain](/guide/en/run-app/domain).
+- **Environment**: the service's variables.
+- **Policy & Resource**: the replicas, CPU and memory, and the restart policy.
+- **Logs**: the output of your service.
 
 <Screenshot
-  src="/guide-img/run-app/remove-dialog.webp"
-  alt="The Confirm Delete window for a stack"
-  caption="Confirm Delete shows which stack you are removing."
+  src="/guide-img/run-app/service-policy.webp"
+  alt="The Policy and Resource tab of a service"
+  caption="The Policy & Resource tab shows the resources and the restart policy."
 />
+
+To change a service, click **Edit** at the top right of its page.
+
+### Update several services at once
+
+On the stack's page, tick the services you want, then click **Update**. A window asks you to confirm. **Pull latest image** downloads the newest version of each image before the containers are recreated. The services restart briefly.
+
+### Add a service
+
+On the stack's page, click **New Service**. A **Create Service** panel opens with the same **Service Info**, **Environment** and **Policy & Resource** tabs as the stack form. Click **Create Service** when you are done.
+
+<Screenshot
+  src="/guide-img/run-app/new-service.webp"
+  alt="The Create Service panel with the Service Info tab"
+  caption="The Create Service panel."
+/>
+
+### Remove a service
+
+In the service's three-dot menu, click **Remove**, then confirm.
+
+<Warning>Removing a service deletes the container and its data. This cannot be undone.</Warning>
+
+## Delete a stack
+
+<Warning>Deleting a stack deletes all of its services. This cannot be undone.</Warning>
+
+1. Open the three-dot menu and click **Delete**, or click **Delete** on the stack's page.
+2. In the confirmation, check the stack name, then click **Delete**.
 
 The stack disappears from the list, and your CPU and RAM usage goes back down.
 
-<Screenshot
-  src="/guide-img/run-app/list-after.webp"
-  alt="The Stack List after the stack is removed"
-  caption="The Stack List after the stack is removed."
-/>
+<Note>This guide did not run **Deploy**, **Delete**, **Remove** or **Update**, because they change or remove your running stacks. They are described from what the Cloud+ console shows for them.</Note>
 
 ## Related guides
 

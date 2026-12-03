@@ -1,72 +1,128 @@
 ---
 title: "គ្រប់គ្រង Stack៖ Deploy, Edit, Start, Stop និង Remove"
-description: ប្រើម៉ឺនុយចំណុចបីដើម្បីដំណើរការ ផ្លាស់ប្តូរ ឬលុប Stack។
+description: ប្រើម៉ឺនុយ Stack និងទំព័រ Stack ដើម្បីដំណើរការ ផ្លាស់ប្តូរ ឬលុប Stack និងសេវារបស់វា។
 order: 3
 ---
 
-កាត Stack នីមួយៗមានម៉ឺនុយចំណុចបីជាមួយសកម្មភាពរបស់វា។
+អ្នកគ្រប់គ្រង Stack ពីពីរកន្លែង៖ ម៉ឺនុយចំណុចបីក្នុងបញ្ជី Stack និងទំព័ររបស់ Stack ផ្ទាល់។
 
-## បើកម៉ឺនុយ
+## បើកម៉ឺនុយ Stack
 
-1. ចុច **Cloud** រួចបើកកាត **Run App** របស់អ្នក។
-2. នៅលើកាតរបស់ Stack ចុច **ចំណុចបី**។
+1. នៅម៉ឺនុយខាងឆ្វេង ចុច **Run App** រួចចុច **View Stack List** លើ Plan របស់អ្នក។
+2. នៅក្នុងបញ្ជី Stack ចុច **ចំណុចបី** ក្រោម **Action** លើជួរដេករបស់ Stack។
 
 <Screenshot
   src="/guide-img/run-app/stack-menu.webp"
-  alt="ម៉ឺនុយ Stack បង្ហាញ Deploy, Pull & Restart, Edit, Start, Stop និង Remove"
-  caption="ម៉ឺនុយ Stack។ សកម្មភាពដែលមិនទាន់អាចប្រើបានមានពណ៌ប្រផេះ។"
+  alt="ម៉ឺនុយ Stack បង្ហាញ View Detail, Edit, Rebuild Stack, Pull & Restart, Stop និង Remove"
+  caption="ម៉ឺនុយ Stack។"
 />
 
 | សកម្មភាព | មុខងារ |
 | --- | --- |
-| **Deploy** | ចាប់ផ្តើម Stack ដែលអ្នកបានបង្កើតប៉ុន្តែមិនទាន់ Deploy។ |
-| **Pull & Restart** | ទាញ Image ចុងក្រោយ ហើយចាប់ផ្តើម Stack ឡើងវិញ។ |
+| **View Detail** | បើកទំព័រ Stack ជាមួយសេវារបស់វា។ |
 | **Edit** | បើក Stack ដើម្បីឱ្យអ្នកអាចផ្លាស់ប្តូរ។ |
-| **Start** និង **Stop** | ចាប់ផ្តើម ឬបញ្ឈប់ Stack។ |
-| **Remove** | លុប Stack។ |
+| **Deploy** ឬ **Rebuild Stack** | **Deploy** បង្ហាញសម្រាប់ Stack ដែលអ្នករក្សាទុកប៉ុន្តែមិនទាន់ Deploy។ វាទាញ Image ហើយចាប់ផ្តើម Stack។ បន្ទាប់ពី Deploy លើកដំបូង វាក្លាយជា **Rebuild Stack**៖ វាដក Stack ចេញ ហើយបង្កើតវាឡើងវិញលើ Image ចុងក្រោយ ហើយសេវាបិទរហូតដល់វាបញ្ចប់។ |
+| **Pull & Restart** | ទាញ Image ចុងក្រោយ ហើយចាប់ផ្តើម Container ឡើងវិញ។ ខ្លួន Stack នៅដដែល។ វាបិទរហូតដល់ Stack ត្រូវបាន Deploy ម្តង។ |
+| **Stop** ឬ **Start** | បង្ហាញតែមួយដែលអាចប្រើបាន។ **Stop** បិទ Stack។ **Start** ចាប់ផ្តើម Stack ដែលបានបញ្ឈប់។ |
+| **Delete** | លុប Stack។ |
+
+សកម្មភាពខ្លះបិទនៅពេល Stack ស្ថិតក្នុងស្ថានភាព **Processing**។ សូមរង់ចាំរហូតដល់វាស្ងប់។
+
+## ស្ថានភាព Stack
+
+ជួរ **Deployment** បង្ហាញថា Stack របស់អ្នកស្ថិតនៅត្រង់ណា។ ដាក់ទស្សន៍ទ្រនិចលើស្លាកដើម្បីមើលអត្ថន័យ។
+
+| ស្ថានភាព | អត្ថន័យ |
+| --- | --- |
+| **Created** | Stack ត្រូវបានរក្សាទុក ប៉ុន្តែមិនធ្លាប់ Deploy។ |
+| **Processing** | Stack កំពុងត្រូវបាន Deploy។ |
+| **Deployed** | Stack ត្រូវបាន Deploy។ |
+| **Stopped** | Stack ត្រូវបានបញ្ឈប់។ |
+| **Failed** | ការ Deploy បរាជ័យ។ |
+
+<Note>ស្ថានភាព Stack បង្ហាញការ Deploy។ សេវានីមួយៗនៅខាងក្នុងមានស្ថានភាពផ្ទាល់ខ្លួន ដូច្នេះ Stack ដែល **Deployed** មិនប្រាប់ថា Container ទាំងអស់ដំណើរការល្អទេ។ សូមបើក Stack ដើម្បីពិនិត្យសេវារបស់វា។</Note>
 
 ## មើលសេវារបស់ Stack
 
-ចុចឈ្មោះរបស់ Stack ដើម្បីបើកវា។ ទំព័របង្ហាញសេវានីមួយៗជាមួយ **Status** ហើយបង្ហាញឈ្មោះ Domain និង **DNS: CNAME** នៅពេលអ្នកបានកំណត់ Domain។
+ចុចឈ្មោះរបស់ Stack ឬ **View Detail** ដើម្បីបើកទំព័ររបស់វា។ នៅខាងលើអ្នកឃើញឈ្មោះ Stack និងស្ថានភាពរបស់វា ជាមួយប៊ូតុង **Edit** និង **Delete**។
 
 <Screenshot
   src="/guide-img/run-app/stack-detail.webp"
-  alt="ទំព័រ Stack បង្ហាញបញ្ជីសេវារបស់វា"
-  caption="ទំព័ររបស់ Stack បង្ហាញសេវា និងស្ថានភាពរបស់វា។"
+  alt="ទំព័រ Stack ជាមួយ Stack Controls និងបញ្ជីសេវា"
+  caption="ទំព័ររបស់ Stack៖ Stack Controls នៅខាងលើ សេវានៅខាងក្រោម។"
 />
+
+- **Stack Controls** មាន **Rebuild Stack** (ឬ **Deploy**), **Pull & Restart** និង **Stop** (ឬ **Start**)។ ពួកវាធ្វើការលើសេវាទាំងអស់ក្នុង Stack ក្នុងពេលតែមួយ។
+- **Services** បង្ហាញសេវានីមួយៗជាមួយ **Service Name**, **Status** (ដូចជា **Running**), **Image**, **Domain** និង **Replicas**។ ចំណុចបីក្រោម **Actions** បើកម៉ឺនុយរបស់សេវា។
 
 ## កែ Stack
 
-1. បើកម៉ឺនុយចំណុចបី រួចចុច **Edit**។
-2. ផ្លាស់ប្តូរអ្វីដែលអ្នកត្រូវការ។ ទម្រង់ដូចគ្នានឹងពេលអ្នក[បង្កើត Stack](/guide/km/run-app/create-stack)។
-3. ចុច **Save** ដើម្បីរក្សាការផ្លាស់ប្តូរ ឬ **Pull & Update** ដើម្បីរក្សាទុក និងធ្វើបច្ចុប្បន្នភាព Stack ដែលកំពុងដំណើរការ។
+1. បើកម៉ឺនុយចំណុចបី រួចចុច **Edit** ឬចុច **Edit** នៅលើទំព័ររបស់ Stack។
+2. ផ្លាស់ប្តូរអ្វីដែលអ្នកត្រូវការ។ ទំព័រ **Edit Stack** ដូចគ្នានឹងពេលអ្នក[បង្កើត Stack](/guide/km/run-app/create-stack)។
+3. ចុច **Save** ដើម្បីរក្សាការផ្លាស់ប្តូរដោយមិនចាប់ផ្តើមអ្វី ឬ **Deploy** ដើម្បីរក្សាទុក និង Deploy Stack ជាមួយការផ្លាស់ប្តូរទាំងនោះ។
+
+## ធ្វើការជាមួយសេវា
+
+ចុចឈ្មោះរបស់សេវាដើម្បីបើកវា។ ទំព័រមានប៊ូតុងទាំងនេះ៖
+
+| ប៊ូតុង | មុខងារ |
+| --- | --- |
+| **Start** និង **Stop** | ចាប់ផ្តើម ឬបញ្ឈប់សេវានេះ។ |
+| **Restart** | ចាប់ផ្តើមសេវាឡើងវិញលើ Image ដែលមានស្រាប់នៅលើ Server។ |
+| **Pull & Update** | ទាញ Image ចុងក្រោយជាមុន រួចបង្កើត Container ឡើងវិញ។ |
 
 <Screenshot
-  src="/guide-img/run-app/edit.webp"
-  alt="ទំព័រ Edit Stack"
-  caption="ទំព័រ Edit Stack។"
+  src="/guide-img/run-app/service-overview.webp"
+  alt="ទំព័រសេវានៅផ្ទាំង Overview ជាមួយប៊ូតុងគ្រប់គ្រង"
+  caption="ទំព័រសេវា៖ ប៊ូតុងគ្រប់គ្រងនៅខាងលើ ហើយផ្ទាំង Overview នៅខាងក្រោម។"
 />
+
+ផ្ទាំងទាំងនោះបង្ហាញ៖
+
+- **Overview**៖ **Resources**, **Registry**, **Domains**, **Container Image** និង **Internal Host** របស់សេវា។
+- **Domains**៖ Host Name និង Domain ដែលបង្កើតឱ្យ។ សូមមើល[បន្ថែម Domain ផ្ទាល់ខ្លួន](/guide/km/run-app/domain)។
+- **Environment**៖ អថេររបស់សេវា។
+- **Policy & Resource**៖ Replicas, CPU និង Memory និង Restart Policy។
+- **Logs**៖ លទ្ធផលចេញពីសេវារបស់អ្នក។
+
+<Screenshot
+  src="/guide-img/run-app/service-policy.webp"
+  alt="ផ្ទាំង Policy និង Resource របស់សេវា"
+  caption="ផ្ទាំង Policy & Resource បង្ហាញធនធាន និង Restart Policy។"
+/>
+
+ដើម្បីផ្លាស់ប្តូរសេវា ចុច **Edit** នៅជ្រុងខាងលើខាងស្តាំនៃទំព័ររបស់វា។
+
+### ធ្វើបច្ចុប្បន្នភាពសេវាច្រើនក្នុងពេលតែមួយ
+
+នៅលើទំព័ររបស់ Stack ធីកសេវាដែលអ្នកចង់បាន រួចចុច **Update**។ ផ្ទាំងមួយសួរឱ្យអ្នកបញ្ជាក់។ **Pull latest image** ទាញយក Image កំណែថ្មីបំផុតមុននឹង Container ត្រូវបានបង្កើតឡើងវិញ។ សេវាចាប់ផ្តើមឡើងវិញមួយភ្លែត។
+
+### បន្ថែមសេវា
+
+នៅលើទំព័ររបស់ Stack ចុច **New Service**។ ផ្ទាំង **Create Service** នឹងបើក ជាមួយផ្ទាំង **Service Info**, **Environment** និង **Policy & Resource** ដូចទម្រង់ Stack។ ចុច **Create Service** នៅពេលអ្នកបញ្ចប់។
+
+<Screenshot
+  src="/guide-img/run-app/new-service.webp"
+  alt="ផ្ទាំង Create Service ជាមួយផ្ទាំង Service Info"
+  caption="ផ្ទាំង Create Service។"
+/>
+
+### ដកសេវាចេញ
+
+នៅក្នុងម៉ឺនុយចំណុចបីរបស់សេវា ចុច **Remove** រួចបញ្ជាក់។
+
+<Warning>ការ Remove សេវាលុប Container និងទិន្នន័យរបស់វា។ វាមិនអាចត្រឡប់វិញបានទេ។</Warning>
 
 ## លុប Stack
 
-<Warning>ការ Remove Stack គឺជាការលុបវា។ វាមិនអាចត្រឡប់វិញបានទេ។</Warning>
+<Warning>ការ Delete Stack លុបសេវាទាំងអស់របស់វា។ វាមិនអាចត្រឡប់វិញបានទេ។</Warning>
 
-1. បើកម៉ឺនុយចំណុចបី រួចចុច **Remove**។
-2. នៅក្នុង **Confirm Delete** ពិនិត្យឈ្មោះ Stack រួចចុច **Delete**។
-
-<Screenshot
-  src="/guide-img/run-app/remove-dialog.webp"
-  alt="ផ្ទាំង Confirm Delete សម្រាប់ Stack"
-  caption="Confirm Delete បង្ហាញ Stack ដែលអ្នកកំពុងលុប។"
-/>
+1. បើកម៉ឺនុយចំណុចបី រួចចុច **Delete** ឬចុច **Delete** នៅលើទំព័ររបស់ Stack។
+2. នៅក្នុងការបញ្ជាក់ ពិនិត្យឈ្មោះ Stack រួចចុច **Delete**។
 
 Stack បាត់ពីបញ្ជី ហើយការប្រើ CPU និង RAM របស់អ្នកថយចុះវិញ។
 
-<Screenshot
-  src="/guide-img/run-app/list-after.webp"
-  alt="Stack List បន្ទាប់ពីលុប Stack"
-  caption="Stack List បន្ទាប់ពីលុប Stack។"
-/>
+<Note>មគ្គុទ្ទេសក៍នេះមិនបានសាកល្បង **Deploy**, **Delete**, **Remove** ឬ **Update** ទេ ព្រោះវាផ្លាស់ប្តូរ ឬលុប Stack ដែលកំពុងដំណើរការរបស់អ្នក។ ពួកវាត្រូវបានពិពណ៌នាពីអ្វីដែល Cloud+ console បង្ហាញសម្រាប់ពួកវា។</Note>
 
 ## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
 

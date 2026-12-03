@@ -10,31 +10,29 @@ You can use your own domain for your CMS. You add it in Cloud+, then add a DNS r
 
 You can add it when you create the CMS, or later when you edit it.
 
-1. In the **Fill CMS Information** form, enter your domain in **Domain**. See [Create a CMS](/guide/en/cms/create-cms).
-2. Click **Create**.
+1. In the **Create CMS** panel, or the **Edit CMS** panel, type your domain in **Domain** (for example `example.com`) and press **Enter**. You can add more than one domain.
+2. Click **Create CMS**, or **Save Changes** if you are editing.
 
-## Step 2: copy the generated domain
+Hover over the information icon next to **Domain** for a reminder. For a new site, your domain points to the Sabay CNAME, and the change takes a moment to take effect. For an existing site, changing the domain restarts the application, so wait until it finishes.
 
-After the CMS is created, click the copy icon next to **Generated Domain**. You need this value for your DNS record.
+See [Create a CMS](/guide/en/cms/create-cms) and [Edit a CMS](/guide/en/cms/edit-cms).
 
-## Step 3: add a record at your DNS provider
+## Step 2: add a record at your DNS provider
 
-At your DNS provider (for example Cloudflare), add a record with these settings:
+At your DNS provider (for example Cloudflare), add a `CNAME` record for your domain that points to the Sabay CNAME of your CMS:
 
 | Setting | Value |
 | --- | --- |
 | Type | `CNAME` |
 | Name | `@` for your root domain, or a subdomain such as `www` |
-| Target | The Generated Domain you copied |
+| Target | The Sabay CNAME of your CMS |
 | Proxy status | **DNS only** (turn the proxy off if you use Cloudflare) |
 
 After you save, the new CNAME record appears in your DNS table.
 
-## Step 4: wait
+## Step 3: wait
 
 DNS changes usually take 5–30 minutes. In some cases they take up to 24 hours to work everywhere.
-
-<Note>These steps come from the earlier guide, because they happen at your DNS provider and need a created CMS.</Note>
 
 ## Related guides
 

@@ -4,12 +4,12 @@ description: Convert videos in your buckets into streaming formats.
 order: 1
 ---
 
-**Transcoder** converts digital media files (video or audio) from one format to another. Use it to prepare media for streaming on the web and mobile, to compress files, and to produce several resolutions for smooth playback.
+**Transcoder** converts digital media files (video or audio) from one format to another. Use it to prepare media for streaming on the web and mobile, to compress files, and to produce several resolutions for smooth playback. In the Cloud+ console it turns videos in your buckets into HLS and DASH streams in the resolutions you pick.
 
 ## Key topics
 
 - [Create a transcoder](/guide/en/transcoder/create-transcoder)
-- [Manage a transcoder: edit, history and remove](/guide/en/transcoder/manage-transcoder)
+- [Manage a transcoder](/guide/en/transcoder/manage-transcoder)
 - [Plans and pricing](/guide/en/transcoder/plan)
 
 <VideoGuide
@@ -25,24 +25,30 @@ order: 1
 
 ## Before you start
 
-- A [bucket](/guide/en/storage) to hold your media. A transcoder reads files from one bucket path and writes the results to another.
+- An active [Storage plan](/guide/en/storage/plan) and a [bucket](/guide/en/storage) to hold your media. Transcoder works on the files in your buckets, so its plans can only be bought once you have a Storage plan.
 - A Transcoder plan. See [Plans and pricing](/guide/en/transcoder/plan).
 
 ## Open Transcoder
 
-1. Sign in, then click **Cloud** on the Home page.
-2. Open your **Storage** card.
-3. Click the **Transcoder** tab.
+1. Sign in to the Cloud+ console.
+2. In the left menu, click **Storage**, then **Transcoder**.
 
-Each transcoder is a card showing its name, **Bucket**, **Format** (DASH, HLS), **Resolution** (FHD, HD, SD) and an **Estimate Total** price per minute. Click **Plan Setting** to see your plan.
+If you have no Transcoder plan yet, the page says **No Transcoder subscriptions yet** and offers a **New Subscription** button.
 
 <Screenshot
   src="/guide-img/transcoder/list.webp"
-  alt="The Transcoder tab listing transcoders"
-  caption="The Transcoder tab: one card for each transcoder."
+  alt="The Transcoder page with the Add Transcoder button, the transcoder count, the dashboard URL and the plan details"
+  caption="The Transcoder page."
 />
 
-<Note>You create a transcoder for a bucket. If you have more buckets, you can create more transcoders.</Note>
+## What you see on this page
+
+| Area | What it shows |
+| --- | --- |
+| **Add Transcoder** | The button in the blue banner. It opens the Transcoder dashboard in a new tab, where you set up a transcoder. |
+| **Total Transcoders** | How many transcoders you have. Click the refresh icon to update the number. |
+| **Dashboard URL** | The address of the Transcoder dashboard. Click it to open it in a new tab, or use the copy icon. |
+| **Subscription** | Your Transcoder plan: its name, days left, **Status**, **Renews On**, **Price**, the **Resolutions** it includes and the **Transcode Price** per minute for DASH and HLS. **Plan Settings** and **Billing Dashboard** are here too. |
 
 ## Related guides
 

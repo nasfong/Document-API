@@ -9,7 +9,7 @@ Your bucket is S3-compatible, so you can use the standard AWS SDK. This example 
 ## Before you start
 
 - A [bucket](/guide/en/storage/create-bucket).
-- Your **Access Key** and **Secret Key** from the Storage page.
+- Your **Access Key** and **Secret Key** from the **Access Keys** panel on the Storage page, or a sub-user's keys from [User Management](/guide/en/storage/users).
 - [Node.js](https://nodejs.org) installed.
 
 <Warning>Keep your keys out of your code and out of version control. The steps below store them in a `.env` file.</Warning>
@@ -98,7 +98,7 @@ node uploadFile.js
 
 When it works you see `Upload successful`.
 
-<Note>The `S3_ENDPOINT` in this example is the address from the earlier guide. Check the **Bucket URL** shown in your own dashboard.</Note>
+<Note>The `S3_ENDPOINT` in this example is the Storage address used in this guide. Compare it with the URL shown next to your bucket on the **Bucket** tab, and use that address if it differs.</Note>
 
 ## Related guides
 

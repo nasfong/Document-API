@@ -1,73 +1,64 @@
 ---
 title: Create a streaming service
-description: Create a streaming service from a bucket and get its Base URL.
+description: Create a streaming service from your buckets and get its Base URL.
 order: 2
 ---
 
-A streaming service connects to a bucket and gives you a **Base URL** for your player or app. You can create one from the **Streaming** tab.
+A streaming service connects to your buckets and gives you a **Base URL** for your player or app. You create it in the Stream console.
 
 ## Before you start
 
-- You need a [bucket](/guide/en/storage).
-- You need a **Streaming** plan with room for another service. See [Plans and subscriptions](/guide/en/streaming/plan).
+- You need a [bucket](/guide/en/storage) with the videos you want to stream.
+- You need a **Streaming** plan. See [Plans and subscriptions](/guide/en/streaming/plan).
 
-## Create the service
+## Open the Stream console
 
-1. Click **Cloud**, open the **Storage** card, then click the **Streaming** tab.
-2. Click the round **CREATE STREAMING** button at the bottom right.
+1. In the left menu of the Cloud+ console, open **Storage**, then click **Streaming**.
+2. On your plan's card, click **View Streaming**. The Stream console opens in a new tab.
 
-<Screenshot
-  src="/guide-img/streaming/01-create-streaming-button.webp"
-  alt="The Create Streaming button on the Streaming tab"
-  caption="Click CREATE STREAMING."
-/>
+If your plan has no streaming service yet, the page says **No Streaming yet** and shows a **Create Streaming** button.
 
-3. Fill in the streaming information:
+## Fill in the form
+
+Click **Create Streaming**. The form has these fields:
 
 | Field | What to enter |
 | --- | --- |
-| **Name** | The name of your streaming service. |
-| **Bucket** | Select the bucket to stream from. |
-| **Your Domain** | Optional. Turn it on and enter your own domain. See [Add your own domain](/guide/en/streaming/domain). |
+| **Name** | The name of your streaming service. Use lowercase letters, numbers, `_` and `-` only. |
+| **Buckets** | Select the buckets to stream from. The counter next to the label shows how many you picked out of your plan's **Max Bucket**. To add a bucket without leaving the form, open the list and click **Create bucket**. |
+| **Use my own domain** | Optional. Turn it on and enter your own domain in **Domain**. See [Add your own domain](/guide/en/streaming/domain). |
 
-<Note>If you don't turn on **Your Domain**, a domain is generated for you by default.</Note>
+<Note>If you leave **Use my own domain** off, a domain is generated for you. You find it on the **Domain** tab as **Public Domain**.</Note>
 
 <Screenshot
-  src="/guide-img/streaming/02-create-form.webp"
-  alt="The Create Streaming form with Name, Bucket and Your Domain"
-  caption="The streaming information form."
+  src="/guide-img/streaming/edit-dialog.webp"
+  alt="The streaming form with Name, Buckets and Use my own domain"
+  caption="The streaming form. It opens as Edit streaming when you change an existing service."
 />
 
-4. Click **Create**.
+Click **Create**. To leave without saving, click **Cancel**.
+
+<Note>This guide did not create a new streaming service, because the plan used for the screenshots already had one. The screenshot shows the same form in **Edit streaming**. In the form you open from **Create Streaming**, the title and the last button are **Create streaming** and **Create**.</Note>
 
 ## Use your Base URL
 
-When you finish the form, a screen shows the information you entered.
+When the service is ready, its **Status** shows **Running**. Open the **Overview** tab:
 
-1. Click **Streaming Home**.
-2. Use the **Base URL** of your new service in your player or app.
-
-<Screenshot
-  src="/guide-img/streaming/03-streaming-home.webp"
-  alt="The screen with the completed streaming information and the Streaming Home button"
-  caption="Click Streaming Home to continue."
-/>
-
-Your new service also appears as a card in the **Streaming List** with its **Status**, **Bucket**, **Base URL** and **Key**. To build a full playable link, see [Configure streaming: build and test](/guide/en/streaming/configure-streaming).
-
-## If you reach the limit
-
-When your plan's limit is reached, clicking **CREATE STREAMING** shows this alert:
-
-> You have reach limit of create Streaming. If you want to add more you can add plan to create more.
-
-The alert has a **NEW PLAN** button. Click it to add a plan, then create your service. See [Plans and subscriptions](/guide/en/streaming/plan).
+1. Under **Access**, find **BASE URL**.
+2. Click the copy icon next to it, then use it in your player or app.
 
 <Screenshot
-  src="/guide-img/streaming/04-limit-alert.webp"
-  alt="The alert shown when the Streaming create limit is reached, with a NEW PLAN button"
-  caption="The limit alert."
+  src="/guide-img/streaming/console-overview.webp"
+  alt="The Overview tab with the Stack Name, Status, Base URL, User key and Buckets"
+  caption="Copy the Base URL from the Access section."
 />
+
+The **User key** next to it is hidden. Click the eye icon to show it. You use the key to secure your stream. See [Configure streaming: build and test](/guide/en/streaming/configure-streaming).
+
+## Limits
+
+- Each Streaming plan has a **Max Bucket** limit. If you select more buckets than your plan allows, the form shows a message such as **Your plan allows up to 2 buckets** and you can't save.
+- Each Streaming plan holds one streaming service. Once it exists, the page shows **Edit Streaming** instead of a create button. To run more, add another plan. See [Plans and subscriptions](/guide/en/streaming/plan).
 
 ## Related guides
 

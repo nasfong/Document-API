@@ -36,8 +36,9 @@ order: 6
 
 ### 1. ចម្លង Streaming Base URL
 
-1. ចុច **Cloud** បើកកាត **Storage** រួចចុចផ្ទាំង **Streaming**។
-2. នៅលើធាតុ Streaming របស់អ្នក ចុច **Copy icon** ដើម្បីចម្លង **Base URL**។
+1. នៅម៉ឺនុយខាងឆ្វេងនៃ Cloud+ console បើក **Storage** រួចចុច **Streaming**។
+2. នៅលើកាតរបស់ Plan អ្នក ចុច **View Streaming**។ Stream console នឹងបើកក្នុងផ្ទាំងថ្មី។
+3. នៅផ្ទាំង **Overview** ក្រោម **Access** ចុចរូបចម្លងក្បែរ **Base URL**។
 
 ឧទាហរណ៍ Base URL៖
 
@@ -46,9 +47,9 @@ https://1fva91mecbzq0p.sabay.com
 ```
 
 <Screenshot
-  src="/guide-img/streaming/config/02-copy-base-url.webp"
-  alt="ផ្ទាំង Streaming ដែលមានរូបចម្លងសម្រាប់ Base URL"
-  caption="ចុច Copy icon ដើម្បីចម្លង Base URL។"
+  src="/guide-img/streaming/console-overview.webp"
+  alt="ផ្ទាំង Overview ជាមួយ Base URL និង User key ក្រោម Access"
+  caption="ចុចរូបចម្លងក្បែរ Base URL។"
 />
 
 <Screenshot
@@ -59,30 +60,11 @@ https://1fva91mecbzq0p.sabay.com
 
 ### 2. បន្ថែម Transcoder Path
 
-1. ចូលទៅផ្ទាំង **Transcoder**។
-2. ចុចម៉ឺនុយចំណុចបីលើធាតុ Transcoder របស់អ្នក រួចជ្រើសរើស **History**។
+1. នៅម៉ឺនុយខាងឆ្វេងនៃ Stream console ចុច **Transcoder**។
+2. បើកប្រវត្តិនៃសេវា Transcoder របស់អ្នក រួចបើកវីដេអូរបស់អ្នក។
+3. ក្រោម **Outputs** លទ្ធផលនីមួយៗនៃវីដេអូបង្ហាញឯកសាររបស់វា ឧទាហរណ៍ `master.m3u8` និង Streaming URL ជាមួយរូបចម្លង។ ចុចរូបចម្លងដើម្បីចម្លងវា។
 
-<Screenshot
-  src="/guide-img/streaming/config/04-transcoder-history.webp"
-  alt="ម៉ឺនុយនៃធាតុ Transcoder ដែលមាន History"
-  caption="បើកម៉ឺនុយ រួចជ្រើសរើស History។"
-/>
-
-3. អ្នកនឹងឃើញបញ្ជីឯកសារដែលបានបង្ហោះ ហើយត្រៀមរួចសម្រាប់ការបម្លែង។ ចុច **Icon** ដើម្បីមើលព័ត៌មានលម្អិត។
-
-<Screenshot
-  src="/guide-img/streaming/config/05-history-list.webp"
-  alt="បញ្ជីប្រវត្តិនៃឯកសារដែលបានបង្ហោះ"
-  caption="ចុច Icon ដើម្បីមើលព័ត៌មានលម្អិត។"
-/>
-
-4. ឯកសារនីមួយៗបង្ហាញ **directory** គុណភាពដែលបានជ្រើសរើស និងទម្រង់ Transcode។ ចុច **Copy icon** ដើម្បីចម្លង Path របស់ឯកសារ។ ឧទាហរណ៍ ឯកសារគឺ `master.m3u8`។
-
-<Screenshot
-  src="/guide-img/streaming/config/06-file-details.webp"
-  alt="ព័ត៌មានលម្អិតរបស់ឯកសារ ដែលមាន directory និង Copy icon"
-  caption="ចុច Copy icon ដើម្បីចម្លង Path។"
-/>
+បើលទ្ធផលណាមួយបង្ហាញ **No streaming URL yet** សូមបង្កើតមួយជាមុនដោយប្រើ **Generate streaming link** រួចជ្រើសរើសសេវា Streaming របស់អ្នកក្នុង **Streaming**។ សូមមើល [Transcoder](/guide/km/transcoder) សម្រាប់ជំហានទាំងនេះ។
 
 តំណដែលអ្នកចម្លងគឺ Transcoder Link។ ឧទាហរណ៍៖
 
@@ -90,7 +72,7 @@ https://1fva91mecbzq0p.sabay.com
 https://fsgw.sabay.com/BucketName/video/__transcoded__/FileName/master.m3u8
 ```
 
-ដើម្បីទទួលបាន **Transcoder Path** សូមលុប base URL (`https://fsgw.sabay.com/`) ចេញពី Transcoder Link។ អ្វីដែលនៅសល់គឺ Transcoder Path៖
+ដើម្បីទទួលបាន **Transcoder Path** សូមលុប base URL (`https://fsgw.sabay.com/`) ចេញពី Transcoder Link។ អ្វីដែលនៅសល់គឺ Transcoder Path។ បើតំណដែលអ្នកបានចម្លងមាន Host ខុសគ្នា Transcoder Path នៅតែជាអ្វីៗទាំងអស់ដែលនៅក្រោយ Host៖
 
 ```text
 BucketName/video/__transcoded__/FileName/master.m3u8
@@ -112,12 +94,12 @@ https://1fva91mecbzq0p.sabay.com/{token}/BucketName/video/__transcoded__/FileNam
 
 #### ជំហានរង 1៖ យក Secret Key របស់អ្នក
 
-នៅលើផ្ទាំង **Streaming** ចុច **Copy key icon** លើធាតុ Streaming របស់អ្នក ដើម្បីចម្លង Secret Key របស់អ្នក។
+នៅក្នុង Stream console បើកសេវា Streaming របស់អ្នក។ នៅផ្ទាំង **Overview** ក្រោម **Access** រក **User key**។ ចុចរូបភ្នែកដើម្បីបង្ហាញវា រួចចុចរូបចម្លងដើម្បីចម្លង Secret Key របស់អ្នក។
 
 <Screenshot
-  src="/guide-img/streaming/config/08-copy-key.webp"
-  alt="ធាតុ Streaming ដែលមាន Copy key icon"
-  caption="ចុច Copy key icon។"
+  src="/guide-img/streaming/console-overview.webp"
+  alt="ផ្ទាំង Overview ដែល User key ត្រូវបានលាក់ក្រោម Access"
+  caption="User key ត្រូវបានលាក់។ ប្រើរូបភ្នែកដើម្បីបង្ហាញវា និងរូបចម្លងដើម្បីចម្លងវា។"
 />
 
 <Warning>Key របស់អ្នកជាអាថ៌កំបាំង។ កុំចែករំលែក ឬផ្សព្វផ្សាយវា។ ឧទាហរណ៍នៅទំព័រនេះប្រើអក្សរជំនួស ដូចជា `your-secret-key`។</Warning>
@@ -127,7 +109,7 @@ https://1fva91mecbzq0p.sabay.com/{token}/BucketName/video/__transcoded__/FileNam
 ប្រើ [JWT Token](https://jwt.io/) ដើម្បីបង្កើត Token៖
 
 1. ជ្រើសរើស **JWT Encoder**។
-2. បិទភ្ជាប់ Secret Key ដែលអ្នកបានចម្លងពី **Streaming** (`your-secret-key`)។
+2. បិទភ្ជាប់ Secret Key ដែលអ្នកបានចម្លងពី **User key** (`your-secret-key`)។
 3. ចម្លង Token ដែលបានបង្កើត។
 
 <Screenshot
@@ -283,7 +265,7 @@ https://1fva91mecbzq0p.sabay.com/your-token/BucketName/video/__transcoded__/File
 </html>
 ```
 
-<Note>ឧបករណ៍សាកល្បង និងការបង្ហាញផ្ទាល់ជាទំព័រដាច់ដោយឡែក ដែលមិនត្រូវបានបើកឡើងវិញសម្រាប់មគ្គុទ្ទេសក៍នេះទេ។ មគ្គុទ្ទេសក៍នេះក៏មិនបានដំណើរការជំហានទាំងនេះឡើងវិញនៅលើ Dashboard បច្ចុប្បន្នដែរ។ ពួកវាមកពីមគ្គុទ្ទេសក៍ Config Streaming ចាស់។</Note>
+<Note>ឧបករណ៍សាកល្បង និងការបង្ហាញផ្ទាល់ជាទំព័រដាច់ដោយឡែក ដែលមិនត្រូវបានបើកឡើងវិញសម្រាប់មគ្គុទ្ទេសក៍នេះទេ។ ជំហាន Token និង URL បន្ទាប់ពីជំហាន console មកពីមគ្គុទ្ទេសក៍ Config Streaming ចាស់ ហើយមិនត្រូវបានដំណើរការឡើងវិញទេ។</Note>
 
 ## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
 

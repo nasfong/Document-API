@@ -9,7 +9,7 @@ Bucket របស់អ្នកត្រូវគ្នាជាមួយ S3 ដ
 ## មុនពេលចាប់ផ្តើម
 
 - [Bucket](/guide/km/storage/create-bucket) មួយ។
-- **Access Key** និង **Secret Key** របស់អ្នកពីទំព័រ Storage។
+- **Access Key** និង **Secret Key** របស់អ្នកពីផ្នែក **Access Keys** នៅទំព័រ Storage ឬ Key របស់ Sub-user ពី [User Management](/guide/km/storage/users)។
 - បានដំឡើង [Node.js](https://nodejs.org)។
 
 <Warning>កុំដាក់ Key របស់អ្នកក្នុងកូដ ឬក្នុង Version Control។ ជំហានខាងក្រោមរក្សាទុកវាក្នុងឯកសារ `.env`។</Warning>
@@ -98,7 +98,7 @@ node uploadFile.js
 
 នៅពេលដំណើរការបាន អ្នកនឹងឃើញ `Upload successful`។
 
-<Note>`S3_ENDPOINT` ក្នុងឧទាហរណ៍នេះគឺជាអាសយដ្ឋានពីមគ្គុទ្ទេសក៍ចាស់។ សូមពិនិត្យ **Bucket URL** ដែលបង្ហាញក្នុង Dashboard របស់អ្នក។</Note>
+<Note>`S3_ENDPOINT` ក្នុងឧទាហរណ៍នេះគឺជាអាសយដ្ឋាន Storage ដែលប្រើក្នុងមគ្គុទ្ទេសក៍នេះ។ សូមប្រៀបធៀបវាជាមួយ URL ដែលបង្ហាញក្បែរ Bucket របស់អ្នកនៅផ្ទាំង **Bucket** ហើយប្រើអាសយដ្ឋាននោះ បើវាខុសគ្នា។</Note>
 
 ## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
 

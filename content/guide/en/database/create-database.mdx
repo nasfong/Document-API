@@ -1,6 +1,6 @@
 ---
 title: Create a database
-description: Choose an engine, a version and a password for a new database instance.
+description: Choose an engine, a version, an IP whitelist and a root password for a new database instance.
 order: 2
 ---
 
@@ -19,56 +19,55 @@ Follow these steps to create a database instance.
 
 ## Before you start
 
-You need an active [Database plan](/guide/en/database/plan) with a cluster available.
+You need an active [Database plan](/guide/en/database/plan) that has no instance yet.
 
 ## Open the form
 
-1. Click **Cloud**, then open your **Database** card.
-2. Click the link in the message that says you don't have an instance yet. This opens the **Create Database** form.
+1. Open **Database** in the left menu.
+2. On your subscription card, click **View Instance List**.
+3. Click **Create Database**. This opens the **Create Database** window.
 
 <Screenshot
   src="/guide-img/database/create-form.webp"
-  alt="The Create Database form"
-  caption="The Create Database form. Create stays greyed out until the required fields are filled in."
+  alt="The Create Database window"
+  caption="The Create Database window."
 />
 
 ## Fill in the form
 
 | Field | What to enter |
 | --- | --- |
-| DB Type | Click **MySQL**, **MongoDB**, **PostgreSQL** or **MariaDB**. |
+| DB Type | Click the logo of **MySQL**, **MongoDB**, **PostgreSQL** or **MariaDB**. |
 | Name | A name for your instance. |
-| Version | Choose a version. The list depends on the DB Type you picked. |
-| IP Whitelists | Optional. Tick **Enable**, type an IP address and press **Enter**. Only addresses on the list can connect. |
-| Back Up | Optional. Tick **Enable** and choose a backup option. See [Backup, restore and history](/guide/en/database/backup-restore). |
-| DB Administrator | The administrator account. It is **root**. |
-| Password | Choose a password for the administrator. |
+| Version | Choose a version. The list depends on the DB Type you picked, and stays unavailable until you pick one. |
+| IP Whitelist | Optional. Tick **Enable**, type an IP address or a CIDR range such as `203.0.113.0/24`, and press **Enter** to add it. Add as many as you need. Only these addresses can connect from outside Cloud+. |
+| Password | The password of the database administrator (**root**). |
 
 <Screenshot
   src="/guide-img/database/create-filled.webp"
-  alt="The Create Database form with IP whitelist, backup option and password filled in"
-  caption="IP Whitelists and Back Up turned on, with the password rules shown."
+  alt="The Create Database window with MySQL, a name, a version and an IP address filled in, and the password rules shown"
+  caption="The password rules appear when you click the Password field."
 />
+
+If you tick **Enable** but add no address, the window asks for one (**IP whitelist is required**). Leave **Enable** unticked if you do not need outside access. You can add addresses later, see [Update a database](/guide/en/database/update-database).
 
 ### Password rules
 
-While you type, a box lists what your password needs:
+When you click the Password field, a box lists what your password needs:
 
-- At least one number
-- At least one uppercase letter
-- At least one lowercase letter
 - At least 8 characters
-- No special characters
-
-A strength bar shows how strong it is.
+- At least one lowercase letter
+- At least one uppercase letter
+- At least one number
+- Letters and numbers only
 
 <Warning>Remember your database password. Cloud+ is not responsible for it.</Warning>
 
 ## Create it
 
-Click **Create**. When the details are accepted, a summary screen appears. Click **DB Home** to finish.
+Click **Create**. The window closes and your instance appears on the page. It takes a little while to set up, and the status badge next to its name shows how it is going. Use **Cancel** (or the close button) if you do not want to create it.
 
-<Note>The summary screen after **Create** was not captured, because this account has a single cluster and a created instance can't be removed from the dashboard. The step comes from the earlier guide.</Note>
+Backups are not part of this window. You can turn them on afterwards, see [Backup, restore and history](/guide/en/database/backup-restore).
 
 ## Related guides
 
