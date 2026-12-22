@@ -5,7 +5,7 @@ description: Plans and subscriptions shared by every Cloud+ service.
 
 # Subscriptions
 
-Every Cloud+ service (Storage, Run App, Database, Transcoder, VPS, ...) is used
+Every Cloud+ service (Storage, Run App, Database, Transcoder, ...) is used
 through a **subscription** to one of its plans. The subscription service, whose
 operations use the `sb_` prefix, creates, upgrades, cancels and lists those
 subscriptions.
@@ -51,8 +51,7 @@ Each service page finds its subscription before calling its own API:
 - **Transcoder** does the same with `cloud_s3_transcoder`.
 - **Run App** and **Database** read one subscription by id with
   [`sb_getSubscriptionById`](/docs/subscriptions/subscriptions#get-subscription).
-  Its `id` is the `subscriptionId` those services take.
-- **VPS** sends the subscription id as a header (see [VPS headers](/docs/vps#headers)).
+  Its `id` is the `subscriptionId` those services take. {/* VPS is not launched yet: it sends the subscription id as a header. */}
 
 The web app's subscription list shows every subscription with
 [`sb_listSubscriptionByUser`](/docs/subscriptions/subscriptions#list-subscriptions-by-user).
@@ -61,6 +60,8 @@ The web app's subscription list shows every subscription with
 
 Subscriptions are grouped by service code. The same service is written two
 ways, depending on the input:
+
+{/* VPS is not launched yet. Hidden table row: | VPS | `cloud_vps` | `CLOUD_VPS` | */}
 
 | Service         | Service code (string)         | `sb_ServiceCode` enum         |
 | --------------- | ----------------------------- | ----------------------------- |
@@ -72,7 +73,6 @@ ways, depending on the input:
 | Streaming       | `cloud_storage_cache`         | `CLOUD_STORAGE_CACHE`         |
 | Live Stream     | `cloud_streaming`             | `CLOUD_STREAMING`             |
 | CMS             | `cloud_business_scdap_bundle` | `CLOUD_BUSINESS_SCDAP_BUNDLE` |
-| VPS             | `cloud_vps`                   | `CLOUD_VPS`                   |
 | Business Bundle | —                             | `CLOUD_BUSINESS_BUNDLE`       |
 | Account         | `cloud_user`                  | `CLOUD_USER`                  |
 

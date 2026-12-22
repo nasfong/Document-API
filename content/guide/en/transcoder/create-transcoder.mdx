@@ -1,20 +1,14 @@
 ---
 title: Create a transcoder
-description: Choose where your videos are, where results go, and which formats and resolutions you want.
+description: Set up a transcoder in the Stream console to turn your bucket videos into HLS and DASH streams.
 order: 2
 ---
 
-Follow these steps to create a transcoder.
+A transcoder is a saved set of settings: where your videos are, where the results go, and which formats and resolutions you want. You create it in the Stream console.
 
 <VideoGuide
   title="Create a transcoder"
   description="See how to set up a transcoder."
-  src="/guide-video/transcoder/create-transcoder.mp4"
-  poster="/guide-video/transcoder/create-transcoder.jpg"
-  captions={[
-    { lang: "en", label: "English", src: "/guide-video/transcoder/create-transcoder.en.vtt" },
-    { lang: "km", label: "ខ្មែរ", src: "/guide-video/transcoder/create-transcoder.km.vtt" },
-  ]}
 />
 
 ## Before you start
@@ -22,50 +16,70 @@ Follow these steps to create a transcoder.
 - An active [Transcoder plan](/guide/en/transcoder/plan).
 - A [bucket](/guide/en/storage/create-bucket) with your videos in a folder.
 
-## Open the form
+## Open the Create Transcoder form
 
-1. Click **Cloud**, open your **Storage** card, then click the **Transcoder** tab.
-2. Click **Create Transcoder**, the round button at the bottom right.
+1. In the Cloud+ console, click **Storage** in the left menu, then **Transcoder**.
+2. In the blue banner, click **Add Transcoder**. The Stream console opens in a new tab.
+3. In the Stream console left menu, click **Transcoder**.
+4. Click **Create Transcoder** at the top right.
 
 <Screenshot
-  src="/guide-img/transcoder/create-form.webp"
-  alt="The Create Transcoder form"
-  caption="The Create Transcoder form. The price estimate is on the right."
+  src="/guide-img/transcoder/list-console.webp"
+  alt="The Transcoder page in the Stream console with the Create Transcoder button and your plan on the right"
+  caption="The Transcoder page in the Stream console."
 />
+
+<Note>If you are already in the Stream console, you can go straight to **Transcoder** in its left menu.</Note>
 
 ## Fill in the form
 
+<Screenshot
+  src="/guide-img/transcoder/create-form-empty.webp"
+  alt="The empty Create Transcoder form with the price estimate on the right"
+  caption="The Create Transcoder form."
+/>
+
 | Field | What to enter |
 | --- | --- |
-| Transcoder Name | A name for the transcoder. |
-| Call-Back URL | The web address to notify when work happens. |
-| Bucket | Select the bucket that holds your videos, then enter at least one path (for example `/docs-demo/`). Click **+** to add more paths and the bin icon to remove one. |
-| Destination | Select the bucket and enter the path where the results are stored. |
-| Transcode | Tick **DASH**, **HLS** or both. |
-| Resolution | Tick **FHD**, **HD**, **SD** or any mix. |
-| Delete Original after Transcode | Optional. Removes the source video once it is converted. |
+| **Transcoder Name** | A name you will recognise, for example `my-transcoder`. |
+| **Source Bucket** | The bucket that holds your videos. To make a new one without leaving the form, open the list and click **Create bucket**. |
+| **Source Paths** | The folder inside the bucket that holds your videos, for example `videos/`. Click **Add Path** to add more folders. Click the bin icon to remove one. |
+| **Destination Bucket** | The bucket where the results are saved. |
+| **Destination Path** | The folder for the results, for example `transcoded/`. |
+| **Format** | **HLS** (Safari, iOS and most web players), **DASH** (Android, smart TVs and Chrome), or both. |
+| **Resolution** | **Full HD (1080p)**, **HD (720p)** or **SD (480p)**. Pick one or more. The resolutions available depend on your plan. |
+| **Delete source video after transcoding** | Off by default. When on, the original file is removed once every output is ready. This can't be undone. |
+| **Callback URL (optional)** | An address of your own, such as `https://example.com/callback`. Leave it empty if you don't need it. |
 
-On the right, **Estimate Total** shows the cost per minute and updates as you choose. **Detail** lists the price of each resolution, for example FHD 500, HD 400 and SD 300 KHR per minute. Click **BG Pricing Note** for the Business Gold pricing.
+When you pick formats and resolutions, a line under **Resolution** tells you how many streams you will get. Each format is produced in every resolution you pick. For example, HLS and DASH with Full HD and HD gives 4 streams.
 
-<Screenshot
-  src="/guide-img/transcoder/create-filled.webp"
-  alt="The Create Transcoder form filled in"
-  caption="A filled-in form: HLS and SD selected, with the estimate on the right."
-/>
+## Check the estimate
 
-<Warning>You are charged per minute of video you transcode, at the prices shown in **Detail**.</Warning>
-
-## Create it
-
-Click **Create**. A success screen shows your transcoder's name, bearer token, callback URL, bucket, destination, formats, resolutions and estimate. Click **Transcode Home** to go back, or **Add More Transcoder** to create another.
+The **Estimate** card on the right shows **Estimate Total** per minute of video, and the price of each format (HLS, DASH) and each resolution (FHD, HD, SD). The total updates as you choose. It also shows the price in BG per minute for people paying with BG.
 
 <Screenshot
-  src="/guide-img/transcoder/create-success.webp"
-  alt="The Transcoder Created Successfully screen"
-  caption="Transcoder Created Successfully."
+  src="/guide-img/transcoder/create-form-filled.webp"
+  alt="The Create Transcoder form filled in with HLS and DASH and Full HD and HD selected, and the estimate on the right"
+  caption="A filled-in form. The estimate shows the cost per minute."
 />
+
+<Warning>You are charged per minute of video you transcode. Check the **Estimate** before you save.</Warning>
+
+## Save the transcoder
+
+1. Check every field.
+2. Click **Create Transcoder**. To leave without saving, click **Cancel** or **Back to Transcoder**.
+
+The new transcoder appears in the list on the **Transcoder** page. To follow your videos, see [Manage a transcoder](/guide/en/transcoder/manage-transcoder).
+
+## Common questions
+
+**What are HLS and DASH?** They are two ways of streaming video. HLS works best on Safari, iPhones and most web players. DASH works best on Android, smart TVs and Chrome. Choose both if you are not sure.
+
+**Can I change a transcoder later?** Yes. Click **Edit** next to it in the list. See [Manage a transcoder](/guide/en/transcoder/manage-transcoder).
 
 ## Related guides
 
 - [Manage a transcoder](/guide/en/transcoder/manage-transcoder)
 - [Plans and pricing](/guide/en/transcoder/plan)
+- [Streaming](/guide/en/streaming)

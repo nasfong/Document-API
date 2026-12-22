@@ -1,20 +1,14 @@
 ---
 title: បង្កើត Transcoder
-description: ជ្រើសរើសកន្លែងដែលវីដេអូរបស់អ្នកនៅ កន្លែងដាក់លទ្ធផល និងទ្រង់ទ្រាយ ព្រមទាំងភាពច្បាស់ដែលអ្នកចង់បាន។
+description: រៀបចំ Transcoder ក្នុង Stream console ដើម្បីបម្លែងវីដេអូក្នុង Bucket របស់អ្នកទៅជា Stream HLS និង DASH។
 order: 2
 ---
 
-សូមធ្វើតាមជំហានទាំងនេះដើម្បីបង្កើត Transcoder។
+Transcoder គឺជាការកំណត់ដែលបានរក្សាទុក៖ វីដេអូរបស់អ្នកនៅកន្លែងណា លទ្ធផលទៅកន្លែងណា និងអ្នកចង់បានទ្រង់ទ្រាយ និងភាពច្បាស់អ្វីខ្លះ។ អ្នកបង្កើតវានៅក្នុង Stream console។
 
 <VideoGuide
   title="បង្កើត Transcoder"
   description="មើលរបៀបរៀបចំ Transcoder។"
-  src="/guide-video/transcoder/create-transcoder.mp4"
-  poster="/guide-video/transcoder/create-transcoder.jpg"
-  captions={[
-    { lang: "en", label: "English", src: "/guide-video/transcoder/create-transcoder.en.vtt" },
-    { lang: "km", label: "ខ្មែរ", src: "/guide-video/transcoder/create-transcoder.km.vtt" },
-  ]}
 />
 
 ## មុនពេលចាប់ផ្តើម
@@ -22,50 +16,70 @@ order: 2
 - [Plan Transcoder](/guide/km/transcoder/plan) ដែលកំពុងដំណើរការ។
 - [Bucket](/guide/km/storage/create-bucket) ដែលមានវីដេអូរបស់អ្នកក្នុង Folder មួយ។
 
-## បើកទម្រង់
+## បើកទម្រង់ Create Transcoder
 
-1. ចុច **Cloud** បើកកាត **Storage** របស់អ្នក រួចចុចផ្ទាំង **Transcoder**។
-2. ចុច **Create Transcoder** ជាប៊ូតុងមូលនៅជ្រុងខាងក្រោមខាងស្តាំ។
+1. នៅ Cloud+ console ចុច **Storage** នៅម៉ឺនុយខាងឆ្វេង រួចចុច **Transcoder**។
+2. នៅក្នុងបដាពណ៌ខៀវ ចុច **Add Transcoder**។ Stream console នឹងបើកក្នុងផ្ទាំងថ្មី។
+3. នៅម៉ឺនុយខាងឆ្វេងនៃ Stream console ចុច **Transcoder**។
+4. ចុច **Create Transcoder** នៅជ្រុងខាងលើខាងស្តាំ។
 
 <Screenshot
-  src="/guide-img/transcoder/create-form.webp"
-  alt="ទម្រង់ Create Transcoder"
-  caption="ទម្រង់ Create Transcoder។ ការប៉ាន់ស្មានតម្លៃនៅខាងស្តាំ។"
+  src="/guide-img/transcoder/list-console.webp"
+  alt="ទំព័រ Transcoder ក្នុង Stream console ជាមួយប៊ូតុង Create Transcoder និង Plan របស់អ្នកនៅខាងស្តាំ"
+  caption="ទំព័រ Transcoder ក្នុង Stream console។"
 />
+
+<Note>បើអ្នកនៅក្នុង Stream console រួចហើយ អ្នកអាចចុច **Transcoder** នៅម៉ឺនុយខាងឆ្វេងរបស់វាបានតែម្តង។</Note>
 
 ## បំពេញទម្រង់
 
+<Screenshot
+  src="/guide-img/transcoder/create-form-empty.webp"
+  alt="ទម្រង់ Create Transcoder ទទេ ជាមួយតម្លៃប៉ាន់ស្មាននៅខាងស្តាំ"
+  caption="ទម្រង់ Create Transcoder។"
+/>
+
 | វាល | អ្វីដែលត្រូវបញ្ចូល |
 | --- | --- |
-| Transcoder Name | ឈ្មោះសម្រាប់ Transcoder។ |
-| Call-Back URL | អាសយដ្ឋានគេហទំព័រដែលត្រូវជូនដំណឹងនៅពេលមានការងារកើតឡើង។ |
-| Bucket | ជ្រើសរើស Bucket ដែលមានវីដេអូរបស់អ្នក រួចបញ្ចូល Path យ៉ាងតិចមួយ (ឧទាហរណ៍ `/docs-demo/`)។ ចុច **+** ដើម្បីបន្ថែម Path ច្រើនទៀត និងរូបធុងសំរាមដើម្បីលុបមួយ។ |
-| Destination | ជ្រើសរើស Bucket ហើយបញ្ចូល Path ដែលលទ្ធផលត្រូវរក្សាទុក។ |
-| Transcode | ធីក **DASH**, **HLS** ឬទាំងពីរ។ |
-| Resolution | ធីក **FHD**, **HD**, **SD** ឬចម្រុះ។ |
-| Delete Original after Transcode | ជម្រើស។ លុបវីដេអូដើមបន្ទាប់ពីបម្លែងរួច។ |
+| **Transcoder Name** | ឈ្មោះដែលអ្នកងាយស្គាល់ ឧទាហរណ៍ `my-transcoder`។ |
+| **Source Bucket** | Bucket ដែលផ្ទុកវីដេអូរបស់អ្នក។ ដើម្បីបង្កើត Bucket ថ្មីដោយមិនចាកចេញពីទម្រង់ បើកបញ្ជី រួចចុច **Create bucket**។ |
+| **Source Paths** | Folder ក្នុង Bucket ដែលផ្ទុកវីដេអូរបស់អ្នក ឧទាហរណ៍ `videos/`។ ចុច **Add Path** ដើម្បីបន្ថែម Folder ទៀត។ ចុចរូបធុងសំរាមដើម្បីដកមួយចេញ។ |
+| **Destination Bucket** | Bucket ដែលរក្សាទុកលទ្ធផល។ |
+| **Destination Path** | Folder សម្រាប់លទ្ធផល ឧទាហរណ៍ `transcoded/`។ |
+| **Format** | **HLS** (Safari, iOS និង Web Player ភាគច្រើន) **DASH** (Android, Smart TV និង Chrome) ឬទាំងពីរ។ |
+| **Resolution** | **Full HD (1080p)**, **HD (720p)** ឬ **SD (480p)**។ ជ្រើសមួយ ឬច្រើន។ ភាពច្បាស់ដែលមានអាស្រ័យលើ Plan របស់អ្នក។ |
+| **Delete source video after transcoding** | បិទតាមលំនាំដើម។ ពេលបើក ឯកសារដើមត្រូវបានលុបបន្ទាប់ពីលទ្ធផលទាំងអស់រួចរាល់។ មិនអាចត្រឡប់វិញបានទេ។ |
+| **Callback URL (optional)** | អាសយដ្ឋានផ្ទាល់ខ្លួនរបស់អ្នក ដូចជា `https://example.com/callback`។ ទុកទទេបើអ្នកមិនត្រូវការ។ |
 
-នៅខាងស្តាំ **Estimate Total** បង្ហាញតម្លៃក្នុងមួយនាទី ហើយធ្វើបច្ចុប្បន្នភាពតាមការជ្រើសរើសរបស់អ្នក។ **Detail** រាយតម្លៃនៃភាពច្បាស់នីមួយៗ ឧទាហរណ៍ FHD 500, HD 400 និង SD 300 KHR ក្នុងមួយនាទី។ ចុច **BG Pricing Note** ដើម្បីមើលតម្លៃជា Business Gold។
+នៅពេលអ្នកជ្រើសទ្រង់ទ្រាយ និងភាពច្បាស់ បន្ទាត់មួយក្រោម **Resolution** ប្រាប់ថាអ្នកនឹងទទួលបាន Stream ប៉ុន្មាន។ ទ្រង់ទ្រាយនីមួយៗត្រូវបានបង្កើតក្នុងគ្រប់ភាពច្បាស់ដែលអ្នកជ្រើស។ ឧទាហរណ៍ HLS និង DASH ជាមួយ Full HD និង HD ផ្តល់ Stream ចំនួន 4។
 
-<Screenshot
-  src="/guide-img/transcoder/create-filled.webp"
-  alt="ទម្រង់ Create Transcoder ដែលបានបំពេញ"
-  caption="ទម្រង់ដែលបានបំពេញ៖ បានជ្រើស HLS និង SD ជាមួយការប៉ាន់ស្មាននៅខាងស្តាំ។"
-/>
+## ពិនិត្យតម្លៃប៉ាន់ស្មាន
 
-<Warning>អ្នកត្រូវបង់ប្រាក់ក្នុងមួយនាទីនៃវីដេអូដែលអ្នកបម្លែង តាមតម្លៃដែលបង្ហាញក្នុង **Detail**។</Warning>
-
-## បង្កើតវា
-
-ចុច **Create**។ អេក្រង់ជោគជ័យបង្ហាញឈ្មោះ Transcoder របស់អ្នក Bearer Token Callback URL Bucket Destination ទ្រង់ទ្រាយ ភាពច្បាស់ និងការប៉ាន់ស្មានតម្លៃ។ ចុច **Transcode Home** ដើម្បីត្រឡប់ក្រោយ ឬ **Add More Transcoder** ដើម្បីបង្កើតមួយទៀត។
+កាត **Estimate** នៅខាងស្តាំបង្ហាញ **Estimate Total** ក្នុងមួយនាទីនៃវីដេអូ និងតម្លៃនៃទ្រង់ទ្រាយនីមួយៗ (HLS, DASH) និងភាពច្បាស់នីមួយៗ (FHD, HD, SD)។ ចំនួនសរុបផ្លាស់ប្តូរតាមការជ្រើសរបស់អ្នក។ វាក៏បង្ហាញតម្លៃជា BG ក្នុងមួយនាទីសម្រាប់អ្នកបង់ជា BG ដែរ។
 
 <Screenshot
-  src="/guide-img/transcoder/create-success.webp"
-  alt="អេក្រង់ Transcoder Created Successfully"
-  caption="Transcoder Created Successfully។"
+  src="/guide-img/transcoder/create-form-filled.webp"
+  alt="ទម្រង់ Create Transcoder ដែលបានបំពេញ ជាមួយ HLS និង DASH និង Full HD និង HD ត្រូវបានជ្រើស និងតម្លៃប៉ាន់ស្មាននៅខាងស្តាំ"
+  caption="ទម្រង់ដែលបានបំពេញ។ តម្លៃប៉ាន់ស្មានបង្ហាញថ្លៃក្នុងមួយនាទី។"
 />
+
+<Warning>អ្នកត្រូវបង់ប្រាក់ក្នុងមួយនាទីនៃវីដេអូដែលអ្នកបម្លែង។ សូមពិនិត្យ **Estimate** មុនពេលរក្សាទុក។</Warning>
+
+## រក្សាទុក Transcoder
+
+1. ពិនិត្យគ្រប់វាល។
+2. ចុច **Create Transcoder**។ ដើម្បីចាកចេញដោយមិនរក្សាទុក ចុច **Cancel** ឬ **Back to Transcoder**។
+
+Transcoder ថ្មីនឹងបង្ហាញក្នុងបញ្ជីនៅទំព័រ **Transcoder**។ ដើម្បីតាមដានវីដេអូរបស់អ្នក សូមមើល[គ្រប់គ្រង Transcoder](/guide/km/transcoder/manage-transcoder)។
+
+## សំណួរញឹកញាប់
+
+**HLS និង DASH ជាអ្វី?** វាជាវិធីពីរក្នុងការ Stream វីដេអូ។ HLS ដំណើរការល្អបំផុតលើ Safari, iPhone និង Web Player ភាគច្រើន។ DASH ដំណើរការល្អបំផុតលើ Android, Smart TV និង Chrome។ ជ្រើសទាំងពីរបើអ្នកមិនប្រាកដ។
+
+**តើខ្ញុំអាចផ្លាស់ប្តូរ Transcoder ពេលក្រោយបានទេ?** បាន។ ចុច **Edit** ក្បែរវាក្នុងបញ្ជី។ សូមមើល[គ្រប់គ្រង Transcoder](/guide/km/transcoder/manage-transcoder)។
 
 ## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
 
 - [គ្រប់គ្រង Transcoder](/guide/km/transcoder/manage-transcoder)
 - [Plan និងតម្លៃ](/guide/km/transcoder/plan)
+- [Streaming](/guide/km/streaming)

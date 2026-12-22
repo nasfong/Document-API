@@ -6,53 +6,54 @@ order: 3
 
 Plan Database របស់អ្នកកំណត់ចំនួន CPU, RAM និងទំហំផ្ទុកដែល Instance របស់អ្នកទទួលបាន ព្រមទាំងចំនួន Cluster ដែលអ្នកអាចដំណើរការ។
 
-## បន្ថែម Plan ថ្មី
+## ជាវ Plan
 
-1. ចុច **Cloud** រួចបើកកាត **Database** របស់អ្នក។
-2. ចុច **New Plan** នៅជ្រុងខាងលើខាងស្តាំ។
-3. ជ្រើសរើស Plan រួចចុច **Next**។
-
-ទំព័របង្ហាញថាមាន Database អ្វីខ្លះ៖ MySQL, MongoDB, MariaDB និង PostgreSQL។
+1. បើក **Database** នៅម៉ឺនុយខាងឆ្វេង។
+2. ចុច **New Subscription** នៅជ្រុងខាងលើខាងស្តាំ។ ទំព័រ Plan **Database** បើក ហើយរាយ Plan។
+3. ជ្រើសរើស Plan រួចចុច **Try Now**។
+4. នៅ **Planning Info** អ្នកឃើញ Plan ដែលអ្នកបានជ្រើស។ ចុច **Hide other plans** ឬ **Change Plan** ដើម្បីបង្ហាញ Plan ផ្សេងទៀត ហើយជ្រើសមួយផ្សេង បន្ទាប់មកចុច **Continue with** និងឈ្មោះ Plan។
+5. នៅទំព័រ **Database Payment** ពិនិត្យ **Order Summary** ជ្រើសរើស **Khmer Riel** ឬ **Business Gold** រួចទូទាត់។ សូមចុចប៊ូតុងទូទាត់ ពេលអ្នកត្រៀមខ្លួនរួចប៉ុណ្ណោះ ព្រោះវាប្រើសមតុល្យរបស់អ្នក។
+6. នៅពេលការទូទាត់ជោគជ័យ អ្នកឃើញ **Subscription Active**។ ចុច **Done** រួចបង្កើត Database របស់អ្នក។ សូមមើល[បង្កើត Database](/guide/km/database/create-database)។
 
 <Screenshot
   src="/guide-img/database/new-plan.webp"
-  alt="ទំព័រ Add Database Plan បង្ហាញបញ្ជី Plan"
-  caption="ជ្រើសរើស Plan ដែលស័ក្តិសមនឹងអាជីវកម្មរបស់អ្នក។"
+  alt="ទំព័រ Plan Database បង្ហាញ Plan ចំនួនប្រាំពីរ"
+  caption="ជ្រើសរើស Plan ដែលស័ក្តិសមនឹងការងាររបស់អ្នក។"
 />
 
 Plan នៅពេលសរសេរឯកសារនេះ៖
 
-| Plan | តម្លៃក្នុងមួយខែ | CPU | RAM | Storage | Cluster |
-| --- | --- | --- | --- | --- | --- |
-| Starter | KHR 60,000 | 1 core | 1 GB | 15 GB | 1 |
-| Basic | KHR 100,000 | 1 core | 2 GB | 60 GB | 1 |
-| Standard | KHR 240,000 | 2 core | 4 GB | 60 GB | 1 |
-| Premium | KHR 480,000 | 4 core | 8 GB | 120 GB | 1 |
-| Pro | KHR 1,560,000 | 8 core | 16 GB | 150 GB | 2 |
-| Enterprise | KHR 1,610,000 | 12 core | 64 GB | 200 GB | 2 |
+| Plan | តម្លៃក្នុងមួយខែ | CPU | RAM | Size | Cluster | Cluster Charge |
+| --- | --- | --- | --- | --- | --- | --- |
+| Student | KHR 18,000 | 0.5 Core | 512 MB | 2 GB | 1 | KHR 16,200 |
+| Starter | KHR 60,000 | 1 Core | 1 GB | 15 GB | 1 | KHR 10,000 |
+| Basic | KHR 100,000 | 1 Core | 2 GB | 60 GB | 1 | KHR 90,000 |
+| Standard | KHR 240,000 | 2 Core | 4 GB | 60 GB | 1 | KHR 228,000 |
+| Premium | KHR 480,000 | 4 Core | 8 GB | 120 GB | 1 | KHR 456,000 |
+| Pro | KHR 1,560,000 | 8 Core | 16 GB | 150 GB | 2 | KHR 760,000 |
+| Enterprise | KHR 1,610,000 | 12 Core | 64 GB | 200 GB | 2 | KHR 10,000 |
 
-កាតនីមួយៗក៏បង្ហាញតម្លៃក្នុងមួយ Cluster ផងដែរ។ សូមពិនិត្យអេក្រង់ Plan សម្រាប់តួលេខជាក់លាក់នៃ Plan ដែលអ្នកជ្រើស។
+បើកាតបង្ហាញប៊ូតុង **+** នៅជាប់ **Clusters** អ្នកអាចបន្ថែម Cluster បាន ហើយតម្លៃនឹងផ្លាស់ប្តូរតាម។
 
-<Note>តម្លៃ និងដែនកំណត់អាចផ្លាស់ប្តូរ។ អេក្រង់ Plan តែងបង្ហាញតម្លៃបច្ចុប្បន្ន។</Note>
+<Note>តម្លៃ និងដែនកំណត់អាចផ្លាស់ប្តូរ។ ទំព័រ Plan តែងបង្ហាញតម្លៃបច្ចុប្បន្ន។</Note>
 
-## ជាវ Plan
+## ទូទាត់សម្រាប់ Plan
 
-បើអ្នកមិនទាន់មាន Plan Database ជំហានមានដូចខាងក្រោម៖
+ទំព័រ **Database Payment** បង្ហាញ **Order Summary**៖ Plan ចំនួន Cluster **Sub-total**, **VAT (10%)** និង **Total**។ នៅក្រោម **Payment Method** អ្នកអាចទូទាត់ពីសមតុល្យ **Khmer Riel** ឬ **Business Gold** របស់អ្នក។ ប៊ូតុងបង្ហាញចំនួនទឹកប្រាក់ត្រូវបង់ ហើយបន្ទាត់ក្រោមវាបង្ហាញថាកាបូបណាត្រូវបានកាត់ប្រាក់ និងមានទឹកប្រាក់ប៉ុន្មាន។
 
-1. **Account Verification**។ បញ្ចប់ការផ្ទៀងផ្ទាត់ រួចចុច **Next**។
-2. **Select a Plan**។ ជ្រើសរើស Plan ដែលស័ក្តិសមនឹងគម្រោងរបស់អ្នក។
-3. **Configure Clusters**។ កំណត់ចំនួន Cluster ដែលអ្នកត្រូវការ រួចចុច **Next**។ មគ្គុទ្ទេសក៍ចាស់ថា Plan នីមួយៗរួមបញ្ចូល 1 Cluster ហើយ Cluster បន្ថែមមានតម្លៃ 100 SC ឬ 100 KHR ក្នុងមួយ។ សូមពិនិត្យអេក្រង់ ព្រោះតម្លៃដែលបង្ហាញលើកាត Plan ខុសគ្នា។
-4. **Payment**។ បញ្ជាក់ Plan របស់អ្នក រួចចុច **Pay Now**។
-5. **Database information**។ បំពេញទម្រង់ រួចចុច **Create**។ សូមមើល[បង្កើត Database](/guide/km/database/create-database)។
+<Screenshot
+  src="/guide-img/database/payment.webp"
+  alt="ទំព័រ Database Payment ដែលមានសេចក្តីសង្ខេបការបញ្ជាទិញ និងវិធីទូទាត់"
+  caption="ពិនិត្យការបញ្ជាទិញ រួចទូទាត់។"
+/>
 
-បើសមតុល្យរបស់អ្នកមិនគ្រប់គ្រាន់ ផ្ទាំងលោតឡើងនឹងនាំអ្នកទៅទំព័រ Reload។
-
-<Note>ជំហានទូទាត់មិនត្រូវបានសាកល្បងឡើងវិញទេ ព្រោះវាប្រើសមតុល្យរបស់អ្នក។ ពួកវាមកពីមគ្គុទ្ទេសក៍ចាស់។</Note>
+បើសមតុល្យរបស់អ្នកមិនគ្រប់គ្រាន់ បង្អួច **Insufficient Balance** មានប៊ូតុង **Top Up**។ សូមមើល [Reload Coin](/guide/km/reload)។ បើអ្នកមិនទាន់បានបញ្ជាក់ទូរស័ព្ទ ឬអ៊ីមែលរបស់អ្នក ទំព័រ Plan បង្ហាញ **Confirm your contact info before subscribing** ដូច្នេះសូមធ្វើវាជាមុនសិន។
 
 ## Plan ច្រើន
 
-នៅពេលអ្នកជាវ Plan Database ច្រើនជាងមួយ ទំព័រ Database ផ្លាស់ប្តូរដើម្បីរាយ Plan នីមួយៗ ដើម្បីឱ្យអ្នកបើក Plan ដែលអ្នកចង់បាន។
+នៅពេលអ្នកមានការជាវ Database ច្រើនជាងមួយ ទំព័រ **Database** បង្ហាញកាតមួយសម្រាប់នីមួយៗ ដើម្បីឱ្យអ្នកបើកមួយដែលអ្នកចង់បានដោយប្រើ **View Instance List**។
 
 ## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
 
 - [បង្កើត Database](/guide/km/database/create-database)
+- [Reload Coin](/guide/km/reload)

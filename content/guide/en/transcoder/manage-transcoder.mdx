@@ -1,69 +1,121 @@
 ---
-title: "Manage a transcoder: edit, history and remove"
-description: Change a transcoder, see the files it converted, or delete it.
+title: Manage a transcoder
+description: Edit a transcoder, follow the status of your videos, get streaming URLs and remove what you no longer need.
 order: 3
 ---
 
-Every transcoder card has a three-dot menu with **Edit**, **History** and **Remove**.
+Use the Transcoder page in the Stream console to see your transcoders, check each video's progress and open its outputs. The Cloud+ console also shows your plan and a transcoder count.
 
-## Open the menu
+## Open the Transcoder page
 
-1. Click **Cloud**, open your **Storage** card, then click the **Transcoder** tab.
-2. On the transcoder's card, click the **three dots**.
+In the Stream console, click **Transcoder** in the left menu. You can also get there from the Cloud+ console: click **Storage**, then **Transcoder**, then use the dashboard address on that page.
 
 <Screenshot
-  src="/guide-img/transcoder/menu.webp"
-  alt="The transcoder menu showing Edit, History and Remove"
-  caption="The transcoder menu."
+  src="/guide-img/transcoder/list-console.webp"
+  alt="The Transcoder page in the Stream console with a table of transcoders and the Subscription card"
+  caption="The Transcoder page."
 />
+
+The table lists each transcoder:
+
+| Column | What it shows |
+| --- | --- |
+| **Name** | The transcoder's name. |
+| **Source** | The bucket and folders it reads from. Click **See more** if there are several. |
+| **Destination** | Where it saves the results. |
+| **Format** | **HLS**, **DASH** or both. |
+| **Resolution** | The resolutions it makes, such as Full HD, HD and SD. |
+| **Create Date** | When you created it. |
+| **Actions** | **Edit**, **View History** and the bin icon. |
+
+Use the search box to find a transcoder by name, bucket or path. Click the refresh icon to reload the list. The **Subscription** card on the right shows your plan, its **Status**, **Renews On**, **Price** and **Resolutions**. **Manage plans** and **Billing Dashboard** open the Cloud+ console.
 
 ## Edit a transcoder
 
-1. Click **Edit**.
-2. Change the fields you want. The form is the same as when you [created the transcoder](/guide/en/transcoder/create-transcoder).
-3. Click **Update**.
+1. Click **Edit** on the transcoder's row.
+2. Change the name, folders, formats, resolutions or other options.
+3. Click **Save Changes**. To leave without saving, click **Cancel**.
 
-<Screenshot
-  src="/guide-img/transcoder/edit.webp"
-  alt="The Edit Transcoder page"
-  caption="The Edit Transcoder page."
-/>
+The form is the same as in [Create a transcoder](/guide/en/transcoder/create-transcoder).
 
-## See the history
+## See the status of your videos
 
-1. Click **History**.
-2. The page lists the files this transcoder converted, with **Date**, **File Name**, **Duration**, **File Destination**, **Status** and an **Action** column. Use **Select Date Range** to filter. A new transcoder shows **No transcode history data**.
+1. Click **View History** on the transcoder's row.
+2. The table lists every video it has processed, with the **Date**, **File Name**, **Duration**, **File Destination** and **Status**.
 
 <Screenshot
   src="/guide-img/transcoder/history.webp"
-  alt="The Transcoder history page"
-  caption="The history page of a new transcoder."
+  alt="The history of a transcoder with the date, file name, duration, destination and status of each video"
+  caption="The history page lists every video the transcoder has processed."
 />
 
-From a file in the history you can open its details, choose a video format and click **Generate Streaming Link**. When the link is ready, a message says so, and you can preview the video in the built-in player.
+The **Status** badge tells you where each video is:
 
-<Note>Generating a streaming link needs a converted file, so it was not shown. The steps come from the earlier guide.</Note>
+| Status | Meaning |
+| --- | --- |
+| **Pending** or **Queued** | The video is waiting its turn. |
+| **Transcoding** or **Processing** | The video is being converted now. |
+| **Completed** | All outputs are ready. |
+| **Failed** | Something went wrong. |
 
-## Remove a transcoder
+Use **Filter by date** to narrow the list and the refresh icon to update it. If a video **Failed**, click **Retry** to transcode it again with the transcoder's current settings. A failed video may also be retried automatically for you. In that case **Retry** stays greyed out until it settles.
 
-<Warning>Removing a transcoder deletes it. This cannot be undone.</Warning>
+## Open a video's outputs
 
-1. Click **Remove**.
-2. In **Confirm Delete**, type the transcoder's name exactly as shown.
-3. Click **Confirm**.
+Click **View Detail** on a row. A panel opens with the video's details.
 
 <Screenshot
-  src="/guide-img/transcoder/remove-dialog.webp"
-  alt="The Confirm Delete window for a transcoder"
-  caption="Confirm Delete asks you to type the transcoder's name."
+  src="/guide-img/transcoder/detail-drawer.webp"
+  alt="The Transcode detail panel with tabs for each output, the source file details and a Generate streaming URL button"
+  caption="The Transcode detail panel."
 />
 
+- At the top, tabs for each output (for example **DASH**, **HLS**, **MP4 · HD** and **MP4 · SD**) let you preview it once it has a streaming URL.
+- **Source file** shows the original video's resolution, duration, file size, bitrate, frame rate and whether it has audio.
+- **Transcode** shows the formats and resolutions, **Started**, **Finished**, **Took**, and **Source after transcode** (for example **Kept**).
+- **Outputs** lists every file made, such as `master.m3u8` for HLS and `master.mpd` for DASH, and an MP4 file for each resolution.
+
 <Screenshot
-  src="/guide-img/transcoder/list-after.webp"
-  alt="The Transcoder list after the transcoder is removed"
-  caption="The transcoder is gone from the list."
+  src="/guide-img/transcoder/detail-outputs.webp"
+  alt="The Transcode and Outputs sections of the detail panel"
+  caption="Each output shows its file name and a streaming URL, once you generate one."
+/>
+
+## Get a streaming URL for an output
+
+An output shows **No streaming URL yet** until you generate one.
+
+1. Open the video's detail panel and pick the output tab you want.
+2. Click **Generate streaming URL**.
+3. In **Generate streaming link**, choose a streaming service under **Streaming**. It must be a service that serves the bucket where the output is saved.
+4. Click **Generate**. To leave, click **Cancel**.
+
+After that, the output shows its **Streaming URL** with a copy icon, and a play button to preview it in the panel. **Regenerate link** makes a new one.
+
+<Note>If the list says no streaming service serves your bucket, add the bucket to a streaming service first. See [Manage a streaming service](/guide/en/streaming/manage-streaming). To turn the URL into a protected link, see [Configure streaming: build and test](/guide/en/streaming/configure-streaming).</Note>
+
+## Remove a video's outputs
+
+In the history table, click the bin icon on a row, then confirm. This permanently removes the transcoded outputs of that video and can't be undone. You can't delete a video while it is still transcoding.
+
+## Delete a transcoder
+
+On the Transcoder page, click the bin icon on the transcoder's row and confirm in **Are you sure you want to delete this Transcoder?** This removes the transcoder's settings. Videos it already transcoded stay in your bucket.
+
+<Warning>Deleting can't be undone. If you only want to change a setting, use **Edit** instead.</Warning>
+
+## Check your plan from the Cloud+ console
+
+The Transcoder page in the Cloud+ console shows **Total Transcoders** (click the refresh icon to update it), the **Dashboard URL** (click it to open the Stream console, or use the copy icon), and your **Subscription** card. Click **Billing Dashboard** to open your invoices, or **Plan Settings** to see all your subscriptions.
+
+<Screenshot
+  src="/guide-img/transcoder/list.webp"
+  alt="The Transcoder page in the Cloud+ console with the transcoder count, the dashboard URL and the plan details"
+  caption="The Transcoder page in the Cloud+ console."
 />
 
 ## Related guides
 
 - [Create a transcoder](/guide/en/transcoder/create-transcoder)
+- [Plans and pricing](/guide/en/transcoder/plan)
+- [Streaming](/guide/en/streaming)

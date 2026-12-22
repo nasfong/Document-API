@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:04.634
+Click Create Stack.
+
+00:00:04.984 --> 00:00:08.563
+Enter a name for your stack.
+
+00:00:08.913 --> 00:00:11.104
+Enter a name for your service.
+
+00:00:11.454 --> 00:00:15.012
+Enter the container image to run.
+
+00:00:15.362 --> 00:00:19.224
+Policy & Resource sets restarts, CPU and memory. The defaults are fine to start.
+
+00:00:19.574 --> 00:00:24.308
+Click Create to save the stack. Create & Deploy would also start it.
+
+00:00:24.658 --> 00:00:28.869
+Your stack appears in the list with the status Created.

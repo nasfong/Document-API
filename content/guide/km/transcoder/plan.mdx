@@ -4,37 +4,43 @@ description: ជ្រើសរើស Plan Transcoder និងមើលថា�
 order: 4
 ---
 
-អ្នកត្រូវមាន Plan Transcoder មុនពេលអ្នកអាចបង្កើត Transcoder។
+អ្នកត្រូវមាន Plan Transcoder មុនពេលអ្នកអាចបង្កើត Transcoder។ អ្នកអាចទិញ Plan Transcoder បានលុះត្រាតែអ្នកមាន [Plan Storage](/guide/km/storage/plan) រួចហើយ ព្រោះ Transcoder ដំណើរការលើឯកសារក្នុង Bucket របស់អ្នក។ បើគ្មានទេ បញ្ជី Plan បង្ហាញ **Subscribe to Storage before Transcoder** និងប៊ូតុង **Subscribe to Storage**។
 
 ## ប្រភេទ Plan
 
-| Plan | របៀបដំណើរការ |
-| --- | --- |
-| **Basic** | បង់តែអ្វីដែលអ្នកត្រូវការ។ ជ្រើសរើសគុណភាពវីដេអូដែលអ្នកចង់បាន (FHD 1080p, HD 720p, SD 480p ដល់ 144p)។ គុណភាពលទ្ធផលនីមួយៗត្រូវបានគិតថ្លៃដោយឡែក។ |
-| **Bundle** | តម្លៃតែមួយសម្រាប់គ្រប់គុណភាពទាំងអស់។ អ្នកបម្លែងម្តង ហើយទទួលបានទាំងអស់ ដូច្នេះអ្នកមិនចាំបាច់ជ្រើសរើសគុណភាពម្តងមួយៗទេ។ |
+<Screenshot
+  src="/guide-img/transcoder/plans.webp"
+  alt="Plan Transcoder៖ Basic Plan និង Bundle Plan"
+  caption="Plan Transcoder ទាំងពីរ។"
+/>
 
-<Note>មគ្គុទ្ទេសក៍ចាស់បានរាយតម្លៃ Plan 40 SC និង 50 SC ក្នុងមួយខែ។ តម្លៃអាចផ្លាស់ប្តូរ ដូច្នេះសូមពិនិត្យអេក្រង់ Plan សម្រាប់តម្លៃបច្ចុប្បន្ន។</Note>
+| Plan | តម្លៃក្នុងមួយខែ | របៀបដំណើរការ |
+| --- | --- | --- |
+| **Basic Plan** | 4,000 KHR | បង់តែអ្វីដែលអ្នកត្រូវការ។ ជ្រើសរើសគុណភាពវីដេអូជាក់លាក់៖ FHD (1080p), HD (720p) និង SD (480p, 360p, 240p, 144p)។ Flavor នីមួយៗមានតម្លៃតិចតួចផ្ទាល់ខ្លួន ដែលស័ក្តិសមបើអ្នកត្រូវការតែភាពច្បាស់ពីរបីប៉ុណ្ណោះ។ |
+| **Bundle Plan** | 5,000 KHR | តម្លៃតែមួយសម្រាប់គ្រប់គុណភាព។ អ្នកបម្លែងម្តង ហើយទទួលបានគ្រប់ Flavor ចាប់ពី FHD (1080p) ដល់ SD (480p, 360p, 240p, 144p) រួចរាល់សម្រាប់ Streaming។ ការគិតថ្លៃតែមួយគ្របដណ្តប់លទ្ធផលទាំងអស់។ |
+
+<Note>តម្លៃអាចផ្លាស់ប្តូរ។ បញ្ជី Plan តែងបង្ហាញតម្លៃបច្ចុប្បន្ន។</Note>
 
 ## មើល Plan របស់អ្នក
 
-1. ចុច **Cloud** បើកកាត **Storage** របស់អ្នក រួចចុចផ្ទាំង **Transcoder**។
-2. ចុច **Plan Setting** នៅជ្រុងខាងលើខាងស្តាំ។
+1. នៅម៉ឺនុយខាងឆ្វេង ចុច **Storage** រួចចុច **Transcoder**។
+2. មើលកាត **Subscription** នៅខាងស្តាំ។
+
+វាបង្ហាញឈ្មោះ Plan របស់អ្នក **Status**, **Renews On**, **Price**, **Resolutions** ដែលរួមបញ្ចូល និង **Transcode Price** ក្នុងមួយនាទី។ ឧទាហរណ៍ Basic Plan បង្ហាញ DASH 500 KHR ក្នុងមួយនាទី និង HLS 400 KHR ក្នុងមួយនាទី។ ចុច **Plan Settings** ដើម្បីបើក **Billing Subscription**។
 
 ## ជាវ Plan
 
-1. ចុច **Create Transcoder**។ បើអ្នកគ្មាន Plan Dashboard នឹងស្នើឱ្យអ្នកជ្រើសរើសមួយ។
-2. ជ្រើសរើស **Basic** ឬ **Bundle** រួចចុច **Select Plan**។
-3. បញ្ជាក់ការទូទាត់ រួចចុច **Pay Now**។
-4. នៅពេលការទូទាត់ជោគជ័យ បំពេញទម្រង់ Transcoder រួចចុច **Create**។ សូមមើល[បង្កើត Transcoder](/guide/km/transcoder/create-transcoder)។
+1. នៅទំព័រ Transcoder ចុច **New Subscription**។ អ្នកក៏អាចបើកបញ្ជី Plan ហើយជ្រើសផ្ទាំង **Transcoder** របស់វាបានដែរ។
+2. ចុច **Try Now** លើ **Basic Plan** ឬ **Bundle Plan**។
+3. នៅទំព័រ **Planning Info** ចុច **Continue with** Plan របស់អ្នក។
+4. នៅទំព័រទូទាត់ ពិនិត្យការបញ្ជាទិញ ហើយជ្រើស **Khmer Riel** ឬ **Business Gold** រួចចុចប៊ូតុង **Pay**។
+5. នៅពេលការទូទាត់ជោគជ័យ ចុច **Add Transcoder** នៅទំព័រ Transcoder។ សូមមើល[បង្កើត Transcoder](/guide/km/transcoder/create-transcoder)។
 
-បើសមតុល្យរបស់អ្នកមិនគ្រប់គ្រាន់ ផ្ទាំងលោតឡើងនឹងនាំអ្នកទៅទំព័រ Reload។
+បើសមតុល្យរបស់អ្នកមិនគ្រប់គ្រាន់ សូមបញ្ចូលទឹកប្រាក់ជាមុន។ សូមមើល [Reload Coin](/guide/km/reload)។
 
-## ប្តូរ Plan របស់អ្នក
-
-ដើម្បីប្តូរ Plan សូម **បញ្ចប់** Plan បច្ចុប្បន្នរបស់អ្នក ឬ **កំណត់ពេលលុបចោល**។ បន្ទាប់ពីនោះអ្នកអាចជ្រើសរើស និងជាវ Plan ថ្មី។
-
-<Note>ជំហានជាវ និងប្តូរ Plan មកពីមគ្គុទ្ទេសក៍ចាស់ ព្រោះវាប្រើ ឬផ្លាស់ប្តូរសមតុល្យរបស់អ្នក។ ពួកវាមិនត្រូវបានសាកល្បងឡើងវិញទេ។</Note>
+<Note>ជំហានទូទាត់មិនត្រូវបានបញ្ចប់សម្រាប់មគ្គុទ្ទេសក៍នេះទេ ព្រោះវាប្រើសមតុល្យរបស់អ្នក។ ជំហានរហូតដល់ប៊ូតុង **Pay** មកពី Cloud+ console។ ដើម្បីប្តូរ ឬលុបចោល Plan សូមប្រើ **Plan Settings** នៅទំព័រ Transcoder។</Note>
 
 ## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
 
 - [បង្កើត Transcoder](/guide/km/transcoder/create-transcoder)
+- [Reload Coin](/guide/km/reload)

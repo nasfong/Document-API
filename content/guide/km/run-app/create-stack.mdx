@@ -4,7 +4,7 @@ description: រៀបចំ Stack ថ្មីជាមួយសេវាមួ
 order: 2
 ---
 
-**Stack** គឺជាក្រុមសេវាដែលដំណើរការកម្មវិធីរបស់អ្នកជាមួយគ្នា។ មគ្គុទ្ទេសក៍នេះណែនាំអ្នកឆ្លងកាត់ទម្រង់ Create Run App ទាំងមូល។
+**Stack** គឺជាក្រុមសេវាដែលដំណើរការកម្មវិធីរបស់អ្នកជាមួយគ្នា។ មគ្គុទ្ទេសក៍នេះណែនាំអ្នកឆ្លងកាត់ទំព័រ **Create Stack** ទាំងមូល។
 
 <VideoGuide
   title="បង្កើត Stack"
@@ -21,59 +21,63 @@ order: 2
 
 - [Plan Run App](/guide/km/run-app/plan) ដែលកំពុងដំណើរការ។
 - Container Image ដែលអ្នកចង់ដំណើរការ។ វាត្រូវតែគាំទ្រ `linux/amd64`។
+- CPU និង RAM ដែលនៅសល់ក្នុង Plan របស់អ្នក។ បើសេវារបស់អ្នកប្រើអស់ហើយ **Create Stack** នឹងបង្ហាញ **No resources left to allocate**។ ចុច **Upgrade Plan** ដើម្បីទទួលបានបន្ថែម ឬ **Later** ដើម្បីបិទ។ សូមមើល [Plan](/guide/km/run-app/plan)។
 
-## បើកទម្រង់
+## បើកទំព័រ
 
-1. ចុច **Cloud** រួចបើកកាត **Run App** របស់អ្នក។
-2. នៅផ្ទាំង **Stack List** ចុច **Create Stack**។
+1. នៅម៉ឺនុយខាងឆ្វេង ចុច **Run App**។
+2. នៅលើកាតរបស់ Plan អ្នក ចុច **View Stack List**។
+3. នៅផ្ទាំង **Stack-List** ចុច **Create Stack**។
 
-ទម្រង់ **Create Run App** នឹងបើក។
+ទំព័រ **Create Stack** នឹងបើក។ ដើម្បីចាកចេញដោយមិនរក្សាទុក ចុច **Cancel** ឬ **Back to Stack List**។
 
 ## 1. ដាក់ឈ្មោះ Stack របស់អ្នក
 
 | វាល | អ្វីដែលត្រូវបញ្ចូល |
 | --- | --- |
-| Stack Name | ឈ្មោះ Stack របស់អ្នក។ |
-| Shared Env | អថេរដែលសេវាទាំងអស់ចែករំលែក។ បញ្ចូល **Key** និង **Value** ឬចុច **Upload Variable From Env File**។ **Download Sample Env File** ផ្តល់ឧទាហរណ៍មួយ។ |
+| **Stack Name** | ឈ្មោះ Stack របស់អ្នក។ |
+| **Shared Environment** | អថេរដែលសេវាទាំងអស់ក្នុង Stack ទទួលបាន។ ចុច **Add a variable** រួចបញ្ចូល **Key** និង **Value** ឬចុច **Upload Env** ដើម្បីបំពេញពីឯកសារ។ **Download** ផ្តល់ឯកសារគំរូសម្រាប់ផ្ទុកឡើង។ |
 
 ## 2. ជ្រើសរើសរបៀបបញ្ចូលសេវា
 
-ជ្រើសរើសមួយក្នុងចំណោមបីផ្ទាំង៖
+ជ្រើសរើសមួយក្នុងចំណោមបួនផ្ទាំង៖
 
 - **Form**៖ បំពេញវាល។ ល្អបំផុតសម្រាប់អ្នកថ្មី។
-- **Editor (Beta)**៖ សរសេរ ឬបិទភ្ជាប់ឯកសារ `.yaml`។
-- **Upload (Beta)**៖ ផ្ទុកឡើងឯកសារ `.yaml` ឬ `.yml`។
+- **JSON**៖ សរសេរ ឬបិទភ្ជាប់ការកំណត់របស់អ្នកជា JSON។
+- **YAML**៖ សរសេរ ឬបិទភ្ជាប់ឯកសារបែប `docker-compose`។ បន្ទាត់ក្រោម Editor ប្រាប់អ្នកថា YAML ត្រឹមត្រូវឬអត់ ហើយអ្នកអាចទាញយកឯកសារគំរូ `docker-compose`។
+- **Upload**៖ ផ្ទុកឡើងឯកសារ `.yml`, `.yaml` ឬ `.json` ដើម្បីបំពេញទម្រង់។
 
 ## 3. បំពេញ Form
 
-សេវានីមួយៗមានបីផ្ទាំង៖ **Service Info**, **Environment** និង **Policy & Resource**។
+សេវានីមួយៗមានឈ្មោះមួយ និងបីផ្ទាំង៖ **Service Info**, **Environment** និង **Policy & Resource**។
 
 ### Service Info
 
 <Screenshot
   src="/guide-img/run-app/form-service.webp"
-  alt="ផ្ទាំង Service Info នៃទម្រង់ Create Run App"
+  alt="ផ្ទាំង Service Info នៃទម្រង់ Create Stack"
   caption="ផ្ទាំង Service Info។"
 />
 
 | វាល | អ្វីដែលត្រូវបញ្ចូល |
 | --- | --- |
-| Service Name | ឈ្មោះសេវារបស់អ្នក។ |
-| Domain Name | **Host Name** (ឧទាហរណ៍ `myapp.example.com`) និង **Container Port** ដែលកម្មវិធីរបស់អ្នកស្តាប់។ |
-| Container Image | Path របស់ Image ដែលត្រូវដំណើរការ ឧទាហរណ៍ `registry.hub.docker.com/library/busybox:latest`។ |
-| Registry Authentication | **Public** សម្រាប់ Image សាធារណៈ **Private** សម្រាប់ Image ឯកជន ឬ **Default**។ |
-| Entrypoint | ជម្រើស។ ពាក្យបញ្ជាដែល Container ចាប់ផ្តើម។ |
-| Depend On | ជម្រើស។ ជ្រើសរើសសេវាផ្សេងទៀតដែលត្រូវចាប់ផ្តើមមុន។ |
+| ឈ្មោះសេវា | ឈ្មោះសេវារបស់អ្នក នៅផ្នែកខាងលើនៃកាតរបស់សេវា។ |
+| **Container Image** | Path របស់ Image ដែលត្រូវដំណើរការ ឧទាហរណ៍ `registry.hub.docker.com/library/nginx:alpine`។ |
+| **Domain Name** | **Host Name** (ឧទាហរណ៍ `www.example.com`) និង **Container Port** ដែលកម្មវិធីរបស់អ្នកស្តាប់។ សូមមើល[បន្ថែម Domain ផ្ទាល់ខ្លួន](/guide/km/run-app/domain)។ |
+| **Registry Authentication** | **Public** សម្រាប់ Image សាធារណៈ។ **Private** សម្រាប់ Image ឯកជន៖ បន្ទាប់មកជ្រើសរើស Registry ក្នុងបញ្ជី។ សូមមើល [Registry Authentication](/guide/km/run-app/registry)។ |
+| **Entry Point** | ជម្រើស។ ពាក្យបញ្ជាដែល Container ចាប់ផ្តើម។ |
 
 <Warning>គាំទ្រតែ Image `linux/amd64` ប៉ុណ្ណោះ។ សូមបង្កើត Image របស់អ្នកដោយប្រើ `--platform linux/amd64`។</Warning>
 
+<Note>មានតែសេវាមួយក្នុង Stack ប៉ុណ្ណោះដែលអាចមាន Domain។ ពេលសេវាមួយមាន Domain រួចហើយ **Host Name** និង **Container Port** របស់សេវាផ្សេងទៀតត្រូវចាក់សោ ហើយមានកំណត់សម្គាល់បង្ហាញថាសេវាណាកាន់វា។</Note>
+
 ### Environment
 
-បញ្ចូល **Key** និង **Value** សម្រាប់អថេរដែលមានតែសេវានេះប៉ុណ្ណោះត្រូវការ។
+ចុច **Add variable** រួចបញ្ចូល **Key** និង **Value** សម្រាប់អថេរដែលមានតែសេវានេះប៉ុណ្ណោះត្រូវការ។
 
 <Screenshot
   src="/guide-img/run-app/form-environment.webp"
-  alt="ផ្ទាំង Environment"
+  alt="ផ្ទាំង Environment ជាមួយអថេរមួយ"
   caption="ផ្ទាំង Environment។"
 />
 
@@ -83,55 +87,55 @@ order: 2
 
 <Screenshot
   src="/guide-img/run-app/form-policy.webp"
-  alt="ផ្ទាំង Policy និង Resource"
+  alt="ផ្ទាំង Policy និង Resource ជាមួយ Restart Policy និងដែនកំណត់ធនធាន"
   caption="ផ្ទាំង Policy & Resource។"
 />
 
 | វាល | មុខងារ |
 | --- | --- |
-| Restart Condition | ពេលណាសេវាគួរចាប់ផ្តើមឡើងវិញ។ លំនាំដើមគឺ **ANY**។ |
-| Restart Delay | រយៈពេលរង់ចាំមុនចាប់ផ្តើមឡើងវិញ។ |
-| Restart Max Attempts | ចំនួនដងអតិបរមាដែលព្យាយាមចាប់ផ្តើមឡើងវិញ។ |
-| Restart Windows | រយៈពេលដែលការព្យាយាមទាំងនោះត្រូវបានរាប់។ |
-| Replicas | ចំនួនច្បាប់ចម្លងនៃសេវាដែលដំណើរការ។ |
-| CPU និង Memory | ចំនួន CPU និង Memory ដែលសេវាអាចប្រើ ឧទាហរណ៍ **0.5 CPU** និង **0.5 GB**។ |
+| **Restart Condition** | ពេលណាសេវាគួរចាប់ផ្តើមឡើងវិញ។ លំនាំដើមគឺ **Any**។ |
+| **Restart Delay (s)** | រយៈពេលរង់ចាំមុនចាប់ផ្តើមឡើងវិញ ឧទាហរណ៍ `5s`។ |
+| **Restart Max Attempts** | ចំនួនដងអតិបរមាដែលព្យាយាមចាប់ផ្តើមឡើងវិញ ឧទាហរណ៍ `5`។ |
+| **Restart Window (s)** | រយៈពេលដែលការព្យាយាមទាំងនោះត្រូវបានរាប់ ឧទាហរណ៍ `120s`។ |
+| **CPU** និង **Memory** | ចំនួន CPU និង Memory ដែលសេវាអាចប្រើ ឧទាហរណ៍ **0.5 CPU** និង **512 MB**។ |
+| **Replicas** | ចំនួនច្បាប់ចម្លងនៃសេវាដែលដំណើរការ។ ប្រអប់បង្ហាញចំនួនខ្ពស់បំផុតដែលអ្នកអាចកំណត់។ |
 
-ចុច **Add Service** បើ Stack របស់អ្នកត្រូវការសេវាច្រើនជាងមួយ។
+ចុច **Add Service** បើ Stack របស់អ្នកត្រូវការសេវាច្រើនជាងមួយ។ នៅលើកាតរបស់សេវាបន្ថែម **Remove** នឹងដកវាចេញវិញ។
 
-## ឬប្រើ Editor ឬ Upload
+## ឬប្រើផ្ទាំង JSON, YAML ឬ Upload
 
-**Editor (Beta)** បង្ហាញគំរូមួយដែលអ្នកអាចកែ ហើយទទួលឯកសារ `.yaml`។
+**YAML** បង្ហាញគំរូមួយដែលអ្នកអាចកែ។ វាលដូចគ្នានៅទីនោះ៖ Image, Port, `domainName`, Environment, ធនធាន `deploy` និង `restart_policy`។ Editor ពិនិត្យអត្ថបទរបស់អ្នកពេលអ្នកវាយ។
 
 <Screenshot
   src="/guide-img/run-app/editor.webp"
-  alt="ផ្ទាំង Editor ជាមួយគំរូ YAML"
-  caption="ផ្ទាំង Editor ចាប់ផ្តើមជាមួយគំរូមួយ។"
+  alt="ផ្ទាំង YAML ជាមួយគំរូមួយ"
+  caption="ផ្ទាំង YAML ចាប់ផ្តើមជាមួយគំរូមួយ។"
 />
 
-**Upload (Beta)** អនុញ្ញាតឱ្យអ្នកផ្ទុកឡើងឯកសារ `.yaml` ឬ `.yml` ជំនួសវិញ។
+**Upload** អនុញ្ញាតឱ្យអ្នកអូសទម្លាក់ឯកសារ ឬចុច **browse** រួចចុច **Upload**។
 
 <Screenshot
   src="/guide-img/run-app/upload.webp"
-  alt="ផ្ទាំង Upload"
+  alt="ផ្ទាំង Upload ជាមួយតំបន់ទម្លាក់ឯកសារ"
   caption="ផ្ទាំង Upload។"
 />
 
-## 4. Create ឬ Deploy
+## 4. Save ឬ Deploy
 
-<Screenshot
-  src="/guide-img/run-app/form-filled.webp"
-  alt="ទម្រង់ Create Run App ដែលបានបញ្ចូលឈ្មោះ Stack សេវា និង Image"
-  caption="ទម្រង់ដែលបានបំពេញ។"
-/>
+នៅខាងក្រោមទំព័រមានប៊ូតុងបី៖
 
-- ចុច **Create** ដើម្បីរក្សាទុក Stack ដោយមិនចាប់ផ្តើមវា។ វាបង្ហាញក្នុង Stack List ជាមួយស្ថានភាព **Created**។
-- ចុច **Create & Deploy** ដើម្បីរក្សាទុក និងចាប់ផ្តើមភ្លាមៗ។
+- **Save** រក្សាទុក Stack ដោយមិនចាប់ផ្តើមវា។ អ្នកត្រឡប់ទៅបញ្ជី Stack វិញ ហើយឃើញសារ **Stack created**។ Stack មិនទាន់ដំណើរការទេ។
+- **Deploy** រក្សាទុក Stack ទាញ Image របស់អ្នក និងចាប់ផ្តើមវាភ្លាមៗ។ អ្នកត្រឡប់ទៅបញ្ជី Stack វិញ ដែលវឌ្ឍនភាពរបស់ Stack បង្ហាញ។
+- **Cancel** បិទទំព័រដោយមិនរក្សាទុក។
 
 <Note>ការប្រើ CPU និង RAM នៃ Plan របស់អ្នកកើនឡើងភ្លាមៗនៅពេលបង្កើត Stack ទោះបីមិនទាន់ Deploy ក៏ដោយ។</Note>
 
-រង់ចាំរហូតដល់ស្ថានភាពរបស់ Stack បង្ហាញ **Running**។
+ដើម្បីចាប់ផ្តើម Stack ដែលអ្នករក្សាទុកដោយមិន Deploy សូមមើល[គ្រប់គ្រង Stack](/guide/km/run-app/manage-stack)។ រង់ចាំរហូតដល់ **Deployment** របស់ Stack បង្ហាញ **Deployed**។
+
+<Note>មគ្គុទ្ទេសក៍នេះមិនបានបង្កើត ឬ Deploy Stack ទេ ព្រោះវានឹងប្រើធនធាននៃ Plan របស់អ្នក។ រូបថតអេក្រង់បង្ហាញទម្រង់ជាមួយតម្លៃគំរូដែលមិនត្រូវបានរក្សាទុក។</Note>
 
 ## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
 
 - [គ្រប់គ្រង Stack](/guide/km/run-app/manage-stack)
 - [បន្ថែម Domain ផ្ទាល់ខ្លួន](/guide/km/run-app/domain)
+- [Registry Authentication](/guide/km/run-app/registry)

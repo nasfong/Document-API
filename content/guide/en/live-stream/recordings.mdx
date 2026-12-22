@@ -1,0 +1,77 @@
+---
+title: Recordings, logs and analytics
+description: Watch, download or delete past broadcasts, and see what happened in a room.
+order: 7
+---
+
+After a broadcast ends, you can review it in the Stream console.
+
+## Before you start
+
+Turn on recording for the room before you go live. See [Room settings and recording](/guide/en/live-stream/room-settings). A broadcast made before recording was on is not saved.
+
+## Watch, download or delete a recording
+
+1. In the Stream console, open **Live Stream**, then **Recorded**. The page lists streams that were kept as video-on-demand after they ended.
+2. Use **Search** to find a recording by name. The columns are **Name**, **Date recorded**, **Duration** and **Actions**.
+3. Click **Play** to watch it in a window.
+4. Click the menu next to **Play** for more:
+   - Under **Copy path**, choose **MP4** or **VOD**. This copies where the file is stored, so you can use it as a **Source** in a room.
+   - **Download MP4** downloads the file to your computer.
+   - **Delete** removes it.
+
+<Screenshot
+  src="/guide-img/live-stream/stream-console-recorded.webp"
+  alt="The Recorded page listing recordings with their date, duration, Play button and menu"
+  caption="The Recorded page. (sample data)"
+/>
+
+<Screenshot
+  src="/guide-img/live-stream/stream-console-recorded-actions.webp"
+  alt="The recording menu with Copy path for MP4 and VOD, Download MP4 and Delete"
+  caption="The menu next to Play. (sample data)"
+/>
+
+<Warning>Deleting a recording permanently removes the stored video. The room is kept. You cannot undo this.</Warning>
+
+## See what happened in a room
+
+Open the room and click the **Log** tab.
+
+| Sub-tab | What it shows |
+| --- | --- |
+| **Room activity** | A list of events with their **Date**. It says **Nothing has happened in this room yet.** if the room is new. |
+| **Recorded history** | Each recording with its **Started** time, **Duration**, **Size** and **Outputs**. |
+
+<Screenshot
+  src="/guide-img/live-stream/stream-console-room-recorded-history.webp"
+  alt="The Recorded history list on a room Log tab with start time, duration, size and outputs"
+  caption="Recorded history on the Log tab. (sample data)"
+/>
+
+Check **Room activity** first if a broadcast did not start as you expected.
+
+## See how your streams perform
+
+- A room's **Analytics** tab shows **Current Views**, **Total Views**, **Average Duration** and a chart.
+- The **Analytics** page under **Live Stream** shows **Total Views**, **Watch Minute**, **Average Duration**, **Growth Rate** and a chart. Choose **Last 3 months**, **Last 30 days** or **Last 7 days**.
+
+<Screenshot
+  src="/guide-img/live-stream/stream-console-analytics.webp"
+  alt="The Analytics page with four totals, a date range choice and a chart"
+  caption="The Analytics page. (sample data)"
+/>
+
+## Common questions
+
+**My recording is missing.**
+Check that recording was turned on and a bucket was chosen before the broadcast, and that your plan includes it. VOD recording needs a **Premium** or **Enterprise** plan.
+
+**Can I use a recording in another live stream?**
+Yes. Use **Copy path** and paste it as the **Source path** in a room. See [Go live with OBS and share the link](/guide/en/live-stream/go-live).
+
+## Related guides
+
+- [Room settings and recording](/guide/en/live-stream/room-settings)
+- [Create a room](/guide/en/live-stream/create-room)
+- [Storage](/guide/en/storage)

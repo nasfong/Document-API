@@ -1,21 +1,24 @@
 ---
 title: Streaming overview
-description: Deliver your media from a bucket with a streaming service and a Base URL.
+description: Deliver the videos in your buckets to your viewers with a streaming service and a Base URL.
 order: 1
 ---
 
-**Streaming** delivers media stored in your buckets to your viewers. A streaming service connects to your buckets and gives you a **Base URL** that you use in your player or app.
+**Streaming** serves the videos in your buckets to your players, cached close to your viewers. A streaming service connects to your buckets and gives you a **Base URL** that you use in your player or app.
+
+You find your Streaming plans in the Cloud+ console. You create and manage the streaming service itself in the **Stream console** (it shows the name **Cloud+ Media**), which opens from your plan.
 
 ## Key topics
 
 - [Create a streaming service](/guide/en/streaming/create-streaming)
-- [Manage a streaming service](/guide/en/streaming/manage-streaming): generate a new key, edit, and why you can't delete
+- [Manage a streaming service](/guide/en/streaming/manage-streaming): generate a new key and edit your service
 - [Add your own domain](/guide/en/streaming/domain)
 - [Plans and subscriptions](/guide/en/streaming/plan)
 - [Configure streaming: build and test](/guide/en/streaming/configure-streaming)
 
 ## Before you start
 
+- You need an active **Storage** plan. Streaming works on the files in your buckets, so a Streaming plan can only be added to an active Storage plan.
 - You need an active **Streaming** plan. See [Plans and subscriptions](/guide/en/streaming/plan).
 - You need at least one [bucket](/guide/en/storage).
 
@@ -30,35 +33,74 @@ order: 1
   ]}
 />
 
-## Open the Streaming tab
+## Open Streaming
 
-1. Click **Cloud**.
-2. Open the **Storage** card.
-3. Click the **Streaming** tab.
+In the left menu, open **Storage**, then click **Streaming**. You can also click the **Streaming** card under **Media & Content** on the Home page.
 
 <Screenshot
   src="/guide-img/streaming/streaming-list.webp"
-  alt="The Streaming tab showing the usage, the DNS CNAME value and the streaming list"
-  caption="The Streaming tab."
+  alt="The Streaming page in the Cloud+ console with one Streaming subscription card"
+  caption="The Streaming page lists your Streaming subscriptions."
 />
 
 ## What the page shows
 
+Under **Your Subscriptions**, each Streaming plan has a card:
+
 | Area | What it shows |
 | --- | --- |
-| **Usage** | Your **Data Transfer**, for example 0 GB of 40 GB. |
-| **DNS: CNAME** | A value box with a copy icon. You use it when you [add your own domain](/guide/en/streaming/domain). |
-| **Streaming List** | One card for each streaming service. |
+| Plan name | The plan, for example **Basic**, and how many days are left. |
+| Bucket badges | The streaming service on this plan and how many buckets it serves. |
+| Plan details | **Status**, **Renews On**, **Price**, **Transfer**, **CPU**, **RAM** and **Max Bucket**. |
+| **View Streaming** | Opens the Stream console for this plan in a new tab. |
 
-Each card in the **Streaming List** shows:
+At the top right of the page:
 
-- The service **name**.
-- The **Status**, for example **Running**.
-- The connected **Bucket** names.
-- The **Base URL**.
-- The **Key**, which is hidden.
+- **Refresh** reloads your subscriptions.
+- **Billing Dashboard** opens your billing.
+- **New Subscription** opens the Streaming plans. See [Plans and subscriptions](/guide/en/streaming/plan).
 
-At the top right there is a **NEW PLAN** button. At the bottom right there is a round **CREATE STREAMING** button.
+## Open the Stream console
+
+Click **View Streaming** on your plan's card. The Stream console (it shows the name **Cloud+ Media**) opens in a new tab. Its left menu has **Dashboard**, **Live Stream**, **Streaming** and **Transcoder**.
+
+The **Dashboard** shows one card for each service: **Live Stream**, **Streaming** and **Transcoder**. Each card says how many you have and has a button to open it, such as **Open Streaming**.
+
+<Screenshot
+  src="/guide-img/streaming/console-dashboard.webp"
+  alt="The Stream console Dashboard with cards for Live Stream, Streaming and Transcoder"
+  caption="The Stream console Dashboard."
+/>
+
+Click **Streaming** in the left menu to see your plans. Each plan has a card with its details and a **View Streaming** link, and **New Subscription** adds another plan.
+
+<Screenshot
+  src="/guide-img/streaming/console-streaming-list.webp"
+  alt="The Streaming page in the Stream console with one Streaming plan card"
+  caption="The Streaming page in the Stream console lists your plans."
+/>
+
+Click **View Streaming** on a card to open the service itself.
+
+<Screenshot
+  src="/guide-img/streaming/service-overview.webp"
+  alt="A streaming service with the Overview tab, the Base URL, the user key and the Usage panel"
+  caption="A streaming service: the service on the left, your plan and Transfer on the right."
+/>
+
+| Area | What it shows |
+| --- | --- |
+| **Overview** tab | The **Stack Name**, **Status** (for example **Running**), the date it was **Created**, the **Base URL** and **User key** under **Access**, and the **Buckets** it serves. |
+| **Domain** tab | Your public domain and the DNS record for your own domain. See [Add your own domain](/guide/en/streaming/domain). |
+| **Edit Streaming** | Changes the name, the buckets and the domain. See [Manage a streaming service](/guide/en/streaming/manage-streaming). |
+| **Usage** | Your billing period, your plan details and a **Transfer** gauge that shows your data transfer out of your plan's limit. |
+| **Manage plans** and **Billing Dashboard** | Open your plans and your billing in the Cloud+ console. |
+
+## Your first stream, in short
+
+1. [Create a streaming service](/guide/en/streaming/create-streaming) and copy its **Base URL**.
+2. [Transcode your videos](/guide/en/transcoder/create-transcoder) into HLS or DASH.
+3. [Build the full streaming URL and test it](/guide/en/streaming/configure-streaming).
 
 ## Related guides
 

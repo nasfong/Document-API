@@ -1,6 +1,6 @@
 ---
 title: បង្កើត Database
-description: ជ្រើសរើស Engine Version និងពាក្យសម្ងាត់សម្រាប់ Database Instance ថ្មី។
+description: ជ្រើសរើស Engine, Version, IP Whitelist និងពាក្យសម្ងាត់ root សម្រាប់ Database Instance ថ្មី។
 order: 2
 ---
 
@@ -19,56 +19,55 @@ order: 2
 
 ## មុនពេលចាប់ផ្តើម
 
-អ្នកត្រូវមាន [Plan Database](/guide/km/database/plan) ដែលកំពុងដំណើរការ និងមាន Cluster ទំនេរ។
+អ្នកត្រូវមាន [Plan Database](/guide/km/database/plan) ដែលកំពុងដំណើរការ ហើយមិនទាន់មាន Instance។
 
 ## បើកទម្រង់
 
-1. ចុច **Cloud** រួចបើកកាត **Database** របស់អ្នក។
-2. ចុចតំណក្នុងសារដែលប្រាប់ថាអ្នកមិនទាន់មាន Instance។ វានឹងបើកទម្រង់ **Create Database**។
+1. បើក **Database** នៅម៉ឺនុយខាងឆ្វេង។
+2. នៅលើកាតការជាវរបស់អ្នក ចុច **View Instance List**។
+3. ចុច **Create Database**។ វានឹងបើកបង្អួច **Create Database**។
 
 <Screenshot
   src="/guide-img/database/create-form.webp"
-  alt="ទម្រង់ Create Database"
-  caption="ទម្រង់ Create Database។ ប៊ូតុង Create នៅពណ៌ប្រផេះរហូតដល់អ្នកបំពេញវាលដែលចាំបាច់។"
+  alt="បង្អួច Create Database"
+  caption="បង្អួច Create Database។"
 />
 
 ## បំពេញទម្រង់
 
 | វាល | អ្វីដែលត្រូវបញ្ចូល |
 | --- | --- |
-| DB Type | ចុច **MySQL**, **MongoDB**, **PostgreSQL** ឬ **MariaDB**។ |
+| DB Type | ចុចឡូហ្គោ **MySQL**, **MongoDB**, **PostgreSQL** ឬ **MariaDB**។ |
 | Name | ឈ្មោះសម្រាប់ Instance របស់អ្នក។ |
-| Version | ជ្រើសរើស Version។ បញ្ជីអាស្រ័យលើ DB Type ដែលអ្នកបានជ្រើស។ |
-| IP Whitelists | ជម្រើស។ ធីក **Enable** វាយអាសយដ្ឋាន IP រួចចុច **Enter**។ មានតែអាសយដ្ឋានក្នុងបញ្ជីប៉ុណ្ណោះដែលអាចភ្ជាប់បាន។ |
-| Back Up | ជម្រើស។ ធីក **Enable** ហើយជ្រើសរើសជម្រើស Backup។ សូមមើល [Backup, Restore និង History](/guide/km/database/backup-restore)។ |
-| DB Administrator | គណនីអ្នកគ្រប់គ្រង។ វាគឺ **root**។ |
-| Password | ជ្រើសរើសពាក្យសម្ងាត់សម្រាប់អ្នកគ្រប់គ្រង។ |
+| Version | ជ្រើសរើស Version។ បញ្ជីអាស្រ័យលើ DB Type ដែលអ្នកបានជ្រើស ហើយមិនអាចប្រើបានទេ រហូតដល់អ្នកជ្រើសមួយ។ |
+| IP Whitelist | ជម្រើស។ ធីក **Enable** វាយអាសយដ្ឋាន IP ឬជួរ CIDR ដូចជា `203.0.113.0/24` រួចចុច **Enter** ដើម្បីបន្ថែម។ បន្ថែមបានច្រើនតាមត្រូវការ។ មានតែអាសយដ្ឋានទាំងនេះប៉ុណ្ណោះដែលអាចភ្ជាប់ពីខាងក្រៅ Cloud+ បាន។ |
+| Password | ពាក្យសម្ងាត់របស់អ្នកគ្រប់គ្រង Database (**root**)។ |
 
 <Screenshot
   src="/guide-img/database/create-filled.webp"
-  alt="ទម្រង់ Create Database ដែលបានបំពេញ IP Whitelist ជម្រើស Backup និងពាក្យសម្ងាត់"
-  caption="បានបើក IP Whitelists និង Back Up ព្រមទាំងបង្ហាញច្បាប់ពាក្យសម្ងាត់។"
+  alt="បង្អួច Create Database ដែលបានបំពេញ MySQL ឈ្មោះ Version និងអាសយដ្ឋាន IP ព្រមទាំងបង្ហាញច្បាប់ពាក្យសម្ងាត់"
+  caption="ច្បាប់ពាក្យសម្ងាត់បង្ហាញនៅពេលអ្នកចុចវាល Password។"
 />
+
+បើអ្នកធីក **Enable** ប៉ុន្តែមិនបន្ថែមអាសយដ្ឋានណាមួយ បង្អួចនឹងសុំអាសយដ្ឋាន (**IP whitelist is required**)។ សូមទុក **Enable** មិនធីក បើអ្នកមិនត្រូវការការចូលពីខាងក្រៅ។ អ្នកអាចបន្ថែមអាសយដ្ឋានក្រោយបាន សូមមើល[ធ្វើបច្ចុប្បន្នភាព Database](/guide/km/database/update-database)។
 
 ### ច្បាប់ពាក្យសម្ងាត់
 
-ពេលអ្នកវាយ ប្រអប់មួយរាយអ្វីដែលពាក្យសម្ងាត់របស់អ្នកត្រូវការ៖
+ពេលអ្នកចុចវាល Password ប្រអប់មួយរាយអ្វីដែលពាក្យសម្ងាត់របស់អ្នកត្រូវការ៖
 
-- យ៉ាងតិចមួយលេខ
-- យ៉ាងតិចមួយអក្សរធំ
-- យ៉ាងតិចមួយអក្សរតូច
 - យ៉ាងតិច 8 តួអក្សរ
-- មិនមានតួអក្សរពិសេស
-
-របារកម្លាំងបង្ហាញថាវាខ្លាំងប៉ុណ្ណា។
+- យ៉ាងតិចមួយអក្សរតូច
+- យ៉ាងតិចមួយអក្សរធំ
+- យ៉ាងតិចមួយលេខ
+- មានតែអក្សរ និងលេខប៉ុណ្ណោះ
 
 <Warning>សូមចងចាំពាក្យសម្ងាត់ Database របស់អ្នក។ Cloud+ មិនទទួលខុសត្រូវចំពោះវាទេ។</Warning>
 
 ## បង្កើតវា
 
-ចុច **Create**។ នៅពេលព័ត៌មានត្រូវបានទទួលយក អេក្រង់សង្ខេបនឹងបង្ហាញ។ ចុច **DB Home** ដើម្បីបញ្ចប់។
+ចុច **Create**។ បង្អួចនឹងបិទ ហើយ Instance របស់អ្នកបង្ហាញនៅលើទំព័រ។ វាត្រូវការពេលបន្តិចដើម្បីរៀបចំ ហើយស្ថានភាពនៅជាប់ឈ្មោះរបស់វាបង្ហាញពីដំណើរការ។ ប្រើ **Cancel** (ឬប៊ូតុងបិទ) បើអ្នកមិនចង់បង្កើត។
 
-<Note>អេក្រង់សង្ខេបបន្ទាប់ពី **Create** មិនត្រូវបានថតទេ ព្រោះគណនីនេះមាន Cluster តែមួយ ហើយ Instance ដែលបានបង្កើតមិនអាចលុបចេញពី Dashboard បានទេ។ ជំហាននេះមកពីមគ្គុទ្ទេសក៍ចាស់។</Note>
+Backup មិនមែនជាផ្នែកនៃបង្អួចនេះទេ។ អ្នកអាចបើកវាក្រោយបាន សូមមើល [Backup, Restore និង History](/guide/km/database/backup-restore)។
 
 ## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
 

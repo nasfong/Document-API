@@ -1,104 +1,76 @@
 ---
 title: Plan និងការជាវ
-description: ជាវ Plan Streaming បន្ថែម Plan ថ្មី និងប្រើប្រាស់ច្រើន Plan។
+description: ជាវ Plan Streaming បន្ថែម Plan ថ្មី និងធ្វើការជាមួយ Plan ច្រើនជាងមួយ។
 order: 5
 ---
 
-អ្នកត្រូវមាន Plan **Streaming** ដើម្បីបង្កើតសេវា Streaming។ នៅពេលដែនកំណត់របស់ Plan ត្រូវបានដល់ អ្នកអាចបន្ថែម Plan មួយទៀត។
+អ្នកត្រូវការ Plan **Streaming** ដើម្បីបង្កើតសេវា Streaming។ Plan Streaming ធ្វើការលើឯកសារក្នុង Bucket របស់អ្នក ដូច្នេះអ្នកក៏ត្រូវមាន Plan **Storage** ដែលកំពុងប្រើប្រាស់ដែរ។
 
-<Note>ជំហានជាវ និងបង់ប្រាក់នៅទំព័រនេះមកពីមគ្គុទ្ទេសក៍ចាស់។ ពួកវាចំណាយសមតុល្យ ដូច្នេះមិនត្រូវបានដំណើរការឡើងវិញសម្រាប់មគ្គុទ្ទេសក៍នេះទេ។ តម្លៃ និងឈ្មោះ Plan មិនត្រូវបានរាយនៅទីនេះទេ ព្រោះអ្នកជ្រើសរើសពី Plan ដែលបង្ហាញលើអេក្រង់។</Note>
+<Note>ជំហានទូទាត់នៅទំព័រនេះត្រូវបានបើកដល់ប៊ូតុង **Pay** ប៉ុន្តែមិនបានបញ្ជូនទេ ព្រោះវាប្រើសមតុល្យ។ ឈ្មោះ Plan និងតម្លៃគឺជាអ្វីដែលបង្ហាញក្នុង Cloud+ console នៅពេលសរសេរឯកសារនេះ។ សូមពិនិត្យទំព័រ Plan សម្រាប់តម្លៃបច្ចុប្បន្ន។</Note>
+
+## Plan
+
+| Plan | តម្លៃ | CPU | Transfer | RAM |
+| --- | --- | --- | --- | --- |
+| **Basic** | 4,000 KHR / ខែ | 2 Core | 40 GB | 2 GB |
+| **Standard** | 8,000 KHR / ខែ | 4 Core | 80 GB | 4 GB |
+| **Pro** | 12,000 KHR / ខែ | 6 Core | 200 GB | 6 GB |
+
+Plan នីមួយៗក៏មានដែនកំណត់ **Max Bucket** ដែលជាចំនួន Bucket ដែលអ្នកអាចជ្រើសសម្រាប់សេវា Streaming របស់អ្នក។ អ្នកឃើញវានៅលើកាតរបស់ Plan អ្នក។ ឧទាហរណ៍ **Basic** បង្ហាញ **Max Bucket** ស្មើ 2។
 
 ## ជាវ Plan
 
-ប្រសិនបើអ្នកមិនទាន់មាន Plan សូមជាវពីផ្ទាំង **Streaming**។
-
-1. ចុច **Cloud** បើកកាត **Storage** រួចចុចផ្ទាំង **Streaming**។
-2. ចុច **CREATE STREAMING**។
-3. អនុវត្តតាមជំហានលើអេក្រង់ខាងក្រោម។
+1. នៅម៉ឺនុយខាងឆ្វេង បើក **Storage** រួចចុច **Streaming**។
+2. នៅជ្រុងខាងលើខាងស្តាំ ចុច **New Subscription**។ ទំព័រ **Planning** នឹងបើកនៅផ្ទាំង **Streaming**។
+3. ជ្រើសរើស Plan ដែលស័ក្តិសមនឹងគម្រោងរបស់អ្នក រួចចុច **Try Now**។
 
 <Screenshot
-  src="/guide-img/streaming/14-create-no-plan.webp"
-  alt="ផ្ទាំង Streaming មុនពេលអ្នកមាន Plan"
-  caption="ចាប់ផ្តើមពីផ្ទាំង Streaming។"
+  src="/guide-img/streaming/plans.webp"
+  alt="ទំព័រ Planning នៅផ្ទាំង Streaming ជាមួយ Plan Basic, Standard និង Pro"
+  caption="Plan Streaming។ ចុច Try Now លើ Plan ដែលអ្នកចង់បាន។"
 />
 
-### Plans
+<Note>បើអ្នកមិនមាន Plan Storage ដែលកំពុងប្រើប្រាស់ទេ ទំព័របង្ហាញ **Subscribe to Storage before Streaming** ហើយ Plan Streaming នៅជាប់សោ។ ចុច **Subscribe to Storage** ជាមុន រួចត្រឡប់មកវិញ។ សូមមើល [Storage](/guide/km/storage)។</Note>
 
-ជ្រើសរើស Plan ដែលស័ក្តិសមនឹងគម្រោងរបស់អ្នក រួចចុច **Next**។
+### Planning Info
+
+**Planning Info** បង្ហាញ Plan ដែលអ្នកបានជ្រើស ជាមួយតម្លៃ **CPU**, **Transfer** និង **RAM** របស់វា។ បញ្ជី Plan បើករួចហើយ។ ដើម្បីជ្រើស Plan ផ្សេង ជ្រើសរើស **Basic**, **Standard** ឬ **Pro** (**Hide other plans** បត់បញ្ជី ហើយ **Change Plan** បើកវាម្តងទៀត)។ បន្ទាប់មកចុចប៊ូតុងនៅខាងក្រោម ឧទាហរណ៍ **Continue with Basic**។
 
 <Screenshot
-  src="/guide-img/streaming/15-select-plan.webp"
-  alt="បញ្ជី Plan Streaming ដែលមានប៊ូតុង Next"
-  caption="ជ្រើសរើស Plan រួចចុច Next។"
+  src="/guide-img/streaming/plan-info.webp"
+  alt="Planning Info ជាមួយ Plan Basic និងប៊ូតុង Continue with Basic"
+  caption="ពិនិត្យ Plan រួចចុច Continue។"
 />
 
 ### Payment
 
-បញ្ជាក់ការទូទាត់សម្រាប់ Plan របស់អ្នក រួចចុច **PAY NOW**។
+ទំព័រ **Streaming Payment** បង្ហាញ **Order Summary** របស់អ្នក៖ Plan, **Sub-total**, **VAT (10%)** និង **Total**។ ឧទាហរណ៍ **Basic** គឺ 4,000 KHR, VAT គឺ 400 KHR ហើយសរុបគឺ 4,400 KHR។
+
+ចុចប៊ូតុង **Pay** ដើម្បីបញ្ជាក់។ វាបង្ហាញសរុបរបស់អ្នក ឧទាហរណ៍ **Pay 4,400 KHR**។ បន្ទាត់ក្រោមវាបង្ហាញថាកាបូបណាត្រូវបានកាត់ប្រាក់ និងអ្នកមានប៉ុន្មាន។
 
 <Screenshot
-  src="/guide-img/streaming/16-payment.webp"
-  alt="ការបញ្ជាក់ការទូទាត់ដែលមានប៊ូតុង PAY NOW"
-  caption="ចុច PAY NOW។"
+  src="/guide-img/streaming/payment.webp"
+  alt="ទំព័រ Streaming Payment ជាមួយ Order Summary និងប៊ូតុង Pay"
+  caption="ពិនិត្យ Order Summary រួចចុច Pay។"
 />
 
-ប្រសិនបើអ្នកមិនទាន់បញ្ចូល Sabay Gold ឬ Sabay Coin ទេ Pop-up មួយនឹងនាំអ្នកទៅទំព័រ Reload។
+បើកាបូបរបស់អ្នកមិនគ្រប់សម្រាប់ចំនួនសរុប បន្ទាត់ក្រោមប៊ូតុងបង្ហាញថាអ្នកត្រូវការបន្ថែមប៉ុន្មាន ជាមួយតំណ **Top up KHR**។ អ្នកក៏អាចប្រើ **Top Up** នៅរបារខាងលើដែរ។ បន្ទាប់មកព្យាយាមម្តងទៀត។
 
-### Streaming Information
-
-បញ្ចូលព័ត៌មាន Streaming រួចចុច **Create**។ សូមមើល[បង្កើតសេវា Streaming](/guide/km/streaming/create-streaming) សម្រាប់ប្រអប់ទាំងនោះ។
-
-<Screenshot
-  src="/guide-img/streaming/17-streaming-information.webp"
-  alt="ទម្រង់ព័ត៌មាន Streaming"
-  caption="បញ្ចូលព័ត៌មាន Streaming។"
-/>
-
-នៅពេលជោគជ័យ អ្នកនឹងឃើញសារថាសេវា Streaming របស់អ្នកត្រូវបានបង្កើត។
-
-<Screenshot
-  src="/guide-img/streaming/18-created.webp"
-  alt="អេក្រង់ជោគជ័យបន្ទាប់ពីបង្កើតសេវា Streaming"
-  caption="សេវា Streaming របស់អ្នកត្រូវបានបង្កើត។"
-/>
+បន្ទាប់ពីទូទាត់ សូមបង្កើតសេវា Streaming របស់អ្នក។ សូមមើល[បង្កើតសេវា Streaming](/guide/km/streaming/create-streaming)។
 
 ## បន្ថែម Plan ថ្មី
 
-អ្នកអាចបន្ថែម Plan មួយទៀតពីផ្ទាំង **Streaming** ឧទាហរណ៍នៅពេលអ្នកដល់ដែនកំណត់។
+អ្នកអាចបន្ថែម Plan មួយទៀតបានគ្រប់ពេល ឧទាហរណ៍នៅពេលអ្នកត្រូវការ Bucket ឬ Transfer ច្រើនជាងនេះ។
 
-1. នៅលើផ្ទាំង **Streaming** ចុច **NEW PLAN** នៅខាងលើស្តាំ។
-2. ជ្រើសរើស Plan ដែលស័ក្តិសមនឹងគម្រោងរបស់អ្នក រួចចុច **Next**។
-3. បញ្ជាក់ការទូទាត់ រួចចុច **PAY NOW**។
+1. នៅម៉ឺនុយខាងឆ្វេង បើក **Storage** រួចចុច **Streaming**។
+2. ចុច **New Subscription**។
+3. ជ្រើសរើស Plan ចុច **Try Now** រួចធ្វើតាម **Planning Info** និង **Payment** ដូចខាងលើ។
 
-<Screenshot
-  src="/guide-img/streaming/19-new-plan-button.webp"
-  alt="ប៊ូតុង New Plan នៅលើផ្ទាំង Streaming"
-  caption="ចុច NEW PLAN។"
-/>
+Plan នីមួយៗបង្ហាញជាកាតផ្ទាល់ខ្លួនលើទំព័រ **Streaming** ជាមួយតំណ **View Streaming** ផ្ទាល់ខ្លួន។
 
-<Screenshot
-  src="/guide-img/streaming/20-new-plan-select.webp"
-  alt="ការជ្រើសរើស Plan សម្រាប់ការជាវថ្មី"
-  caption="ជ្រើសរើស Plan រួចចុច Next។"
-/>
+## ពិនិត្យ Plan របស់អ្នក
 
-<Screenshot
-  src="/guide-img/streaming/21-new-plan-payment.webp"
-  alt="ការបញ្ជាក់ការទូទាត់សម្រាប់ Plan ថ្មី"
-  caption="ចុច PAY NOW។"
-/>
-
-ការជូនដំណឹងដដែលនឹងបង្ហាញ ប្រសិនបើអ្នកចុច **CREATE STREAMING** បន្ទាប់ពីដល់ដែនកំណត់។ វាមានប៊ូតុង **NEW PLAN** ដែលនាំអ្នកទៅជំហានដូចគ្នា។
-
-## ច្រើន Plan
-
-នៅពេលអ្នកជាវ Plan បន្ថែម ទំព័រ Streaming នឹងប្តូរដើម្បីបង្ហាញពួកវា ដូចក្នុងរូបថតអេក្រង់ខាងក្រោម។
-
-<Screenshot
-  src="/guide-img/streaming/22-multi-subscription.webp"
-  alt="ទំព័រ Streaming ដែលមានច្រើនជាងមួយ Plan"
-  caption="ទំព័រនេះបន្ទាប់ពីអ្នកជាវ Plan បន្ថែម។"
-/>
+នៅក្នុង Stream console ផ្ទាំង **Usage** នៅខាងស្តាំបង្ហាញរយៈពេលចេញវិក្កយបត្ររបស់អ្នក និង **Status**, **Renews On**, **Price**, **Transfer**, **CPU**, **RAM** និង **Max Bucket** នៃ Plan របស់អ្នក។ រង្វាស់ **Transfer** បង្ហាញថាអ្នកបានប្រើ Data Transfer ប៉ុន្មានពី Plan របស់អ្នក។ ចុច **Manage plans** ដើម្បីបើក Plan របស់អ្នកក្នុង Cloud+ console ឬ **Billing Dashboard** ដើម្បីបើកការចេញវិក្កយបត្ររបស់អ្នក។
 
 ## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
 

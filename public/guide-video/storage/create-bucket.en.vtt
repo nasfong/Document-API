@@ -1,22 +1,23 @@
 WEBVTT
 
-00:00:00.200 --> 00:00:05.405
-From the Cloud page, open your Storage card.
+00:00:00.401 --> 00:00:03.498
+In the left menu, open Storage, then Buckets.
 
-00:00:05.755 --> 00:00:08.820
-The Bucket List tab shows your buckets.
+00:00:03.998 --> 00:00:06.852
+On the Bucket tab, click Create Bucket.
 
-00:00:09.170 --> 00:00:13.157
+00:00:07.352 --> 00:00:12.034
+In the Create Bucket window, type a Bucket Name.
+
+00:00:12.534 --> 00:00:17.194
+Use 3 to 63 lowercase letters, numbers, dots or hyphens.
+
+00:00:17.694 --> 00:00:21.347
+The Project your buckets belong to is filled in for you.
+
+00:00:21.847 --> 00:00:24.164
 Click Create Bucket.
 
-00:00:13.507 --> 00:00:17.059
-Type a name for your bucket.
+00:00:24.664 --> 00:00:31.217
+Your new bucket appears in the list with its URL.
 
-00:00:17.409 --> 00:00:20.163
-The project name is filled in for you.
-
-00:00:20.513 --> 00:00:25.200
-Click Create.
-
-00:00:25.550 --> 00:00:30.260
-Your bucket is ready. Click Storage Home to see it in your list.

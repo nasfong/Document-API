@@ -4,67 +4,84 @@ description: ជាវ Plan Storage ហើយដំឡើងវានៅពេ�
 order: 6
 ---
 
-Plan Storage របស់អ្នកកំណត់ចំនួន Bucket ទំហំផ្ទុក និង Data Transfer ដែលអ្នកទទួលបាន។
+Plan Storage របស់អ្នកកំណត់ទំហំផ្ទុក និង Data Transfer ដែលអ្នកទទួលបាន ព្រមទាំងចំនួន Bucket ដែលអ្នកអាចបង្កើតបាន។
 
 ## Plan បច្ចុប្បន្នរបស់អ្នក
 
-1. ចុច **Cloud** រួចបើកកាត **Storage** របស់អ្នក។
-2. ចុច **Plan Setting** នៅជ្រុងខាងលើខាងស្តាំ។
+1. នៅម៉ឺនុយខាងឆ្វេង ចុច **Storage** រួចចុច **Buckets**។
+2. មើលផ្ទាំង **Usage** នៅខាងស្តាំ។
 
-ផ្ទាំងមួយបង្ហាញ Plan តម្លៃ និងកាលបរិច្ឆេទរបស់អ្នក ជាមួយប៊ូតុង **Upgrade Plan**។
+វាបង្ហាញឈ្មោះ Plan របស់អ្នក ចំនួនថ្ងៃនៅសល់ **Status**, **Renews On**, **Price**, **Transfer**, **Size** និង **Max Bucket**។ ចុច **Billing Dashboard** ដើម្បីមើលវិក្កយបត្ររបស់អ្នក។
 
-<Screenshot
-  src="/guide-img/storage/plan-setting.webp"
-  alt="ផ្ទាំង Storage Plan Setting"
-  caption="ផ្ទាំង Storage Plan Setting។"
-/>
+## Plan ផ្សេងៗ
 
-## ដំឡើង Plan របស់អ្នក
-
-1. នៅក្នុង **Storage Plan Setting** ចុច **Upgrade Plan**។
-2. ជ្រើសរើស Plan។ Plan បច្ចុប្បន្នរបស់អ្នកមានសញ្ញា **Current Plan**។
-3. ចុច **Next**។
+បញ្ជី Plan មានផ្ទាំងសម្រាប់សេវាកម្មនីមួយៗ។ ផ្ទាំង **Storage** របស់វាបង្ហាញ Plan Storage ទាំងអស់។ បើអ្នកមិនទាន់មាន Plan Storage ប៊ូតុង **New Subscription** នៅទំព័រ Storage នាំអ្នកទៅទីនោះ។
 
 <Screenshot
   src="/guide-img/storage/upgrade-plans.webp"
-  alt="បញ្ជី Plan Storage"
-  caption="ជ្រើសរើស Plan ដែលអ្នកចង់បាន។"
+  alt="Plan Storage៖ Free Plan, Starter, Basic, Standard, Premium, Pro និង Enterprise"
+  caption="Plan Storage ជាមួយសេវាកម្មផ្សេងទៀតជាផ្ទាំងនៅខាងលើ។"
 />
 
 Plan នៅពេលសរសេរឯកសារនេះ៖
 
-| Plan | តម្លៃក្នុងមួយខែ | Bucket | Transfer | Size |
-| --- | --- | --- | --- | --- |
-| Free | ឥតគិតថ្លៃ | 1 | 1 TB | 1 GB |
-| Starter | KHR 24,000 | 2 | 0.5 TB | 250 GB |
-| Basic | KHR 96,000 | 4 | 2 TB | 250 GB |
-| Standard | KHR 240,000 | 5 | 4 TB | 500 GB |
-| Premium | KHR 360,000 | 10 | 5 TB | 1000 GB |
-| Pro | KHR 600,000 | 20 | 6 TB | 2000 GB |
-| Enterprise | KHR 2,000,000 | 20 | 30 TB | 10000 GB |
+| Plan | តម្លៃក្នុងមួយខែ | Transfer | Size |
+| --- | --- | --- | --- |
+| Free Plan | 0 KHR | 1 TB | 1 GB |
+| Starter | 24,000 KHR | 512 GB | 250 GB |
+| Basic | 96,000 KHR | 2 TB | 250 GB |
+| Standard | 240,000 KHR | 4 TB | 500 GB |
+| Premium | 360,000 KHR | 5 TB | 1000 GB |
+| Pro | 600,000 KHR | 6 TB | 1.95 TB |
+| Enterprise | 2,000,000 KHR | 30 TB | 9.77 TB |
 
-<Note>តម្លៃ និងដែនកំណត់អាចផ្លាស់ប្តូរ។ អេក្រង់ Plan តែងបង្ហាញតម្លៃបច្ចុប្បន្ន។</Note>
-
-បន្ទាប់ពី **Next** អ្នកជ្រើសរើសពេលដំឡើង៖
-
-- **Upgrade Now**៖ ចុច **Upgrade Now** រួចចុច **Pay Now** ដើម្បីបញ្ជាក់ការទូទាត់។
-- **Schedule for Later**៖ ចុច **Schedule for Later** ជ្រើសរើសកាលបរិច្ឆេទក្រោម **Schedule Upgrade** ចុច **Next** រួចចុច **Confirm**។
-
-<Note>អេក្រង់បន្ទាប់ពី **Next** រួមទាំងការទូទាត់ មិនត្រូវបានថតទេ ព្រោះវាប្រើសមតុល្យរបស់អ្នក។ ជំហានទាំងនេះមកពីមគ្គុទ្ទេសក៍ចាស់។</Note>
+<Note>តម្លៃ និងដែនកំណត់អាចផ្លាស់ប្តូរ។ បញ្ជី Plan តែងបង្ហាញតម្លៃបច្ចុប្បន្ន។ ចំនួន Bucket ដែល Plan នីមួយៗអនុញ្ញាតបង្ហាញជា **Max Bucket** ក្នុងផ្ទាំង **Usage** នៅពេលអ្នកមាន Plan នោះ។</Note>
 
 ## ជាវ Plan
 
-បើអ្នកមិនទាន់មាន Plan Storage ការបង្កើត Bucket នឹងនាំអ្នកឆ្លងកាត់ជំហានទាំងនេះ៖
+បើអ្នកមិនទាន់មាន Plan Storage ទំព័រ Storage បង្ហាញ **No Storage subscriptions yet**។
 
-1. **Account Verification**។ បញ្ចប់ការផ្ទៀងផ្ទាត់ រួចចុច **Next**។
-2. **Plans**។ ជ្រើសរើស Plan ដែលស័ក្តិសមនឹងគម្រោងរបស់អ្នក រួចចុច **Next**។
-3. **Payment**។ បញ្ជាក់ Plan របស់អ្នក រួចចុច **Pay Now**។
-4. **Bucket information**។ បញ្ចូលព័ត៌មាន Bucket រួចចុច **Create**។
+1. ចុច **New Subscription** ដើម្បីបើកបញ្ជី Plan។
+2. ចុច **Try Now** លើ Plan ដែលអ្នកចង់បាន។
+3. នៅទំព័រ **Planning Info** អ្នកអាចជ្រើស Plan ផ្សេងក្រោម **Hide other plans**។ ចុច **Continue with** Plan របស់អ្នក។
 
-បើសមតុល្យរបស់អ្នកមិនគ្រប់គ្រាន់ ផ្ទាំងលោតឡើងនឹងនាំអ្នកទៅទំព័រ Reload ដើម្បីបញ្ចូលទឹកប្រាក់ដោយប្រើ Sabay Gold ឬ Sabay Coin។
+   <Screenshot
+     src="/guide-img/storage/subscribe-plan.webp"
+     alt="ទំព័រ Planning Info ដែលបានជ្រើស Plan Starter និងប៊ូតុង Continue with Starter"
+     caption="ជ្រើសរើស Plan របស់អ្នក រួចចុច Continue។"
+   />
 
-<Note>ជំហានជាវទាំងនេះមកពីមគ្គុទ្ទេសក៍ចាស់ ហើយមិនត្រូវបានសាកល្បងឡើងវិញទេ ព្រោះវាប្រើសមតុល្យរបស់អ្នក។</Note>
+4. នៅទំព័រ **Storage Payment** ពិនិត្យ **Order Summary** (Sub-total, VAT និង **Total**)។ ក្រោម **Payment Method** ជ្រើស **Khmer Riel** ឬ **Business Gold** រួចចុចប៊ូតុង **Pay**។
+
+   <Screenshot
+     src="/guide-img/storage/subscribe-payment.webp"
+     alt="ទំព័រ Storage Payment ដែលមាន Order Summary និងវិធីទូទាត់ Khmer Riel និង Business Gold"
+     caption="ពិនិត្យការបញ្ជាទិញ ហើយជ្រើសរបៀបទូទាត់។"
+   />
+
+បើសមតុល្យរបស់អ្នកមិនគ្រប់គ្រាន់ សូមបញ្ចូលទឹកប្រាក់ជាមុន។ សូមមើល [Reload Coin](/guide/km/reload)។
+
+## ដំឡើង Plan របស់អ្នក
+
+1. នៅទំព័រ Storage ចុច **Upgrade Plan** ក្នុងផ្ទាំង **Usage**។
+2. នៅទំព័រ **Upgrade Plan** Plan បច្ចុប្បន្នរបស់អ្នកមានសញ្ញា **Current**។ ជ្រើស Plan ខ្ពស់ជាង។ Plan ដែលថោកជាងមានពណ៌ប្រផេះ។
+3. ចុច **Upgrade to** Plan ថ្មីរបស់អ្នក។
+
+   <Screenshot
+     src="/guide-img/storage/upgrade-plan.webp"
+     alt="ទំព័រ Upgrade Plan ដែលបង្ហាញ Plan Enterprise បច្ចុប្បន្ន និងបញ្ជី Plan"
+     caption="ជ្រើស Plan ដែលត្រូវដំឡើងទៅ។"
+   />
+
+4. នៅក្នុងផ្ទាំង **Upgrade your plan** ជ្រើសពេលដែលការដំឡើងចាប់ផ្តើម រួចចុច **Continue**៖
+   - **Upgrade now**៖ អ្នកបង់ប្រាក់ថ្ងៃនេះ ហើយ Plan ថ្មីចាប់ផ្តើមភ្លាមៗ។
+   - **Schedule for later**៖ អ្នករក្សា Plan បច្ចុប្បន្ន ហើយជ្រើសកាលបរិច្ឆេទដែល Plan ថ្មីចាប់ផ្តើម។
+
+<Note>អេក្រង់បន្ទាប់ពី **Continue** រួមទាំងការទូទាត់ មិនត្រូវបានថតទេ ព្រោះវាប្រើសមតុល្យរបស់អ្នក ហើយគណនីដែលប្រើសម្រាប់រូបថតទាំងនេះនៅលើ Plan ខ្ពស់បំផុតរួចហើយ។</Note>
+
+នៅពេលអ្នកជិតដល់ដែនកំណត់របស់ Plan ទំព័រ Storage អាចបង្ហាញសារ **Usage Limit Reached** ជាមួយប៊ូតុង **Upgrade Plan**។
 
 ## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
 
 - [បង្កើត Bucket](/guide/km/storage/create-bucket)
+- [Reload Coin](/guide/km/reload)

@@ -1,13 +1,23 @@
 WEBVTT
 
-00:00:00.200 --> 00:00:08.746
-Open your Storage card, then the Streaming tab.
+00:00:00.400 --> 00:00:03.902
+In the left menu, open Storage, then click Streaming.
 
-00:00:09.096 --> 00:00:12.154
-Streaming sends your media from a bucket to your viewers.
+00:00:04.402 --> 00:00:07.521
+Streaming sends the videos in your buckets to your viewers.
 
-00:00:12.504 --> 00:00:16.670
-If you have no streaming service yet, you see this message. Usage shows your data transfer.
+00:00:08.021 --> 00:00:11.653
+Under Your Subscriptions, each Streaming plan has its own card.
 
-00:00:17.020 --> 00:00:21.735
-Create Streaming adds a service, and New Plan adds a plan.
+00:00:12.153 --> 00:00:16.570
+The card shows your plan, the days left, and your streaming service with its buckets.
+
+00:00:17.070 --> 00:00:22.404
+Status, Renews On, Price, Transfer, CPU, RAM and Max Bucket describe your plan.
+
+00:00:22.904 --> 00:00:26.153
+Click View Streaming to open the Stream console.
+
+00:00:26.653 --> 00:00:31.135
+New Subscription adds another Streaming plan.
+

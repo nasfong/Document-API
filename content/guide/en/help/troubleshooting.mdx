@@ -1,0 +1,100 @@
+---
+title: Troubleshooting
+description: Quick fixes for the most common Cloud+ problems.
+order: 2
+---
+
+Find your problem below. Each one has a short fix and a link to the full guide.
+
+## My top-up does not show
+
+1. Finish the payment in your banking app. Top Up uses **ABA KHQR**, so you scan the code and pay. See [Reload Coin](/guide/en/reload).
+2. Wait a moment. The money is added to your wallet once the top-up payment is confirmed. Your new balance then shows at the top of the page.
+3. Check the history. In the left menu, open **Logs**, then **Reload History**, to see your top-ups.
+
+<Note>Completed top-ups cannot be reversed. If your top-up is missing from **Reload History** after you paid, contact the Cloud+ support team and give them the time and amount of your payment.</Note>
+
+## My plan says Suspended
+
+A plan is suspended when your balance was too low at renewal and it stayed unpaid for 3 days. The service is off. Bills are still created for up to 3 months, and you pay them before the service resumes.
+
+1. Click **Reload** on the plan's row in **Billing Subscription**, or on the suspended service page.
+2. Top up. The top-up pays what you owe and the service turns back on.
+3. Click **Check your billing** if you want to see what is owed.
+
+See [How plans work](/guide/en/help/how-plans-work#suspend).
+
+## Payment fails with "Insufficient Balance"
+
+The window shows how much you are short.
+
+- Paying with **KHR**: click **Top Up**, add at least that amount, then pay again.
+- Paying with **BG**: BG cannot be topped up. Choose another balance that has enough money.
+
+Also check that your phone number and email are confirmed. If they are not, the plan page shows **Confirm your contact info before subscribing**. See [Change your secure information](/guide/en/account/security).
+
+## I cannot sign in or I forgot my password
+
+1. On the Sign In page, type the email, phone number or username of your account, then your password.
+2. If you forgot the password, click **Forget Password?** and reset it by email, by phone number or with your security password. See [Recover your account](/guide/en/account/recover-account).
+3. You can only use email or phone recovery if that email or phone number is verified in your account.
+
+<Note>You do not have an account yet? See [Create an account](/guide/en/account/create-account).</Note>
+
+## My custom domain does not verify
+
+Your domain points to your service with a `CNAME` record at your DNS provider. Check these things in order.
+
+1. **Wait.** DNS changes usually take 5 to 30 minutes, and up to 24 hours in some cases.
+2. **Record type.** It must be `CNAME`, not another type.
+3. **Target.** It must be the value shown in the Cloud+ console for your service (**Value** on the **Domains** or **Domain** tab, or the Sabay CNAME for CMS). Copy it with the copy icon.
+4. **Proxy.** Set it to **DNS only**. If you use Cloudflare, turn the proxy (the orange cloud) off.
+5. **Status.** In Run App and Streaming, the badge next to your domain changes from **Not resolved** to **Resolved** when it works. For Run App, the service must also be **Running**.
+
+Guides for each service:
+
+- [Streaming domain](/guide/en/streaming/domain)
+- [Run App domain](/guide/en/run-app/domain)
+- [CMS domain](/guide/en/cms/domain)
+
+<Note>For CMS, changing the domain restarts your application. Wait until it finishes before you test.</Note>
+
+## I cannot connect to my database
+
+1. **From outside Cloud+** (your own computer): the **External Connection** card stays locked until at least one IP address is on your **IP Whitelist**. Add your IP address with **Add IP**.
+2. **Which card?** Use **RunApp Connection** only from a stack inside Cloud+. Use **External Connection** from anywhere else.
+3. **Password.** In the connection string, replace `<password>` with your own password.
+4. **Your IP changed?** Home and mobile connections often change address. Add the new address to the whitelist.
+
+<Warning>`0.0.0.0/0` lets anyone try to connect, and only your password protects the database. Use your own IP address if you can.</Warning>
+
+See [Update a database](/guide/en/database/update-database).
+
+## I cannot connect to my bucket
+
+1. **Keys.** Copy the **Access Key** and **Secret Key** again from the **Access Keys** panel (click the eye icon to show them). Make sure there are no extra spaces. A sub-user uses its own keys. See [Sub-users and access keys](/guide/en/storage/users).
+2. **Replaced keys.** If someone replaced the keys, the old pair stops working at once. Use the new pair.
+3. **Address.** Compare your endpoint with the URL shown next to your bucket on the **Bucket** tab.
+4. **Permission.** A sub-user with **read-only** access cannot upload. Edit the sub-user to change its permission.
+5. **Bucket name.** Check the spelling.
+
+See [Connect a bucket and upload files](/guide/en/storage/connect-bucket).
+
+## Files from my bucket do not load on my website
+
+- **Private bucket.** Only requests signed with your keys can read its files. If the files should be open to everyone, set **Bucket Privacy** to **Public**. A public bucket can be read by anyone who has the link.
+- **Another website uses the file.** The bucket must allow that website. Add its address under **CORS Configuration**, tick the methods you need, and click **Save Changes**.
+
+See [Bucket settings](/guide/en/storage/bucket-settings).
+
+## My video does not play
+
+1. **Is the link complete?** The streaming link has three parts: the Base URL, your token and the Transcoder Path. See [Configure streaming](/guide/en/streaming/configure-streaming).
+2. **No streaming URL yet?** If an output of your video says **No streaming URL yet**, click **Generate streaming link** and choose your streaming service.
+3. **Token.** The token is made from your **User key**. If you generated a new key, make a new token. The old key stops working.
+4. **Test it.** Paste the full link into the Sabay Streaming test tool, described in the same guide, to see if it plays.
+5. **Plans.** Streaming and Transcoder need an active Storage plan, and the video must be in a bucket you selected for the streaming service.
+
+## Still stuck?
+
+Read the [FAQ](/guide/en/help/faq) and the [Glossary](/guide/en/help/glossary). The FAQ, Terms & Conditions and Privacy Policy pages are also in your account menu: click your picture at the top right.

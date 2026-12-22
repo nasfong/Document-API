@@ -75,6 +75,8 @@ tree, then list the active products in that category.
 
 ### Category codes
 
+{/* VPS is not launched yet. Hidden table row: | VPS | `cloud_vps` | — | */}
+
 | Service     | `serviceCode`                 | Category `code` |
 | ----------- | ----------------------------- | --------------- |
 | Storage     | `cloud_s3`                    | `BS-101`        |
@@ -84,7 +86,8 @@ tree, then list the active products in that category.
 | Database    | `cloud_db`                    | `BS-103`        |
 | CMS         | `cloud_business_scdap_bundle` | `BS-105`        |
 | Live Stream | `cloud_streaming`             | `BS-106`        |
-| VPS         | `cloud_vps`                   | —               |
+
+{/* VPS is not launched yet.
 
 <Note>
 The web app has no category code for VPS. It sends no `categoryId` and keeps
@@ -92,6 +95,8 @@ only the products whose `serviceCode` is `cloud_vps`. Without a `categoryId`
 the store returns its default (Storage) products, so the `serviceCode` check
 matters.
 </Note>
+
+*/}
 
 ### Get the category tree
 
@@ -612,7 +617,7 @@ Both return `sb_SubscriptionOperationResponse`:
 ## After the subscription is created
 
 - The returned `id` is the new subscription's id: the `subscriptionId` that
-  Run App, Database and VPS take.
+  Run App and Database take.
 - `status` here is a `String`, not the
   [status number](/docs/subscriptions#subscription-status) the subscription
   itself carries. To see the real state, read the subscription again with

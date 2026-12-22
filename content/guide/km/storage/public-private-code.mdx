@@ -4,15 +4,37 @@ description: ប្តូរ Bucket រវាង Public និង Private ពី
 order: 8
 ---
 
-អ្នកអាចប្តូរ Privacy របស់ Bucket នៅក្នុង Dashboard។ សូមមើល[ការកំណត់ Bucket](/guide/km/storage/bucket-settings)។ បើអ្នកចង់ធ្វើវាពីកូដ Script នេះមានពាក្យបញ្ជាពីរ៖
+អ្នកអាចប្តូរ Privacy របស់ Bucket នៅក្នុង Cloud+ console ដោយប្រើកុងតាក់ **Private** / **Public**។ សូមមើល[ការកំណត់ Bucket](/guide/km/storage/bucket-settings)។ បើអ្នកចង់ធ្វើវាពីកូដ Script នេះមានពាក្យបញ្ជាពីរ៖
 
 - `node index.js public` ធ្វើឱ្យ Bucket ជា Public។
 - `node index.js private` ធ្វើឱ្យវាជា Private។
 
+## វិធីងាយស្រួល៖ ប្រើកុងតាក់
+
+បើអ្នកចង់ប្តូរតែ Bucket មួយ កុងតាក់លឿនជាងកូដ។
+
+1. នៅម៉ឺនុយខាងឆ្វេង ចុច **Storage** រួចចុច **Buckets**។
+2. ចុចឈ្មោះ Bucket។
+3. នៅ **Bucket Privacy** ប្តូរកុងតាក់រវាង **Private** និង **Public**។ អក្សរក្រោមចំណងជើងប្រាប់អត្ថន័យនៃការកំណត់បច្ចុប្បន្ន។
+
+<Screenshot
+  src="/guide-img/storage/bucket-privacy-switch.webp"
+  alt="កាត Bucket Privacy ដែលមានកុងតាក់ Private និង Public"
+  caption="កុងតាក់ Bucket Privacy នៅក្នុងការកំណត់ Bucket។"
+/>
+
+ប្រើ Script ខាងក្រោម នៅពេលអ្នកចង់ប្តូរ Bucket ច្រើន ឬធ្វើវាជាផ្នែកនៃឧបករណ៍ផ្ទាល់ខ្លួនរបស់អ្នក។
+
 ## មុនពេលចាប់ផ្តើម
 
 - បានដំឡើង [Node.js](https://nodejs.org)។
-- **Access Key**, **Secret Key** និងឈ្មោះ Bucket របស់អ្នក។
+- **Access Key**, **Secret Key** (នៅផ្នែក **Access Keys** នៅទំព័រ Storage) និងឈ្មោះ Bucket របស់អ្នក។
+
+  <Screenshot
+    src="/guide-img/storage/access-keys.webp"
+    alt="បន្ទះ Access Keys ដែល Key ត្រូវបានលាក់ មានរូបភ្នែក និងរូបចម្លង"
+    caption="ចុចរូបភ្នែកដើម្បីបង្ហាញ Key និងរូបចម្លងដើម្បីចម្លងវា។"
+  />
 - AWS SDK ដែលដំឡើងដោយ៖
 
 ```bash
@@ -112,12 +134,16 @@ else console.log("Usage: node index.js [public|private]");
 
 ## ដំណើរការវា
 
+ដំណើរការពាក្យបញ្ជាមួយ ក្នុង Folder ដែលមាន `index.js`៖
+
 ```bash
 node index.js public
 node index.js private
 ```
 
-<Note>Script ក្នុងមគ្គុទ្ទេសក៍ចាស់បានបិទការពិនិត្យ TLS Certificate។ យើងបានដកចេញនៅទីនេះ ព្រោះវាធ្វើឱ្យការតភ្ជាប់មិនសូវមានសុវត្ថិភាព។</Note>
+អ្នកនឹងឃើញ `SUCCESS: Bucket is now PUBLIC` ឬ `SUCCESS: Bucket is now PRIVATE`។ បើ Bucket ជា Private រួចហើយ Script នឹងប្រាប់។ ដើម្បីពិនិត្យ សូមបើកការកំណត់ Bucket ក្នុង Cloud+ console ហើយមើល **Bucket Privacy**។
+
+<Note>Script នេះមិនបិទការពិនិត្យ TLS Certificate ទេ ព្រោះវានឹងធ្វើឱ្យការតភ្ជាប់មិនសូវមានសុវត្ថិភាព។</Note>
 
 ## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
 

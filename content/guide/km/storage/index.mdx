@@ -29,31 +29,33 @@ order: 1
 
 ## បើក Storage
 
-1. ចូលគណនី រួចចុច **Cloud** នៅទំព័រ Home។
-2. បើកកាត **Storage** របស់អ្នក។
+1. ចូលគណនី Cloud+ console។
+2. នៅម៉ឺនុយខាងឆ្វេង ចុច **Storage**។ វានឹងបើកម៉ឺនុយរងដែលមាន **Buckets**, **Transcoder** និង **Streaming**។
+3. ចុច **Buckets**។
 
-អ្នកនឹងឃើញផ្ទាំង **Bucket List**។
+បើអ្នកមិនទាន់មាន Plan Storage ទំព័រនឹងបង្ហាញ **No Storage subscriptions yet** ហើយមានប៊ូតុង **New Subscription**។ សូមមើល [Plan៖ ជាវ និងដំឡើង](/guide/km/storage/plan)។
 
 <Screenshot
   src="/guide-img/storage/bucket-list.webp"
-  alt="ទំព័រ Storage បង្ហាញផ្ទាំង Bucket List"
-  caption="ផ្ទាំង Bucket List៖ ការប្រើប្រាស់នៅខាងឆ្វេង និងកាតសម្រាប់ Bucket នីមួយៗ។"
+  alt="ទំព័រ Storage បង្ហាញផ្ទាំង Bucket ផ្ទាំង Usage និង Access Keys"
+  caption="ទំព័រ Storage៖ Bucket របស់អ្នកនៅខាងឆ្វេង ហើយការប្រើប្រាស់ និង Access Key នៅខាងស្តាំ។"
 />
 
 ## អ្វីដែលអ្នកឃើញនៅទំព័រនេះ
 
 | ផ្នែក | អ្វីដែលបង្ហាញ |
 | --- | --- |
-| ផ្ទាំងផ្សេងៗ | **Bucket List**, **Transcoder**, **Streaming** និង **User Management**។ |
-| **Plan Setting** | Plan Storage បច្ចុប្បន្នរបស់អ្នក និងកន្លែងដំឡើង Plan។ |
-| ការប្រើប្រាស់ | **Size** និង **Data Transfer** ដែលអ្នកបានប្រើក្នុងរយៈពេលចេញវិក្កយបត្របច្ចុប្បន្ន។ |
-| Username, Access Key, Secret Key | ព័ត៌មានសម្ងាត់ដែលកម្មវិធីរបស់អ្នកប្រើដើម្បីភ្ជាប់។ ចុចរូបភ្នែកដើម្បីបង្ហាញ ឬលាក់។ |
-| **Console** | បើក Storage Console ក្នុងផ្ទាំងថ្មី។ |
-| កាត Bucket | ឈ្មោះ និង URL របស់ Bucket នីមួយៗ។ ចុចរូបចម្លងដើម្បីចម្លង URL រូបហ្គៀរសម្រាប់[ការកំណត់ Bucket](/guide/km/storage/bucket-settings) និងរូបធុងសំរាមពណ៌ក្រហមដើម្បី[លុប](/guide/km/storage/delete-bucket)។ |
-| **Create Bucket** | ប៊ូតុងមូលនៅជ្រុងខាងក្រោមខាងស្តាំ។ |
+| **Storage Console** | ប៊ូតុងនៅជ្រុងខាងលើខាងស្តាំ ដែលបើក Storage Console ក្នុងផ្ទាំងថ្មី។ |
+| ផ្ទាំងផ្សេងៗ | **Bucket** និង **User Management**។ |
+| បញ្ជី Bucket | ឈ្មោះ និង URL របស់ Bucket នីមួយៗ។ ចុចរូបចម្លងដើម្បីចម្លង URL ចុចចំណុចបី ដើម្បីជ្រើស **Settings** ឬ **Delete** ហើយចុច **Create Bucket** ដើម្បីបន្ថែមមួយ។ ប្រើប្រអប់ស្វែងរកដើម្បីរកតាមឈ្មោះ Bucket។ |
+| **Usage** | Plan Storage របស់អ្នក៖ ឈ្មោះ ចំនួនថ្ងៃនៅសល់ **Status**, **Renews On**, **Price**, **Transfer**, **Size** និង **Max Bucket**។ ប៊ូតុង **Upgrade Plan** ក៏នៅទីនេះដែរ។ |
+| រង្វាស់ **Size** និង **Transfer** | ទំហំផ្ទុក និង Data Transfer ដែលអ្នកបានប្រើ ធៀបនឹងដែនកំណត់នៃ Plan របស់អ្នក។ |
+| **Access Keys** | **Access Key** និង **Secret Key** សំខាន់របស់គណនីអ្នក ដែលកម្មវិធីរបស់អ្នកប្រើដើម្បីភ្ជាប់។ ចុចរូបភ្នែកដើម្បីបង្ហាញ ឬលាក់ Key ហើយចុចរូបចម្លងដើម្បីចម្លង។ **Generate New Key** ជំនួសគូ Key។ |
 
-<Warning>Access Key និង Secret Key ផ្តល់សិទ្ធិពេញលេញទៅកាន់ Storage របស់អ្នក។ កុំចែករំលែក ឬបិទភ្ជាប់នៅកន្លែងសាធារណៈ។</Warning>
+<Warning>Access Key និង Secret Key ផ្តល់សិទ្ធិពេញលេញទៅកាន់ Storage របស់អ្នក។ កុំចែករំលែក ឬបិទភ្ជាប់នៅកន្លែងសាធារណៈ។ **Generate New Key** ធ្វើឱ្យ Key បច្ចុប្បន្នឈប់ដំណើរការភ្លាមៗ ដូច្នេះកម្មវិធី និង Script ដែលប្រើវានឹងបរាជ័យ រហូតដល់អ្នកផ្តល់គូ Key ថ្មីឱ្យវា។</Warning>
 
 ## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
 
 - [បង្កើត Bucket](/guide/km/storage/create-bucket)
+- [Transcoder](/guide/km/transcoder)
+- [Streaming](/guide/km/streaming)

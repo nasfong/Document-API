@@ -9,12 +9,40 @@ Bucket របស់អ្នកត្រូវគ្នាជាមួយ S3 ដ
 ## មុនពេលចាប់ផ្តើម
 
 - [Bucket](/guide/km/storage/create-bucket) មួយ។
-- **Access Key** និង **Secret Key** របស់អ្នកពីទំព័រ Storage។
+- **Access Key** និង **Secret Key** របស់អ្នកពីផ្នែក **Access Keys** នៅទំព័រ Storage ឬ Key របស់ Sub-user ពី [User Management](/guide/km/storage/users)។
 - បានដំឡើង [Node.js](https://nodejs.org)។
 
 <Warning>កុំដាក់ Key របស់អ្នកក្នុងកូដ ឬក្នុង Version Control។ ជំហានខាងក្រោមរក្សាទុកវាក្នុងឯកសារ `.env`។</Warning>
 
+## ស្វែងរក Key និងអាសយដ្ឋាន Bucket របស់អ្នក
+
+1. នៅម៉ឺនុយខាងឆ្វេង ចុច **Storage** រួចចុច **Buckets**។
+2. នៅបន្ទះ **Access Keys** ខាងស្តាំ ចុចរូបភ្នែកដើម្បីបង្ហាញ Key ឬរូបចម្លងដើម្បីចម្លងវា។ ធ្វើដូចនេះសម្រាប់ **Access Key** និង **Secret Key**។
+
+   <Screenshot
+     src="/guide-img/storage/access-keys.webp"
+     alt="បន្ទះ Access Keys ដែល Access Key និង Secret Key ត្រូវបានលាក់ ហើយមានរូបភ្នែក និងរូបចម្លងនីមួយៗ"
+     caption="Key ត្រូវបានលាក់ រហូតដល់អ្នកចុចរូបភ្នែក។"
+   />
+
+3. នៅផ្ទាំង **Bucket** ជួរ **URL** បង្ហាញអាសយដ្ឋាននៃ Bucket នីមួយៗ។ ចុចរូបចម្លងក្បែរវាដើម្បីចម្លង។
+
+   <Screenshot
+     src="/guide-img/storage/bucket-url-copy.webp"
+     alt="ផ្ទាំង Bucket ដែលមានតារាង Bucket, URL និងរូបចម្លងនៅជាប់ URL នីមួយៗ"
+     caption="Bucket នីមួយៗមាន URL និងរូបចម្លង។"
+   />
+
+## អ្វីដែលអ្នកនឹងធ្វើ
+
+1. បង្កើត `package.json` ហើយដំឡើង Package។
+2. ដាក់ Key និងឈ្មោះ Bucket របស់អ្នកក្នុងឯកសារ `.env`។
+3. បង្កើតឯកសារតូចពីរ គឺ `s3Config.js` និង `uploadFile.js`។
+4. ដំណើរការ `node uploadFile.js`។
+
 ## ជំហាន
+
+ដំណើរការពាក្យបញ្ជានៅក្នុង Terminal ក្នុង Folder ដែលអ្នករក្សាទុកគម្រោងរបស់អ្នក។
 
 ### 1. បង្កើត `package.json`
 
@@ -96,9 +124,11 @@ console.log("Upload successful:", result);
 node uploadFile.js
 ```
 
-នៅពេលដំណើរការបាន អ្នកនឹងឃើញ `Upload successful`។
+នៅពេលដំណើរការបាន អ្នកនឹងឃើញ `Upload successful`។ បើក Bucket របស់អ្នកក្នុង Storage console ដើម្បីឃើញឯកសារក្រោម `uploads/`។
 
-<Note>`S3_ENDPOINT` ក្នុងឧទាហរណ៍នេះគឺជាអាសយដ្ឋានពីមគ្គុទ្ទេសក៍ចាស់។ សូមពិនិត្យ **Bucket URL** ដែលបង្ហាញក្នុង Dashboard របស់អ្នក។</Note>
+<Note>បើអ្នកឃើញកំហុសដូចជា access denied ឬ Key ខុស សូមពិនិត្យ Key ក្នុង `.env` ជាមុន។ ត្រូវមិនមានដកឃ្លាមុន ឬក្រោយ។ បើ Key ត្រឹមត្រូវ សូមមើល[ការដោះស្រាយបញ្ហា](/guide/km/help/troubleshooting)។</Note>
+
+<Note>`S3_ENDPOINT` ក្នុងឧទាហរណ៍នេះគឺជាអាសយដ្ឋាន Storage ដែលប្រើក្នុងមគ្គុទ្ទេសក៍នេះ។ សូមប្រៀបធៀបវាជាមួយ URL ដែលបង្ហាញក្បែរ Bucket របស់អ្នកនៅផ្ទាំង **Bucket** ហើយប្រើអាសយដ្ឋាននោះ បើវាខុសគ្នា។</Note>
 
 ## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
 

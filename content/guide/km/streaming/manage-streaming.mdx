@@ -1,51 +1,53 @@
 ---
 title: គ្រប់គ្រងសេវា Streaming
-description: បង្កើត Key ថ្មី កែសម្រួលសេវា Streaming និងមូលហេតុដែលមិនអាចលុបវាបាន។
+description: បង្កើត Key ថ្មី កែសម្រួលសេវា Streaming និងមូលហេតុដែលមិនអាចលុបបាន។
 order: 3
 ---
 
-សេវា Streaming នីមួយៗមានកាតមួយក្នុង **Streaming List**។ ប្រើម៉ឺនុយរបស់កាតដើម្បីបង្កើត Key ថ្មី ឬកែសម្រួលសេវា។
+អ្នកគ្រប់គ្រងសេវា Streaming នៅក្នុង Stream console។ បើកតំណ **View Streaming** របស់ Plan អ្នក រួចប្រើផ្ទាំង **Overview** ដើម្បីអាន Base URL និង Key របស់អ្នក ហើយប្រើ **Edit Streaming** ដើម្បីផ្លាស់ប្តូរសេវា។
 
 ## បង្កើត Key ថ្មី
 
-កាតនីមួយៗបង្ហាញ **Key** ដែលត្រូវបានលាក់។ អ្នកប្រើ Key ដើម្បីការពារ Stream របស់អ្នក។ សូមមើល[កំណត់រចនាសម្ព័ន្ធ Streaming៖ បង្កើត និងសាកល្បង](/guide/km/streaming/configure-streaming)។
+**User key** នៅផ្ទាំង **Overview** ត្រូវបានលាក់។ អ្នកប្រើ Key ដើម្បីការពារ Stream របស់អ្នក។ សូមមើល[កំណត់រចនាសម្ព័ន្ធ Streaming៖ បង្កើត និងសាកល្បង](/guide/km/streaming/configure-streaming)។
 
-1. ចុច **Cloud** បើកកាត **Storage** រួចចុចផ្ទាំង **Streaming**។
-2. នៅលើកាត Streaming បើកម៉ឺនុយចំណុចបី។
-3. ចុច **Generate New Key**។
-4. Pop-up មួយនឹងសុំឱ្យអ្នកបញ្ជាក់។ បញ្ជាក់ដើម្បីបង្កើត Key ថ្មីរបស់អ្នក។
+ដើម្បីបង្ហាញវា ចុចរូបភ្នែកក្បែរវា។ ដើម្បីចម្លងវា ចុចរូបចម្លង។
 
-<Screenshot
-  src="/guide-img/streaming/05-generate-key-menu.webp"
-  alt="ម៉ឺនុយចំណុចបីនៅលើធាតុ Streaming ដែលមាន Generate New Key"
-  caption="បើកម៉ឺនុយចំណុចបី រួចចុច Generate New Key។"
-/>
+ដើម្បីជំនួសវាដោយ Key ថ្មី៖
+
+1. នៅផ្ទាំង **Overview** រក **User key** ក្រោម **Access**។
+2. ចុចរូបផ្ទុកឡើងវិញក្បែរវា (**Generate new key**)។
+3. នៅក្នុង **Generate a new user key?** ចុច **Generate key**។ ដើម្បីរក្សា Key បច្ចុប្បន្នរបស់អ្នក ចុច **Cancel**។
 
 <Screenshot
-  src="/guide-img/streaming/06-generate-key-confirm.webp"
-  alt="Pop-up ដែលសុំឱ្យអ្នកបញ្ជាក់ Key ថ្មី"
+  src="/guide-img/streaming/generate-key.webp"
+  alt="ផ្ទាំង Generate a new user key ជាមួយ Cancel និង Generate key"
   caption="បញ្ជាក់ដើម្បីបង្កើត Key ថ្មី។"
 />
 
+<Warning>បន្ទាប់ពីអ្នកបង្កើត Key ថ្មី អ្នកត្រូវជំនួស Key ចាស់គ្រប់កន្លែងដែលអ្នកប្រើវា ដូចជាក្នុងកម្មវិធី ឬកូដ Token របស់អ្នក។</Warning>
+
 ## កែសម្រួលសេវា Streaming
 
-1. នៅលើកាត Streaming បើកម៉ឺនុយចំណុចបី។
-2. ចុច **Edit**។
-3. ធ្វើបច្ចុប្បន្នភាពព័ត៌មានរបស់អ្នក។
+1. បើកសេវា Streaming នៅក្នុង Stream console។
+2. នៅជ្រុងខាងលើខាងស្តាំ ចុច **Edit Streaming**។
+3. ផ្លាស់ប្តូរ **Name**, **Buckets** ឬ Domain។
+4. ចុច **Save**។ ដើម្បីបិទទម្រង់ដោយមិនរក្សាទុក ចុច **Cancel**។
 
-ដើម្បីបន្ថែម ឬផ្លាស់ប្តូរ Domain ផ្ទាល់ខ្លួនរបស់អ្នកនៅទីនេះ សូមបើក **Your Domain** បញ្ចូល Domain របស់អ្នក រួចចុច **Edit**។ សូមមើល[បន្ថែម Domain ផ្ទាល់ខ្លួនរបស់អ្នក](/guide/km/streaming/domain)។
+ដើម្បីបន្ថែម ឬផ្លាស់ប្តូរ Domain ផ្ទាល់ខ្លួនរបស់អ្នកនៅទីនេះ បើក **Use my own domain** បញ្ចូល Domain របស់អ្នក រួចចុច **Save**។ សូមមើល[បន្ថែម Domain ផ្ទាល់ខ្លួនរបស់អ្នក](/guide/km/streaming/domain)។
 
 <Screenshot
-  src="/guide-img/streaming/07-edit-menu.webp"
-  alt="ម៉ឺនុយចំណុចបីនៅលើធាតុ Streaming ដែលមាន Edit"
-  caption="បើកម៉ឺនុយចំណុចបី រួចចុច Edit។"
+  src="/guide-img/streaming/service-edit.webp"
+  alt="ទម្រង់ Edit streaming ដែលមាន Name, Buckets និង Use my own domain"
+  caption="ផ្លាស់ប្តូរឈ្មោះ Bucket ឬ Domain រួចចុច Save។"
 />
+
+ចំនួនក្បែរ **Buckets** បង្ហាញថាអ្នកបានជ្រើស Bucket ប៉ុន្មានក្នុងចំណោម **Max Bucket** នៃ Plan អ្នក។ អ្នកមិនអាចជ្រើសច្រើនជាង Plan អនុញ្ញាតទេ។
 
 ## អ្នកមិនអាចលុបសេវា Streaming បានទេ
 
-<Warning>នៅពេលអ្នកបង្កើតសេវា Streaming រួច អ្នកមិនអាចលុបវាបានទេ។ អ្នកអាចកែសម្រួលវាបានតែប៉ុណ្ណោះ ដើម្បីធ្វើបច្ចុប្បន្នភាពព័ត៌មានរបស់អ្នក។</Warning>
+<Warning>Stream console មិនមានជម្រើសលុបសេវា Streaming ទេ។ អ្នកអាចកែសម្រួលវាបានតែដើម្បីធ្វើបច្ចុប្បន្នភាពព័ត៌មានរបស់អ្នកប៉ុណ្ណោះ។</Warning>
 
-សូមពិនិត្យ **Name**, **Bucket** និង Domain របស់អ្នកឱ្យច្បាស់ មុនពេលបង្កើតសេវា។
+សូមពិនិត្យ **Name**, **Buckets** និង Domain របស់អ្នក មុនពេលអ្នករក្សាទុក។
 
 ## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
 

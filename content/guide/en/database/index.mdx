@@ -1,6 +1,6 @@
 ---
 title: Database overview
-description: Run managed database instances on Cloud+.
+description: Run managed MySQL, MongoDB, PostgreSQL and MariaDB databases on Cloud+ from your Database page.
 order: 1
 ---
 
@@ -30,16 +30,35 @@ You need an active Database plan. See [Plans](/guide/en/database/plan).
 
 ## Open Database
 
-1. Sign in, then click **Cloud** on the Home page.
-2. Open your **Database** card.
+1. Sign in, then open **Database** in the left menu.
+2. The **Database** page lists **Your Subscriptions**. Each card shows the plan name, how many days are left, the **Status**, **Renews On**, **Price**, **CPU**, **RAM**, **Storage** and **Cluster**.
+3. Click **View Instance List** on the card to open your database.
 
-If you don't have an instance yet, you see a message saying so, with a link to create one. If you do, your instances are listed here. Click **New Plan** at the top right to add another plan.
+<Screenshot
+  src="/guide-img/database/subscriptions.webp"
+  alt="The Database page with a Database subscription card"
+  caption="Your Database subscriptions. Click View Instance List to open one."
+/>
+
+At the top right of the page you also have **Refresh**, **Billing Dashboard** and **New Subscription**. Use **New Subscription** to add another plan.
+
+If the subscription has no instance yet, you see **No Database instance yet** and a **Create Database** button.
 
 <Screenshot
   src="/guide-img/database/empty.webp"
   alt="The Database page before an instance is created"
-  caption="The Database page when you have no instance yet."
+  caption="A Database subscription with no instance yet."
 />
+
+## Your database page
+
+Once an instance exists, its name and status badge appear at the top of the page, with the subscription card on the right. The instance has three tabs:
+
+| Tab | What it shows |
+| --- | --- |
+| **Overview** | **Database Name**, **Engine**, **Cluster**, **CPU**, **Memory** and **Storage**, an **Open Admin Tool** button, and a short **Access & Backups** summary. |
+| **Connection** | How to connect from a stack inside Cloud+ (**RunApp Connection**), how to connect from outside (**External Connection**), and your **IP Whitelist**. |
+| **Backups** | Your backup plan and the list of backups. See [Backup, restore and history](/guide/en/database/backup-restore). |
 
 ## Related guides
 

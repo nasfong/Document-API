@@ -1,0 +1,51 @@
+---
+title: Plan Backup
+description: មើលអ្វីដែលការជាវ Backup គ្របដណ្តប់ រយៈពេលដែលវាដំណើរការ រយៈពេលរក្សាទុក និងតម្លៃ។
+order: 6
+---
+
+Plan **Backup** គឺជាការជាវដាច់ដោយឡែក ដែលរក្សាទុកច្បាប់ចម្លងនៃ Database របស់អ្នក។ ទំព័រនេះពន្យល់ពីទំព័រការជាវ Backup។ ដើម្បីបើក Backup ស្តារច្បាប់ចម្លង ឬផ្អាក Backup សូមមើល[Backup, Restore និង History](/guide/km/database/backup-restore)។
+
+## បើកការជាវ Backup របស់អ្នក
+
+នៅក្នុង Cloud+ console បើកទំព័រ **Backup**។ វារាយការជាវ Backup នីមួយៗនៅក្រោម **Your Subscriptions**។
+
+<Screenshot
+  src="/guide-img/database/backup-subscription.webp"
+  alt="ទំព័រ Backup ជាមួយកាតការជាវ Backup មួយដែលកំពុងដំណើរការ"
+  caption="កាតការជាវ Backup។"
+/>
+
+នៅជ្រុងខាងលើខាងស្តាំនៃទំព័រ៖
+
+- **Refresh** ផ្ទុកការជាវរបស់អ្នកឡើងវិញ។
+- **Billing Dashboard** បើកការចេញវិក្កយបត្ររបស់អ្នក។
+- **New Subscription** បើក Plan Backup។
+
+## អ្វីដែលកាតបង្ហាញ
+
+| ផ្នែក | អត្ថន័យ |
+| --- | --- |
+| ស្លាក **Active** | Plan កំពុងបើក ហើយកំពុងថត Backup។ |
+| **BACKUP** | ញឹកញាប់ប៉ុណ្ណាដែលថត Backup ឧទាហរណ៍ **Hourly_1h** មានន័យថារៀងរាល់ម៉ោង។ |
+| **RETENTION** | រយៈពេលដែល Backup នីមួយៗត្រូវបានរក្សាទុក ឧទាហរណ៍ **Kept 1 month**។ បន្ទាប់ពីពេលនោះ ច្បាប់ចម្លងចាស់លែងត្រូវបានរក្សាទុក។ |
+| **FEE** | ផ្នែកនៃតម្លៃដែលអាស្រ័យលើ Plan Database របស់អ្នក ឧទាហរណ៍ **40% of the database plan**។ |
+| ឈ្មោះ Plan | Plan ឧទាហរណ៍ **STANDARD** ជាមួយតម្លៃក្នុងមួយខែ។ |
+| **Renews in** | ចំនួនថ្ងៃដែលនៅសល់រហូតដល់ការគិតប្រាក់លើកក្រោយ។ |
+| **View Instance List** | បើក Instance Database របស់អ្នក ជាកន្លែងដែលអ្នកគ្រប់គ្រង Backup។ |
+
+## របៀបដែលកាលវិភាគ និងរយៈពេលរក្សាទុកដំណើរការ
+
+- **កាលវិភាគ (Schedule)។** Plan កំណត់ថា Database របស់អ្នកត្រូវបានរក្សាទុកញឹកញាប់ប៉ុណ្ណា។ Plan អាចរក្សាទុករៀងរាល់ម៉ោង ឬម្តងក្នុងមួយថ្ងៃ មួយសប្តាហ៍ ឬមួយខែ។
+- **រយៈពេលរក្សាទុក (Retention)។** Plan ក៏កំណត់រយៈពេលដែលច្បាប់ចម្លងនីមួយៗត្រូវបានរក្សាទុកដែរ។ រយៈពេលរក្សាទុកកាន់តែវែង អ្នកមានច្បាប់ចម្លងចាស់ៗកាន់តែច្រើនដើម្បីត្រឡប់ទៅវិញ។
+- **ថ្លៃសេវា (Fee)។** តម្លៃនៃ Plan Backup រួមបញ្ចូលភាគរយមួយនៃ Plan Database របស់អ្នក ដូច្នេះ Plan Database ធំជាង ថ្លៃ Backup ក៏ខ្ពស់ជាង។ ភាគរយនេះបង្ហាញក្នុង **FEE** លើកាត។
+
+Plan ដែលអ្នកអាចជ្រើសរើសគឺ Basic, Standard, Premium និង Enterprise។ កាតរបស់ Plan នីមួយៗបង្ហាញតម្លៃ **Backup Frequency** និង **Retention** របស់វា។ ព័ត៌មានលម្អិត និងតម្លៃរបស់ Plan អាចផ្លាស់ប្តូរ ដូច្នេះសូមពិនិត្យទំព័រ Plan មុនពេលជាវ។
+
+<Note>ការជាវ Backup របស់អ្នកត្រូវបានគិតប្រាក់ដោយឡែក ពី Plan Database របស់អ្នក។ វាបន្តកាលកំណត់រៀងរាល់ខែ ហើយអ្នកអាចមើលការគិតប្រាក់លើកក្រោយនៅ **Renews in** លើកាត។</Note>
+
+## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
+
+- [Backup, Restore និង History](/guide/km/database/backup-restore)
+- [Plan](/guide/km/database/plan)
+- [Dashboard](/guide/km/dashboard)

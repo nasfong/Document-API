@@ -8,16 +8,41 @@ If your container image is in a private registry, Run App needs your sign-in det
 
 ## Open the tab
 
-1. Click **Cloud**, then open your **Run App** card.
+1. In the left menu, click **Run App**, then click **View Stack List** on your plan.
 2. Click the **Registry Authentication** tab.
 
-The list shows each registry with its **Registry Provider** and **Username**, and an **Edit** and **Remove** button for each. Click **Create Registry** to add one.
+The list shows each registry with its **Registry Name**, **Host** and **Username**. The three dots under **Action** open **Edit** and **Delete**. Use the search box to find a registry, and click **Add Registry** to add one.
 
 <Screenshot
   src="/guide-img/run-app/registry.webp"
-  alt="The Registry Authentication tab"
+  alt="The Registry Authentication tab with one registry"
   caption="The Registry Authentication tab."
 />
+
+## Add a registry
+
+1. Click **Add Registry**.
+2. In **Provider**, select your registry: **Docker**, **AWS ECR**, **Azure**, **Quay.io**, **GitLab**, **Proget** or **Custom Registry**.
+3. Enter the **Host**, for example `docker.io`.
+4. Enter the sign-in details. For most providers they are your **Username** and an **Access Token**. The extra fields depend on the provider:
+   - **AWS ECR**: **Access Key**, **Secret Key** and **Region**.
+   - **Quay.io**: also an **Organization Name**.
+   - **Proget**: also a **Base Url**.
+5. Click **Create**. To close the window without saving, click **Cancel**.
+
+<Screenshot
+  src="/guide-img/run-app/registry-add.webp"
+  alt="The Create Registry window with Provider, Host, Username and Access Token"
+  caption="The Create Registry window."
+/>
+
+<Warning>Your access token is a secret. Don't share it or publish it. Use a token that can only read images, if your registry allows it.</Warning>
+
+## Edit or delete a registry
+
+Open the registry's three-dot menu and click **Edit** or **Delete**. The sign-in secrets are never shown again, so enter them again when you edit.
+
+<Warning>Services that use a deleted registry may lose access to their private images.</Warning>
 
 ## Use a registry in a stack
 

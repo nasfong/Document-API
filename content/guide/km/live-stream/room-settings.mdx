@@ -1,0 +1,38 @@
+---
+title: ការកំណត់ room និងការថត
+description: ជ្រើស Bucket និងបើកការថត ដើម្បីរក្សាទុកការផ្សាយរបស់អ្នក។
+order: 6
+---
+
+នៅលើផ្ទាំង **Configuration** របស់ room អ្នកជ្រើសកន្លែងរក្សាទុកការផ្សាយរបស់អ្នក។
+
+## មុនពេលចាប់ផ្តើម
+
+- room មួយ។ សូមមើល[បង្កើត room](/guide/km/live-stream/create-room)។
+- Bucket សម្រាប់ទុកការថត។ សូមមើល[បង្កើត Bucket](/guide/km/storage/create-bucket)។
+- Plan ដែលមានការថត។ គ្រប់ Plan មាន **MP4 Recording**។ **VOD** មានក្នុង **Premium** និង **Enterprise**។ បើមុខងារមួយមិនមានក្នុង Plan របស់អ្នក វាបង្ហាញស្លាក **Not in plan** ដែលពន្យល់អ្វីដែលត្រូវធ្វើ។
+
+## ជំហាន
+
+1. បើក room របស់អ្នកក្នុង Stream console ហើយបើកផ្ទាំង **Configuration**។
+2. នៅក្រោម **Configuration Information** ជ្រើស **Bucket**។ បើអ្នកគ្មាន សូមចុច **Create New Bucket**។
+3. បើក **Record Live Stream as MP4** ដើម្បីរក្សាទុកការផ្សាយនីមួយៗជាឯកសារ MP4។ ឬបើក **Record Live Stream as VOD** ដើម្បីរក្សាទុកការផ្សាយទាំងមូលជាឯកសារ video-on-demand បន្ទាប់ពីការផ្សាយចប់។
+4. នៅក្រោម **Folder** ជ្រើសកន្លែងដែលការថតទៅក្នុង Bucket។ បើអ្នកទុកវាទទេ ទំព័របង្ហាញថតលំនាំដើមដែលវានឹងប្រើ។
+5. ចុច **Save changes**។ ទំព័រប្រាប់ **You have unsaved changes.** រហូតដល់អ្នករក្សាទុក។ ចុច **Discard** ដើម្បីបោះបង់ការកែប្រែរបស់អ្នក។
+
+<Screenshot
+  src="/guide-img/live-stream/stream-console-room-configuration.webp"
+  alt="ផ្ទាំង Configuration ដែលបានជ្រើស Bucket បើកការថត VOD និង MP4 ជាមួយថតរបស់វា និងប៊ូតុង Discard និង Save changes"
+  caption="ផ្ទាំង Configuration ដែលបានបើកការថតទាំងពីរប្រភេទ។ (ទិន្នន័យគំរូ)"
+/>
+
+## ចំណុចគួរដឹង
+
+- អ្នកមិនអាចប្តូរការកំណត់បានទេ ពេល room កំពុង live។ ទំព័រប្រាប់ **This room is live**។ សូមបញ្ឈប់ការផ្សាយជាមុនសិន។
+- អ្នកមិនអាចចុច **Save changes** បានទេ រហូតដល់អ្នកផ្លាស់ប្តូរអ្វីមួយ។
+
+## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
+
+- [ការថតទុក កំណត់ហេតុ និង Analytics](/guide/km/live-stream/recordings)
+- [ចាប់ផ្តើមផ្សាយផ្ទាល់ជាមួយ OBS និងចែករំលែកតំណ](/guide/km/live-stream/go-live)
+- [Plan និងការជាវ](/guide/km/live-stream/plan)

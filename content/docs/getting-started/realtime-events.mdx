@@ -1,6 +1,7 @@
 ---
 title: Real-time Events
-description: Subscribe over WebSocket to learn when stack, database, storage cache, transcoder and VPS actions finish.
+description: Subscribe over WebSocket to learn when stack, database, storage cache and transcoder actions finish.
+# VPS is not launched yet; add it back to the description at launch.
 ---
 
 # Real-time Events
@@ -47,8 +48,7 @@ exactly:
 
 These are the same two values as the
 [request headers](/docs/getting-started/authentication#request-headers).
-No VPS headers (`x-vps-project-id`, `x-vps-subscription-id`) are sent, even
-for `instance_watchOperation`.
+{/* VPS is not launched yet: No VPS headers (x-vps-project-id, x-vps-subscription-id) are sent, even for instance_watchOperation. */}
 
 <Note>
 The frontends compute `connectionParams` with a function, so they are read
@@ -540,6 +540,8 @@ The Stream console subscribes once for the whole app.
 The Cloud+ console defines this subscription too, with the same selection,
 but does not subscribe to it.
 
+{/* VPS is not launched yet.
+
 ## Watch Operation
 
 **Subscription** · `instance_watchOperation`
@@ -641,3 +643,5 @@ VPS operations by polling the activity log instead (see
 Like every subscription, it goes over the same WebSocket with only
 `Authorization` and `service-code` in `connectionParams`; the VPS headers used
 by VPS HTTP operations are not sent.
+
+*/}

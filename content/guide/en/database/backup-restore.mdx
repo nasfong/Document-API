@@ -4,53 +4,55 @@ description: Turn on automatic backups, restore from one, and review what happen
 order: 5
 ---
 
-Backups save your database automatically, so you can go back to an earlier copy.
+Backups save your database automatically, so you can go back to an earlier copy. You manage them on the **Backups** tab of your instance.
 
-## Choose a backup option
+## Open the Backups tab
 
-When you turn on **Back Up**, the form shows these options:
+1. Open **Database** in the left menu, then click **View Instance List** on your subscription card.
+2. Click the **Backups** tab.
+
+The **Backup** card shows a status badge, such as **Disabled**, **Pending** or **Paused**.
+
+## Turn on backups
+
+A backup plan is a separate subscription, billed apart from your database plan. If backups are not on yet, the **Backup** card says "Turn on automatic backups to protect this database."
+
+1. Click **Enable Backup**. The **Database Back Up** page opens.
+2. Choose a backup plan. The card shows its price, its **Backup Frequency** and its **Retention**. The plans are Basic, Standard, Premium and Enterprise. Click **Hide other plans** or **Change Plan** to show or hide the list.
+3. Click **Continue with** and the plan name, then review the order on the payment page.
 
 <Screenshot
-  src="/guide-img/database/create-filled.webp"
-  alt="The Back Up options in the Create Database form"
-  caption="The Back Up options."
+  src="/guide-img/database/backup-plan.webp"
+  alt="The Database Back Up page with the Basic backup plan, its frequency and retention, and the other plans"
+  caption="Choose a backup plan."
 />
 
-| Option | Price |
-| --- | --- |
-| Basic: once daily backup, kept for 7 days | 350 BG |
-| Standard | 850 BG |
-| Premium | 1,450 BG |
-| Enterprise | 3,150 BG |
+The price of a backup plan depends on the size of your database plan. The Basic plan saves your database once a day and keeps each backup for 7 days.
 
-Basic automatically saves your database once a day and keeps each backup for 7 days.
+<Warning>Paying for a backup plan spends your balance. Check the total before you pay.</Warning>
 
-<Note>The earlier guide describes choosing **Daily** or **Hourly**. The current form shows the options above, so follow what your screen shows.</Note>
+## Manage your backup plan
 
-## Turn on backup for an existing instance
+Once a backup plan is active, the **Backup** card shows its **Plan**, **Price**, **Renews On** (or **Ends On**) and **Status**. Click **Cancel Subscription** on the card to open the plan settings, where you can cancel the plan.
 
-1. On your instance, click the **Edit** icon.
-2. Tick **Enable Backup** and choose your option.
-3. Click **Update**.
-4. Click **Subscribe Now** to confirm the service.
-5. A message says backup is enabled. Wait until the status returns to **Running**.
+Use the **Automatic backups** switch to pause backups without losing your plan:
+
+1. Turn the switch off, then click **Pause Backups** to confirm. No new backups are taken, your plan stays subscribed and the backups you already have remain available.
+2. Turn the switch on again whenever you want. It costs nothing extra while the plan is active.
 
 ## Restore a database
 
-Once the status is **Running**, the backup features are available.
+The **Backup List** table lists the backups of your plan, four per page. Click **Refresh** to update it. The columns are **File Name**, **Date & Time**, **Size**, **Status**, **History** and **Action**.
 
-1. Open the list of backups for your plan.
-2. Click **Restore** next to the backup you want.
-3. A window shows the file name, date, time and size. Click **Restore** to confirm.
-4. A message tells you the restore worked.
+1. Find the backup you want. **Restore** is available when its **Status** is **Completed** or **Ready**.
+2. Click **Restore**. A window shows the file name, the date and time, and the size.
+3. Click **Restore** to confirm.
 
-<Warning>Restoring replaces your current data with the backup you pick. Check the date and time first.</Warning>
+<Warning>Restoring replaces your current data with the backup you pick, and you cannot undo it. Check the date and time first.</Warning>
 
 ## View the history
 
-Click **History** to see a log of earlier actions. A window shows the details of your restore activity.
-
-<Note>These steps come from the earlier guide, because they need an existing instance with a paid backup subscription. They were not run again.</Note>
+Click **History** on a backup to see a log of what happened to it. The window shows the file name, date and size, then a table with **Action Type**, **Status** (**Success**, **Processing** or **Failed**, with the reason if it failed), **Started** and **Finished**.
 
 ## Related guides
 

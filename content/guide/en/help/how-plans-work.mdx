@@ -1,0 +1,135 @@
+---
+title: How plans work
+description: Subscribe, upgrade, renew and suspend explained in plain words, for every Cloud+ service.
+order: 1
+---
+
+Every Cloud+ service runs on a plan. This page explains what happens when you subscribe to a plan, upgrade it, let it renew, or run out of balance.
+
+## The four words you will see
+
+| Word | What it means |
+| --- | --- |
+| **Subscribe** | You choose a plan and pay for it. The service is then yours to use. |
+| **Upgrade** | You move to a bigger plan. |
+| **Renew** | At the end of each period, the plan charges you again and carries on. |
+| **Suspend** | The plan could not be paid, even after 3 days. The service is switched off. |
+
+## Which services use plans
+
+Each service has its own plan, and you subscribe to each one separately.
+
+| Service | Plan guide |
+| --- | --- |
+| Storage | [Plans: subscribe and upgrade](/guide/en/storage/plan) |
+| Streaming | [Plans and subscriptions](/guide/en/streaming/plan) |
+| Transcoder | [Plans and pricing](/guide/en/transcoder/plan) |
+| Run App | [Plans: subscribe and upgrade](/guide/en/run-app/plan) |
+| Database | [Plans: subscribe and add a plan](/guide/en/database/plan) |
+| CMS | [Plans: subscribe](/guide/en/cms/plan) |
+| LiveStream | [Plans](/guide/en/live-stream/plan) |
+
+<Note>Streaming and Transcoder work on the files in your buckets, so you need an active Storage plan first. Without one, the plan list shows **Subscribe to Storage before Streaming** or **Subscribe to Storage before Transcoder**.</Note>
+
+## Your two balances: KHR and BG
+
+The top bar shows two balances next to the **Redeem** and **Top Up** buttons.
+
+| Balance | What it is | Can you top it up? |
+| --- | --- | --- |
+| **KHR** (Khmer Riel) | Your real-money balance. You add to it with **Top Up**. | Yes |
+| **BG** (Business Gold) | A bonus balance. You do not buy it. You earn it as a gift, for example for topping up, referrals and promotions. You can spend it on some plans, next to KHR. | No |
+
+On the payment page of a plan, you choose **Khmer Riel** or **Business Gold** under **Payment Method**. The line under the **Pay** button shows which balance is charged.
+
+To add KHR, see [Reload Coin](/guide/en/reload). To add a promo code, use **Redeem**.
+
+## Subscribe
+
+1. Open the service in the left menu. If you have no plan, the page says there are no subscriptions yet.
+2. Click **New Subscription**, then **Try Now** on the plan you want.
+3. On **Planning Info**, check the plan and click **Continue with** and the plan name.
+4. On the payment page, check the **Order Summary** (sub-total, VAT and total), choose **Khmer Riel** or **Business Gold**, and click **Pay**.
+
+Paying spends your balance straight away. You see **Subscription Active** when it works.
+
+<Warning>Only click **Pay** when you are ready. Top-ups and payments cannot be taken back from the Cloud+ console.</Warning>
+
+## What happens when your balance is low
+
+If your balance does not cover the total, an **Insufficient Balance** window opens. It tells you how much you are short.
+
+- If you were paying with **KHR**, click **Top Up**, add at least the amount you are short, then come back and pay again.
+- If you were paying with **BG**, you cannot top it up. Pay with another balance that has enough money.
+
+At renewal time no window opens. If your balance is too low then, you have **3 days** to top up. After that, the service is suspended. See [Suspend](#suspend).
+
+## Upgrade
+
+You upgrade from the service page.
+
+1. Click **Upgrade Plan** (on the **Usage** panel for Storage, or the **Subscription** panel for Run App).
+2. On **Upgrade Plan**, your current plan shows **Current**. Choose a bigger plan.
+3. Choose when the upgrade starts, then click **Continue**:
+   - **Upgrade now**: you pay today and the new plan starts right away.
+   - **Schedule for later**: you keep your current plan and pick the date the new plan starts.
+
+A scheduled upgrade shows as **Upgrade scheduled** on the plan's card. For Run App you can cancel it before it starts. See [Run App plans](/guide/en/run-app/plan#upgrade-your-plan).
+
+## Renew
+
+Each plan has a period, for example a month, or a year for CMS. The plan card shows when the next period starts (**Renews On**, or "Renews in" some days).
+
+- At the end of the period, the plan charges its price from your balance and carries on.
+- A free plan renews without charging anything.
+- To see what will be charged next, open **Billing Subscription** in the left menu. The **Dashboard** also lists the plans that renew soon.
+
+To avoid a problem, keep enough balance in the wallet your plan charges **before** its renewal date. See [Billing Subscription](/guide/en/billing).
+
+## Suspend
+
+If your balance is too low when a plan renews, you have **3 days** to top up and pay. If it is still unpaid after 3 days, the plan becomes **Suspended**.
+
+- The service is **off**. You cannot use it.
+- A bill is still created each billing period (each month for a monthly plan), for **up to 3 months**. After that, no more bills are created.
+- To get the service back, you must **pay those bills first** (at most 3). Then the service resumes.
+- In **Billing Subscription**, a suspended plan has a **Reload** button. You can also click **Reload** on the suspended service page, and use **Check your billing** to see what you owe.
+
+<Warning>**Keep your data: pay within 3 months.** After 3 months unpaid, your data, such as stacks, databases and storage (S3) files, may be removed or can no longer be used.</Warning>
+
+For KHR plans, **Reload** takes you to **Top Up**. For BG plans, it takes you to the **Payment** page, because BG cannot be bought.
+
+### Example: count from month 1
+
+Your plan costs 16,000 KHR a month (an example price). You cannot pay, and after 3 days the service is switched off. **Month 1** is the month the payment failed.
+
+| When you come back | You pay | What happens |
+| --- | --- | --- |
+| **Month 1** | 16,000 KHR (1 bill) | The service can resume. |
+| **Month 2** | 32,000 KHR (2 bills) | The service can resume. |
+| **Month 3** | 48,000 KHR (3 bills) | The service can resume. |
+| **Month 4 or later** | 48,000 KHR (still 3 bills) | No new bills, but your data may be removed or can no longer be used. |
+
+In short: you never pay more than **3 bills**. Pay within 3 months to keep your data.
+
+<Warning>Top up as soon as a renewal fails. Within 3 days, your service is not suspended.</Warning>
+
+## Plan statuses
+
+You see these in **Billing Subscription**:
+
+| Status | Meaning |
+| --- | --- |
+| **Active** | The plan is working and will renew. |
+| **Scheduled to Cancel** | The plan will end at the end of its period. |
+| **Cancelled** | The plan has ended. There is nothing left to do. |
+| **Suspended** | The plan was not paid within 3 days. Pay the unpaid bills (at most 3) to turn it back on. |
+
+For active plans, click **Manage** on the plan's row to change or cancel it.
+
+## Related guides
+
+- [Reload Coin](/guide/en/reload)
+- [Billing Subscription](/guide/en/billing)
+- [Troubleshooting](/guide/en/help/troubleshooting)
+- [FAQ](/guide/en/help/faq)

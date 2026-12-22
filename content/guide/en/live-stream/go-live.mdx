@@ -1,0 +1,127 @@
+---
+title: Go live with OBS and share the link
+description: Copy your room's Ingest URL into OBS, start broadcasting, watch the stream and share the playback link.
+order: 5
+---
+
+This guide shows how to send your video to a room, watch it, and share it with your viewers.
+
+## Before you start
+
+- A room. See [Create a room](/guide/en/live-stream/create-room).
+- A broadcasting program (an **encoder**). This guide uses **OBS Studio**, a free program for Windows, Mac and Linux. Any program that can send RTMP, SRT or WebRTC (WHIP) video works. Which of these you can use depends on your plan: **Basic** supports RTMP, **Standard** adds SRT, and **Premium** and **Enterprise** add WebRTC (WHIP). See [Plans and subscriptions](/guide/en/live-stream/plan).
+- A camera, microphone or screen to broadcast, set up in your encoder.
+
+<Warning>Treat your Ingest URL like a password. Anyone who has it can broadcast to your room. Do not post it publicly or share it in screenshots.</Warning>
+
+## Step 1: Copy the Ingest URL
+
+1. In the Stream console, open **Live Stream**, then **Rooms**, and click your room.
+2. Open the **Connection Information** tab.
+3. Under **Send your stream here**, make sure **Encoder** is selected.
+4. Under **Ingest protocol**, choose the protocol your encoder will use, for example RTMP.
+5. Next to **Ingest URL**, click the copy button.
+
+<Screenshot
+  src="/guide-img/live-stream/stream-console-room-connection.webp"
+  alt="The Connection Information tab with the Encoder option, the RTMP ingest protocol, the Ingest URL and the Egress URL"
+  caption="The Connection Information tab. The stream keys are hidden here. (sample data)"
+/>
+
+## Step 2: Set up OBS
+
+1. Open OBS Studio and click **Settings**, then **Stream**.
+2. For **Service**, choose **Custom**.
+3. Paste the Ingest URL into **Server**. If the Ingest URL is not split into a server and a key, leave **Stream Key** empty.
+4. Click **OK**.
+
+Then check your video quality:
+
+- Choose a resolution that is not higher than the **Max Resolution** of your plan.
+- On the room's **Analytics** tab, the **Streaming Resolution** boxes show the resolutions the room expects. Make your encoder match them.
+- You cannot change the resolution while the room is live. To change it, stop the broadcast, change the setting in your encoder, then start again.
+
+<Note>Other settings, such as bitrate and frame rate, depend on your internet speed and are set in your encoder. The Stream console does not recommend values for them.</Note>
+
+## Step 3: Start broadcasting
+
+1. In OBS, click **Start Streaming**.
+2. Go back to the Stream console and click **Reload room** to refresh the room.
+3. After a moment, the room's **Status** changes to **Live**. The **Analytics** tab shows a preview player with your video.
+
+While the room is live, some settings are locked, such as the title, resolution, signing settings and recording settings. The Ingest and Egress URLs can still be copied.
+
+## Step 4: Watch your stream
+
+- On the **Analytics** tab, the preview player plays your stream. It may take a few seconds to start.
+- To watch somewhere else, give a viewer the **Egress URL**. Open the **Connection Information** tab, find **Watch it live**, choose an **Egress Protocol** and click the copy button next to **Egress URL**. Put this address in your website's video player or in a mobile app.
+
+The **Analytics** tab also shows **Current Views**, **Total Views** and **Average Duration**.
+
+<Screenshot
+  src="/guide-img/live-stream/stream-console-room-analytics.webp"
+  alt="The Analytics tab of a room that is not live, with the Overview settings, view counts and a chart"
+  caption="The Analytics tab when the room is not live. The preview player shows while the room is live. (sample data)"
+/>
+
+## Step 5: Share the link safely
+
+By default, anyone with the Egress URL can watch. To limit who can watch, turn on **Require a signed egress URL**:
+
+1. On the **Connection Information** tab, find **Require a signed egress URL**.
+2. Turn it on. The change is saved right away and a **Secret** is created for you. To replace it later, click **Generate new secret**.
+3. Under **Link expires after**, enter how many minutes a link stays valid. It is saved when you leave the field. Enter 0 for links that never expire.
+4. Click **Generate new link**, then copy the **Signed egress URL**.
+
+<Screenshot
+  src="/guide-img/live-stream/stream-console-room-signed-egress.webp"
+  alt="Require a signed egress URL turned on, with the Secret, Link expires after, Generate new link and Signed egress URL"
+  caption="A signed egress URL. The secret and token are hidden here. (sample data)"
+/>
+
+<Warning>Generating a new secret makes every link you already shared stop working right away. Do this only when you want to cut off old links.</Warning>
+
+If a link stops working, it may have expired. The page then says **This link has expired**. Click **Generate new link** to get a fresh one.
+
+You can do the same for the Ingest URL with **Require a signed ingest URL**. Then only encoders that hold the secret key can broadcast to this room. Changing the secret stops encoders that use the old URL, so give them the new one.
+
+## Step 6: Stop broadcasting
+
+1. In OBS, click **Stop Streaming**.
+2. In the Stream console, click **Reload room**. The status leaves **Live**.
+
+If recording is turned on, the recording is saved after the stream ends. See [Recordings, logs and analytics](/guide/en/live-stream/recordings).
+
+## Broadcast a saved video instead
+
+Instead of an encoder, a room can play out a video file from your bucket as a live stream.
+
+1. On the **Connection Information** tab, choose **Source** instead of **Encoder**.
+2. Enter the **Source path**, in the form `s3://bucket-name/path/to/file`. You can also paste a path copied from **Recorded**.
+3. Choose **Start now**, or choose **Schedule** and pick a **Start time**.
+4. Click **Go Live** (or **Schedule**), then confirm. The room plays the file to everyone watching, as if an encoder were broadcasting it.
+
+To end it, click **Stop**, then confirm. To cancel a scheduled start, click **Cancel schedule**, then confirm. You cannot start a source while an encoder is live in the same room.
+
+<Screenshot
+  src="/guide-img/live-stream/stream-console-room-source.webp"
+  alt="The Source option with the Source path field, Start now and Schedule choices and the Go Live button"
+  caption="Broadcasting a saved video with Source. (sample data)"
+/>
+
+## Common questions
+
+**The status does not change to Live.**
+Check that OBS shows it is streaming, that you pasted the full Ingest URL, and that the protocol you use is included in your plan. Click **Reload room**, then open the **Log** tab to see what happened.
+
+**Viewers see "This link has expired".**
+Generate a new link. See Step 5.
+
+**Can I see how many people watch?**
+Yes. See **Current Views** and **Total Views** on the **Analytics** tab.
+
+## Related guides
+
+- [Create a room](/guide/en/live-stream/create-room)
+- [Room settings and recording](/guide/en/live-stream/room-settings)
+- [Recordings, logs and analytics](/guide/en/live-stream/recordings)

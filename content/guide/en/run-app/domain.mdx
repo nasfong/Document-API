@@ -4,25 +4,40 @@ description: Point your own domain name at a Run App stack.
 order: 4
 ---
 
-You can use your own domain, such as `www.example.com`, for a stack. You add it in Cloud+, then add a DNS record at your DNS provider.
+You can use your own domain, such as `www.example.com`, for a service in a stack. You add it in the Cloud+ console, then add a DNS record at your DNS provider.
 
-## Step 1: add the domain to the stack
+<Note>Only one service in a stack can have a domain. If another service in the stack already has it, the **Host Name** and **Container Port** fields of the other services are locked.</Note>
+
+## Step 1: add the domain to the service
 
 You can do this when you create the stack or later.
 
-**When you create the stack:** in the **Service Info** tab, enter your **Host Name** and **Container Port**, then click **Create & Deploy**. See [Create a stack](/guide/en/run-app/create-stack).
+**When you create the stack:** on the **Service Info** tab, enter your **Host Name** and **Container Port** under **Domain Name**, then click **Deploy**. See [Create a stack](/guide/en/run-app/create-stack).
 
 **For an existing stack:**
 
 1. Open the stack's three-dot menu and click **Edit**.
-2. Enter your domain in **Host Name**.
-3. Click **Save**, or **Pull & Update** to update the running stack.
+2. On the service's **Service Info** tab, enter your domain in **Host Name** and your app's port in **Container Port**.
+3. Click **Save**, or **Deploy** to save and deploy the stack with the change.
 
 ## Step 2: copy the CNAME
 
-1. Click the stack's name to open it.
+1. Click the stack's name, then click the service's name.
 2. Make sure the service's status is **Running**. The CNAME only works while it is running.
-3. Next to **DNS: CNAME**, click the copy icon.
+3. Open the **Domains** tab.
+
+<Screenshot
+  src="/guide-img/run-app/service-domains.webp"
+  alt="The Domains tab with the host name, the generated domain and the DNS record"
+  caption="The Domains tab. Use the copy icons to copy the DNS record values."
+/>
+
+Under **Connection**, you see the **Host Name** (your domain) and the **Domain Generate** (the address Cloud+ gave your service). Under **Domain & DNS**, your domain shows with a badge:
+
+- **Not resolved**: the CNAME record is not found yet.
+- **Resolved**: your DNS record points to your service.
+
+Below it are three boxes: **Type**, **Name** and **Value**. Click the copy icon in each box to copy it. The **Value** is the CNAME target for your service.
 
 ## Step 3: add a record at your DNS provider
 
@@ -31,18 +46,21 @@ At your DNS provider (for example Cloudflare), add a record with these settings:
 | Setting | Value |
 | --- | --- |
 | Type | `CNAME` |
-| Name | `@` for your root domain, or a subdomain such as `www` |
-| Target | The CNAME value you copied |
+| Name | The **Name** shown in the console. It is `@` for your root domain, or a subdomain such as `www`. |
+| Target | The **Value** you copied |
 | Proxy status | **DNS only** (turn the proxy off if you use Cloudflare) |
 
-After you save, the new CNAME record appears in your DNS table.
+After you save, the new CNAME record appears in your DNS table. For screens from a DNS provider, see [Add your own domain for Streaming](/guide/en/streaming/domain).
 
 ## Step 4: wait
 
 DNS changes usually take 5–30 minutes. In some cases they take up to 24 hours to work everywhere.
 
-<Note>The DNS steps come from the earlier guide, because they happen at your DNS provider and not in the dashboard.</Note>
+Open the **Domains** tab again. When the badge next to your domain changes from **Not resolved** to **Resolved**, your domain points to your service.
+
+<Note>The DNS steps happen at your DNS provider, not in the Cloud+ console, so they come from the earlier guide.</Note>
 
 ## Related guides
 
 - [Manage a stack](/guide/en/run-app/manage-stack)
+- [Create a stack](/guide/en/run-app/create-stack)

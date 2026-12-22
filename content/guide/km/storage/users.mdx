@@ -4,38 +4,44 @@ description: ផ្តល់សិទ្ធិមានកម្រិតទៅ�
 order: 5
 ---
 
-**Sub-user** មាន Access Key ផ្ទាល់ខ្លួនជាមួយសិទ្ធិមានកម្រិតលើ Bucket ដែលអ្នកជ្រើសរើស។ ប្រើ Sub-user ដើម្បីកុំឱ្យអ្នកត្រូវចែក Key មេរបស់អ្នក។
+**Sub-user** មាន Access Key ផ្ទាល់ខ្លួនជាមួយសិទ្ធិមានកម្រិតលើ Bucket ដែលអ្នកជ្រើសរើស។ ប្រើ Sub-user ដើម្បីកុំឱ្យអ្នកត្រូវចែករំលែក Key សំខាន់របស់អ្នក។
 
 ## មើល Sub-user របស់អ្នក
 
-1. ចុច **Cloud** រួចបើកកាត **Storage** របស់អ្នក។
+1. នៅម៉ឺនុយខាងឆ្វេង ចុច **Storage** រួចចុច **Buckets**។
 2. ចុចផ្ទាំង **User Management**។
 
-តារាងបង្ហាញ Sub-user នីមួយៗជាមួយ **Name**, **Bucket** ដែលវាអាចចូលប្រើ, **Permission** សម្រាប់ Bucket នីមួយៗ និង **Key** របស់វា។ ប្រើ **View Key** ដើម្បីមើល Key។
+តារាងបង្ហាញ Sub-user នីមួយៗជាមួយ **Name**, **Bucket Access** របស់វា (Bucket នីមួយៗជាមួយសិទ្ធិរបស់វា ឧទាហរណ៍ **Read Only**) និងប៊ូតុង **View Keys**។ នៅពេលមាន Bucket ច្រើនលើសពីអាចបង្ហាញបាន ចុច **+N more** ដើម្បីមើលផ្នែកដែលនៅសល់។ ប្រើប្រអប់ស្វែងរកដើម្បីរក User តាមឈ្មោះ។
 
 <Screenshot
   src="/guide-img/storage/user-management.webp"
-  alt="ផ្ទាំង User Management"
+  alt="ផ្ទាំង User Management ដែលបង្ហាញ Sub-user ជាមួយ Bucket និងសិទ្ធិរបស់វា"
   caption="ផ្ទាំង User Management។"
 />
 
-កម្រិតសិទ្ធិដែលអ្នកឃើញគឺ **read-only**, **write-only**, **read-write** និង **full-access**។
+កម្រិតសិទ្ធិគឺ **read-only**, **write-only**, **read-write** និង **full-access**។
 
 ## បន្ថែម Sub-user
 
-1. នៅផ្ទាំង **User Management** ចុច **Add User**។
-2. នៅក្នុងផ្ទាំង **Add Sub-user S3** បញ្ចូល **Access Key Name**។
-3. ក្រោម **Bucket & Permission** ស្វែងរក Bucket រួចជ្រើសរើសវា។ វាបង្ហាញក្នុងតារាងក្រោមប្រអប់ស្វែងរក។
-4. ជ្រើសរើស **Permission** សម្រាប់ Bucket នោះ។ ធ្វើដូចគ្នាសម្រាប់ Bucket ផ្សេងទៀត។
-5. ចុច **Save**។
+1. នៅផ្ទាំង **User Management** ចុច **Create User**។
+2. នៅក្នុងផ្ទាំង **Add User** បញ្ចូល **Access Key Name**។
+3. ចុច **Bucket** រួចជ្រើសរើស Bucket ពីបញ្ជី។ វាបង្ហាញក្រោម **Bucket Access**។
+4. ជ្រើសរើស **Permission** របស់វា។ ធ្វើជំហាន 3 និង 4 ម្តងទៀតសម្រាប់ Bucket ផ្សេងទៀត។ ចុចរូបធុងសំរាមដើម្បីដក Bucket ចេញ។
+5. ចុច **Create User**។
 
 <Screenshot
   src="/guide-img/storage/add-user.webp"
-  alt="ផ្ទាំង Add Sub-user S3"
+  alt="ផ្ទាំង Add User ដែលមាន Bucket និងសិទ្ធិរបស់វា"
   caption="បន្ថែម Sub-user ហើយជ្រើសរើស Bucket ដែលវាអាចប្រើ។"
 />
 
 <Warning>សូមចាត់ទុក Key នីមួយៗដូចពាក្យសម្ងាត់។ អ្នកណាដែលមានវា អាចប្រើសិទ្ធិដែលអ្នកបានផ្តល់ឱ្យ។</Warning>
+
+## មើល ជំនួស កែ ឬលុប Key របស់ Sub-user
+
+- **View Keys**៖ បើក **Access Keys** ដែលមាន **Access Key** និង **Secret Key** របស់ Sub-user។ **Regenerate Key** រួច **Replace Keys** បង្កើតគូថ្មី ហើយគូចាស់ឈប់ដំណើរការភ្លាមៗ។
+- **Edit**៖ ចុច **ចំណុចបី** ក្រោម **Action** រួចចុច **Edit**។ អ្នកអាចប្តូរ Bucket និងសិទ្ធិ ប៉ុន្តែមិនអាចប្តូរឈ្មោះបានទេ។ ចុច **Save Changes**។
+- **Delete**៖ ចុច **ចំណុចបី** រួចចុច **Delete**។ វាយឈ្មោះ Sub-user រួចចុច **Delete sub user**។ Sub-user បាត់សិទ្ធិចូលប្រើ Bucket ទាំងអស់ភ្លាមៗ ហើយមិនអាចត្រឡប់វិញបានទេ។
 
 ## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
 

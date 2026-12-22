@@ -4,101 +4,73 @@ description: Subscribe to a Streaming plan, add a new plan, and work with more t
 order: 5
 ---
 
-You need a **Streaming** plan to create streaming services. When your plan's limit is reached, you can add another plan.
+You need a **Streaming** plan to create a streaming service. A Streaming plan works on the files in your buckets, so you also need an active **Storage** plan.
 
-<Note>The subscription and payment steps on this page come from the earlier guide. They spend balance, so they were not run again for this guide. Prices and plan names are not listed here, because you choose from the plans shown on screen.</Note>
+<Note>The payment steps on this page were opened up to the **Pay** button but not submitted, because they spend balance. Plan names and prices are the ones shown in the Cloud+ console at the time of writing. Check the plan page for the current ones.</Note>
+
+## Plans
+
+| Plan | Price | CPU | Transfer | RAM |
+| --- | --- | --- | --- | --- |
+| **Basic** | 4,000 KHR / month | 2 Core | 40 GB | 2 GB |
+| **Standard** | 8,000 KHR / month | 4 Core | 80 GB | 4 GB |
+| **Pro** | 12,000 KHR / month | 6 Core | 200 GB | 6 GB |
+
+Each plan also has a **Max Bucket** limit, which is the number of buckets you can select for your streaming service. You see it on your plan's card. For example, **Basic** shows a **Max Bucket** of 2.
 
 ## Subscribe to a plan
 
-If you don't have a plan yet, subscribe from the **Streaming** tab.
-
-1. Click **Cloud**, open the **Storage** card, then click the **Streaming** tab.
-2. Click **CREATE STREAMING**.
-3. Follow the on-screen steps below.
+1. In the left menu, open **Storage**, then click **Streaming**.
+2. At the top right, click **New Subscription**. The **Planning** page opens on the **Streaming** tab.
+3. Choose the plan that fits your project and click **Try Now**.
 
 <Screenshot
-  src="/guide-img/streaming/14-create-no-plan.webp"
-  alt="The Streaming tab before you have a plan"
-  caption="Start from the Streaming tab."
+  src="/guide-img/streaming/plans.webp"
+  alt="The Planning page on the Streaming tab with the Basic, Standard and Pro plans"
+  caption="The Streaming plans. Click Try Now on the plan you want."
 />
 
-### Plans
+<Note>If you have no active Storage plan, the page shows **Subscribe to Storage before Streaming** and the Streaming plans stay locked. Click **Subscribe to Storage** first, then come back. See [Storage](/guide/en/storage).</Note>
 
-Select a plan that fits your project, then click **Next**.
+### Planning Info
+
+**Planning Info** shows the plan you picked with its price, **CPU**, **Transfer** and **RAM**. The list of plans is open. To pick a different plan, select **Basic**, **Standard** or **Pro** (**Hide other plans** collapses the list, and **Change Plan** opens it again). Then click the button at the bottom, for example **Continue with Basic**.
 
 <Screenshot
-  src="/guide-img/streaming/15-select-plan.webp"
-  alt="The list of Streaming plans with a Next button"
-  caption="Select a plan and click Next."
+  src="/guide-img/streaming/plan-info.webp"
+  alt="Planning Info with the Basic plan and the Continue with Basic button"
+  caption="Check the plan, then click Continue."
 />
 
 ### Payment
 
-Confirm the payment for your plan, then click **PAY NOW**.
+The **Streaming Payment** page shows your **Order Summary**: the plan, the **Sub-total**, **VAT (10%)** and the **Total**. For example, **Basic** is 4,000 KHR, VAT is 400 KHR and the total is 4,400 KHR.
+
+Click the **Pay** button to confirm. It shows your total, for example **Pay 4,400 KHR**. The line under it shows which wallet is charged and how much you have available.
 
 <Screenshot
-  src="/guide-img/streaming/16-payment.webp"
-  alt="The payment confirmation with a PAY NOW button"
-  caption="Click PAY NOW."
+  src="/guide-img/streaming/payment.webp"
+  alt="The Streaming Payment page with the order summary and the Pay button"
+  caption="Check the order summary, then click Pay."
 />
 
-If you haven't topped up Sabay Gold or Sabay Coin yet, a pop-up sends you to the Reload page.
+If your wallet doesn't cover the total, the line under the button shows how much more you need, with a **Top up KHR** link. You can also use **Top Up** in the top bar. Then try again.
 
-### Streaming information
-
-Enter the streaming information, then click **Create**. See [Create a streaming service](/guide/en/streaming/create-streaming) for the fields.
-
-<Screenshot
-  src="/guide-img/streaming/17-streaming-information.webp"
-  alt="The streaming information form"
-  caption="Enter the streaming information."
-/>
-
-When it works, you see a message that your streaming service was created.
-
-<Screenshot
-  src="/guide-img/streaming/18-created.webp"
-  alt="The success screen after creating a streaming service"
-  caption="Your streaming service is created."
-/>
+After your payment, create your streaming service. See [Create a streaming service](/guide/en/streaming/create-streaming).
 
 ## Add a new plan
 
-You can add another plan from the **Streaming** tab, for example when you reach your limit.
+You can add another plan at any time, for example when you need more buckets or more transfer.
 
-1. On the **Streaming** tab, click **NEW PLAN** at the top right.
-2. Select a plan that fits your project, then click **Next**.
-3. Confirm the payment, then click **PAY NOW**.
+1. In the left menu, open **Storage**, then click **Streaming**.
+2. Click **New Subscription**.
+3. Choose a plan, click **Try Now**, then follow **Planning Info** and **Payment** as above.
 
-<Screenshot
-  src="/guide-img/streaming/19-new-plan-button.webp"
-  alt="The New Plan button on the Streaming tab"
-  caption="Click NEW PLAN."
-/>
+Each plan shows as its own card on the **Streaming** page, with its own **View Streaming** link.
 
-<Screenshot
-  src="/guide-img/streaming/20-new-plan-select.webp"
-  alt="Selecting a plan for the new subscription"
-  caption="Select a plan and click Next."
-/>
+## Check your plan
 
-<Screenshot
-  src="/guide-img/streaming/21-new-plan-payment.webp"
-  alt="Confirming the payment for the new plan"
-  caption="Click PAY NOW."
-/>
-
-The same alert appears if you click **CREATE STREAMING** after your limit is reached. It has a **NEW PLAN** button that takes you to the same steps.
-
-## More than one plan
-
-When you subscribe to more plans, the Streaming page changes to show them, as in the screenshot below.
-
-<Screenshot
-  src="/guide-img/streaming/22-multi-subscription.webp"
-  alt="The Streaming page with more than one plan"
-  caption="The page after you subscribe to more plans."
-/>
+In the Stream console, the **Usage** panel on the right shows your billing period, your plan's **Status**, **Renews On**, **Price**, **Transfer**, **CPU**, **RAM** and **Max Bucket**. The **Transfer** gauge shows how much of your plan's data transfer you used. Click **Manage plans** to open your plans in the Cloud+ console, or **Billing Dashboard** to open your billing.
 
 ## Related guides
 

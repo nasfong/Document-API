@@ -8,43 +8,51 @@ Bucket នីមួយៗមានការកំណត់ថាអ្នកណ�
 
 ## បើកការកំណត់របស់ Bucket
 
-1. ចុច **Cloud** រួចបើកកាត **Storage** របស់អ្នក។
-2. នៅលើកាតរបស់ Bucket ចុចរូប **ហ្គៀរ**។
+1. នៅម៉ឺនុយខាងឆ្វេង ចុច **Storage** រួចចុច **Buckets**។
+2. ចុចឈ្មោះរបស់ Bucket។ អ្នកក៏អាចចុច **ចំណុចបី** នៅជួររបស់វា រួចជ្រើស **Settings** បានដែរ។
 
-ទំព័រ **Setting** មានបីផ្នែក៖ **Bucket Privacy**, **Bucket Policy** និង **CORS Configuration**។ ផ្នែកនីមួយៗមានប៊ូតុង **Edit**។
+   <Screenshot
+     src="/guide-img/storage/row-menu.webp"
+     alt="ម៉ឺនុយចំណុចបីរបស់ Bucket ដែលមាន Settings និង Delete"
+     caption="ចុចឈ្មោះ Bucket ឬជ្រើស Settings ពីម៉ឺនុយ Action របស់វា។"
+   />
+
+ទំព័ររបស់ Bucket មានបីផ្នែក៖ **Bucket Privacy**, **Bucket Policy** និង **CORS Configuration**។ ប្រើ **Back to Bucket List** នៅខាងលើដើម្បីត្រឡប់ក្រោយ។
 
 <Screenshot
   src="/guide-img/storage/bucket-setting.webp"
-  alt="ទំព័រ Setting របស់ Bucket"
-  caption="ទំព័រ Setting របស់ Bucket។"
+  alt="ទំព័រការកំណត់របស់ Bucket ដែលមាន Bucket Privacy, Bucket Policy និង CORS Configuration"
+  caption="ទំព័រការកំណត់របស់ Bucket។"
 />
 
 ## កំណត់ Bucket ជា Public ឬ Private
 
-1. នៅជាប់ **Bucket Privacy** ចុច **Edit**។
-2. ជ្រើសរើសមួយក្នុងចំណោម៖
-   - **Private**៖ មានតែអ្នក និង Sub-user របស់អ្នកប៉ុណ្ណោះដែលអាចចូលប្រើវត្ថុ។
-   - **Public**៖ អ្នកណាដែលមាន URL របស់វត្ថុអាចអានវាបាន។
-3. ចុច **Save**។
+**Bucket Privacy** គឺជាកុងតាក់រវាង **Private** និង **Public**។ អក្សរក្រោមចំណងជើងប្រាប់ថាការកំណត់បច្ចុប្បន្នមានន័យយ៉ាងណា។ ការផ្លាស់ប្តូរត្រូវបានរក្សាទុកភ្លាមៗនៅពេលអ្នកបើកកុងតាក់។
+
+- **Private**៖ មានតែសំណើដែលចុះហត្ថលេខាដោយ Key របស់អ្នកប៉ុណ្ណោះអាចអានវត្ថុបាន។
+- **Public**៖ អ្នកណាដែលមាន URL អាចអានវត្ថុក្នុង Bucket បាន។
+
+ដើម្បីកំណត់ Bucket ជា Public សូមបើកកុងតាក់ទៅ **Public**។ ផ្ទាំងមួយនឹងសួរ **Make this bucket public?**។ ចុច **Make Public** ដើម្បីបញ្ជាក់ ឬ **Cancel** ដើម្បីរក្សាវាជា Private។ ដើម្បីត្រឡប់ទៅ Private វិញ សូមបើកកុងតាក់ទៅ **Private**។
 
 <Screenshot
-  src="/guide-img/storage/edit-privacy.webp"
-  alt="ផ្ទាំង Bucket Privacy"
-  caption="ជ្រើសរើស Private ឬ Public រួចចុច Save។"
+  src="/guide-img/storage/public-confirm.webp"
+  alt="ផ្ទាំងបញ្ជាក់ Make this bucket public?"
+  caption="ការកំណត់ជា Public ត្រូវបញ្ជាក់ជាមុនសិន។"
 />
 
 <Warning>Bucket ដែលជា **Public** អាចត្រូវបានអានដោយអ្នកណាដែលមានតំណភ្ជាប់ឯកសារ។ កុំដាក់ឯកសារឯកជននៅក្នុងវា។</Warning>
 
 ## កែ Bucket Policy
 
-Bucket Policy គឺជាឯកសារ JSON ដែលផ្តល់ ឬដាក់កម្រិតសិទ្ធិលើ Bucket។
+Bucket Policy គឺជាឯកសារ JSON ដែលផ្តល់ ឬដាក់កម្រិតសិទ្ធិលើ Bucket។ បើ Bucket មិនមាន Policy ផ្នែកនេះបង្ហាញ **No policy set. Click Edit to add one.**
 
-1. នៅជាប់ **Bucket Policy** ចុច **Edit**។
-2. កែ JSON រួចចុច **Save**។
+1. នៅ **Bucket Policy** ចុច **Edit**។
+2. នៅក្នុងផ្ទាំង **Edit Bucket Policy** កែ JSON។ ចុច **Format JSON** ដើម្បីរៀបចំការចូលបន្ទាត់។
+3. ចុច **Save Policy**។ Policy ត្រូវតែជាវត្ថុ JSON ដែលត្រឹមត្រូវ។
 
 <Screenshot
   src="/guide-img/storage/edit-policy.webp"
-  alt="ផ្ទាំង Bucket Policy"
+  alt="ផ្ទាំង Edit Bucket Policy"
   caption="កែ Policy ជា JSON។"
 />
 
@@ -52,17 +60,16 @@ Bucket Policy គឺជាឯកសារ JSON ដែលផ្តល់ ឬដ�
 
 CORS អនុញ្ញាតឱ្យទំព័របណ្តាញនៅដែនផ្សេងប្រើឯកសារក្នុង Bucket នេះ។
 
-1. នៅជាប់ **CORS Configuration** ចុច **Edit**។
-2. ចុច **Add Origin** រួចបញ្ចូលអាសយដ្ឋានគេហទំព័រដែលត្រូវអនុញ្ញាតឱ្យប្រើ Bucket។
-3. កំណត់ **Access Control Max Age** (គិតជាវិនាទី)។
-4. ធីកប្រអប់ **Allowed Method** ដែលអ្នកត្រូវការ៖ **GET**, **PUT**, **POST**, **DELETE** ឬ **HEAD**។
-5. ចុច **Add Header** ដើម្បីបន្ថែម **Allowed Header** ណាមួយ។
-6. ចុច **Save**។
+1. នៅ **CORS Configuration** វាយអាសយដ្ឋានគេហទំព័រ (ឧទាហរណ៍ `https://example.com`) ក្នុង **Origin** រួចចុច **Add**។ ធ្វើដូចគ្នាសម្រាប់អាសយដ្ឋានផ្សេងទៀត។ ចុច **x** នៅលើអាសយដ្ឋានដើម្បីដកវាចេញ។
+2. កំណត់ **Access Control Max Age** គិតជាវិនាទី។ តម្លៃចាប់ផ្តើមគឺ 3600។
+3. ធីកប្រអប់ **Allowed Method** ដែលអ្នកត្រូវការ៖ **GET**, **PUT**, **POST**, **DELETE** ឬ **HEAD**។
+4. វាយ Header (ឧទាហរណ៍ `Content-Type`) ក្នុង **Allowed Header** រួចចុច **Add**។ Header ត្រូវតែមិនជាន់គ្នា។
+5. ចុច **Save Changes**។ ប៊ូតុងដំណើរការនៅពេលអ្នកផ្លាស់ប្តូរអ្វីមួយ។
 
 <Screenshot
   src="/guide-img/storage/edit-cors.webp"
-  alt="ផ្ទាំង CORS Configuration"
-  caption="ផ្ទាំង CORS Configuration។"
+  alt="ផ្នែក CORS Configuration ដែលបានបំពេញ Origin, Method និង Header"
+  caption="ផ្នែក CORS Configuration។"
 />
 
 ## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ

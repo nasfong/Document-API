@@ -4,37 +4,43 @@ description: Choose a Transcoder plan, and see what each output quality costs.
 order: 4
 ---
 
-You need a Transcoder plan before you can create a transcoder.
+You need a Transcoder plan before you can create a transcoder. Transcoder plans can only be bought when you already have a [Storage plan](/guide/en/storage/plan), because Transcoder works on the files in your buckets. Without one, the plan list shows **Subscribe to Storage before Transcoder** and a **Subscribe to Storage** button.
 
 ## Plan types
 
-| Plan | How it works |
-| --- | --- |
-| **Basic** | Pay only for what you need. Choose the video qualities you want (FHD 1080p, HD 720p, SD 480p to 144p). Each output quality is billed separately. |
-| **Bundle** | One price for every available quality. You transcode once and receive all of them, so you don't pick qualities one by one. |
+<Screenshot
+  src="/guide-img/transcoder/plans.webp"
+  alt="The Transcoder plans: Basic Plan and Bundle Plan"
+  caption="The two Transcoder plans."
+/>
 
-<Note>The earlier guide listed plan prices of 40 SC and 50 SC per month. Prices can change, so check the plan screen for the current ones.</Note>
+| Plan | Price per month | How it works |
+| --- | --- | --- |
+| **Basic Plan** | 4,000 KHR | Pay only for what you need. Choose specific video qualities: FHD (1080p), HD (720p) and SD (480p, 360p, 240p, 144p). Each flavor has its own small cost, which suits you if you only need a few resolutions. |
+| **Bundle Plan** | 5,000 KHR | One price, all qualities. You transcode once and get every flavor, from FHD (1080p) down to SD (480p, 360p, 240p, 144p), ready for streaming. A single charge covers all outputs. |
+
+<Note>Prices can change. The plan list always shows the current ones.</Note>
 
 ## See your plan
 
-1. Click **Cloud**, open your **Storage** card, then click the **Transcoder** tab.
-2. Click **Plan Setting** at the top right.
+1. In the left menu, click **Storage**, then **Transcoder**.
+2. Look at the **Subscription** card on the right.
+
+It shows your plan's name, **Status**, **Renews On**, **Price**, the **Resolutions** included and the **Transcode Price** per minute. For example, a Basic Plan shows DASH at 500 KHR per minute and HLS at 400 KHR per minute. Click **Plan Settings** to open **Billing Subscription**.
 
 ## Subscribe to a plan
 
-1. Click **Create Transcoder**. If you have no plan, the dashboard asks you to choose one.
-2. Choose **Basic** or **Bundle**, then click **Select Plan**.
-3. Confirm the payment and click **Pay Now**.
-4. When payment succeeds, fill in the transcoder form and click **Create**. See [Create a transcoder](/guide/en/transcoder/create-transcoder).
+1. On the Transcoder page, click **New Subscription**. You can also open the plan list and choose its **Transcoder** tab.
+2. Click **Try Now** on **Basic Plan** or **Bundle Plan**.
+3. On the **Planning Info** page, click **Continue with** your plan.
+4. On the payment page, check the order and choose **Khmer Riel** or **Business Gold**, then click the **Pay** button.
+5. When payment succeeds, click **Add Transcoder** on the Transcoder page. See [Create a transcoder](/guide/en/transcoder/create-transcoder).
 
-If your balance is too low, a pop-up sends you to the Reload page.
+If your balance is too low, top up first. See [Reload Coin](/guide/en/reload).
 
-## Change your plan
-
-To change plan, either **terminate** your current plan or **schedule a cancellation**. After that you can choose and subscribe to a new plan.
-
-<Note>The subscription and plan-change steps come from the earlier guide, because they spend or change your balance. They were not run again.</Note>
+<Note>The payment step was not completed for this guide, because it spends your balance. The steps up to the **Pay** button come from the Cloud+ console. To change or cancel a plan, use **Plan Settings** on the Transcoder page.</Note>
 
 ## Related guides
 
 - [Create a transcoder](/guide/en/transcoder/create-transcoder)
+- [Reload Coin](/guide/en/reload)
