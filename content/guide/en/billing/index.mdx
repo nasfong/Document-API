@@ -1,0 +1,106 @@
+---
+title: Billing Subscription
+description: See your subscriptions, what renews next, and every invoice in one place.
+order: 1
+---
+
+Use **Billing Subscription** to see what you subscribe to, what will be charged next, and the invoices you have already paid. To open it, click **Billing Subscription** in the left menu.
+
+The page has two tabs: **Subscription** (your plans) and **Billing** (your invoices).
+
+## Before you start
+
+- Every plan is paid from your balance, in Khmer Riel (KHR) or Business Gold (BG). Keep enough balance for your renewals. See [Reload Coin](/guide/en/reload) and [Payment](/guide/en/billing/payments).
+
+## Check your subscriptions
+
+1. Click **Billing Subscription** in the left menu, then open the **Subscription** tab.
+2. Near the top, **Due in the next 30 days** shows how many plans renew soon and the total they will charge, in KHR and in BG.
+3. Read the table below it. Each row is one plan.
+
+<Screenshot src="/guide-img/billing/subscription.webp" alt="The Subscription tab with the Due in the next 30 days box and the list of plans" caption="The Subscription tab." />
+
+| Column | What it shows |
+| --- | --- |
+| **Service** | The service the plan belongs to, such as Run App or Database. |
+| **Plan** | The plan name. Click the eye icon to see the plan details. |
+| **Amount** | What the plan costs for one period. |
+| **Status** | **Active**, **Scheduled to Cancel**, **Cancelled** or **Suspended**. |
+| **Subscribed Since** | The day you first subscribed. |
+| **Start – End Date** | The current billing period. |
+| **Action** | A button for what you can do next (see below). |
+
+The **Action** column changes with the plan:
+
+- **Manage** for an active plan, to change or cancel it.
+- **Reload** for a suspended plan, to add balance.
+- A dash for a cancelled plan, because there is nothing left to do.
+
+Use **Search subscriptions** to find a plan by service name, and **Add filter** to narrow the list (see [Search and filter](#search-and-filter)).
+
+## Check your invoices
+
+1. Open the **Billing** tab.
+2. Each row is one invoice. Scroll right if your screen is narrow.
+
+<Screenshot src="/guide-img/billing/invoices.webp" alt="The Billing tab with the list of invoices" caption="The Billing tab lists every invoice." />
+
+| Column | What it shows |
+| --- | --- |
+| **Txn Hash** | The receipt number of a paid invoice. Click the copy icon to copy it. It says **Not Available** until the invoice is paid. |
+| **Service** | The service that was billed. |
+| **Plan** | The plan that was billed. |
+| **Type** | Why you were billed: **Subscription**, **Renewal**, **Upgrade**, **Additional Charge** or **Pay As You Go**. |
+| **Description** | A short note about the invoice. A dash means there is none. |
+| **Total** | The amount that left your balance, with its currency. |
+| **Renew Date** | The date the invoice was raised. |
+| **Paid Date** | The date it was paid. A dash means it is not paid yet. |
+| **Status** | **Paid**, **Pending**, **Open** or **Void**. |
+
+### How to read an invoice
+
+- **Status Paid** means the amount was taken from your balance.
+- **Status Pending** or **Open** means the invoice is not settled yet.
+- **Status Void** means the invoice was cancelled before it was paid. Nothing was charged, and the total is shown crossed out.
+- Hover over the small **i** icon next to a **Total** to open the **Charge Breakdown**. It shows the subtotal, any discount, the tax and the total.
+
+<Screenshot src="/guide-img/billing/breakdown.webp" alt="The Charge Breakdown showing subtotal, tax and total" caption="Hover over the i icon to see how a total was worked out." />
+
+<Note>Invoices in Business Gold (BG) show **No tax** in the breakdown.</Note>
+
+## Search and filter
+
+1. Type in **Search invoices** (or **Search subscriptions**) to search by service name.
+2. Click **Add filter**, choose a **Field**, choose how to compare, enter a **Value**, then click **Apply**. Click **Add filter** inside the box to combine several filters.
+3. Click **Clear all** to remove every filter.
+
+<Screenshot src="/guide-img/billing/filter.webp" alt="The Add filter box with Field, condition and Value" caption="Build a filter, then click Apply." />
+
+| Tab | You can filter by |
+| --- | --- |
+| **Billing** | Service, Status, Billing Type, Plan, Currency, Amount, Invoice Date, Paid Date |
+| **Subscription** | Service, Status, Upgrade Type, Start Date, End Date |
+
+Click the refresh button next to the search box to reload the list. If there are many rows, change **Rows per page** or use the page arrows at the bottom.
+
+## Renewals and low balance
+
+Active plans renew at the end of each period, and the charge is taken from your balance. The **Due in the next 30 days** box shows what is coming, so you can top up in time.
+
+If your balance is too low to pay a renewal, you have 3 days to top up. After that the plan is **Suspended**, and its row shows a **Reload** button. A bill is still created each billing period for up to 3 months. Click **Reload**, add balance and pay those bills, and the service resumes. See [Suspend](/guide/en/help/how-plans-work#suspend).
+
+<Warning>Keep enough balance in KHR (or BG for plans priced in BG) before a renewal date. Business Gold is a bonus you earn, so it cannot be bought; if a BG plan is suspended, **Reload** opens the **Payment** page to check your BG balance.</Warning>
+
+## Common questions
+
+**Why is Txn Hash empty?** The invoice is not paid yet. It appears after payment.
+
+**Why do I see an invoice in BG and another in KHR?** Each plan is priced in one currency and is paid from the matching balance.
+
+**Where is my top-up?** Check **Reload History** under **Logs**. See [Reload Coin](/guide/en/reload).
+
+## Related guides
+
+- [Payment](/guide/en/billing/payments)
+- [Reload Coin](/guide/en/reload)
+- [Cloud+ Account overview](/guide/en/account)

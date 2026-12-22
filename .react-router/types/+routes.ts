@@ -14,6 +14,20 @@ type Pages = {
   "/": {
     params: {};
   };
+  "/guide/legacy": {
+    params: {};
+  };
+  "/guide/legacy/:lang": {
+    params: {
+      "lang": string;
+    };
+  };
+  "/guide/legacy/:lang/*": {
+    params: {
+      "lang": string;
+      "*": string;
+    };
+  };
   "/guide": {
     params: {};
   };
@@ -46,7 +60,23 @@ type Pages = {
 type RouteFiles = {
   "root.tsx": {
     id: "root";
-    page: "/" | "/guide" | "/guide/:lang" | "/guide/:lang/*" | "/docs" | "/docs/*" | "/*";
+    page: "/" | "/guide/legacy" | "/guide/legacy/:lang" | "/guide/legacy/:lang/*" | "/guide" | "/guide/:lang" | "/guide/:lang/*" | "/docs" | "/docs/*" | "/*";
+  };
+  "routes/guide.legacy._index.tsx": {
+    id: "routes/guide.legacy._index";
+    page: "/guide/legacy";
+  };
+  "routes/guide.legacy.$lang.tsx": {
+    id: "routes/guide.legacy.$lang";
+    page: "/guide/legacy/:lang" | "/guide/legacy/:lang/*";
+  };
+  "routes/guide.legacy.$lang._index.tsx": {
+    id: "routes/guide.legacy.$lang._index";
+    page: "/guide/legacy/:lang";
+  };
+  "routes/guide.legacy.$lang.$.tsx": {
+    id: "routes/guide.legacy.$lang.$";
+    page: "/guide/legacy/:lang/*";
   };
   "routes/guide._index.tsx": {
     id: "routes/guide._index";
@@ -88,6 +118,10 @@ type RouteFiles = {
 
 type RouteModules = {
   "root": typeof import("./app/root.tsx");
+  "routes/guide.legacy._index": typeof import("./app/routes/guide.legacy._index.tsx");
+  "routes/guide.legacy.$lang": typeof import("./app/routes/guide.legacy.$lang.tsx");
+  "routes/guide.legacy.$lang._index": typeof import("./app/routes/guide.legacy.$lang._index.tsx");
+  "routes/guide.legacy.$lang.$": typeof import("./app/routes/guide.legacy.$lang.$.tsx");
   "routes/guide._index": typeof import("./app/routes/guide._index.tsx");
   "routes/guide.$lang": typeof import("./app/routes/guide.$lang.tsx");
   "routes/guide.$lang._index": typeof import("./app/routes/guide.$lang._index.tsx");

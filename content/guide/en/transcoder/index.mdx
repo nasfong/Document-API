@@ -32,26 +32,44 @@ order: 1
 
 1. Sign in to the Cloud+ console.
 2. In the left menu, click **Storage**, then **Transcoder**.
+3. Click **Add Transcoder** in the blue banner, or the address under **Dashboard URL**. The Stream console opens in a new tab.
+4. In the Stream console, click **Transcoder** in the left menu.
 
-If you have no Transcoder plan yet, the page says **No Transcoder subscriptions yet** and offers a **New Subscription** button.
+If you have no Transcoder plan yet, the Cloud+ console page says **No Transcoder subscriptions yet** and offers a **New Subscription** button.
 
 <Screenshot
   src="/guide-img/transcoder/list.webp"
-  alt="The Transcoder page with the Add Transcoder button, the transcoder count, the dashboard URL and the plan details"
-  caption="The Transcoder page."
+  alt="The Transcoder page in the Cloud+ console with the Add Transcoder button, the transcoder count, the dashboard URL and the plan details"
+  caption="The Transcoder page in the Cloud+ console."
 />
 
-## What you see on this page
+## What you see in the Stream console
+
+The Stream console is where you create and follow your transcoders. Its left menu has **Dashboard**, **Live Stream**, **Streaming** and **Transcoder**. The **Dashboard** shows a card for each service, with the number of transcoders you have.
+
+<Screenshot
+  src="/guide-img/transcoder/list-console.webp"
+  alt="The Transcoder page in the Stream console with the transcoder table and the Subscription card"
+  caption="The Transcoder page in the Stream console."
+/>
 
 | Area | What it shows |
 | --- | --- |
-| **Add Transcoder** | The button in the blue banner. It opens the Transcoder dashboard in a new tab, where you set up a transcoder. |
-| **Total Transcoders** | How many transcoders you have. Click the refresh icon to update the number. |
-| **Dashboard URL** | The address of the Transcoder dashboard. Click it to open it in a new tab, or use the copy icon. |
-| **Subscription** | Your Transcoder plan: its name, days left, **Status**, **Renews On**, **Price**, the **Resolutions** it includes and the **Transcode Price** per minute for DASH and HLS. **Plan Settings** and **Billing Dashboard** are here too. |
+| **Create Transcoder** | Opens the form to set up a transcoder. See [Create a transcoder](/guide/en/transcoder/create-transcoder). |
+| Search box | Finds a transcoder by name, bucket or path. |
+| Table | Each transcoder's **Name**, **Source**, **Destination**, **Format**, **Resolution** and **Create Date**, with **Edit**, **View History** and delete buttons. |
+| **Subscription** | Your Transcoder plan, its **Status**, **Renews On**, **Price** and **Resolutions**. |
+
+## What you can do
+
+1. Create a transcoder from the videos in a bucket, and pick **HLS**, **DASH** or both, and the resolutions.
+2. Follow each video in **View History**: its **Status** goes from waiting to **Completed**.
+3. Open **View Detail** to see the outputs and generate a streaming URL.
+4. Use that URL in [Streaming](/guide/en/streaming).
 
 ## Related guides
 
 - [Create a transcoder](/guide/en/transcoder/create-transcoder)
+- [Manage a transcoder](/guide/en/transcoder/manage-transcoder)
 - [Storage](/guide/en/storage)
 - [Streaming](/guide/en/streaming)

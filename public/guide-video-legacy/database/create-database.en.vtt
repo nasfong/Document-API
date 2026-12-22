@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.201 --> 00:00:04.613
+Click Create.
+
+00:00:04.963 --> 00:00:06.952
+Choose a database type, for example MySQL.
+
+00:00:07.302 --> 00:00:10.401
+Give the instance a name.
+
+00:00:10.751 --> 00:00:13.859
+Choose a version.
+
+00:00:14.209 --> 00:00:19.147
+Turn on IP Whitelists and add the addresses allowed to connect.
+
+00:00:19.497 --> 00:00:23.767
+Turn on Back Up to choose a backup option.
+
+00:00:24.117 --> 00:00:29.302
+Enter a password. A box shows the rules it must follow.
+
+00:00:29.652 --> 00:00:33.369
+Then click Create to finish.

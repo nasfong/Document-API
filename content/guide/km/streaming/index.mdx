@@ -62,12 +62,30 @@ order: 1
 
 ## បើក Stream console
 
-ចុច **View Streaming** លើកាតរបស់ Plan អ្នក។ Stream console នឹងបើកក្នុងផ្ទាំងថ្មី។ ម៉ឺនុយខាងឆ្វេងរបស់វាមាន **Dashboard**, **Live Stream**, **Streaming** និង **Transcoder**។
+ចុច **View Streaming** លើកាតរបស់ Plan អ្នក។ Stream console (វាបង្ហាញឈ្មោះ **Cloud+ Media**) នឹងបើកក្នុងផ្ទាំងថ្មី។ ម៉ឺនុយខាងឆ្វេងរបស់វាមាន **Dashboard**, **Live Stream**, **Streaming** និង **Transcoder**។
+
+**Dashboard** បង្ហាញកាតមួយសម្រាប់សេវានីមួយៗ៖ **Live Stream**, **Streaming** និង **Transcoder**។ កាតនីមួយៗប្រាប់ចំនួនដែលអ្នកមាន ហើយមានប៊ូតុងសម្រាប់បើក ដូចជា **Open Streaming**។
 
 <Screenshot
-  src="/guide-img/streaming/console-overview.webp"
-  alt="Stream console ជាមួយផ្ទាំង Overview, Base URL, User key និងផ្ទាំង Usage"
-  caption="Stream console៖ សេវា Streaming របស់អ្នកនៅខាងឆ្វេង Plan និង Transfer របស់អ្នកនៅខាងស្តាំ។"
+  src="/guide-img/streaming/console-dashboard.webp"
+  alt="Dashboard របស់ Stream console ជាមួយកាត Live Stream, Streaming និង Transcoder"
+  caption="Dashboard របស់ Stream console។"
+/>
+
+ចុច **Streaming** នៅម៉ឺនុយខាងឆ្វេង ដើម្បីមើល Plan របស់អ្នក។ Plan នីមួយៗមានកាតដែលបង្ហាញព័ត៌មាន និងតំណ **View Streaming** ហើយ **New Subscription** បន្ថែម Plan មួយទៀត។
+
+<Screenshot
+  src="/guide-img/streaming/console-streaming-list.webp"
+  alt="ទំព័រ Streaming ក្នុង Stream console ជាមួយកាត Plan Streaming មួយ"
+  caption="ទំព័រ Streaming ក្នុង Stream console បង្ហាញ Plan របស់អ្នក។"
+/>
+
+ចុច **View Streaming** លើកាតមួយ ដើម្បីបើកសេវា Streaming ខ្លួនឯង។
+
+<Screenshot
+  src="/guide-img/streaming/service-overview.webp"
+  alt="សេវា Streaming ជាមួយផ្ទាំង Overview, Base URL, User key និងផ្ទាំង Usage"
+  caption="សេវា Streaming៖ សេវានៅខាងឆ្វេង Plan និង Transfer របស់អ្នកនៅខាងស្តាំ។"
 />
 
 | ផ្នែក | អ្វីដែលវាបង្ហាញ |
@@ -76,15 +94,13 @@ order: 1
 | ផ្ទាំង **Domain** | Public Domain របស់អ្នក និង DNS Record សម្រាប់ Domain ផ្ទាល់ខ្លួនរបស់អ្នក។ សូមមើល[បន្ថែម Domain ផ្ទាល់ខ្លួនរបស់អ្នក](/guide/km/streaming/domain)។ |
 | **Edit Streaming** | ផ្លាស់ប្តូរឈ្មោះ Bucket និង Domain។ សូមមើល[គ្រប់គ្រងសេវា Streaming](/guide/km/streaming/manage-streaming)។ |
 | **Usage** | រយៈពេលចេញវិក្កយបត្ររបស់អ្នក ព័ត៌មាន Plan និងរង្វាស់ **Transfer** ដែលបង្ហាញ Data Transfer ចេញរបស់អ្នកក្នុងចំណោមដែនកំណត់នៃ Plan។ |
-| **Manage plans** | បើក Plan របស់អ្នកក្នុង Cloud+ console។ |
+| **Manage plans** និង **Billing Dashboard** | បើក Plan និងវិក្កយបត្ររបស់អ្នកក្នុង Cloud+ console។ |
 
-ដើម្បីមើល Plan Streaming ទាំងអស់របស់អ្នកពីក្នុង Stream console ចុច **Streaming** នៅម៉ឺនុយខាងឆ្វេងរបស់វា។ Plan នីមួយៗមានកាតជាមួយតំណ **View Streaming** ហើយ **New Subscription** បន្ថែម Plan មួយទៀត។
+## Stream ដំបូងរបស់អ្នក សរុបខ្លី
 
-<Screenshot
-  src="/guide-img/streaming/console-list.webp"
-  alt="ទំព័រ Streaming ក្នុង Stream console ជាមួយកាត Plan Streaming មួយ"
-  caption="ទំព័រ Streaming ក្នុង Stream console បង្ហាញ Plan របស់អ្នក។"
-/>
+1. [បង្កើតសេវា Streaming](/guide/km/streaming/create-streaming) ហើយចម្លង **Base URL** របស់វា។
+2. [បម្លែងវីដេអូរបស់អ្នក](/guide/km/transcoder/create-transcoder) ទៅជា HLS ឬ DASH។
+3. [បង្កើត Streaming URL ពេញលេញ និងសាកល្បង](/guide/km/streaming/configure-streaming)។
 
 ## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
 

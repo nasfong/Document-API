@@ -6,10 +6,22 @@ order: 4
 
 After you create an instance, you manage it from its page. The engine, name, version and password are set when you create it. What you change afterwards is who can connect from outside Cloud+, and your backups.
 
+## Before you start
+
+- A Database plan and at least one instance. See [Create a database](/guide/en/database/create-database).
+- For an outside connection: the public IP address of the computer or server that will connect.
+
 ## Open your instance
 
-1. Open **Database** in the left menu.
+1. Open **Database** in the left menu. Each plan shows as a card under **Your Subscriptions**.
 2. On your subscription card, click **View Instance List**.
+3. Open your instance from the list. Its page has the tabs **Overview**, **Connection** and **Backups**.
+
+<Screenshot
+  src="/guide-img/database/subscription-card.webp"
+  alt="The Database page with a subscription card and its View Instance List link"
+  caption="Click View Instance List on your plan's card."
+/>
 
 ## Open the Admin Tool
 
@@ -34,7 +46,7 @@ The **IP Whitelist** card on the **Connection** tab lists the addresses that can
 
 1. Click **Add** on the **IP Whitelist** card (or **Add IP** on the **External Connection** card).
 2. In **Add Trusted Source**, type an IP address or a CIDR range in **IP Address / CIDR**. You can also click one of the **Examples** to fill it in.
-3. Click **Add**.
+3. Click **Add**. The address now shows on the **IP Whitelist** card, and **External Connection** unlocks.
 
 | Example | Meaning |
 | --- | --- |
@@ -52,6 +64,15 @@ The window rejects a value that is not a valid IP address or range, and an addre
 2. In the confirmation, click **Remove**. Connections from that address are blocked.
 
 If it is the last address, nothing outside Cloud+ can connect to the database after you remove it.
+
+## Connect step by step
+
+1. Add your IP address to the whitelist (see above).
+2. On the **Connection** tab, open the card you need: **RunApp Connection** or **External Connection**.
+3. Click the copy button next to the value you need, such as the **Connection String**.
+4. Replace `<password>` with your own password and paste it into your app or database tool.
+
+<Note>The **Connection** tab needs an instance. The account used for this guide had none, so that tab is described from the Cloud+ console and not shown in a screenshot.</Note>
 
 ## Backups
 

@@ -1,44 +1,121 @@
 ---
 title: គ្រប់គ្រង Transcoder
-description: មើលចំនួន Transcoder របស់អ្នក បើក Transcoder dashboard និងគ្រប់គ្រង Plan របស់អ្នក។
+description: កែសម្រួល Transcoder តាមដានស្ថានភាពវីដេអូរបស់អ្នក ទទួលបាន Streaming URL និងលុបអ្វីដែលអ្នកលែងត្រូវការ។
 order: 3
 ---
 
-ទំព័រ Transcoder ក្នុង Cloud+ console បង្ហាញ Transcoder របស់អ្នកដោយសង្ខេប និង Plan របស់អ្នក។ អ្នកគ្រប់គ្រង Transcoder នីមួយៗក្នុង Transcoder dashboard។
+ប្រើទំព័រ Transcoder ក្នុង Stream console ដើម្បីមើល Transcoder របស់អ្នក ពិនិត្យវឌ្ឍនភាពវីដេអូនីមួយៗ និងបើកលទ្ធផលរបស់វា។ Cloud+ console ក៏បង្ហាញ Plan និងចំនួន Transcoder របស់អ្នកដែរ។
 
 ## បើកទំព័រ Transcoder
 
-នៅម៉ឺនុយខាងឆ្វេង ចុច **Storage** រួចចុច **Transcoder**។
+នៅក្នុង Stream console ចុច **Transcoder** នៅម៉ឺនុយខាងឆ្វេង។ អ្នកក៏អាចទៅដល់ពី Cloud+ console៖ ចុច **Storage** រួចចុច **Transcoder** ហើយប្រើអាសយដ្ឋាន Dashboard នៅទំព័រនោះ។
 
 <Screenshot
-  src="/guide-img/transcoder/list.webp"
-  alt="ទំព័រ Transcoder ដែលមានចំនួន Transcoder អាសយដ្ឋាន Dashboard និងព័ត៌មាន Plan"
+  src="/guide-img/transcoder/list-console.webp"
+  alt="ទំព័រ Transcoder ក្នុង Stream console ជាមួយតារាង Transcoder និងកាត Subscription"
   caption="ទំព័រ Transcoder។"
 />
 
-## រាប់ Transcoder របស់អ្នក
+តារាងរាយ Transcoder នីមួយៗ៖
 
-**Total Transcoders** បង្ហាញចំនួន Transcoder ដែលអ្នកមាន។ ចុចរូបធ្វើឱ្យស្រស់ក្នុងកាតនោះដើម្បីធ្វើបច្ចុប្បន្នភាព ឧទាហរណ៍បន្ទាប់ពីអ្នកបន្ថែមមួយ។
+| ជួរឈរ | អ្វីដែលវាបង្ហាញ |
+| --- | --- |
+| **Name** | ឈ្មោះ Transcoder។ |
+| **Source** | Bucket និង Folder ដែលវាអាន។ ចុច **See more** បើមានច្រើន។ |
+| **Destination** | កន្លែងដែលវារក្សាទុកលទ្ធផល។ |
+| **Format** | **HLS**, **DASH** ឬទាំងពីរ។ |
+| **Resolution** | ភាពច្បាស់ដែលវាបង្កើត ដូចជា Full HD, HD និង SD។ |
+| **Create Date** | ថ្ងៃដែលអ្នកបង្កើតវា។ |
+| **Actions** | **Edit**, **View History** និងរូបធុងសំរាម។ |
 
-## បើក Transcoder dashboard
+ប្រើប្រអប់ស្វែងរកដើម្បីរក Transcoder តាមឈ្មោះ Bucket ឬ Path។ ចុចរូបធ្វើឱ្យស្រស់ដើម្បីផ្ទុកបញ្ជីឡើងវិញ។ កាត **Subscription** នៅខាងស្តាំបង្ហាញ Plan របស់អ្នក **Status**, **Renews On**, **Price** និង **Resolutions**។ **Manage plans** និង **Billing Dashboard** បើក Cloud+ console។
 
-ប្រើវិធីណាមួយខាងក្រោម៖
+## កែសម្រួល Transcoder
 
-- ចុចអាសយដ្ឋានក្នុងកាត **Dashboard URL**។ វាបើកក្នុងផ្ទាំងថ្មី។
-- ចុចរូបចម្លងក្នុងកាតដដែលដើម្បីចម្លងអាសយដ្ឋាន។
+1. ចុច **Edit** លើជួររបស់ Transcoder។
+2. ផ្លាស់ប្តូរឈ្មោះ Folder ទ្រង់ទ្រាយ ភាពច្បាស់ ឬជម្រើសផ្សេងទៀត។
+3. ចុច **Save Changes**។ ដើម្បីចាកចេញដោយមិនរក្សាទុក ចុច **Cancel**។
 
-ធ្វើការលើ Transcoder នីមួយៗក្នុង Transcoder dashboard ដូចជាការផ្លាស់ប្តូរវា ឬពិនិត្យឯកសារដែលវាបានបម្លែង។
+ទម្រង់ដូចគ្នានឹង[បង្កើត Transcoder](/guide/km/transcoder/create-transcoder)។
 
-<Note>Transcoder dashboard គឺជាគេហទំព័រដាច់ដោយឡែក ដូច្នេះអេក្រង់របស់វាមិនត្រូវបានបង្ហាញក្នុងមគ្គុទ្ទេសក៍នេះទេ។</Note>
+## មើលស្ថានភាពវីដេអូរបស់អ្នក
 
-## ពិនិត្យ ឬប្តូរ Plan របស់អ្នក
+1. ចុច **View History** លើជួររបស់ Transcoder។
+2. តារាងរាយវីដេអូទាំងអស់ដែលវាបានដំណើរការ ជាមួយ **Date**, **File Name**, **Duration**, **File Destination** និង **Status**។
 
-កាត **Subscription** បង្ហាញ Plan របស់អ្នក **Status**, **Renews On**, **Price**, **Resolutions** ដែលវារួមបញ្ចូល និង **Transcode Price** ក្នុងមួយនាទី។
+<Screenshot
+  src="/guide-img/transcoder/history.webp"
+  alt="ប្រវត្តិរបស់ Transcoder ជាមួយកាលបរិច្ឆេទ ឈ្មោះឯកសារ រយៈពេល គោលដៅ និងស្ថានភាពរបស់វីដេអូនីមួយៗ"
+  caption="ទំព័រប្រវត្តិរាយវីដេអូទាំងអស់ដែល Transcoder បានដំណើរការ។"
+/>
 
-- ចុច **Billing Dashboard** ដើម្បីបើកវិក្កយបត្ររបស់អ្នក។
-- ចុច **Plan Settings** ដើម្បីបើក **Billing Subscription** ដែលរាយ Subscription ទាំងអស់របស់អ្នក។
+ស្លាក **Status** ប្រាប់ថាវីដេអូនីមួយៗដល់ដំណាក់កាលណា៖
+
+| Status | អត្ថន័យ |
+| --- | --- |
+| **Pending** ឬ **Queued** | វីដេអូកំពុងរង់ចាំវេនរបស់វា។ |
+| **Transcoding** ឬ **Processing** | វីដេអូកំពុងត្រូវបានបម្លែងឥឡូវនេះ។ |
+| **Completed** | លទ្ធផលទាំងអស់រួចរាល់។ |
+| **Failed** | មានបញ្ហាកើតឡើង។ |
+
+ប្រើ **Filter by date** ដើម្បីកំណត់បញ្ជី និងរូបធ្វើឱ្យស្រស់ដើម្បីធ្វើបច្ចុប្បន្នភាព។ បើវីដេអូណាមួយ **Failed** ចុច **Retry** ដើម្បីបម្លែងម្តងទៀតតាមការកំណត់បច្ចុប្បន្នរបស់ Transcoder។ វីដេអូដែលបរាជ័យក៏អាចត្រូវបានព្យាយាមឡើងវិញដោយស្វ័យប្រវត្តិដែរ។ ក្នុងករណីនោះ **Retry** នៅតែមានពណ៌ប្រផេះ រហូតដល់វាចប់។
+
+## បើកលទ្ធផលរបស់វីដេអូ
+
+ចុច **View Detail** លើជួរមួយ។ ផ្ទាំងមួយនឹងបើកជាមួយព័ត៌មានលម្អិតរបស់វីដេអូ។
+
+<Screenshot
+  src="/guide-img/transcoder/detail-drawer.webp"
+  alt="ផ្ទាំង Transcode detail ជាមួយផ្ទាំងសម្រាប់លទ្ធផលនីមួយៗ ព័ត៌មានឯកសារដើម និងប៊ូតុង Generate streaming URL"
+  caption="ផ្ទាំង Transcode detail។"
+/>
+
+- នៅខាងលើ ផ្ទាំងសម្រាប់លទ្ធផលនីមួយៗ (ឧទាហរណ៍ **DASH**, **HLS**, **MP4 · HD** និង **MP4 · SD**) អនុញ្ញាតឱ្យអ្នកមើលជាមុន នៅពេលវាមាន Streaming URL។
+- **Source file** បង្ហាញភាពច្បាស់ រយៈពេល ទំហំឯកសារ Bitrate Frame rate និងថាតើមានសំឡេងឬអត់ របស់វីដេអូដើម។
+- **Transcode** បង្ហាញទ្រង់ទ្រាយ និងភាពច្បាស់ **Started**, **Finished**, **Took** និង **Source after transcode** (ឧទាហរណ៍ **Kept**)។
+- **Outputs** រាយឯកសារទាំងអស់ដែលបានបង្កើត ដូចជា `master.m3u8` សម្រាប់ HLS និង `master.mpd` សម្រាប់ DASH និងឯកសារ MP4 មួយសម្រាប់ភាពច្បាស់នីមួយៗ។
+
+<Screenshot
+  src="/guide-img/transcoder/detail-outputs.webp"
+  alt="ផ្នែក Transcode និង Outputs នៃផ្ទាំងព័ត៌មានលម្អិត"
+  caption="លទ្ធផលនីមួយៗបង្ហាញឈ្មោះឯកសារ និង Streaming URL នៅពេលអ្នកបង្កើតវា។"
+/>
+
+## ទទួលបាន Streaming URL សម្រាប់លទ្ធផលមួយ
+
+លទ្ធផលបង្ហាញ **No streaming URL yet** រហូតដល់អ្នកបង្កើតមួយ។
+
+1. បើកផ្ទាំងព័ត៌មានលម្អិតរបស់វីដេអូ ហើយជ្រើសផ្ទាំងលទ្ធផលដែលអ្នកចង់បាន។
+2. ចុច **Generate streaming URL**។
+3. នៅក្នុង **Generate streaming link** ជ្រើសសេវា Streaming ក្រោម **Streaming**។ វាត្រូវតែជាសេវាដែលបម្រើ Bucket ដែលលទ្ធផលត្រូវបានរក្សាទុក។
+4. ចុច **Generate**។ ដើម្បីចាកចេញ ចុច **Cancel**។
+
+បន្ទាប់មក លទ្ធផលបង្ហាញ **Streaming URL** ជាមួយរូបចម្លង និងប៊ូតុងចាក់ដើម្បីមើលជាមុនក្នុងផ្ទាំង។ **Regenerate link** បង្កើតតំណថ្មី។
+
+<Note>បើបញ្ជីប្រាប់ថាគ្មានសេវា Streaming បម្រើ Bucket របស់អ្នក សូមបន្ថែម Bucket ទៅសេវា Streaming ជាមុន។ សូមមើល[គ្រប់គ្រងសេវា Streaming](/guide/km/streaming/manage-streaming)។ ដើម្បីបំប្លែង URL ទៅជាតំណដែលមានការការពារ សូមមើល[កំណត់រចនាសម្ព័ន្ធ Streaming៖ បង្កើត និងសាកល្បង](/guide/km/streaming/configure-streaming)។</Note>
+
+## លុបលទ្ធផលរបស់វីដេអូ
+
+នៅក្នុងតារាងប្រវត្តិ ចុចរូបធុងសំរាមលើជួរមួយ រួចបញ្ជាក់។ វាលុបលទ្ធផលដែលបានបម្លែងនៃវីដេអូនោះជាអចិន្ត្រៃយ៍ ហើយមិនអាចត្រឡប់វិញបានទេ។ អ្នកមិនអាចលុបវីដេអូបានទេ ពេលវានៅកំពុងបម្លែង។
+
+## លុប Transcoder
+
+នៅទំព័រ Transcoder ចុចរូបធុងសំរាមលើជួររបស់ Transcoder រួចបញ្ជាក់ក្នុង **Are you sure you want to delete this Transcoder?** វាលុបការកំណត់របស់ Transcoder។ វីដេអូដែលវាបានបម្លែងរួចនៅតែស្ថិតក្នុង Bucket របស់អ្នក។
+
+<Warning>ការលុបមិនអាចត្រឡប់វិញបានទេ។ បើអ្នកចង់ផ្លាស់ប្តូរតែការកំណត់មួយ សូមប្រើ **Edit** ជំនួសវិញ។</Warning>
+
+## ពិនិត្យ Plan របស់អ្នកពី Cloud+ console
+
+ទំព័រ Transcoder នៅ Cloud+ console បង្ហាញ **Total Transcoders** (ចុចរូបធ្វើឱ្យស្រស់ដើម្បីធ្វើបច្ចុប្បន្នភាព) **Dashboard URL** (ចុចវាដើម្បីបើក Stream console ឬប្រើរូបចម្លង) និងកាត **Subscription** របស់អ្នក។ ចុច **Billing Dashboard** ដើម្បីបើកវិក្កយបត្ររបស់អ្នក ឬ **Plan Settings** ដើម្បីមើល Subscription ទាំងអស់របស់អ្នក។
+
+<Screenshot
+  src="/guide-img/transcoder/list.webp"
+  alt="ទំព័រ Transcoder ក្នុង Cloud+ console ជាមួយចំនួន Transcoder អាសយដ្ឋាន Dashboard និងព័ត៌មាន Plan"
+  caption="ទំព័រ Transcoder ក្នុង Cloud+ console។"
+/>
 
 ## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
 
 - [បង្កើត Transcoder](/guide/km/transcoder/create-transcoder)
 - [Plan និងតម្លៃ](/guide/km/transcoder/plan)
+- [Streaming](/guide/km/streaming)

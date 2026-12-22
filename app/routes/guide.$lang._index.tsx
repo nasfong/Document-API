@@ -16,11 +16,17 @@ import {
   CardTitle,
 } from "~/components/ui/card";
 import { getGuide, requireLocale } from "~/lib/guide";
+import { guidePrefix, versionOf } from "~/lib/guide-version";
 import { STRINGS } from "~/lib/i18n";
 
 export function loader({ params, request }: LoaderFunctionArgs) {
+  const version = versionOf(request);
   const locale = requireLocale(params.lang, request);
-  return { locale, sections: getGuide(locale).getNavigation() };
+  return {
+    locale,
+    version,
+    sections: getGuide(locale, version).getNavigation(),
+  };
 }
 
 export const meta: MetaFunction<typeof loader> = ({ loaderData }) => [
@@ -32,8 +38,9 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData }) => [
 ];
 
 export default function GuideIndex() {
-  const { locale, sections } = useLoaderData<typeof loader>();
+  const { locale, version, sections } = useLoaderData<typeof loader>();
   const t = STRINGS[locale];
+  const base = `${guidePrefix(version)}/${locale}`;
 
   return (
     <div className="max-w-4xl" lang={locale}>
@@ -61,7 +68,7 @@ export default function GuideIndex() {
                 {section.items.slice(0, 5).map((item) => (
                   <li key={item.slug}>
                     <Link
-                      to={`/guide/${locale}/${item.slug}`}
+                      to={`${base}/${item.slug}`}
                       prefetch="intent"
                       className="text-muted-foreground hover:text-primary transition-colors"
                     >
@@ -71,7 +78,7 @@ export default function GuideIndex() {
                 ))}
               </ul>
               <Button variant="ghost" size="sm" asChild className="self-start">
-                <Link to={`/guide/${locale}/${section.items[0]?.slug ?? ""}`}>
+                <Link to={`${base}/${section.items[0]?.slug ?? ""}`}>
                   {t.open} {section.title}
                   <ArrowRight className="size-4" />
                 </Link>

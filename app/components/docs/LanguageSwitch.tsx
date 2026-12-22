@@ -14,17 +14,23 @@ export function LanguageSwitch({
   otherSlugs,
   className,
   onNavigate,
+  prefix = "/guide",
 }: {
   locale: Locale;
+  /** "/guide" or "/guide/legacy". */
+  prefix?: string;
   /** Slugs that exist in the other language. */
   otherSlugs: string[];
   className?: string;
   onNavigate?: () => void;
 }) {
   const { pathname } = useLocation();
-  const slug = pathname
-    .replace(new RegExp(`^/guide/${locale}/?`), "")
-    .replace(/\/$/, "");
+  // Outside the guide (the hidden copy on the API docs) there is no page to keep.
+  const slug = pathname.startsWith(`${prefix}/`)
+    ? pathname
+        .replace(new RegExp(`^${prefix}/${locale}/?`), "")
+        .replace(/\/$/, "")
+    : "";
 
   return (
     <div
@@ -40,8 +46,8 @@ export function LanguageSwitch({
         const active = code === locale;
         const to =
           code === locale || !slug || otherSlugs.includes(slug)
-            ? `/guide/${code}${slug ? `/${slug}` : ""}`
-            : `/guide/${code}`;
+            ? `${prefix}/${code}${slug ? `/${slug}` : ""}`
+            : `${prefix}/${code}`;
         return (
           <Link
             key={code}

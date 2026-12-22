@@ -27,7 +27,9 @@ function Callout({
       {icon}
       <AlertTitle>{label}</AlertTitle>
       <AlertDescription className="[&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
-        {children}
+        {/* AlertDescription is a grid: without this wrapper every bold word
+            or link in a one-line callout lands on its own line. */}
+        <div>{children}</div>
       </AlertDescription>
     </Alert>
   );

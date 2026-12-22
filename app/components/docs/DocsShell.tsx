@@ -1,11 +1,12 @@
 import { CloudCog, Menu } from "lucide-react";
 import { useState } from "react";
-import { Link, Outlet } from "react-router";
+import { Link, Outlet, useLocation } from "react-router";
 
 import { DocsSearch } from "~/components/docs/DocsSearch";
 import { DocsTabs } from "~/components/docs/DocsTabs";
 import { LanguageSwitch } from "~/components/docs/LanguageSwitch";
 import { Sidebar, SidebarNav } from "~/components/docs/Sidebar";
+import { VersionSwitch } from "~/components/docs/VersionSwitch";
 import { ThemeToggle } from "~/components/theme-toggle";
 import { Button } from "~/components/ui/button";
 import { ScrollArea } from "~/components/ui/scroll-area";
@@ -18,7 +19,8 @@ import {
   SheetTrigger,
 } from "~/components/ui/sheet";
 import type { NavSection } from "~/lib/docs";
-import { LocaleContext, type Locale } from "~/lib/i18n";
+import { guidePrefix, type GuideVersion } from "~/lib/guide-version";
+import { LocaleContext, STRINGS, type Locale } from "~/lib/i18n";
 
 /** Same in both sections, so the header does not move when you switch. */
 const BRAND = "Cloud+ Docs";
@@ -31,6 +33,10 @@ type DocsShellProps = {
   locale?: Locale;
   /** Slugs that exist in the other language. */
   otherSlugs?: string[];
+  /** Which user guide this is. Set together with `locale`. */
+  version?: GuideVersion;
+  /** Slugs that exist in the other version. */
+  versionSlugs?: string[];
 };
 
 /**
@@ -43,8 +49,11 @@ export function DocsShell({
   basePath,
   locale,
   otherSlugs = [],
+  version = "new",
+  versionSlugs = [],
 }: DocsShellProps) {
-  const guideHref = `/guide/${locale ?? "en"}`;
+  const prefix = guidePrefix(version);
+  const guideHref = `${prefix}/${locale ?? "en"}`;
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   return (
@@ -79,16 +88,26 @@ export function DocsShell({
                   onNavigate={() => setMobileNavOpen(false)}
                 />
                 {locale ? (
-                  <LanguageSwitch
-                    locale={locale}
-                    otherSlugs={otherSlugs}
-                    className="mt-2 w-fit"
-                    onNavigate={() => setMobileNavOpen(false)}
-                  />
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    <LanguageSwitch
+                      locale={locale}
+                      otherSlugs={otherSlugs}
+                      prefix={prefix}
+                      className="w-fit"
+                      onNavigate={() => setMobileNavOpen(false)}
+                    />
+                    <VersionSwitch
+                      version={version}
+                      locale={locale}
+                      otherSlugs={versionSlugs}
+                      className="w-fit"
+                      onNavigate={() => setMobileNavOpen(false)}
+                    />
+                  </div>
                 ) : null}
               </div>
               <ScrollArea
-                className={`px-4 pb-8 [&_[data-radix-scroll-area-viewport]>div]:!block ${locale ? "h-[calc(100vh-13rem)]" : "h-[calc(100vh-9rem)]"}`}
+                className={`px-4 pb-8 [&_[data-radix-scroll-area-viewport]>div]:!block ${locale ? "h-[calc(100vh-13rem)] max-sm:h-[calc(100vh-17rem)]" : "h-[calc(100vh-9rem)]"}`}
               >
                 <SidebarNav
                   sections={sections}
@@ -111,15 +130,30 @@ export function DocsShell({
           <div className="flex flex-1 items-center justify-end gap-2">
             <DocsSearch sections={sections} basePath={basePath} />
             {locale ? (
-              <LanguageSwitch
-                locale={locale}
-                otherSlugs={otherSlugs}
-                className="hidden sm:flex"
-              />
+              <>
+                <VersionSwitch
+                  version={version}
+                  locale={locale}
+                  otherSlugs={versionSlugs}
+                  className="hidden xl:flex"
+                />
+                <LanguageSwitch
+                  locale={locale}
+                  otherSlugs={otherSlugs}
+                  prefix={prefix}
+                  className="hidden sm:flex"
+                />
+              </>
             ) : (
               // Invisible copy of the switch: keeps search and the theme
               // button in the same place on both sections.
-              <div aria-hidden inert className="pointer-events-none hidden opacity-0 sm:block">
+              <div aria-hidden inert className="pointer-events-none hidden items-center gap-2 opacity-0 sm:flex">
+                <VersionSwitch
+                  version="new"
+                  locale="en"
+                  otherSlugs={[]}
+                  className="hidden xl:flex"
+                />
                 <LanguageSwitch locale="en" otherSlugs={[]} />
               </div>
             )}
@@ -139,16 +173,57 @@ export function DocsShell({
         <main className="min-w-0 flex-1 py-10">
           <DocsTabs className="mb-6 md:hidden" guideHref={guideHref} />
           {locale ? (
-            <LanguageSwitch
-              locale={locale}
-              otherSlugs={otherSlugs}
-              className="mb-6 w-fit sm:hidden"
-            />
+            <div className="mb-6 flex flex-wrap gap-2 xl:hidden">
+              <LanguageSwitch
+                locale={locale}
+                otherSlugs={otherSlugs}
+                prefix={prefix}
+                className="w-fit sm:hidden"
+              />
+              <VersionSwitch
+                version={version}
+                locale={locale}
+                otherSlugs={versionSlugs}
+                className="w-fit"
+              />
+            </div>
+          ) : null}
+          {locale && version === "legacy" ? (
+            <LegacyBanner locale={locale} versionSlugs={versionSlugs} />
           ) : null}
           <Outlet />
         </main>
       </div>
     </div>
     </LocaleContext.Provider>
+  );
+}
+
+/** Shown on every legacy page: it describes the old dashboard. */
+function LegacyBanner({
+  locale,
+  versionSlugs,
+}: {
+  locale: Locale;
+  versionSlugs: string[];
+}) {
+  const t = STRINGS[locale];
+  const { pathname } = useLocation();
+  const slug = pathname.replace(`/guide/legacy/${locale}`, "").replace(/^\/|\/$/g, "");
+  const to =
+    slug && versionSlugs.includes(slug) ? `/guide/${locale}/${slug}` : `/guide/${locale}`;
+  return (
+    <div
+      role="note"
+      className="border-amber-500/40 bg-amber-500/10 mb-8 flex flex-col gap-1 rounded-lg border px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+    >
+      <p>
+        <strong className="font-semibold">{t.legacyBannerTitle}</strong>{" "}
+        <span className="text-muted-foreground">{t.legacyBannerBody}</span>
+      </p>
+      <Link to={to} className="text-primary shrink-0 font-medium">
+        {t.legacyBannerLink} →
+      </Link>
+    </div>
   );
 }

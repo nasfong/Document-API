@@ -6,10 +6,22 @@ order: 4
 
 បន្ទាប់ពីអ្នកបង្កើត Instance អ្នកគ្រប់គ្រងវាពីទំព័ររបស់វា។ Engine ឈ្មោះ Version និងពាក្យសម្ងាត់ត្រូវបានកំណត់នៅពេលបង្កើត។ អ្វីដែលអ្នកអាចផ្លាស់ប្តូរក្រោយមកគឺអ្នកណាអាចភ្ជាប់ពីខាងក្រៅ Cloud+ និង Backup របស់អ្នក។
 
+## មុនពេលចាប់ផ្តើម
+
+- ផែនការ Database និង Instance យ៉ាងតិចមួយ។ សូមមើល[បង្កើត Database](/guide/km/database/create-database)។
+- សម្រាប់ការភ្ជាប់ពីខាងក្រៅ៖ អាសយដ្ឋាន IP សាធារណៈរបស់កុំព្យូទ័រ ឬ Server ដែលនឹងភ្ជាប់។
+
 ## បើក Instance របស់អ្នក
 
-1. បើក **Database** នៅម៉ឺនុយខាងឆ្វេង។
+1. បើក **Database** នៅម៉ឺនុយខាងឆ្វេង។ ផែនការនីមួយៗបង្ហាញជាកាតក្រោម **Your Subscriptions**។
 2. នៅលើកាតការជាវរបស់អ្នក ចុច **View Instance List**។
+3. បើក Instance របស់អ្នកពីបញ្ជី។ ទំព័ររបស់វាមានផ្ទាំង **Overview**, **Connection** និង **Backups**។
+
+<Screenshot
+  src="/guide-img/database/subscription-card.webp"
+  alt="ទំព័រ Database ដែលមានកាតការជាវ និងតំណ View Instance List"
+  caption="ចុច View Instance List នៅលើកាតផែនការរបស់អ្នក។"
+/>
 
 ## បើក Admin Tool
 
@@ -34,7 +46,7 @@ order: 4
 
 1. ចុច **Add** នៅលើកាត **IP Whitelist** (ឬ **Add IP** នៅលើកាត **External Connection**)។
 2. នៅក្នុង **Add Trusted Source** វាយអាសយដ្ឋាន IP ឬជួរ CIDR ក្នុង **IP Address / CIDR**។ អ្នកក៏អាចចុចមួយក្នុងចំណោម **Examples** ដើម្បីបំពេញវាបាន។
-3. ចុច **Add**។
+3. ចុច **Add**។ អាសយដ្ឋានបង្ហាញនៅលើកាត **IP Whitelist** ហើយ **External Connection** ត្រូវបានដោះសោ។
 
 | ឧទាហរណ៍ | អត្ថន័យ |
 | --- | --- |
@@ -52,6 +64,15 @@ order: 4
 2. នៅក្នុងការបញ្ជាក់ ចុច **Remove**។ ការភ្ជាប់ពីអាសយដ្ឋាននោះនឹងត្រូវបានរារាំង។
 
 បើវាជាអាសយដ្ឋានចុងក្រោយ បន្ទាប់ពីលុប គ្មានអ្វីនៅខាងក្រៅ Cloud+ អាចភ្ជាប់ទៅ Database បានទេ។
+
+## ភ្ជាប់ម្តងមួយជំហាន
+
+1. បន្ថែមអាសយដ្ឋាន IP របស់អ្នកទៅ Whitelist (មើលខាងលើ)។
+2. នៅផ្ទាំង **Connection** បើកកាតដែលអ្នកត្រូវការ៖ **RunApp Connection** ឬ **External Connection**។
+3. ចុចប៊ូតុងចម្លងក្បែរតម្លៃដែលអ្នកត្រូវការ ដូចជា **Connection String**។
+4. ជំនួស `<password>` ដោយពាក្យសម្ងាត់របស់អ្នក រួចបិទភ្ជាប់ក្នុងកម្មវិធី ឬឧបករណ៍ Database របស់អ្នក។
+
+<Note>ផ្ទាំង **Connection** ត្រូវការ Instance។ គណនីដែលប្រើសម្រាប់មគ្គុទ្ទេសក៍នេះគ្មាន Instance ទេ ដូច្នេះផ្ទាំងនោះត្រូវបានពិពណ៌នាពី Cloud+ console ហើយមិនបង្ហាញជារូបថតទេ។</Note>
 
 ## Backup
 

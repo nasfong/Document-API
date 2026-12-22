@@ -21,6 +21,8 @@ https://cloud-gateway.sabay.com/graphql
 Operations are grouped by a name prefix, so you can tell which service an
 operation belongs to:
 
+{/* VPS is not launched yet. Hidden table row: | VPS | `instance_` | */}
+
 | Service           | Prefix         |
 | ----------------- | -------------- |
 | Authentication    | `sso_`         |
@@ -31,7 +33,6 @@ operation belongs to:
 | Live Streaming    | `streaming_`   |
 | Run App           | `container_`   |
 | Database          | `db_`          |
-| VPS               | `instance_`    |
 
 Every request carries the same two headers:
 
@@ -43,8 +44,12 @@ Every request carries the same two headers:
 Get a token by logging in. See
 [Authentication](/docs/getting-started/authentication).
 
+{/* VPS is not launched yet.
+
 VPS operations also send VPS-specific headers. See
 [VPS headers](/docs/vps#headers).
+
+*/}
 
 <Warning>
 Replace `{token}` with your own access token. Never commit tokens to source
@@ -53,11 +58,10 @@ control.
 
 <Note>
 Many actions are **asynchronous**. Creating or controlling a stack, a database
-instance or a VPS only confirms that the request was **accepted**. The result
+instance only confirms that the request was **accepted**. The result
 arrives later. Each service's overview page explains how to follow it:
-[Run App](/docs/run-app#asynchronous-actions),
-[Database](/docs/database/introduction#asynchronous-lifecycle) and
-[VPS](/docs/vps#async-operation-model). Results are pushed over a WebSocket;
+[Run App](/docs/run-app#asynchronous-actions) and
+[Database](/docs/database/introduction#asynchronous-lifecycle). Results are pushed over a WebSocket;
 see [Real-time Events](/docs/getting-started/realtime-events).
 </Note>
 
@@ -203,6 +207,8 @@ details. [Overview →](/docs/cms)
   [create](/docs/cms#create-cms), [update](/docs/cms#update-cms) and
   [delete](/docs/cms#delete-cms) CMS sites.
 
+{/* VPS is not launched yet.
+
 ## VPS
 
 Run a virtual machine (virtual private server) on Cloud+ infrastructure.
@@ -214,6 +220,8 @@ Run a virtual machine (virtual private server) on Cloud+ infrastructure.
 - **Lifecycle:** instance changes (create, delete, start, stop, restart,
   resize, rebuild) run in the background and return an operation object. See
   [Async operation model](/docs/vps#async-operation-model).
+
+*/}
 
 ## Next steps
 

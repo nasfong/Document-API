@@ -1,0 +1,52 @@
+---
+title: API Tokens
+description: Create and manage keys that let your apps use Cloud+ without your password.
+order: 3
+---
+
+An API token (also called an API key) lets a program use your Cloud+ services without signing in as you. Use **API Tokens** to create keys, see how they are used and revoke them. Click **API Tokens** in the left menu to open the page.
+
+The keys belong to the account, not to one person, so they keep working even if the person who created them leaves.
+
+<Screenshot src="/guide-img/billing/api-tokens.webp" alt="The API Token page with the list of keys and the Create API Key button" caption="The API Token page." />
+
+## Your keys
+
+The list shows these columns.
+
+| Column | What it shows |
+| --- | --- |
+| **Name** | The name you gave the key. |
+| **Status** | **Active**, **Expired**, **Revoked** or **Rotated**. |
+| **Expires** | When the key stops working. |
+| **Created** | When you created it. |
+| **Last used** | The last time the key was used. |
+| **Action** | A menu with **Edit**, **Set Permission** and **Revoke**. |
+
+Expired and revoked keys are hidden. Turn on **Show revoked & expired** to see them. Use **Search keys on this page** to find a key by name.
+
+## Create a key
+
+1. Click **Create API Key**.
+2. In **Token Name**, type a name you will recognize, for example the app that will use it. You can click **Generate** to get a name.
+3. Under **Permission Policy**, click **Add Policy** and choose what the key may do. Add only what the key needs. At least one policy is required.
+4. Under **Token Expiration**, choose how long the key lasts: **No Expiration**, **7 days**, **30 days**, **60 days**, **90 days**, **1 year** or **Custom date**.
+5. Click **Review**, check the summary (permissions, expiration and IP filter), then create the key.
+6. Copy the key and keep it somewhere safe. Click **Done**.
+
+<Screenshot src="/guide-img/billing/create-token.webp" alt="The Create Account API Token page with Token Name, Permission Policy and Token Expiration" caption="Step 1 of 2: configure the key." />
+
+<Warning>The key is shown only once, when you create it. Store it before you close the window. Anyone who has the key can use the permissions you gave it. A key with **No Expiration** works until you revoke it.</Warning>
+
+## Change or revoke a key
+
+Open the **Action** menu on the key's row.
+
+- **Edit** changes the key's details.
+- **Set Permission** changes what the key may do.
+- **Revoke** stops the key for good. Requests that use it are refused right away, and this cannot be undone. Revoke a key as soon as you no longer need it or think it has leaked.
+
+## Related guides
+
+- [Billing Subscription](/guide/en/billing)
+- [My Organization and Invites](/guide/en/organization)

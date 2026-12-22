@@ -4,3 +4,10 @@ node_modules
 .env
 .env.*
 .DS_Store
+
+# Kept on this computer only, not pushed:
+# unapproved drafts (privacy policy, VPS screenshots)
+/drafts/
+# VPS guide pages: VPS is not launched yet. Remove these two lines at launch.
+/content/guide/en/vps/
+/content/guide/km/vps/

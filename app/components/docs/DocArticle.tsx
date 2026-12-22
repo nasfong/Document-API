@@ -102,10 +102,10 @@ export function DocArticle({
 
         <nav className="flex flex-col gap-3 py-8 sm:flex-row sm:justify-between">
           {previous ? (
-            <Button variant="outline" asChild className="h-auto justify-start">
+            <Button variant="outline" asChild className="h-auto min-w-0 justify-start whitespace-normal">
               <Link to={`${basePath}/${previous.slug}`} prefetch="intent">
                 <ArrowLeft className="size-4" />
-                <span className="flex flex-col items-start">
+                <span className="flex min-w-0 flex-col items-start">
                   <span className="text-muted-foreground text-xs">
                     {t.previous}
                   </span>
@@ -117,9 +117,9 @@ export function DocArticle({
             <span />
           )}
           {next ? (
-            <Button variant="outline" asChild className="h-auto justify-end">
+            <Button variant="outline" asChild className="h-auto min-w-0 justify-end whitespace-normal text-right">
               <Link to={`${basePath}/${next.slug}`} prefetch="intent">
-                <span className="flex flex-col items-end">
+                <span className="flex min-w-0 flex-col items-end">
                   <span className="text-muted-foreground text-xs">{t.next}</span>
                   <span>{next.title}</span>
                 </span>

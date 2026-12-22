@@ -1,0 +1,77 @@
+---
+title: ការថតទុក កំណត់ហេតុ និង Analytics
+description: មើល ទាញយក ឬលុបការផ្សាយពីមុន និងមើលអ្វីដែលបានកើតឡើងក្នុង room។
+order: 7
+---
+
+បន្ទាប់ពីការផ្សាយចប់ អ្នកអាចពិនិត្យវាឡើងវិញនៅក្នុង Stream console។
+
+## មុនពេលចាប់ផ្តើម
+
+បើកការថតសម្រាប់ room មុនពេលអ្នកចាប់ផ្តើមផ្សាយ។ សូមមើល[ការកំណត់ room និងការថត](/guide/km/live-stream/room-settings)។ ការផ្សាយដែលធ្វើមុនពេលបើកការថត មិនត្រូវបានរក្សាទុកទេ។
+
+## មើល ទាញយក ឬលុបការថតទុក
+
+1. នៅក្នុង Stream console បើក **Live Stream** បន្ទាប់មក **Recorded**។ ទំព័របង្ហាញបញ្ជីការផ្សាយដែលបានរក្សាទុកជា video-on-demand បន្ទាប់ពីវាចប់។
+2. ប្រើ **Search** ដើម្បីរកការថតតាមឈ្មោះ។ ជួរឈរគឺ **Name**, **Date recorded**, **Duration** និង **Actions**។
+3. ចុច **Play** ដើម្បីមើលវាក្នុងបង្អួចមួយ។
+4. ចុចម៉ឺនុយក្បែរ **Play** សម្រាប់ជម្រើសបន្ថែម៖
+   - នៅក្រោម **Copy path** ជ្រើស **MP4** ឬ **VOD**។ វាចម្លងកន្លែងដែលឯកសារត្រូវបានរក្សាទុក ដើម្បីអ្នកអាចប្រើវាជា **Source** ក្នុង room។
+   - **Download MP4** ទាញយកឯកសារទៅកុំព្យូទ័ររបស់អ្នក។
+   - **Delete** លុបវា។
+
+<Screenshot
+  src="/guide-img/live-stream/stream-console-recorded.webp"
+  alt="ទំព័រ Recorded បង្ហាញបញ្ជីការថតជាមួយថ្ងៃ រយៈពេល ប៊ូតុង Play និងម៉ឺនុយ"
+  caption="ទំព័រ Recorded។ (ទិន្នន័យគំរូ)"
+/>
+
+<Screenshot
+  src="/guide-img/live-stream/stream-console-recorded-actions.webp"
+  alt="ម៉ឺនុយការថតជាមួយ Copy path សម្រាប់ MP4 និង VOD, Download MP4 និង Delete"
+  caption="ម៉ឺនុយក្បែរ Play។ (ទិន្នន័យគំរូ)"
+/>
+
+<Warning>ការលុបការថតទុក នឹងលុបវីដេអូដែលបានរក្សាទុកជាអចិន្ត្រៃយ៍។ room នៅតែមាន។ អ្នកមិនអាចត្រឡប់វិញបានទេ។</Warning>
+
+## មើលអ្វីដែលបានកើតឡើងក្នុង room
+
+បើក room ហើយចុចផ្ទាំង **Log**។
+
+| ផ្ទាំងរង | អ្វីដែលវាបង្ហាញ |
+| --- | --- |
+| **Room activity** | បញ្ជីព្រឹត្តិការណ៍ជាមួយ **Date** របស់វា។ វាប្រាប់ **Nothing has happened in this room yet.** បើ room ថ្មី។ |
+| **Recorded history** | ការថតនីមួយៗជាមួយម៉ោង **Started**, **Duration**, **Size** និង **Outputs**។ |
+
+<Screenshot
+  src="/guide-img/live-stream/stream-console-room-recorded-history.webp"
+  alt="បញ្ជី Recorded history នៅផ្ទាំង Log របស់ room ជាមួយម៉ោងចាប់ផ្តើម រយៈពេល ទំហំ និង outputs"
+  caption="Recorded history នៅផ្ទាំង Log។ (ទិន្នន័យគំរូ)"
+/>
+
+សូមពិនិត្យ **Room activity** មុនសិន បើការផ្សាយមិនចាប់ផ្តើមដូចអ្នករំពឹង។
+
+## មើលប្រសិទ្ធភាពនៃការផ្សាយ
+
+- ផ្ទាំង **Analytics** របស់ room បង្ហាញ **Current Views**, **Total Views**, **Average Duration** និងតារាងក្រាហ្វិក។
+- ទំព័រ **Analytics** នៅក្រោម **Live Stream** បង្ហាញ **Total Views**, **Watch Minute**, **Average Duration**, **Growth Rate** និងក្រាហ្វិក។ ជ្រើស **Last 3 months**, **Last 30 days** ឬ **Last 7 days**។
+
+<Screenshot
+  src="/guide-img/live-stream/stream-console-analytics.webp"
+  alt="ទំព័រ Analytics ជាមួយចំនួនសរុបបួន ជម្រើសចន្លោះពេល និងក្រាហ្វិក"
+  caption="ទំព័រ Analytics។ (ទិន្នន័យគំរូ)"
+/>
+
+## សំណួរទូទៅ
+
+**ការថតរបស់ខ្ញុំបាត់។**
+ពិនិត្យថាការថតត្រូវបានបើក និងបានជ្រើស Bucket មុនពេលផ្សាយ ហើយ Plan របស់អ្នកមានមុខងារនេះ។ ការថត VOD ត្រូវការ Plan **Premium** ឬ **Enterprise**។
+
+**តើខ្ញុំអាចប្រើការថតទុកក្នុងការផ្សាយផ្ទាល់មួយទៀតទេ?**
+បាន។ ប្រើ **Copy path** ហើយបិទភ្ជាប់ជា **Source path** ក្នុង room។ សូមមើល[ចាប់ផ្តើមផ្សាយផ្ទាល់ជាមួយ OBS និងចែករំលែកតំណ](/guide/km/live-stream/go-live)។
+
+## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
+
+- [ការកំណត់ room និងការថត](/guide/km/live-stream/room-settings)
+- [បង្កើត room](/guide/km/live-stream/create-room)
+- [Storage](/guide/km/storage)

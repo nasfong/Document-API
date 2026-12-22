@@ -6,12 +6,30 @@ order: 4
 
 You can use your own domain for your CMS. You add it in Cloud+, then add a DNS record at your DNS provider.
 
+## Before you start
+
+- A domain name you own, for example `example.com`.
+- Access to your DNS provider (the company where you manage that domain's DNS records, for example Cloudflare).
+- A CMS plan. See [Plans: subscribe](/guide/en/cms/plan).
+
+## In short
+
+1. Type your domain in the **Domain** field and save.
+2. At your DNS provider, add a `CNAME` record that points to the Sabay CNAME.
+3. Wait 5 to 30 minutes for the change to spread.
+
 ## Step 1: add the domain
 
 You can add it when you create the CMS, or later when you edit it.
 
-1. In the **Create CMS** panel, or the **Edit CMS** panel, type your domain in **Domain** (for example `example.com`) and press **Enter**. You can add more than one domain.
+1. In the **Create CMS** panel, or the **Edit CMS** panel, type your domain in **Domain** (for example `example.com`) and press **Enter**. Your domain appears as a chip in the box. You can add more than one domain. Click the **x** on a chip to remove it.
 2. Click **Create CMS**, or **Save Changes** if you are editing.
+
+<Screenshot
+  src="/guide-img/cms/domain-field.webp"
+  alt="The Create CMS panel with the Domain field holding the example.com domain as a chip"
+  caption="Type your domain in Domain and press Enter. The Edit CMS panel has the same field."
+/>
 
 Hover over the information icon next to **Domain** for a reminder. For a new site, your domain points to the Sabay CNAME, and the change takes a moment to take effect. For an existing site, changing the domain restarts the application, so wait until it finishes.
 
@@ -33,6 +51,8 @@ After you save, the new CNAME record appears in your DNS table.
 ## Step 3: wait
 
 DNS changes usually take 5–30 minutes. In some cases they take up to 24 hours to work everywhere.
+
+<Note>If your domain does not work after a long wait, check that the record type is `CNAME`, that the target is the Sabay CNAME of your CMS, and that the proxy is off (**DNS only**). See [Troubleshooting](/guide/en/help/troubleshooting).</Note>
 
 ## Related guides
 

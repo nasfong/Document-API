@@ -32,26 +32,44 @@ order: 1
 
 1. ចូលគណនី Cloud+ console។
 2. នៅម៉ឺនុយខាងឆ្វេង ចុច **Storage** រួចចុច **Transcoder**។
+3. ចុច **Add Transcoder** នៅបដាពណ៌ខៀវ ឬអាសយដ្ឋានក្រោម **Dashboard URL**។ Stream console នឹងបើកក្នុងផ្ទាំងថ្មី។
+4. នៅក្នុង Stream console ចុច **Transcoder** នៅម៉ឺនុយខាងឆ្វេង។
 
-បើអ្នកមិនទាន់មាន Plan Transcoder ទំព័របង្ហាញ **No Transcoder subscriptions yet** ហើយមានប៊ូតុង **New Subscription**។
+បើអ្នកមិនទាន់មាន Plan Transcoder ទំព័រ Cloud+ console បង្ហាញ **No Transcoder subscriptions yet** ហើយមានប៊ូតុង **New Subscription**។
 
 <Screenshot
   src="/guide-img/transcoder/list.webp"
-  alt="ទំព័រ Transcoder ដែលមានប៊ូតុង Add Transcoder ចំនួន Transcoder អាសយដ្ឋាន Dashboard និងព័ត៌មាន Plan"
-  caption="ទំព័រ Transcoder។"
+  alt="ទំព័រ Transcoder ក្នុង Cloud+ console ដែលមានប៊ូតុង Add Transcoder ចំនួន Transcoder អាសយដ្ឋាន Dashboard និងព័ត៌មាន Plan"
+  caption="ទំព័រ Transcoder ក្នុង Cloud+ console។"
 />
 
-## អ្វីដែលអ្នកឃើញនៅទំព័រនេះ
+## អ្វីដែលអ្នកឃើញក្នុង Stream console
 
-| ផ្នែក | អ្វីដែលបង្ហាញ |
+Stream console គឺជាកន្លែងដែលអ្នកបង្កើត និងតាមដាន Transcoder របស់អ្នក។ ម៉ឺនុយខាងឆ្វេងរបស់វាមាន **Dashboard**, **Live Stream**, **Streaming** និង **Transcoder**។ **Dashboard** បង្ហាញកាតមួយសម្រាប់សេវានីមួយៗ រួមទាំងចំនួន Transcoder ដែលអ្នកមាន។
+
+<Screenshot
+  src="/guide-img/transcoder/list-console.webp"
+  alt="ទំព័រ Transcoder ក្នុង Stream console ជាមួយតារាង Transcoder និងកាត Subscription"
+  caption="ទំព័រ Transcoder ក្នុង Stream console។"
+/>
+
+| ផ្នែក | អ្វីដែលវាបង្ហាញ |
 | --- | --- |
-| **Add Transcoder** | ប៊ូតុងក្នុងបដាពណ៌ខៀវ។ វាបើក Transcoder dashboard ក្នុងផ្ទាំងថ្មី ជាកន្លែងដែលអ្នករៀបចំ Transcoder។ |
-| **Total Transcoders** | ចំនួន Transcoder ដែលអ្នកមាន។ ចុចរូបធ្វើឱ្យស្រស់ដើម្បីធ្វើបច្ចុប្បន្នភាពលេខ។ |
-| **Dashboard URL** | អាសយដ្ឋានរបស់ Transcoder dashboard។ ចុចវាដើម្បីបើកក្នុងផ្ទាំងថ្មី ឬប្រើរូបចម្លង។ |
-| **Subscription** | Plan Transcoder របស់អ្នក៖ ឈ្មោះ ចំនួនថ្ងៃនៅសល់ **Status**, **Renews On**, **Price**, **Resolutions** ដែលវារួមបញ្ចូល និង **Transcode Price** ក្នុងមួយនាទីសម្រាប់ DASH និង HLS។ **Plan Settings** និង **Billing Dashboard** ក៏នៅទីនេះដែរ។ |
+| **Create Transcoder** | បើកទម្រង់ដើម្បីរៀបចំ Transcoder។ សូមមើល[បង្កើត Transcoder](/guide/km/transcoder/create-transcoder)។ |
+| ប្រអប់ស្វែងរក | រក Transcoder តាមឈ្មោះ Bucket ឬ Path។ |
+| តារាង | **Name**, **Source**, **Destination**, **Format**, **Resolution** និង **Create Date** របស់ Transcoder នីមួយៗ ជាមួយប៊ូតុង **Edit**, **View History** និងលុប។ |
+| **Subscription** | Plan Transcoder របស់អ្នក **Status**, **Renews On**, **Price** និង **Resolutions**។ |
+
+## អ្វីដែលអ្នកអាចធ្វើបាន
+
+1. បង្កើត Transcoder ពីវីដេអូក្នុង Bucket ហើយជ្រើស **HLS**, **DASH** ឬទាំងពីរ និងភាពច្បាស់។
+2. តាមដានវីដេអូនីមួយៗក្នុង **View History**៖ **Status** របស់វាផ្លាស់ពីការរង់ចាំទៅ **Completed**។
+3. បើក **View Detail** ដើម្បីមើលលទ្ធផល និងបង្កើត Streaming URL។
+4. ប្រើ URL នោះក្នុង [Streaming](/guide/km/streaming)។
 
 ## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
 
 - [បង្កើត Transcoder](/guide/km/transcoder/create-transcoder)
+- [គ្រប់គ្រង Transcoder](/guide/km/transcoder/manage-transcoder)
 - [Storage](/guide/km/storage)
 - [Streaming](/guide/km/streaming)

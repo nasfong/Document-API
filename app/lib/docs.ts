@@ -71,10 +71,15 @@ const SECTION_TITLES: Record<string, string> = {
  * Delete the pattern to reopen it. Glob arguments must be literals, so this
  * can't read from a list.
  *
- * Closed: `account` (Profile & Account).
+ * Closed: `account` (Profile & Account), and `vps` until it launches.
  */
 const modules = import.meta.glob<DocModule>(
-  ["../../content/docs/**/*.mdx", "!../../content/docs/account/**"],
+  [
+    "../../content/docs/**/*.mdx",
+    "!../../content/docs/account/**",
+    // VPS is not launched yet. Delete the next line to publish its pages.
+    "!../../content/docs/vps/**",
+  ],
   { eager: true },
 );
 

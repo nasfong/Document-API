@@ -1,0 +1,64 @@
+---
+title: Plan និងការជាវ
+description: ប្រៀបធៀប Plan Live Stream និងជាវមួយ។
+order: 2
+---
+
+អ្នកត្រូវការ Plan **Live Stream** មុនពេលអ្នកអាចបង្កើត room និងចាប់ផ្តើមផ្សាយផ្ទាល់។
+
+<Note>ឈ្មោះ Plan និងតម្លៃខាងក្រោមគឺជាអ្វីដែលបង្ហាញក្នុង Cloud+ console នៅពេលសរសេរ។ សូមពិនិត្យទំព័រ Plan សម្រាប់ព័ត៌មានថ្មីបំផុត។</Note>
+
+## Plan
+
+<Screenshot
+  src="/guide-img/live-stream/plans.webp"
+  alt="Plan Livestream៖ Basic, Standard, Premium និង Enterprise ជាមួយតម្លៃ និងមុខងាររបស់វា"
+  caption="Plan Livestream។ ចុច Try Now លើ Plan ដែលអ្នកចង់បាន។"
+/>
+
+| Plan | តម្លៃ | Duration | Broadcaster | Max Resolution |
+| --- | --- | --- | --- | --- |
+| **Basic** | 60,000 KHR / ខែ | 60 Hour | RTMP | 720p60 |
+| **Standard** | 196,000 KHR / ខែ | 250 Hour | RTMP, SRT | 1080p60 |
+| **Premium** | 796,000 KHR / ខែ | Unlimited | RTMP, SRT, WEBRTC (WHIP) | 2160p60 |
+| **Enterprise** | 2,000,000 KHR / ខែ | Unlimited | RTMP, SRT, WEBRTC (WHIP) | 2160p60 |
+
+គ្រប់ Plan ប្រើ protocol **HLS** ហើយបើក **MP4 Recording**។ មុខងារទាំងនេះអាស្រ័យលើ Plan៖
+
+| មុខងារ | Basic | Standard | Premium | Enterprise |
+| --- | --- | --- | --- | --- |
+| **Transcoding** | Disabled | Disabled | Enabled | Enabled |
+| **VOD** | Disabled | Disabled | Enabled | Enabled |
+
+### អត្ថន័យនៃជួរនីមួយៗ
+
+| ជួរ | អត្ថន័យ |
+| --- | --- |
+| **Duration** | ចំនួនម៉ោងនៃវីដេអូផ្ទាល់ដែល Plan របស់អ្នករួមបញ្ចូល។ **Unlimited** មានន័យថាមិនកំណត់ម៉ោង។ |
+| **Duration Addition** | តម្លៃសម្រាប់ម៉ោងបន្ថែមនីមួយៗ លើសពី **Duration** របស់ Plan។ |
+| **Transfer Addition** | តម្លៃសម្រាប់ទិន្នន័យ 1 GB បន្ថែមនីមួយៗដែលអ្នកមើលប្រើលើសពី Plan។ |
+| **Broadcaster** | វិធីដែលអ្នកអាចផ្ញើវីដេអូចូល។ RTMP, SRT និង WEBRTC (WHIP) គឺជាវិធីផ្ញើខុសៗគ្នា។ |
+| **Streaming Protocol** | របៀបដែលអ្នកមើលទទួលវីដេអូ។ គ្រប់ Plan ប្រើ HLS។ |
+| **Max Resolution** | គុណភាពវីដេអូខ្ពស់បំផុតដែលអ្នកអាចផ្សាយ។ |
+| **Transcoding** | បង្កើតគុណភាពច្រើនកម្រិតនៃការផ្សាយរបស់អ្នក ដើម្បីឱ្យចាក់បានរលូនលើអ៊ីនធឺណិតគ្រប់ល្បឿន។ |
+| **VOD** | វីដេអូតាមតម្រូវការ៖ អ្នកមើលអាចមើលការផ្សាយដែលបានចប់ឡើងវិញ។ |
+| **MP4 Recording** | រក្សាទុកការផ្សាយរបស់អ្នកជាឯកសារ MP4។ |
+
+## ជាវ Plan
+
+1. នៅម៉ឺនុយខាងឆ្វេង ចុច **LiveStream**។
+2. បើអ្នកមិនទាន់មាន Plan ចុច **New Subscription**។ ទំព័រ **Planning** បើក ហើយបង្ហាញ Plan ខាងលើ។
+3. ជ្រើសរើស Plan ដែលស័ក្តិសមនឹងព្រឹត្តិការណ៍របស់អ្នក រួចចុច **Try Now**។
+4. ពិនិត្យ Plan របស់អ្នកនៅទំព័រ **Planning Info** បន្ទាប់មកចុចប៊ូតុងខាងក្រោមដើម្បីបន្ត។
+5. នៅទំព័រទូទាត់ ពិនិត្យ **Order Summary** រួចបង់ប្រាក់។ ការបង់ប្រាក់ប្រើសមតុល្យរបស់អ្នក ដូច្នេះសូមពិនិត្យសរុបជាមុន។
+
+<Warning>បើសមតុល្យរបស់អ្នកមិនគ្រប់សរុប សូមប្រើ **Top Up** នៅផ្នែកខាងលើទំព័រជាមុនសិន។ សូមមើល[Reload Coin](/guide/km/reload)។</Warning>
+
+បន្ទាប់ពីជាវ សូមបើក **LiveStream** ម្តងទៀត។ Plan របស់អ្នកបង្ហាញនៅទីនោះ ហើយអ្នកអាចបើក Stream Dashboard។ សូមមើល[Room និង Stream console](/guide/km/live-stream/rooms) ហើយបន្ទាប់មក[បង្កើត room](/guide/km/live-stream/create-room)។
+
+## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
+
+- [ទិដ្ឋភាពទូទៅនៃ Live Stream](/guide/km/live-stream)
+- [Room និង Stream console](/guide/km/live-stream/rooms)
+- [បង្កើត room](/guide/km/live-stream/create-room)
+- [Reload Coin](/guide/km/reload)

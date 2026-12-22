@@ -6,11 +6,13 @@ import {
 
 import { DocArticle } from "~/components/docs/DocArticle";
 import { getGuide, requireLocale } from "~/lib/guide";
+import { guidePrefix, versionOf } from "~/lib/guide-version";
 import { STRINGS } from "~/lib/i18n";
 
 export async function loader({ params, request }: LoaderFunctionArgs) {
+  const version = versionOf(request);
   const locale = requireLocale(params.lang, request);
-  const guide = getGuide(locale);
+  const guide = getGuide(locale, version);
   const slug = params["*"] ?? "";
   const doc = guide.getDocBySlug(slug);
 
@@ -20,6 +22,7 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
 
   return {
     locale,
+    version,
     slug,
     title: doc.title,
     description: doc.description,
@@ -38,14 +41,14 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData }) => [
 ];
 
 export default function GuidePage() {
-  const { locale, slug, section, previous, next } =
+  const { locale, version, slug, section, previous, next } =
     useLoaderData<typeof loader>();
-  const doc = getGuide(locale).getDocBySlug(slug)!;
+  const doc = getGuide(locale, version).getDocBySlug(slug)!;
 
   return (
     <DocArticle
       doc={doc}
-      basePath={`/guide/${locale}`}
+      basePath={`${guidePrefix(version)}/${locale}`}
       rootLabel={STRINGS[locale].guideRoot}
       locale={locale}
       section={section}

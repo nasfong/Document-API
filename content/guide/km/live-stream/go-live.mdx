@@ -1,0 +1,127 @@
+---
+title: ចាប់ផ្តើមផ្សាយផ្ទាល់ជាមួយ OBS និងចែករំលែកតំណ
+description: ចម្លង Ingest URL របស់ room ទៅ OBS ចាប់ផ្តើមផ្សាយ មើលការផ្សាយ និងចែករំលែកតំណមើល។
+order: 5
+---
+
+មគ្គុទ្ទេសក៍នេះបង្ហាញពីរបៀបផ្ញើវីដេអូរបស់អ្នកទៅ room មើលវា និងចែករំលែកវាជាមួយអ្នកមើលរបស់អ្នក។
+
+## មុនពេលចាប់ផ្តើម
+
+- room មួយ។ សូមមើល[បង្កើត room](/guide/km/live-stream/create-room)។
+- កម្មវិធីផ្សាយ (**encoder**)។ មគ្គុទ្ទេសក៍នេះប្រើ **OBS Studio** ដែលជាកម្មវិធីឥតគិតថ្លៃសម្រាប់ Windows, Mac និង Linux។ កម្មវិធីណាដែលអាចផ្ញើវីដេអូ RTMP, SRT ឬ WebRTC (WHIP) ក៏ប្រើបាន។ អ្វីដែលអ្នកអាចប្រើអាស្រ័យលើ Plan របស់អ្នក៖ **Basic** គាំទ្រ RTMP, **Standard** បន្ថែម SRT ហើយ **Premium** និង **Enterprise** បន្ថែម WebRTC (WHIP)។ សូមមើល[Plan និងការជាវ](/guide/km/live-stream/plan)។
+- កាមេរ៉ា មីក្រូហ្វូន ឬអេក្រង់សម្រាប់ផ្សាយ ដែលបានរៀបចំក្នុង encoder របស់អ្នក។
+
+<Warning>សូមចាត់ទុក Ingest URL ដូចពាក្យសម្ងាត់។ អ្នកណាមាននោះ អាចផ្សាយទៅ room របស់អ្នកបាន។ កុំបង្ហោះវាជាសាធារណៈ ឬចែករំលែកក្នុងរូបថតអេក្រង់។</Warning>
+
+## ជំហានទី 1៖ ចម្លង Ingest URL
+
+1. នៅក្នុង Stream console បើក **Live Stream** បន្ទាប់មក **Rooms** ហើយចុច room របស់អ្នក។
+2. បើកផ្ទាំង **Connection Information**។
+3. នៅក្រោម **Send your stream here** ត្រូវប្រាកដថាបានជ្រើស **Encoder**។
+4. នៅក្រោម **Ingest protocol** ជ្រើស protocol ដែល encoder របស់អ្នកនឹងប្រើ ឧទាហរណ៍ RTMP។
+5. ក្បែរ **Ingest URL** ចុចប៊ូតុង copy។
+
+<Screenshot
+  src="/guide-img/live-stream/stream-console-room-connection.webp"
+  alt="ផ្ទាំង Connection Information ជាមួយជម្រើស Encoder, ingest protocol RTMP, Ingest URL និង Egress URL"
+  caption="ផ្ទាំង Connection Information។ stream key ត្រូវបានលាក់នៅទីនេះ។ (ទិន្នន័យគំរូ)"
+/>
+
+## ជំហានទី 2៖ រៀបចំ OBS
+
+1. បើក OBS Studio ហើយចុច **Settings** បន្ទាប់មក **Stream**។
+2. សម្រាប់ **Service** ជ្រើស **Custom**។
+3. បិទភ្ជាប់ Ingest URL ក្នុង **Server**។ បើ Ingest URL មិនត្រូវបានបំបែកជា server និង key ទេ សូមទុក **Stream Key** ឱ្យទទេ។
+4. ចុច **OK**។
+
+បន្ទាប់មកពិនិត្យគុណភាពវីដេអូ៖
+
+- ជ្រើសគុណភាពដែលមិនខ្ពស់ជាង **Max Resolution** នៃ Plan របស់អ្នក។
+- នៅលើផ្ទាំង **Analytics** របស់ room ប្រអប់ **Streaming Resolution** បង្ហាញគុណភាពដែល room រំពឹងទុក។ សូមកំណត់ encoder របស់អ្នកឱ្យត្រូវគ្នា។
+- អ្នកមិនអាចប្តូរគុណភាពបានទេ ពេល room កំពុង live។ ដើម្បីប្តូរ សូមបញ្ឈប់ការផ្សាយ ប្តូរការកំណត់ក្នុង encoder ហើយចាប់ផ្តើមម្តងទៀត។
+
+<Note>ការកំណត់ផ្សេងទៀត ដូចជា bitrate និង frame rate អាស្រ័យលើល្បឿនអ៊ីនធឺណិតរបស់អ្នក ហើយកំណត់នៅក្នុង encoder។ Stream console មិនណែនាំតម្លៃសម្រាប់ទាំងនេះទេ។</Note>
+
+## ជំហានទី 3៖ ចាប់ផ្តើមផ្សាយ
+
+1. នៅក្នុង OBS ចុច **Start Streaming**។
+2. ត្រឡប់ទៅ Stream console ហើយចុច **Reload room** ដើម្បីធ្វើបច្ចុប្បន្នភាព room។
+3. បន្ទាប់ពីមួយភ្លែត **Status** របស់ room ប្តូរទៅ **Live**។ ផ្ទាំង **Analytics** បង្ហាញ player មើលជាមុនជាមួយវីដេអូរបស់អ្នក។
+
+ពេល room កំពុង live ការកំណត់ខ្លះត្រូវបានចាក់សោ ដូចជា title គុណភាព ការកំណត់ signing និងការកំណត់ការថត។ អ្នកនៅតែអាចចម្លង Ingest និង Egress URL បាន។
+
+## ជំហានទី 4៖ មើលការផ្សាយរបស់អ្នក
+
+- នៅលើផ្ទាំង **Analytics** player មើលជាមុនចាក់ការផ្សាយរបស់អ្នក។ វាអាចចំណាយពេលពីរបីវិនាទីដើម្បីចាប់ផ្តើម។
+- ដើម្បីមើលនៅកន្លែងផ្សេង សូមផ្តល់ **Egress URL** ដល់អ្នកមើល។ បើកផ្ទាំង **Connection Information** រក **Watch it live** ជ្រើស **Egress Protocol** ហើយចុចប៊ូតុង copy ក្បែរ **Egress URL**។ ដាក់អាសយដ្ឋាននេះក្នុង video player នៃគេហទំព័រ ឬកម្មវិធីទូរស័ព្ទរបស់អ្នក។
+
+ផ្ទាំង **Analytics** ក៏បង្ហាញ **Current Views**, **Total Views** និង **Average Duration** ដែរ។
+
+<Screenshot
+  src="/guide-img/live-stream/stream-console-room-analytics.webp"
+  alt="ផ្ទាំង Analytics របស់ room ដែលមិនកំពុង live ជាមួយការកំណត់ Overview ចំនួនអ្នកមើល និងក្រាហ្វិក"
+  caption="ផ្ទាំង Analytics ពេល room មិនកំពុង live។ player មើលជាមុនបង្ហាញពេល room កំពុង live។ (ទិន្នន័យគំរូ)"
+/>
+
+## ជំហានទី 5៖ ចែករំលែកតំណដោយសុវត្ថិភាព
+
+តាមលំនាំដើម អ្នកណាមាន Egress URL ក៏អាចមើលបាន។ ដើម្បីកំណត់អ្នកដែលអាចមើល សូមបើក **Require a signed egress URL**៖
+
+1. នៅលើផ្ទាំង **Connection Information** រក **Require a signed egress URL**។
+2. បើកវា។ ការផ្លាស់ប្តូរត្រូវបានរក្សាទុកភ្លាមៗ ហើយ **Secret** ត្រូវបានបង្កើតឱ្យអ្នក។ ដើម្បីប្តូរវាពេលក្រោយ ចុច **Generate new secret**។
+3. នៅក្រោម **Link expires after** បញ្ចូលចំនួននាទីដែលតំណនៅមានសុពលភាព។ វាត្រូវបានរក្សាទុកនៅពេលអ្នកចាកចេញពីប្រអប់។ បញ្ចូល 0 សម្រាប់តំណដែលមិនផុតកំណត់។
+4. ចុច **Generate new link** ហើយចម្លង **Signed egress URL**។
+
+<Screenshot
+  src="/guide-img/live-stream/stream-console-room-signed-egress.webp"
+  alt="Require a signed egress URL ដែលបានបើក ជាមួយ Secret, Link expires after, Generate new link និង Signed egress URL"
+  caption="Signed egress URL។ secret និង token ត្រូវបានលាក់នៅទីនេះ។ (ទិន្នន័យគំរូ)"
+/>
+
+<Warning>ការបង្កើត secret ថ្មី ធ្វើឱ្យតំណទាំងអស់ដែលអ្នកបានចែករំលែករួច ឈប់ដំណើរការភ្លាមៗ។ សូមធ្វើវាតែនៅពេលអ្នកចង់កាត់តំណចាស់ប៉ុណ្ណោះ។</Warning>
+
+បើតំណឈប់ដំណើរការ វាប្រហែលជាផុតកំណត់។ ទំព័របន្ទាប់មកប្រាប់ **This link has expired**។ ចុច **Generate new link** ដើម្បីទទួលបានតំណថ្មី។
+
+អ្នកអាចធ្វើដូចគ្នាសម្រាប់ Ingest URL ដោយប្រើ **Require a signed ingest URL**។ បន្ទាប់មកមានតែ encoder ដែលមាន secret key ប៉ុណ្ណោះដែលអាចផ្សាយទៅ room នេះ។ ការប្តូរ secret ធ្វើឱ្យ encoder ដែលប្រើ URL ចាស់ឈប់ដំណើរការ ដូច្នេះសូមផ្តល់ URL ថ្មីឱ្យពួកគេ។
+
+## ជំហានទី 6៖ បញ្ឈប់ការផ្សាយ
+
+1. នៅក្នុង OBS ចុច **Stop Streaming**។
+2. នៅក្នុង Stream console ចុច **Reload room**។ ស្ថានភាពលែងជា **Live**។
+
+បើការថតត្រូវបានបើក ការថតទុកត្រូវបានរក្សាទុកបន្ទាប់ពីការផ្សាយចប់។ សូមមើល[ការថតទុក កំណត់ហេតុ និង Analytics](/guide/km/live-stream/recordings)។
+
+## ផ្សាយវីដេអូដែលបានរក្សាទុក ជំនួស encoder
+
+ជំនួសឱ្យ encoder room អាចចាក់ឯកសារវីដេអូពី Bucket របស់អ្នក ជាការផ្សាយផ្ទាល់។
+
+1. នៅលើផ្ទាំង **Connection Information** ជ្រើស **Source** ជំនួស **Encoder**។
+2. បញ្ចូល **Source path** ក្នុងទម្រង់ `s3://bucket-name/path/to/file`។ អ្នកក៏អាចបិទភ្ជាប់ path ដែលបានចម្លងពី **Recorded**។
+3. ជ្រើស **Start now** ឬជ្រើស **Schedule** ហើយរើស **Start time**។
+4. ចុច **Go Live** (ឬ **Schedule**) ហើយបញ្ជាក់។ room ចាក់ឯកសារនោះឱ្យអ្នកមើលទាំងអស់ ដូចជា encoder កំពុងផ្សាយ។
+
+ដើម្បីបញ្ចប់ ចុច **Stop** ហើយបញ្ជាក់។ ដើម្បីលុបចោលការចាប់ផ្តើមដែលបានកំណត់ពេល ចុច **Cancel schedule** ហើយបញ្ជាក់។ អ្នកមិនអាចចាប់ផ្តើម source បានទេ ពេល encoder កំពុង live ក្នុង room តែមួយ។
+
+<Screenshot
+  src="/guide-img/live-stream/stream-console-room-source.webp"
+  alt="ជម្រើស Source ជាមួយប្រអប់ Source path ជម្រើស Start now និង Schedule និងប៊ូតុង Go Live"
+  caption="ការផ្សាយវីដេអូដែលបានរក្សាទុកដោយប្រើ Source។ (ទិន្នន័យគំរូ)"
+/>
+
+## សំណួរទូទៅ
+
+**ស្ថានភាពមិនប្តូរទៅ Live។**
+ពិនិត្យថា OBS បង្ហាញថាកំពុងផ្សាយ ថាអ្នកបានបិទភ្ជាប់ Ingest URL ពេញលេញ និងថា protocol ដែលអ្នកប្រើមានក្នុង Plan របស់អ្នក។ ចុច **Reload room** ហើយបើកផ្ទាំង **Log** ដើម្បីមើលអ្វីដែលបានកើតឡើង។
+
+**អ្នកមើលឃើញ "This link has expired"។**
+បង្កើតតំណថ្មី។ សូមមើលជំហានទី 5។
+
+**តើខ្ញុំអាចមើលថាមានមនុស្សប៉ុន្មាននាក់កំពុងមើលទេ?**
+បាន។ មើល **Current Views** និង **Total Views** នៅលើផ្ទាំង **Analytics**។
+
+## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
+
+- [បង្កើត room](/guide/km/live-stream/create-room)
+- [ការកំណត់ room និងការថត](/guide/km/live-stream/room-settings)
+- [ការថតទុក កំណត់ហេតុ និង Analytics](/guide/km/live-stream/recordings)
