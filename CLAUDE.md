@@ -127,7 +127,9 @@ at build time. Moving them into `@layer` silently deletes the syntax theme.
 variable defined twice in `tailwind.css`, once on `:root` and once on `.dark`.
 Hardcoding `slate-600` breaks dark mode. The deliberate exception is the code
 block: `.hljs-*` and `prose-pre:*` stay raw palette steps because blocks are
-dark in both themes.
+dark in both themes. In dark mode the `--code-*` tokens replace them, under
+"Dark mode article colours" in `tailwind.css`. Those tokens and `--warning*`
+exist only on `.dark`, so use them only with a `dark:` variant.
 
 Article-level typography lives in the `PROSE` constant in `docs.$.tsx`. Note
 that chained variants like `prose-pre:code:bg-transparent` do **not** compile —

@@ -59,7 +59,7 @@ export function DocsShell({
   return (
     <LocaleContext.Provider value={locale ?? "en"}>
     <div className="min-h-full" lang={locale}>
-      <header style={{ viewTransitionName: "docs-header" }} className="bg-background/80 supports-backdrop-filter:bg-background/60 sticky top-0 z-50 w-full border-b backdrop-blur">
+      <header style={{ viewTransitionName: "docs-header" }} className="bg-background/80 supports-backdrop-filter:bg-background/60 dark:bg-card dark:supports-backdrop-filter:bg-card sticky top-0 z-50 w-full border-b backdrop-blur">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6">
           {/* Mobile: the whole sidebar in a sheet. Hidden once the real
               sidebar appears at lg. */}
@@ -215,7 +215,7 @@ function LegacyBanner({
   return (
     <div
       role="note"
-      className="border-amber-500/40 bg-amber-500/10 mb-8 flex flex-col gap-1 rounded-lg border px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+      className="border-amber-500/40 bg-amber-500/10 dark:border-warning/40 dark:bg-warning-bg mb-8 flex flex-col gap-1 rounded-lg border px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between sm:gap-4"
     >
       <p>
         <strong className="font-semibold">{t.legacyBannerTitle}</strong>{" "}

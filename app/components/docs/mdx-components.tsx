@@ -26,7 +26,7 @@ function Callout({
     <Alert className={cn("my-6 border-l-4", className)}>
       {icon}
       <AlertTitle>{label}</AlertTitle>
-      <AlertDescription className="[&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
+      <AlertDescription className="dark:text-foreground [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
         {/* AlertDescription is a grid: without this wrapper every bold word
             or link in a one-line callout lands on its own line. */}
         <div>{children}</div>
@@ -40,7 +40,7 @@ export function Note({ children }: CalloutProps) {
   const t = useStrings();
   return (
     <Callout
-      className="border-primary/50 bg-primary/5 [&>svg]:text-primary"
+      className="border-primary/50 bg-primary/5 dark:bg-accent [&>svg]:text-primary dark:[&>svg]:text-accent-foreground"
       label={t.note}
       icon={<Info />}
     >
@@ -54,7 +54,7 @@ export function Warning({ children }: CalloutProps) {
   const t = useStrings();
   return (
     <Callout
-      className="border-l-amber-500 bg-amber-500/5 [&>svg]:text-amber-600 dark:[&>svg]:text-amber-400"
+      className="border-l-amber-500 bg-amber-500/5 dark:border-warning/40 dark:border-l-warning dark:bg-warning-bg [&>svg]:text-amber-600 dark:[&>svg]:text-warning"
       label={t.warning}
       icon={<TriangleAlert />}
     >
@@ -101,8 +101,25 @@ function Table(props: React.ComponentProps<"table">) {
   );
 }
 
+/**
+ * In a guide a numbered list is drawn as step tiles (`.docs-guide > ol` in
+ * tailwind.css). Some lists carry on after a table or screenshot, so the
+ * counter begins at `start`. `role` keeps Safari announcing it as a list.
+ */
+function OrderedList({ start = 1, ...props }: React.ComponentProps<"ol">) {
+  return (
+    <ol
+      role="list"
+      start={start}
+      style={{ counterReset: `step ${start - 1}` }}
+      {...props}
+    />
+  );
+}
+
 export const mdxComponents: MDXComponents = {
   a: Anchor,
+  ol: OrderedList,
   pre: CodeBlock,
   table: Table,
   Note,

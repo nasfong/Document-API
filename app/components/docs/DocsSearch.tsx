@@ -66,7 +66,7 @@ export function DocsSearch({
         variant="outline"
         onClick={() => setOpen(true)}
         aria-label={isGuide ? t.searchLabel : "Search documentation"}
-        className="text-muted-foreground relative h-9 w-9 shrink-0 justify-center px-0 font-normal sm:w-56 sm:justify-start sm:px-3 md:w-9 md:justify-center md:px-0 lg:w-64 lg:justify-start lg:px-3"
+        className="text-muted-foreground relative h-9 w-9 shrink-0 justify-center px-0 font-normal sm:w-56 sm:justify-start sm:px-3 md:w-9 md:justify-center md:px-0 lg:w-64 lg:justify-start lg:px-3 dark:bg-background dark:hover:bg-accent"
       >
         <Search className="size-4" />
         <span className="hidden sm:inline md:hidden lg:inline">

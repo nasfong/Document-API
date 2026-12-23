@@ -40,8 +40,8 @@ export function SidebarNav({
                       buttonVariants({ variant: "ghost", size: "sm" }),
                       "-ml-px h-auto w-full items-start justify-start rounded-l-none border-l py-1.5 pl-4 text-left leading-snug font-normal whitespace-normal",
                       isActive
-                        ? "border-primary text-primary bg-primary/5 font-medium"
-                        : "text-muted-foreground hover:text-foreground border-transparent",
+                        ? "border-primary text-primary bg-primary/5 font-medium dark:bg-accent dark:text-accent-foreground dark:hover:bg-accent"
+                        : "text-muted-foreground hover:text-foreground border-transparent dark:hover:bg-muted",
                     )
                   }
                 >

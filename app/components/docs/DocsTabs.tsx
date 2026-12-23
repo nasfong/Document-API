@@ -67,7 +67,7 @@ export function DocsTabs({
               // narrow mobile strip and sheet split the width evenly.
               "flex-1 md:flex-none",
               isActive
-                ? "bg-background text-primary shadow-sm"
+                ? "bg-background text-primary shadow-sm dark:bg-card"
                 : "text-muted-foreground hover:text-foreground",
             )}
           >

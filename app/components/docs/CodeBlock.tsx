@@ -102,6 +102,8 @@ export function CodeBlock({ children, ...props }: React.ComponentProps<"pre">) {
             "ml-auto inline-flex h-7 items-center gap-1.5 rounded-md border border-slate-700 bg-slate-900 px-2 text-xs font-medium text-slate-300 transition-colors",
             "hover:border-slate-600 hover:bg-slate-800 hover:text-slate-100",
             "focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:outline-none",
+            "dark:border-border dark:bg-code-bar dark:hover:border-code-key dark:hover:bg-accent dark:focus-visible:ring-code-key",
+            state === "idle" && "dark:text-code-key",
             state === "copied" && "border-emerald-700 text-emerald-400 hover:text-emerald-300",
             state === "failed" && "border-red-800 text-red-400 hover:text-red-300",
           )}

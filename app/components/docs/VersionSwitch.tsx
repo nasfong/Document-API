@@ -60,7 +60,7 @@ export function VersionSwitch({
             className={cn(
               "rounded-md px-2.5 py-1 font-medium whitespace-nowrap transition-colors",
               active
-                ? "bg-background text-primary shadow-sm"
+                ? "bg-background text-primary shadow-sm dark:bg-card"
                 : "text-muted-foreground hover:text-foreground",
             )}
           >

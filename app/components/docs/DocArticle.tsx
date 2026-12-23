@@ -15,6 +15,7 @@ import { Button } from "~/components/ui/button";
 import { Separator } from "~/components/ui/separator";
 import type { Doc, NavItem } from "~/lib/docs";
 import { STRINGS, type Locale } from "~/lib/i18n";
+import { cn } from "~/lib/utils";
 
 /**
  * Article typography. These are `prose-*` variants rather than rules in
@@ -94,7 +95,10 @@ export function DocArticle({
           </BreadcrumbList>
         </Breadcrumb>
 
-        <article className={PROSE} lang={locale}>
+        <article
+          className={cn(PROSE, basePath.startsWith("/guide") && "docs-guide")}
+          lang={locale}
+        >
           <doc.Component components={mdxComponents} />
         </article>
 
@@ -102,7 +106,7 @@ export function DocArticle({
 
         <nav className="flex flex-col gap-3 py-8 sm:flex-row sm:justify-between">
           {previous ? (
-            <Button variant="outline" asChild className="h-auto min-w-0 justify-start whitespace-normal">
+            <Button variant="outline" asChild className="h-auto min-w-0 justify-start whitespace-normal dark:border-border dark:bg-card dark:hover:border-primary dark:hover:bg-card">
               <Link to={`${basePath}/${previous.slug}`} prefetch="intent">
                 <ArrowLeft className="size-4" />
                 <span className="flex min-w-0 flex-col items-start">
@@ -117,7 +121,7 @@ export function DocArticle({
             <span />
           )}
           {next ? (
-            <Button variant="outline" asChild className="h-auto min-w-0 justify-end whitespace-normal text-right">
+            <Button variant="outline" asChild className="h-auto min-w-0 justify-end whitespace-normal text-right dark:border-border dark:bg-card dark:hover:border-primary dark:hover:bg-card">
               <Link to={`${basePath}/${next.slug}`} prefetch="intent">
                 <span className="flex min-w-0 flex-col items-end">
                   <span className="text-muted-foreground text-xs">{t.next}</span>
