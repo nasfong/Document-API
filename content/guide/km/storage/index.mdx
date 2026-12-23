@@ -8,17 +8,17 @@ order: 1
 
 ## ប្រធានបទសំខាន់ៗ
 
-- [បង្កើត Bucket](/guide/km/storage/create-bucket)
-- [លុប Bucket](/guide/km/storage/delete-bucket)
-- [ការកំណត់ Bucket៖ Privacy, Policy និង CORS](/guide/km/storage/bucket-settings)
-- [Sub-user និង Access Key](/guide/km/storage/users)
 - [Plan៖ ជាវ និងដំឡើង](/guide/km/storage/plan)
-- [ភ្ជាប់ Bucket និងផ្ទុកឯកសារឡើងដោយប្រើកូដ](/guide/km/storage/connect-bucket)
-- [កំណត់ Bucket ជា Public ឬ Private ដោយប្រើកូដ](/guide/km/storage/public-private-code)
+- [បង្កើត Bucket](/guide/km/storage/create-bucket)
+- [ភ្ជាប់ Bucket និងផ្ទុកឯកសារឡើង (ត្រូវការកូដ)](/guide/km/storage/connect-bucket)
+- [ការកំណត់ Bucket៖ Privacy, Policy និង CORS](/guide/km/storage/bucket-settings)
+- [កំណត់ Bucket ជា Public ឬ Private (ត្រូវការកូដ)](/guide/km/storage/public-private-code)
+- [Sub-user និង Access Key](/guide/km/storage/users)
+- [លុប Bucket](/guide/km/storage/delete-bucket)
 
 <VideoGuide
   title="ចាប់ផ្តើមជាមួយ Storage"
-  description="ការណែនាំអំពីការបង្កើត Bucket ដំបូងរបស់អ្នក។"
+  description="ការណែនាំខ្លីអំពីទំព័រ Storage។"
   src="/guide-video/storage/overview.mp4"
   poster="/guide-video/storage/overview.jpg"
   captions={[
@@ -27,13 +27,21 @@ order: 1
   ]}
 />
 
+## ប្រើ Storage ជាលើកដំបូង?
+
+1. [ជ្រើសរើស Plan Storage](/guide/km/storage/plan)។
+2. [បង្កើត Bucket](/guide/km/storage/create-bucket)។
+3. ចម្លង **Access Key** និង **Secret Key** របស់អ្នកពីទំព័រ Storage។
+4. [ផ្ទុកឯកសារឡើងដោយប្រើកូដ](/guide/km/storage/connect-bucket)។
+5. [ជ្រើសរើសអ្នកដែលអាចអានឯកសាររបស់អ្នក](/guide/km/storage/bucket-settings)។
+
 ## បើក Storage
 
 1. ចូលគណនី Cloud+ console។
 2. នៅម៉ឺនុយខាងឆ្វេង ចុច **Storage**។ វានឹងបើកម៉ឺនុយរងដែលមាន **Buckets**, **Transcoder** និង **Streaming**។
 3. ចុច **Buckets**។
 
-បើអ្នកមិនទាន់មាន Plan Storage ទំព័រនឹងបង្ហាញ **No Storage subscriptions yet** ហើយមានប៊ូតុង **New Subscription**។ សូមមើល [Plan៖ ជាវ និងដំឡើង](/guide/km/storage/plan)។
+បើអ្នកមិនទាន់មាន Plan Storage ទំព័រនឹងបង្ហាញ **No Storage subscriptions yet** ហើយមានប៊ូតុង **New Subscription**។ អ្នកអាចចាប់ផ្តើមជាមួយ Free Plan។ សូមមើល [Plan៖ ជាវ និងដំឡើង](/guide/km/storage/plan)។
 
 <Screenshot
   src="/guide-img/storage/bucket-list.webp"
@@ -41,21 +49,26 @@ order: 1
   caption="ទំព័រ Storage៖ Bucket របស់អ្នកនៅខាងឆ្វេង ហើយការប្រើប្រាស់ និង Access Key នៅខាងស្តាំ។"
 />
 
-## អ្វីដែលអ្នកឃើញនៅទំព័រនេះ
+{/* The span keeps links to the old heading, "អ្វីដែលអ្នកឃើញនៅទំព័រនេះ", working. */}
+
+## <span id="អ្វីដែលអ្នកឃើញនៅទំព័រនេះ" className="scroll-mt-34" />អ្វីដែលអ្នកឃើញនៅទំព័រ Storage
 
 | ផ្នែក | អ្វីដែលបង្ហាញ |
 | --- | --- |
-| **Storage Console** | ប៊ូតុងនៅជ្រុងខាងលើខាងស្តាំ ដែលបើក Storage Console ក្នុងផ្ទាំងថ្មី។ |
+| **Storage Console** | ប៊ូតុងនៅជ្រុងខាងលើខាងស្តាំ ដែលបើក Storage Console ក្នុងផ្ទាំងថ្មី។ ប្រើ Console នេះដើម្បីបើក Bucket និងមើលឯកសាររបស់វា។ |
 | ផ្ទាំងផ្សេងៗ | **Bucket** និង **User Management**។ |
-| បញ្ជី Bucket | ឈ្មោះ និង URL របស់ Bucket នីមួយៗ។ ចុចរូបចម្លងដើម្បីចម្លង URL ចុចចំណុចបី ដើម្បីជ្រើស **Settings** ឬ **Delete** ហើយចុច **Create Bucket** ដើម្បីបន្ថែមមួយ។ ប្រើប្រអប់ស្វែងរកដើម្បីរកតាមឈ្មោះ Bucket។ |
-| **Usage** | Plan Storage របស់អ្នក៖ ឈ្មោះ ចំនួនថ្ងៃនៅសល់ **Status**, **Renews On**, **Price**, **Transfer**, **Size** និង **Max Bucket**។ ប៊ូតុង **Upgrade Plan** ក៏នៅទីនេះដែរ។ |
+| បញ្ជី Bucket | ឈ្មោះ និង URL របស់ Bucket នីមួយៗ។ ចុចរូបចម្លងដើម្បីចម្លង URL ចុចចំណុចបី ដើម្បីជ្រើស **Settings** ឬ **Delete** ហើយចុច **Create Bucket** ដើម្បីបន្ថែមមួយ។ ប្រើប្រអប់ស្វែងរកដើម្បីរកតាមឈ្មោះ Bucket។ ចុចរូបផ្ទុកឡើងវិញ ដើម្បីផ្ទុកបញ្ជីឡើងវិញ។ |
+| **Usage** | Plan Storage របស់អ្នក៖ ឈ្មោះ ចំនួនថ្ងៃនៅសល់ **Status**, **Renews On**, **Price**, **Transfer**, **Size** និង **Max Bucket**។ ប៊ូតុង **Upgrade Plan** ក៏នៅទីនេះដែរ។ **Billing Dashboard** បើកវិក្កយបត្ររបស់អ្នក។ |
 | រង្វាស់ **Size** និង **Transfer** | ទំហំផ្ទុក និង Data Transfer ដែលអ្នកបានប្រើ ធៀបនឹងដែនកំណត់នៃ Plan របស់អ្នក។ |
 | **Access Keys** | **Access Key** និង **Secret Key** សំខាន់របស់គណនីអ្នក ដែលកម្មវិធីរបស់អ្នកប្រើដើម្បីភ្ជាប់។ ចុចរូបភ្នែកដើម្បីបង្ហាញ ឬលាក់ Key ហើយចុចរូបចម្លងដើម្បីចម្លង។ **Generate New Key** ជំនួសគូ Key។ |
 
-<Warning>Access Key និង Secret Key ផ្តល់សិទ្ធិពេញលេញទៅកាន់ Storage របស់អ្នក។ កុំចែករំលែក ឬបិទភ្ជាប់នៅកន្លែងសាធារណៈ។ **Generate New Key** ធ្វើឱ្យ Key បច្ចុប្បន្នឈប់ដំណើរការភ្លាមៗ ដូច្នេះកម្មវិធី និង Script ដែលប្រើវានឹងបរាជ័យ រហូតដល់អ្នកផ្តល់គូ Key ថ្មីឱ្យវា។</Warning>
+ជិតដល់ដែនកំណត់ហើយមែនទេ? ទំព័រអាចបង្ហាញ **Usage Limit Reached** ជាមួយប៊ូតុង [**Upgrade Plan**](/guide/km/storage/plan)។
+
+<Warning>Access Key និង Secret Key ផ្តល់សិទ្ធិពេញលេញទៅកាន់ Storage របស់អ្នក។ កុំចែករំលែក ឬបិទភ្ជាប់នៅកន្លែងសាធារណៈ។ **Generate New Key** ធ្វើឱ្យ Key បច្ចុប្បន្នឈប់ដំណើរការភ្លាមៗ ដូច្នេះកម្មវិធី និង Script ដែលប្រើវានឹងបរាជ័យ រហូតដល់អ្នកផ្តល់គូ Key ថ្មីឱ្យវា។ ដើម្បីផ្តល់សិទ្ធិមានកម្រិតទៅកម្មវិធី ឬមនុស្សម្នាក់ សូម[បង្កើត Sub-user](/guide/km/storage/users) ជំនួសវិញ។</Warning>
 
 ## មគ្គុទ្ទេសក៍ពាក់ព័ន្ធ
 
-- [បង្កើត Bucket](/guide/km/storage/create-bucket)
+- [ភ្ជាប់ Bucket និងផ្ទុកឯកសារឡើង](/guide/km/storage/connect-bucket)
 - [Transcoder](/guide/km/transcoder)
 - [Streaming](/guide/km/streaming)
+- [ការដោះស្រាយបញ្ហា](/guide/km/help/troubleshooting)

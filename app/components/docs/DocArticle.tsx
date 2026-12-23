@@ -67,6 +67,7 @@ export function DocArticle({
 }: DocArticleProps) {
   const { title } = doc;
   const t = STRINGS[locale];
+  const isGuide = basePath.startsWith("/guide");
 
   return (
     <div className="xl:flex xl:gap-10">
@@ -95,8 +96,19 @@ export function DocArticle({
           </BreadcrumbList>
         </Breadcrumb>
 
+        {/* Guide pages keep their title in frontmatter only. API pages write
+            their own `# Title` in the MDX, so they must not get a second h1. */}
+        {isGuide ? (
+          <h1
+            className="mb-6 text-3xl leading-snug font-bold tracking-tight"
+            lang={locale}
+          >
+            {title}
+          </h1>
+        ) : null}
+
         <article
-          className={cn(PROSE, basePath.startsWith("/guide") && "docs-guide")}
+          className={cn(PROSE, isGuide && "docs-guide")}
           lang={locale}
         >
           <doc.Component components={mdxComponents} />

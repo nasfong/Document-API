@@ -8,17 +8,17 @@ order: 1
 
 ## Key topics
 
-- [Create a bucket](/guide/en/storage/create-bucket)
-- [Delete a bucket](/guide/en/storage/delete-bucket)
-- [Bucket settings: privacy, policy and CORS](/guide/en/storage/bucket-settings)
-- [Sub-users and access keys](/guide/en/storage/users)
 - [Plans: subscribe and upgrade](/guide/en/storage/plan)
-- [Connect a bucket and upload files with code](/guide/en/storage/connect-bucket)
-- [Make a bucket public or private with code](/guide/en/storage/public-private-code)
+- [Create a bucket](/guide/en/storage/create-bucket)
+- [Connect a bucket and upload files (needs code)](/guide/en/storage/connect-bucket)
+- [Bucket settings: privacy, policy and CORS](/guide/en/storage/bucket-settings)
+- [Make a bucket public or private (needs code)](/guide/en/storage/public-private-code)
+- [Sub-users and access keys](/guide/en/storage/users)
+- [Delete a bucket](/guide/en/storage/delete-bucket)
 
 <VideoGuide
   title="Getting started with Storage"
-  description="A walkthrough of creating your first bucket."
+  description="A short tour of the Storage page."
   src="/guide-video/storage/overview.mp4"
   poster="/guide-video/storage/overview.jpg"
   captions={[
@@ -27,13 +27,21 @@ order: 1
   ]}
 />
 
+## First time using Storage?
+
+1. [Choose a Storage plan](/guide/en/storage/plan).
+2. [Create a bucket](/guide/en/storage/create-bucket).
+3. Copy your **Access Key** and **Secret Key** from the Storage page.
+4. [Upload a file with code](/guide/en/storage/connect-bucket).
+5. [Choose who can read your files](/guide/en/storage/bucket-settings).
+
 ## Open Storage
 
 1. Sign in to the Cloud+ console.
 2. In the left menu, click **Storage**. It opens a submenu with **Buckets**, **Transcoder** and **Streaming**.
 3. Click **Buckets**.
 
-If you have no Storage plan yet, the page says **No Storage subscriptions yet** and offers a **New Subscription** button. See [Plans: subscribe and upgrade](/guide/en/storage/plan).
+If you have no Storage plan yet, the page says **No Storage subscriptions yet** and offers a **New Subscription** button. You can start with the Free Plan. See [Plans: subscribe and upgrade](/guide/en/storage/plan).
 
 <Screenshot
   src="/guide-img/storage/bucket-list.webp"
@@ -41,21 +49,26 @@ If you have no Storage plan yet, the page says **No Storage subscriptions yet** 
   caption="The Storage page: your buckets on the left, usage and access keys on the right."
 />
 
-## What you see on this page
+{/* The span keeps links to the old heading, "What you see on this page", working. */}
+
+## <span id="what-you-see-on-this-page" className="scroll-mt-34" />What you see on the Storage page
 
 | Area | What it shows |
 | --- | --- |
-| **Storage Console** | A button at the top right that opens the storage console in a new tab. |
+| **Storage Console** | A button at the top right that opens the storage console in a new tab. Use the console to open a bucket and see its files. |
 | Tabs | **Bucket** and **User Management**. |
-| Bucket list | Each bucket's name and URL. Use the copy icon to copy the URL, the three-dot menu for **Settings** or **Delete**, and **Create Bucket** to add one. Use the search box to find a bucket by name. |
-| **Usage** | Your Storage plan: its name, days left, **Status**, **Renews On**, **Price**, **Transfer**, **Size** and **Max Bucket**. **Upgrade Plan** is here too. |
+| Bucket list | Each bucket's name and URL. Use the copy icon to copy the URL, the three-dot menu for **Settings** or **Delete**, and **Create Bucket** to add one. Use the search box to find a bucket by name. Use the refresh icon to reload the list. |
+| **Usage** | Your Storage plan: its name, days left, **Status**, **Renews On**, **Price**, **Transfer**, **Size** and **Max Bucket**. **Upgrade Plan** is here too. **Billing Dashboard** opens your invoices. |
 | **Size** and **Transfer** gauges | How much space and data transfer you have used out of your plan's limits. |
 | **Access Keys** | Your account's main **Access Key** and **Secret Key**, which your apps use to connect. Use the eye icon to show or hide a key and the copy icon to copy it. **Generate New Key** replaces the pair. |
 
-<Warning>Your Access Key and Secret Key give full access to your storage. Never share them or paste them into public places. **Generate New Key** makes the current keys stop working at once, so apps and scripts that use them will fail until you give them the new pair.</Warning>
+Close to a limit? The page may show **Usage Limit Reached** with an [**Upgrade Plan**](/guide/en/storage/plan) button.
+
+<Warning>Your Access Key and Secret Key give full access to your storage. Never share them or paste them into public places. **Generate New Key** makes the current keys stop working at once, so apps and scripts that use them will fail until you give them the new pair. To give an app or person limited access, [create a sub-user](/guide/en/storage/users) instead.</Warning>
 
 ## Related guides
 
-- [Create a bucket](/guide/en/storage/create-bucket)
+- [Connect a bucket and upload files](/guide/en/storage/connect-bucket)
 - [Transcoder](/guide/en/transcoder)
 - [Streaming](/guide/en/streaming)
+- [Troubleshooting](/guide/en/help/troubleshooting)

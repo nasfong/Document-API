@@ -8,6 +8,16 @@ A documentation site for Cloud+ Service APIs. Content is static MDX in the
 repo — there is deliberately **no database, CMS, auth, or content API**. Pages
 are written by hand and committed.
 
+## Git: don't stage or commit until told
+
+Never run `git add` or `git commit` until the repo owner explicitly says to
+(repo owner's request, 2026-12-23). This also covers `git push`, merging and
+opening pull requests, and it applies to subagents too.
+
+- Leave finished work unstaged in the working tree, and list the changed files.
+- Approval of a plan, or a finished task, is not permission to commit.
+- A request to commit covers that one commit, not later ones.
+
 ## Commands
 
 ```bash
