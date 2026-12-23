@@ -69,12 +69,12 @@ export const STRINGS: Record<Locale, Strings> = {
     enlargeHint: "Click to enlarge",
     language: "Language",
     version: "Version",
-    versionNew: "New",
-    versionLegacy: "Legacy",
-    legacyBannerTitle: "You are reading the legacy guide.",
+    versionNew: "v2",
+    versionLegacy: "v1",
+    legacyBannerTitle: "You are reading the v1 guide.",
     legacyBannerBody:
       "It covers the previous Cloud+ dashboard, so screens and steps may differ from what you see today.",
-    legacyBannerLink: "Switch to the new version",
+    legacyBannerLink: "Switch to v2",
   },
   km: {
     note: "ចំណាំ",
@@ -100,12 +100,12 @@ export const STRINGS: Record<Locale, Strings> = {
     enlargeHint: "ចុចដើម្បីពង្រីក",
     language: "ភាសា",
     version: "កំណែ",
-    versionNew: "ថ្មី",
-    versionLegacy: "ចាស់",
-    legacyBannerTitle: "អ្នកកំពុងអានមគ្គុទ្ទេសក៍កំណែចាស់។",
+    versionNew: "v2",
+    versionLegacy: "v1",
+    legacyBannerTitle: "អ្នកកំពុងអានមគ្គុទ្ទេសក៍កំណែ v1។",
     legacyBannerBody:
       "វាសម្រាប់ Cloud+ Dashboard កំណែមុន ដូច្នេះអេក្រង់ និងជំហានអាចខុសពីអ្វីដែលអ្នកឃើញសព្វថ្ងៃ។",
-    legacyBannerLink: "ប្តូរទៅកំណែថ្មី",
+    legacyBannerLink: "ប្តូរទៅកំណែ v2",
   },
 };
 

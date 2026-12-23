@@ -5,10 +5,10 @@ import { STRINGS, type Locale } from "~/lib/i18n";
 import { guidePrefix, type GuideVersion } from "~/lib/guide-version";
 import { cn } from "~/lib/utils";
 
-const VERSIONS: GuideVersion[] = ["new", "legacy"];
+const VERSIONS: GuideVersion[] = ["legacy", "new"];
 
 /**
- * New / Legacy switch for the user guide. It keeps you on the same page when
+ * v1 (legacy) / v2 (new) switch for the user guide. It keeps you on the same page when
  * the other version has it, and otherwise lands on that version's start page.
  */
 export function VersionSwitch({
