@@ -4,12 +4,12 @@ description: Set a bucket to public or private, and manage its policy and CORS.
 order: 4
 ---
 
-Each bucket has settings for who can read its files and which websites can use them.
+Choose who can read a bucket's files, and which websites can use them.
 
 ## Open a bucket's settings
 
 1. In the left menu, click **Storage**, then **Buckets**.
-2. Click the bucket's name. You can also click the **three dots** on its row and choose **Settings**.
+2. Click the bucket's name, or the **three dots** on its row, then **Settings**.
 
    <Screenshot
      src="/guide-img/storage/row-menu.webp"
@@ -17,7 +17,7 @@ Each bucket has settings for who can read its files and which websites can use t
      caption="Click the bucket's name, or choose Settings from its Action menu."
    />
 
-The bucket's page has three sections: **Bucket Privacy**, **Bucket Policy** and **CORS Configuration**. Use **Back to Bucket List** at the top to return.
+You'll see three sections: **Bucket Privacy**, **Bucket Policy** and **CORS Configuration**. **Back to Bucket List** at the top takes you back.
 
 <Screenshot
   src="/guide-img/storage/bucket-setting.webp"
@@ -27,12 +27,10 @@ The bucket's page has three sections: **Bucket Privacy**, **Bucket Policy** and 
 
 ## Make a bucket public or private
 
-**Bucket Privacy** is a switch between **Private** and **Public**. The text under the title tells you what the current setting means. Changes are saved as soon as you flip the switch.
+- **Private**: only requests signed with your keys can read the files.
+- **Public**: anyone with the URL can read the files.
 
-- **Private**: only requests signed with your keys can read objects.
-- **Public**: anyone with the URL can read objects in the bucket.
-
-To make a bucket public, flip the switch to **Public**. A window asks **Make this bucket public?**. Click **Make Public** to confirm, or **Cancel** to keep it private. To go back to private, flip the switch back to **Private**.
+Flip the **Bucket Privacy** switch to change it. Going public asks **Make this bucket public?** first: click **Make Public** to confirm. There's no save button; the switch saves for you.
 
 <Screenshot
   src="/guide-img/storage/public-confirm.webp"
@@ -40,15 +38,15 @@ To make a bucket public, flip the switch to **Public**. A window asks **Make thi
   caption="Going public asks for confirmation first."
 />
 
-<Warning>A **Public** bucket can be read by anyone who has a file's link. Don't put private files in it.</Warning>
+<Warning>Never put private files in a **Public** bucket. Anyone with the link can read them.</Warning>
 
 ## Edit the bucket policy
 
-A bucket policy is a JSON document that grants or restricts permissions on the bucket. If the bucket has none, the section says **No policy set. Click Edit to add one.**
+A policy is a set of JSON rules for who can do what in the bucket. If there isn't one, you'll see **No policy set. Click Edit to add one.**
 
 1. In **Bucket Policy**, click **Edit**.
-2. In the **Edit Bucket Policy** window, edit the JSON. Click **Format JSON** to tidy its indentation.
-3. Click **Save Policy**. The policy must be a valid JSON object.
+2. Edit the JSON. **Format JSON** tidies it up.
+3. Click **Save Policy**. It must be a valid JSON object.
 
 <Screenshot
   src="/guide-img/storage/edit-policy.webp"
@@ -58,13 +56,13 @@ A bucket policy is a JSON document that grants or restricts permissions on the b
 
 ## Set up CORS
 
-CORS lets web pages on other domains use files in this bucket.
+CORS lets other websites use the files in this bucket.
 
-1. In **CORS Configuration**, type a website address (for example `https://example.com`) in **Origin** and click **Add**. Repeat for more addresses. Click the **x** on an address to remove it.
+1. In **Origin**, type a website (like `https://example.com`) and click **Add**. Add as many as you need. Click the **x** to remove one.
 2. Set **Access Control Max Age** in seconds. It starts at 3600.
 3. Tick the **Allowed Method** boxes you need: **GET**, **PUT**, **POST**, **DELETE** or **HEAD**.
-4. Type a header (for example `Content-Type`) in **Allowed Header** and click **Add**. Headers must be unique.
-5. Click **Save Changes**. The button turns on once you change something.
+4. In **Allowed Header**, type a header (like `Content-Type`) and click **Add**. No duplicates.
+5. Click **Save Changes**. It turns on once you change something.
 
 <Screenshot
   src="/guide-img/storage/edit-cors.webp"

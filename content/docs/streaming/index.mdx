@@ -1,6 +1,9 @@
 ---
-title: Overview
+title: Streaming Overview
+sidebarTitle: Overview & Operations
 description: Serve the videos in your Storage buckets through a cached streaming stack.
+oldAnchors:
+  list-streaming-domain: list-streaming-domains
 ---
 
 # Streaming
@@ -26,7 +29,7 @@ These are two separate products with separate subscriptions:
 | Product                                           | Service code          | Operations         | What it does in the web apps                                 |
 | ------------------------------------------------- | --------------------- | ------------------ | ------------------------------------------------------------ |
 | **Streaming** (this page)                         | `cloud_storage_cache` | `storage_cache_*`  | Serves videos already stored in your buckets                 |
-| [Live Streaming](/docs/streaming/live-streaming)  | `cloud_streaming`     | `streaming_*`      | Broadcast rooms and watch them live                          |
+| [Live Streaming](/docs/live-streaming)            | `cloud_streaming`     | `streaming_*`      | Broadcast rooms and watch them live                          |
 
 Streaming is built on Storage: it works on files in your buckets. The live
 console's own descriptions are "serve videos through streaming stacks" for
@@ -105,7 +108,7 @@ subscription (`subscriptionId`).
    [Generate User Key](#generate-user-key).
 5. A usage panel reads `sb_summaryUsageByUser` with
    `serviceCode: "cloud_storage_cache"` and the subscription id (see
-   [Bucket Usage](/docs/storage/usage#bucket-usage)).
+   [Get Storage Usage](/docs/storage/buckets#get-storage-usage)).
 6. Status changes arrive over WebSocket (see
    [Realtime events](#realtime-events)).
 
@@ -470,7 +473,7 @@ operation named `Container_listStreaming`.
 There is no `container_listStreaming` field on the gateway.
 `Container_listStreaming` is the operation name the web apps give their
 request; the field it calls is the container service's `container_listStack`,
-the same query Run App uses ([Stack List](/docs/run-app/stack#stack-list)).
+the same query Run App uses ([List Stacks](/docs/run-app/stack#list-stacks)).
 Passing a `cloud_storage_cache` subscription id returns that subscription's
 Streaming stacks.
 </Note>
@@ -587,7 +590,7 @@ string (schema: `Int`) and `createdAt` / `updatedAt` as strings (schema:
 `Float!`).
 </Note>
 
-## List Streaming Domain
+## List Streaming Domains
 
 **Query** · `container_listService`
 
@@ -598,7 +601,7 @@ this as an operation named `Container_listStreamingDomain`.
 There is no `container_listStreamingDomain` field on the gateway;
 `Container_listStreamingDomain` is the operation name, and the field is the
 container service's `container_listService`
-([Service List](/docs/run-app/service#service-list) in Run App). Neither console
+([List Services](/docs/run-app/service#list-services) in Run App). Neither console
 currently calls it: the Stream console reads domains from
 `services[].domain` in [List Streaming](#list-streaming) instead.
 </Note>

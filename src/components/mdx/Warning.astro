@@ -1,0 +1,8 @@
+---
+import { Callout } from "~/components/mdx/Callout";
+import { STRINGS } from "~/lib/i18n";
+
+const t = STRINGS[Astro.locals.locale ?? "en"];
+---
+
+<Callout kind="warning" label={t.warning}><slot /></Callout>

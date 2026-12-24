@@ -1,17 +1,20 @@
 ---
-title: Service
+title: Services
 description: List, start, stop and inspect the services inside a stack.
 order: 2
+oldAnchors:
+  service-list: list-services
+  service-log: get-service-log
 ---
 
-# Service
+# Services
 
 A service is a single container definition inside a [stack](/docs/run-app/stack).
 
 All requests go to the [Run-App gateway](/docs/run-app#graphql-gateway) and need
 the [authentication headers](/docs/run-app#authentication).
 
-## Service List
+## List Services
 
 **Query** · `container_listService`
 
@@ -272,7 +275,7 @@ progress arrives as stack events.
 
 ---
 
-## Service Log
+## Get Service Log
 
 **Query** · `container_getServiceLogById`
 

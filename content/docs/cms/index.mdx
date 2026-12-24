@@ -1,5 +1,6 @@
 ---
-title: Overview
+title: CMS Overview
+sidebarTitle: Overview & Operations
 description: Create and edit a CMS website (name, domains, logo, SEO and contact details).
 ---
 
@@ -82,7 +83,7 @@ page for that subscription.
 
 A site's status shown in the web app is **its stack's status**, not
 `application.status`. The page reads the subscription's stack with
-[`container_listStack`](/docs/run-app/stack#stack-list) (`pager: { page: 1, limit: 1 }`)
+[`container_listStack`](/docs/run-app/stack#list-stacks) (`pager: { page: 1, limit: 1 }`)
 and maps `stacks[0].status`:
 
 | Stack `status` | Shown as   |

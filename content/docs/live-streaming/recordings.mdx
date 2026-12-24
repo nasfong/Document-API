@@ -1,0 +1,247 @@
+---
+title: Recordings
+description: List, play, download and delete the recordings of your live rooms.
+order: 2
+---
+
+# Recordings
+
+A room keeps recordings of its streams once recording is turned on with
+[Update Room](/docs/live-streaming/rooms#update-room).
+
+All requests go to the [gateway](/docs/live-streaming#graphql-gateway) and need
+the [authentication headers](/docs/live-streaming#authentication).
+
+## List Recordings
+
+**Query** · `streaming_listRecordings`
+
+Returns one page of recordings. The console's Recorded page lists all of them
+with a name search; a room's Log tab lists only that room's.
+
+### Arguments
+
+| Name     | Type                             | Required | Description        |
+| -------- | -------------------------------- | -------- | ------------------ |
+| `filter` | `streaming_RecordingFilterInput` | No       | Which recordings   |
+| `page`   | `streaming_PaginationInput`      | No       | Page and page size |
+
+### `filter`
+
+| Field    | Type                 | Required | Description |
+| -------- | -------------------- | -------- | ----------- |
+| `roomId` | `streaming_ObjectID` | No       | Only this room's recordings |
+| `search` | `String`             | No       | Name search. The console leaves it out rather than send an empty string |
+
+There is no `subscriptionId` in this filter.
+
+### Variables
+
+```json
+{
+  "filter": { "search": "launch" },
+  "page": { "page": 1, "limit": 10 }
+}
+```
+
+### Request
+
+```graphql
+query Streaming_listRecordings($filter: streaming_RecordingFilterInput, $page: streaming_PaginationInput) {
+  streaming_listRecordings(filter: $filter, page: $page) {
+    documents {
+      id
+      name
+      roomId
+      startedAt
+      durationMs
+      outputs {
+        kind
+        path
+        sizeBytes
+      }
+    }
+    pagination { currentPage lastPage from to perPage total }
+  }
+}
+```
+
+### Response
+
+The return type is `streaming_RecordingListResponse!`.
+
+```json
+{
+  "data": {
+    "streaming_listRecordings": {
+      "documents": [
+        {
+          "id": "streaming_ObjectID!",
+          "name": "String!",
+          "roomId": "streaming_ObjectID!",
+          "startedAt": "streaming_Int64!",
+          "durationMs": "streaming_Int64",
+          "outputs": [
+            {
+              "kind": "streaming_RecordingOutputKindEnum!",
+              "path": "String!",
+              "sizeBytes": "streaming_Int64"
+            }
+          ]
+        }
+      ],
+      "pagination": {
+        "currentPage": "Int!",
+        "lastPage": "Int!",
+        "from": "Int!",
+        "to": "Int!",
+        "perPage": "Int!",
+        "total": "Int!"
+      }
+    }
+  }
+}
+```
+
+### `streaming_RecordingResponse`
+
+| Field        | Type                          | Description |
+| ------------ | ----------------------------- | ----------- |
+| `id`         | `streaming_ObjectID!`         | Recording id |
+| `name`       | `String!`                     | |
+| `roomId`     | `streaming_ObjectID!`         | Room it was recorded in |
+| `startedAt`  | `streaming_Int64!`            | Epoch milliseconds |
+| `durationMs` | `streaming_Int64`             | Length in milliseconds; `null` while the recording is still being finalised |
+| `outputs`    | `[streaming_RecordingOutput!]!` | One entry per kind kept |
+
+### `streaming_RecordingOutput`
+
+| Field       | Type                                  | Description |
+| ----------- | ------------------------------------- | ----------- |
+| `kind`      | `streaming_RecordingOutputKindEnum!`  | `MP4` or `VOD` |
+| `path`      | `String!`                             | `s3://bucket/key`, usable as a [source broadcast](/docs/live-streaming/rooms#start-source-broadcast) `sourcePath` |
+| `sizeBytes` | `streaming_Int64`                     | Size in bytes, when reported |
+
+### Recording output kinds
+
+`streaming_RecordingOutputKindEnum`: `MP4`, `VOD`.
+
+## Get Recording Play URL
+
+**Query** · `streaming_getRecordingPlayUrl`
+
+Returns a signed, short-lived URL to play a recording. The console fetches it
+each time the player opens and never caches it. It only plays recordings that
+have an `MP4` output: per the console, a VOD's signed link covers the playlist
+but not the segments it points to, so a VOD-only recording doesn't load.
+
+### Arguments
+
+| Name | Type                  | Required | Description  |
+| ---- | --------------------- | -------- | ------------ |
+| `id` | `streaming_ObjectID!` | Yes      | Recording id |
+
+### Variables
+
+```json
+{ "id": "{recordingId}" }
+```
+
+### Request
+
+```graphql
+query Streaming_getRecordingPlayUrl($id: streaming_ObjectID!) {
+  streaming_getRecordingPlayUrl(id: $id)
+}
+```
+
+### Response
+
+The return type is `String!`.
+
+```json
+{
+  "data": {
+    "streaming_getRecordingPlayUrl": "String!"
+  }
+}
+```
+
+## Get Recording Download URL
+
+**Query** · `streaming_getRecordingDownloadUrl`
+
+Returns a signed, short-lived URL to download a recording. The console fetches
+it when Download is clicked, uses it straight away and saves the file as
+`{name}.mp4`.
+
+### Arguments
+
+| Name | Type                  | Required | Description  |
+| ---- | --------------------- | -------- | ------------ |
+| `id` | `streaming_ObjectID!` | Yes      | Recording id |
+
+### Variables
+
+```json
+{ "id": "{recordingId}" }
+```
+
+### Request
+
+```graphql
+query Streaming_getRecordingDownloadUrl($id: streaming_ObjectID!) {
+  streaming_getRecordingDownloadUrl(id: $id)
+}
+```
+
+### Response
+
+The return type is `String!`.
+
+```json
+{
+  "data": {
+    "streaming_getRecordingDownloadUrl": "String!"
+  }
+}
+```
+
+## Delete Recording
+
+**Mutation** · `streaming_deleteRecording`
+
+Deletes a recording's stored video. The room is kept ("The stored video is gone.
+The room is kept.").
+
+### Arguments
+
+| Name | Type                  | Required | Description  |
+| ---- | --------------------- | -------- | ------------ |
+| `id` | `streaming_ObjectID!` | Yes      | Recording id |
+
+### Variables
+
+```json
+{ "id": "{recordingId}" }
+```
+
+### Request
+
+```graphql
+mutation Streaming_deleteRecording($id: streaming_ObjectID!) {
+  streaming_deleteRecording(id: $id)
+}
+```
+
+### Response
+
+The return type is `Boolean!`.
+
+```json
+{
+  "data": {
+    "streaming_deleteRecording": "Boolean!"
+  }
+}
+```

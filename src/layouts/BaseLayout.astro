@@ -1,0 +1,75 @@
+---
+import "~/tailwind.css";
+
+import sansFont from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
+import monoFont from "@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url";
+import { ClientRouter } from "astro:transitions";
+
+import { themeScript } from "~/lib/theme";
+
+type Props = { title: string; description?: string };
+
+const { title, description = "" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {/* Fetched early, so text doesn't visibly change font after it appears. */}
+    <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={monoFont} as="font" type="font/woff2" crossorigin />
+    <script is:inline set:html={themeScript} />
+    {/* Swaps pages in place. A full load on every click made the page flicker
+        while its islands started up again. */}
+    <ClientRouter fallback="swap" />
+  </head>
+  <body class="h-full antialiased">
+    <slot />
+  </body>
+</html>
+
+<script>
+  const VIEWPORT = "[data-sidebar] [data-radix-scroll-area-viewport]";
+
+  /** "/docs", "/guide" or "/guide/legacy": switching language keeps it. */
+  function sidebarSection() {
+    return document
+      .querySelector<HTMLElement>("[data-sidebar]")
+      ?.dataset.sidebar?.replace(/\/(en|km)$/, "");
+  }
+
+  let sidebar: { section?: string; top: number } | undefined;
+
+  document.addEventListener("astro:before-swap", (event) => {
+    // The new page's <html> has no theme yet; without this it flashes light.
+    const current = document.documentElement;
+    const incoming = event.newDocument.documentElement;
+    incoming.className = current.className;
+    incoming.style.colorScheme = current.style.colorScheme;
+
+    sidebar = {
+      section: sidebarSection(),
+      top: document.querySelector(VIEWPORT)?.scrollTop ?? 0,
+    };
+
+    // Cross-fade only between Service Docs and Guideline Docs. Every other
+    // page change is a plain cut.
+    const area = (url: URL) => url.pathname.split("/")[1];
+    if (area(event.from) === area(event.to)) {
+      event.viewTransition.ready.catch(() => {});
+      event.viewTransition.skipTransition();
+    }
+  });
+
+  document.addEventListener("astro:after-swap", () => {
+    const viewport = document.querySelector(VIEWPORT);
+    if (viewport && sidebar && sidebar.section === sidebarSection()) {
+      viewport.scrollTop = sidebar.top;
+    }
+  });
+</script>

@@ -1,30 +1,30 @@
 ---
 title: Sub-Users
-description: Additional S3 identities with their own keys and per-bucket permissions.
+description: Give people or apps their own keys, limited to chosen buckets.
 order: 4
+oldAnchors:
+  policy-statement-templates: list-policy-templates
 ---
 
 # Sub-Users
 
-A sub-user is an additional S3 identity under your account. Each one carries its
-own `accessKey` and `secretKey`, and a list of `bucketAccess` entries pairing a
-bucket with a [policy statement template](#policy-statement-templates).
+A sub-user has its own keys and can only use the buckets you pick. Each entry in
+`bucketAccess` pairs a bucket with a
+[policy template](#list-policy-templates).
 
-All requests go to the [Storage gateway](/docs/storage#graphql-gateway) and need
-the [authentication headers](/docs/storage#authentication).
+Send requests to the [Storage gateway](/docs/storage#graphql-gateway) with the
+[auth headers](/docs/storage#authentication).
 
 <Warning>
-`s3_getSubUsers`, `s3_createSubUser`, `s3_updateSubUser` and
-`s3_regenerateSubUserKey` all return `secretKey`. A single unfiltered
-`s3_getSubUsers` call returns the secret key of **every** sub-user. Treat these
-responses as credential material: do not log them or paste them into issue
-trackers.
+List, create, update and regenerate all return `secretKey`. Listing without a
+filter can expose **every** sub-user's key. Don't log these responses or paste
+them into tickets.
 </Warning>
 
 ## Permissions
 
-Two distinct enums exist and their values are **not** identical — check which
-one a field expects.
+There are two permission lists, and they're **not** the same. Check which one
+your field uses.
 
 | Enum                          | Values                                    |
 | ----------------------------- | ----------------------------------------- |
@@ -32,8 +32,7 @@ one a field expects.
 | `s3_SubUserBucketPermission`  | `READ`, `WRITE`, `READ_WRITE`, `FULL_ACCESS` |
 
 <Note>
-The account-level enum ends in `FULL`; the bucket-level one ends in
-`FULL_ACCESS`.
+Whole account: `FULL`. One bucket: `FULL_ACCESS`.
 </Note>
 
 ---
@@ -42,7 +41,7 @@ The account-level enum ends in `FULL`; the bucket-level one ends in
 
 **Query** · `s3_getSubUsers`
 
-Returns a paginated list of sub-users.
+Get your sub-users, page by page.
 
 ### Arguments
 
@@ -55,12 +54,12 @@ Returns a paginated list of sub-users.
 | Field              | Type                          | Required | Description                        |
 | ------------------ | ----------------------------- | -------- | ---------------------------------- |
 | `pager`            | `s3_PagerInput`               | No       | Page and page size                 |
-| `bucketId`         | `String`                      | No       | Only sub-users with access to this bucket |
-| `statementId`      | `String`                      | No       | Only sub-users holding this statement |
-| `bucketPermission` | `s3_SubUserBucketPermission`  | No       | Filter by bucket-level permission  |
-| `permission`       | `s3_SubUserPermission`        | No       | Filter by account-level permission |
+| `bucketId`         | `String`                      | No       | Only those who can use this bucket |
+| `statementId`      | `String`                      | No       | Only those with this policy template |
+| `bucketPermission` | `s3_SubUserBucketPermission`  | No       | Filter by bucket permission        |
+| `permission`       | `s3_SubUserPermission`        | No       | Filter by account permission       |
 | `sortBy`           | `s3_SortBy`                   | No       | `ASC` or `DESC`                    |
-| `search`           | `String`                      | No       | Free-text search                   |
+| `search`           | `String`                      | No       | Search text                        |
 
 ### `pager`
 
@@ -73,8 +72,8 @@ Returns a paginated list of sub-users.
 
 | Field        | Type                              | Description          |
 | ------------ | --------------------------------- | -------------------- |
-| `subUsers`   | `[s3_SubUserListItemResponse!]!`  | The page of results  |
-| `pagination` | `s3_Pagination!`                  | Pagination metadata  |
+| `subUsers`   | `[s3_SubUserListItemResponse!]!`  | Sub-users on this page |
+| `pagination` | `s3_Pagination!`                  | Page info            |
 
 Each value below is the field's type, not real data.
 
@@ -119,24 +118,24 @@ Each value below is the field's type, not real data.
 
 | Field          | Type                                | Description                     |
 | -------------- | ----------------------------------- | ------------------------------- |
-| `id`           | `ID!`                               | Sub-user identifier             |
+| `id`           | `ID!`                               | Sub-user ID                     |
 | `subUId`       | `String!`                           | Sub-user UID                    |
-| `permission`   | `s3_SubUserPermission!`             | Account-level permission        |
-| `accessKey`    | `String!`                           | The sub-user's S3 access key    |
-| `secretKey`    | `String!`                           | The sub-user's S3 secret key    |
-| `bucketAccess` | `[s3_SubUserBucketAccessResponse!]!` | Per-bucket access               |
+| `permission`   | `s3_SubUserPermission!`             | Account permission              |
+| `accessKey`    | `String!`                           | S3 access key                   |
+| `secretKey`    | `String!`                           | S3 secret key                   |
+| `bucketAccess` | `[s3_SubUserBucketAccessResponse!]!` | Buckets it can use              |
 
 #### `s3_SubUserBucketAccessResponse`
 
 | Field            | Type        | Description                          |
 | ---------------- | ----------- | ------------------------------------ |
-| `bucketId`       | `ID!`       | Identifier of the bucket             |
-| `bucketName`     | `String`    | Name of the bucket                   |
-| `statementId`    | `ID!`       | Identifier of the policy statement   |
-| `statementLabel` | `String`    | Label of the policy statement        |
-| `permission`     | `String`    | Permission granted on this bucket    |
-| `actions`        | `[String!]!` | Actions the statement permits        |
-| `resources`      | `[String!]!` | Resources the statement applies to   |
+| `bucketId`       | `ID!`       | Bucket ID                            |
+| `bucketName`     | `String`    | Bucket name                          |
+| `statementId`    | `ID!`       | Policy ID                            |
+| `statementLabel` | `String`    | Policy name                          |
+| `permission`     | `String`    | Permission on this bucket            |
+| `actions`        | `[String!]!` | What the policy allows               |
+| `resources`      | `[String!]!` | What the policy applies to           |
 
 #### `s3_Pagination`
 
@@ -195,22 +194,21 @@ query getSubUsers($input: s3_ListSubUsersInput) {
 
 ---
 
-## Policy Statement Templates
+## List Policy Templates
 
 **Query** · `s3_getPolicyStatementTemplates`
 
-Returns the policy statement templates available when granting a sub-user access
-to a bucket. A template's `id` is what you pass as `statementId` when creating
-or updating a sub-user. Takes no arguments.
+Get the ready-made permissions you can give a sub-user. Use a template's `id` as
+`statementId` when you create or update one. No arguments.
 
 ### Response — `[s3_PolicyStatementTemplate!]!`
 
-| Field         | Type         | Description                   |
-| ------------- | ------------ | ----------------------------- |
-| `id`          | `ID!`        | Template identifier           |
-| `label`       | `String!`    | Human-readable template name  |
-| `description` | `String`     | What the template grants      |
-| `actions`     | `[String!]!` | Actions the template permits  |
+| Field         | Type         | Description         |
+| ------------- | ------------ | ------------------- |
+| `id`          | `ID!`        | Template ID         |
+| `label`       | `String!`    | Template name       |
+| `description` | `String`     | What access it gives |
+| `actions`     | `[String!]!` | Actions it allows   |
 
 Each value below is the field's type, not real data.
 
@@ -248,32 +246,31 @@ query getPolicyStatementTemplates {
 
 **Mutation** · `s3_createSubUser`
 
-Creates a sub-user and issues its key pair.
+Add a sub-user and get its keys.
 
 ### Arguments
 
-| Name    | Type                      | Required | Description         |
-| ------- | ------------------------- | -------- | ------------------- |
-| `input` | `s3_CreateSubUserInput!`  | Yes      | Sub-user definition |
+| Name    | Type                      | Required | Description      |
+| ------- | ------------------------- | -------- | ---------------- |
+| `input` | `s3_CreateSubUserInput!`  | Yes      | Sub-user details |
 
 ### `input`
 
 | Field          | Type                                    | Required | Description                     |
 | -------------- | --------------------------------------- | -------- | ------------------------------- |
 | `subUid`       | `String!`                               | Yes      | UID for the new sub-user        |
-| `bucketAccess` | `[s3_CreateSubUserBucketAccessInput!]!` | Yes      | Bucket/statement pairs to grant |
+| `bucketAccess` | `[s3_CreateSubUserBucketAccessInput!]!` | Yes      | Buckets and their permissions   |
 
 <Note>
-The input field is `subUid` (lowercase `i`), while the response field is
-`subUId` (uppercase `I`). This is the schema's own spelling, not a typo here.
+Not a typo: you send `subUid` (small `i`) and get back `subUId` (capital `I`).
 </Note>
 
 ### `bucketAccess`
 
-| Field         | Type      | Required | Description                        |
-| ------------- | --------- | -------- | ---------------------------------- |
-| `bucketId`    | `String!` | Yes      | Bucket to grant access to          |
-| `statementId` | `String!` | Yes      | Policy statement template to apply |
+| Field         | Type      | Required | Description            |
+| ------------- | --------- | -------- | ---------------------- |
+| `bucketId`    | `String!` | Yes      | Bucket to share        |
+| `statementId` | `String!` | Yes      | Policy template to use |
 
 ### Variables
 
@@ -315,14 +312,14 @@ mutation createSubUser($input: s3_CreateSubUserInput!) {
 
 | Field          | Type                           | Description                  |
 | -------------- | ------------------------------ | ---------------------------- |
-| `id`           | `ID!`                          | Sub-user identifier          |
+| `id`           | `ID!`                          | Sub-user ID                  |
 | `subUId`       | `String!`                      | Sub-user UID                 |
-| `accessKey`    | `String!`                      | Newly issued access key      |
-| `secretKey`    | `String!`                      | Newly issued secret key      |
-| `permission`   | `s3_SubUserPermission`         | Account-level permission     |
-| `bucketAccess` | `[s3_SubUserBucketAccess!]!`   | Granted access — `bucketId` and `statementId` only |
-| `createdAt`    | `Float!`                       | Creation timestamp           |
-| `updatedAt`    | `Float!`                       | Last update timestamp        |
+| `accessKey`    | `String!`                      | New access key               |
+| `secretKey`    | `String!`                      | New secret key               |
+| `permission`   | `s3_SubUserPermission`         | Account permission           |
+| `bucketAccess` | `[s3_SubUserBucketAccess!]!`   | Only `bucketId` and `statementId` |
+| `createdAt`    | `Float!`                       | Created time                 |
+| `updatedAt`    | `Float!`                       | Last updated time            |
 
 Each value below is the field's type, not real data.
 
@@ -349,9 +346,7 @@ Each value below is the field's type, not real data.
 ```
 
 <Note>
-`s3_SubUserResponse.bucketAccess` is `s3_SubUserBucketAccess`, which carries
-only `bucketId` and `statementId`. The richer shape with `bucketName`,
-`actions` and `resources` is `s3_SubUserBucketAccessResponse`, returned by
+Need `bucketName`, `actions` or `resources`? Use
 [List Sub-Users](#list-sub-users).
 </Note>
 
@@ -361,7 +356,7 @@ only `bucketId` and `statementId`. The richer shape with `bucketName`,
 
 **Mutation** · `s3_updateSubUser`
 
-Replaces a sub-user's bucket access.
+Replace the buckets a sub-user can use.
 
 ### Arguments
 
@@ -374,12 +369,10 @@ Replaces a sub-user's bucket access.
 | Field          | Type                                   | Required | Description                     |
 | -------------- | -------------------------------------- | -------- | ------------------------------- |
 | `id`           | `String!`                              | Yes      | Sub-user to update              |
-| `bucketAccess` | `[s3_CreateSubUserBucketAccessInput!]` | No       | Bucket/statement pairs to grant |
+| `bucketAccess` | `[s3_CreateSubUserBucketAccessInput!]` | No       | Same as in [Create](#create-sub-user) |
 
 <Note>
-`bucketAccess` is nullable here and uses the same
-`s3_CreateSubUserBucketAccessInput` type as Create. Note that `subUid` cannot be
-changed — the input has no such field.
+You can't change `subUid`.
 </Note>
 
 ### Variables
@@ -420,8 +413,7 @@ mutation updateSubUser($input: s3_UpdateSubUserInput!) {
 
 ### Response
 
-Returns `s3_SubUserResponse`, the same shape as
-[Create Sub-User](#create-sub-user).
+Returns `s3_SubUserResponse`, same as [Create Sub-User](#create-sub-user).
 
 Each value below is the field's type, not real data.
 
@@ -453,7 +445,7 @@ Each value below is the field's type, not real data.
 
 **Mutation** · `s3_deleteSubUser`
 
-Removes a sub-user.
+Delete a sub-user.
 
 ### Arguments
 
@@ -514,20 +506,19 @@ Each value below is the field's type, not real data.
 
 **Mutation** · `s3_regenerateSubUserKey`
 
-Issues a new access key and secret key for a sub-user. The previous pair stops
-working.
+Give a sub-user new keys. The old ones stop working.
 
 ### Arguments
 
-| Name    | Type                             | Required | Description           |
-| ------- | -------------------------------- | -------- | --------------------- |
-| `input` | `s3_RegenerateSubUserKeyInput!`  | Yes      | Sub-user to re-key    |
+| Name    | Type                             | Required | Description            |
+| ------- | -------------------------------- | -------- | ---------------------- |
+| `input` | `s3_RegenerateSubUserKeyInput!`  | Yes      | Who gets the new keys  |
 
 ### `input`
 
-| Field | Type      | Required | Description         |
-| ----- | --------- | -------- | ------------------- |
-| `id`  | `String!` | Yes      | Sub-user to re-key  |
+| Field | Type      | Required | Description |
+| ----- | --------- | -------- | ----------- |
+| `id`  | `String!` | Yes      | Sub-user ID |
 
 ### Variables
 
@@ -556,7 +547,7 @@ mutation regenerateSubUserKey($input: s3_RegenerateSubUserKeyInput!) {
 
 ### Response
 
-Returns `s3_SubUserResponse` carrying the new `accessKey` and `secretKey`.
+Returns `s3_SubUserResponse` with the new `accessKey` and `secretKey`.
 
 Each value below is the field's type, not real data.
 

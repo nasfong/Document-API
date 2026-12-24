@@ -1,0 +1,42 @@
+---
+/**
+ * Left at the old URL of an API page that moved or was split. Sends a link to
+ * one of its headings to the new page that has the heading, and any other link
+ * to the first page in `to`.
+ */
+import { getEntry, render } from "astro:content";
+
+type Props = {
+  /** Slugs of the pages that replaced this one, main page first. */
+  to: string[];
+};
+
+const { to } = Astro.props;
+
+const pages: Record<string, string> = {};
+for (const slug of to) {
+  const entry = await getEntry("docs", slug);
+  if (!entry) throw new Error(`MovedPage: no API page "${slug}"`);
+  const { headings } = await render(entry);
+  for (const heading of headings) pages[heading.slug] ??= `/docs/${slug}`;
+}
+const main = `/docs/${to[0]}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>This page has moved</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={main} />
+    <script is:inline define:vars={{ pages, main }}>
+      const page = pages[location.hash.slice(1)] ?? main;
+      location.replace(page + location.hash);
+    </script>
+    <noscript><meta http-equiv="refresh" content={`0;url=${main}`} /></noscript>
+  </head>
+  <body>
+    <a href={main}>This page has moved</a>
+  </body>
+</html>

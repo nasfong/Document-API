@@ -22,104 +22,152 @@ opening pull requests, and it applies to subagents too.
 
 ```bash
 npm run dev        # dev server, http://localhost:5173
-npm run build      # production build
-npm start          # serve ./build/server/index.js
-npm run typecheck  # react-router typegen && tsc
+npm run build      # static site in dist/
+npm start          # serve dist/ on http://localhost:3000
+npm run typecheck  # astro check
 ```
 
 There is no test runner and no linter configured. `npm run typecheck` plus
 `npm run build` is the full check.
 
-**Requires Node >= 22.22** (React Router 8 refuses older). If `npm run dev`
-prints `Oops, Node vXX detected`, the shell's `node` and npm's `node` disagree —
-check with `npm exec -- node -v`, not `node -v`.
+**Requires Node >= 22.22.** Astro is pinned to 7.4.1 and `@astrojs/*` to
+matching versions, because later releases need Node 22.23.4. Upgrade Node
+first, then those packages together.
 
 ## Stack
 
-React Router 8 (framework mode, the successor to Remix v2) · Vite 8 · React 19 ·
-MDX · Tailwind 4 + `@tailwindcss/typography` · shadcn/ui (new-york, Radix).
+Astro 7 (static output) · MDX · React 19 islands · Tailwind 4 +
+`@tailwindcss/typography` · shadcn/ui (new-york, Radix).
 
-Migrated from Remix v2 — if you find `@remix-run/*` imports in `app/`, they are
-stale. Everything comes from `react-router` now (it merges what used to be
-`@remix-run/node` and `@remix-run/react`). `@remix-run/*` entries in
-`package-lock.json` are React Router's own transitive deps; leave them.
+Migrated from React Router 8 on 2026-12-23; commit `5d634b6` is the last one
+with the old app. `radix-ui`, `lucide-react`, `tailwindcss` and
+`tw-animate-css` are pinned to the versions it used, so the design stayed the
+same. Upgrade them on purpose and check the pages after.
 
 ## Architecture
 
-### MDX is bundled, not read at runtime
+### Every page is a static file
 
-[app/lib/docs.ts](app/lib/docs.ts) is the core of the site. It uses Vite's
-`import.meta.glob(..., { eager: true })` to pull every `content/docs/**/*.mdx`
-into the bundle at build time. There is no filesystem access, no glob/gray-matter
-dependency, and no runtime parsing.
+There is no server code. [src/content.config.ts](src/content.config.ts)
+defines three collections, `docs`, `guide` and `guideLegacy`, and
+[src/lib/navigation.ts](src/lib/navigation.ts) turns their entries into the
+sidebar, search and prev/next links. The pages in `src/pages/` list every URL
+in `getStaticPaths`.
 
-Consequences worth knowing before editing it:
-
-- **It is intentionally not `docs.server.ts`.** Each MDX file compiles to a React
-  component that must render on the server *and* hydrate in the browser, so the
-  registry has to be importable from both. `getDocBySlug` is only ever called
-  from loaders, but the module itself cannot be server-only.
-- A loader cannot return a component. So [app/routes/docs.$.tsx](app/routes/docs.$.tsx)
-  calls `getDocBySlug` **twice**: once in the loader (to 404 and supply meta) and
-  once in the component (to get `Component`). The `!` in the component is safe
-  because the loader already threw for unknown slugs.
+`getStaticPaths` runs in its own scope: it can use imports, but not constants
+declared in the same frontmatter.
 
 ### URL → file mapping
-
-`docs.$.tsx` is a splat route (`$`, not `$slug`) because slugs contain slashes.
 
 | File | URL |
 | --- | --- |
 | `content/docs/run-app/index.mdx` | `/docs/run-app` |
 | `content/docs/run-app/stack.mdx` | `/docs/run-app/stack` |
+| `content/guide/en/storage/index.mdx` | `/guide/en/storage` |
+| `content/guide-legacy/km/cms/index.mdx` | `/guide/legacy/km/cms` |
 
-`index.mdx` is a section landing page — `pathToSlug` strips the trailing
-`/index`.
+`index.mdx` is a section landing page — `generateId` in `content.config.ts`
+strips the trailing `/index`. URLs have no trailing slash (`build.format:
+"file"`), and [nginx.conf](nginx.conf) maps `/docs/storage` to
+`docs/storage.html`.
+
+`!` patterns in `content.config.ts` close a section: the MDX stays in the repo
+but isn't built. API docs `account`, and `vps` everywhere, are closed now.
 
 ### Sidebar generation
 
 Derived from the directory tree, never hardcoded per page. Within a section the
 order is: `index.mdx` landing page → explicit `order` frontmatter (ascending) →
 `introduction` → alphabetical. Section display names and section ordering come
-from `SECTION_TITLES` in [app/lib/docs.ts](app/lib/docs.ts); a directory missing
-from that map still appears, at the end.
+from `SECTION_TITLES` in [src/lib/docs.ts](src/lib/docs.ts) and
+[src/lib/guide.ts](src/lib/guide.ts); a directory missing from that map still
+appears, at the end.
 
-`NavLink` needs `end` — without it a section landing page prefix-matches all its
-children and two items highlight at once.
+The open API page also lists its operations in the sidebar, and search finds
+every operation by title or GraphQL name. Both come from
+`rehype-operation-layout.mjs` through `getDocs()`, so nothing is listed by hand.
+
+- **Name operations verb first**: "List Stacks", "Get Stack", "Delete Stack",
+  not "Stack List" or "Stack Information". Use List, Get, Create, Update, Set
+  and Delete the same way in every section.
+- **Titles are unique**: "Storage Overview" with `sidebarTitle: Overview`.
+- **Renaming a heading** changes its link. Update the links to it, and add the
+  old id to `oldAnchors` in the page's frontmatter so shared links still work.
+- `sidebarOperations: false` is for a walkthrough, whose operations are steps.
+- **One page per resource**, with everything done to it, usage included: Rooms,
+  Recordings, Stacks. Don't make a page for a single operation. A type goes on
+  the page that uses it. A service with one resource (CMS, Streaming) is a
+  single `index.mdx` with `sidebarTitle: Overview & Operations`.
+- **Moving or splitting a page**: leave a small page at the old URL that renders
+  [MovedPage.astro](src/components/docs/MovedPage.astro), like
+  [live-streaming.astro](src/pages/docs/streaming/live-streaming.astro).
 
 ### Heading levels drive the page
 
 On a reference page use `##` per API operation and `###` for the
 Arguments / Variables / Request / Response blocks. This is not cosmetic:
-[TableOfContents.tsx](app/components/docs/TableOfContents.tsx) builds the
+[DocArticle.astro](src/components/docs/DocArticle.astro) builds the
 "On this page" list from `h2` only, so operations appear and their repeating
 sub-sections do not.
 
-Two non-obvious things in that component:
-- The effect keys on `useLocation().pathname`. All doc pages share one route
-  component, so React reuses the instance across navigation; with `[]` deps the
-  list would keep showing the previous page's headings.
-- It reads headings from the DOM rather than threading them through a loader.
+### Page width
 
-### In-page anchors bypass history
+The header and the page share one container, `max-w-384` (1536px), set twice in
+[DocsLayout.astro](src/layouts/DocsLayout.astro). Change both together. The
+article fills the space beside the sidebar; [tailwind.css](src/tailwind.css)
+limits only text lines, steps, screenshots and videos. "On this page" shows
+from 1536px up, because on a laptop it squeezed the article.
 
-Never render a bare `<a href="#...">` in docs UI. Remix/React Router's
-`<ScrollRestoration>` sets `history.scrollRestoration = "manual"`; a hash-link
-click fires `popstate`, the router treats it as navigation, and restores the
-saved scroll position — undoing the browser's jump. Symptom: the anchor only
-works on the first click after landing on a page.
+### Operation layout
 
-Route hash clicks through [app/lib/scroll-to-hash.ts](app/lib/scroll-to-hash.ts),
-which scrolls directly and uses `replaceState`. It is already wired into the TOC
-and into the `a` override in
-[mdx-components.tsx](app/components/docs/mdx-components.tsx) — the latter also
-covers the `#` anchors rehype adds to every heading.
+Every API page with a `**Mutation** · `name`` line right under a heading shows
+the arguments beside tabbed code samples, and a contents list at the top
+instead of the "On this page" column.
+[rehype-operation-layout.mjs](src/lib/rehype-operation-layout.mjs) rearranges
+the standard per-operation structure at build time, so the MDX stays plain.
+Operations can sit at `##` (parts at `###`) or at `###` (parts at `####`).
+
+- The first code block under Request, Variables, Response and Event payload
+  becomes a tab. A sentence right above it that ends in ":" or says "sample" or
+  "below" moves with it; other text stays on the left.
+- Tables that start with Name or Field and have a Type column become rows. So
+  do Header and Value tables. Other tables stay tables.
+- The cURL and JavaScript tabs are generated from the page's Request and
+  Variables, with the URL and headers every section documents. An operation's
+  own `### Headers` table overrides the headers. A query whose required
+  variables aren't shown gets no such tabs; add a Variables block to get them.
+- There is no "Try it" button on purpose: mutations change real resources.
+- `CodeTabs` and `OperationBar` are inserted by the plugin. Don't write them in
+  MDX.
+- Don't run a build while the dev server is restarting (after a config edit):
+  they share Vite's cache, and the dev site then loses its islands. Deleting
+  `node_modules/.vite/deps` and restarting fixes it.
+
+### Islands
+
+Most components render to plain HTML. Only search, the theme button, the
+mobile menu, the sidebar, the table of contents and screenshot zoom ship React, through a `client:*` directive in the `.astro` file that uses
+them.
+
+- **Islands don't share React context.** Pass `locale` as a prop. Components
+  used inside MDX read `Astro.locals.locale`, which `DocArticle.astro` sets.
+- **An island adds a wrapper element.** Selectors such as
+  `.docs-guide > ol > li > figure` need the element itself to be a direct
+  child, so `Screenshot.astro` keeps the `<figure>` outside its island.
+- **The sidebar must be an island, and persisted.** Radix only enables
+  scrolling in the browser. `transition:persist` keeps the sidebar, search and
+  theme button running across page changes; without it they flicker.
+- **Page changes don't reload the document.** Links are plain `<a>`, but
+  Astro's `<ClientRouter>` swaps the page in place; full loads made it flicker.
+  The script in [BaseLayout.astro](src/layouts/BaseLayout.astro) carries the
+  theme and sidebar scroll position across. A `<script>` therefore runs once,
+  not once per page: listen on `document`, or on `astro:page-load`.
 
 ### Styling
 
 **Tailwind 4, configured in CSS.** There is no `tailwind.config.ts` and no
-`postcss.config.js` — the plugin runs from [vite.config.ts](vite.config.ts) and
-the theme lives in [app/tailwind.css](app/tailwind.css). Two consequences:
+`postcss.config.js` — the plugin runs from [astro.config.mjs](astro.config.mjs)
+and the theme lives in [src/tailwind.css](src/tailwind.css). Two consequences:
 
 - Content detection is automatic for the module graph, but MDX is invisible to
   it, so `@source "../content/**/*.mdx"` is load-bearing. Remove it and every
@@ -135,46 +183,60 @@ at build time. Moving them into `@layer` silently deletes the syntax theme.
 **Colors are semantic tokens, not palette steps.** Use `bg-background`,
 `text-muted-foreground`, `border-border`, `text-primary` — each reads a CSS
 variable defined twice in `tailwind.css`, once on `:root` and once on `.dark`.
-Hardcoding `slate-600` breaks dark mode. The deliberate exception is the code
-block: `.hljs-*` and `prose-pre:*` stay raw palette steps because blocks are
-dark in both themes. In dark mode the `--code-*` tokens replace them, under
-"Dark mode article colours" in `tailwind.css`. Those tokens and `--warning*`
-exist only on `.dark`, so use them only with a `dark:` variant.
+Hardcoding `slate-600` breaks dark mode. Code blocks are dark in both themes,
+but each theme has its own `--code*` shades. The light palette follows the ABA
+PayWay developer docs (developer.payway.com.kh), at the repo owner's request
+(2026-12-23), not the design file, whose light colours they rejected. Two
+exceptions: the primary blue is Cloud+'s own, and the dark palette stays as it
+is. Light mode also has a corner glow (`--page-glow`) and coloured labels for
+operation types and required fields. Their classes come from
+[rehype-api-labels.mjs](src/lib/rehype-api-labels.mjs), so write plain
+`**Mutation** ·` and `Yes` in the MDX.
 
-Article-level typography lives in the `PROSE` constant in `docs.$.tsx`. Note
-that chained variants like `prose-pre:code:bg-transparent` do **not** compile —
-use a plain `.docs-prose pre code` rule in the stylesheet instead.
+**Fonts are self-hosted** through `@fontsource-variable/*`, pinned: Geist for
+text and Geist Mono for code, as on PayWay (repo owner's request, 2026-12-24),
+and Kantumruy Pro for Khmer. Headings are medium weight, not bold. Both stacks are
+`--font-sans` and `--font-mono` in `tailwind.css`. Don't add a `:lang(km)`
+`font-family` rule: it also overrides the code font on Khmer pages.
+`BaseLayout.astro` preloads the two Latin files by name, so change it together
+with the font.
+
+Article-level typography lives in the `PROSE` constant in `DocArticle.astro`.
+Note that chained variants like `prose-pre:code:bg-transparent` do **not**
+compile — use a plain `.docs-prose pre code` rule in the stylesheet instead.
 
 Every fenced block renders through
-[CodeBlock.tsx](app/components/docs/CodeBlock.tsx) (the `pre` override in
-`mdx-components.tsx`): a header row with the language badge and a Copy button,
-then the code. `<code>` is the scroll container, not `<pre>`, so the header
-stays put when a long line scrolls. Don't float the button over the code: it
-permanently hid the end of a long first line. A new fence language gets its
-badge text in `LANGUAGE_LABELS`; unlisted ones show uppercased. Copy falls
-back to `execCommand` because the clipboard API is missing on plain-http hosts.
+[CodeBlock.astro](src/components/mdx/CodeBlock.astro) (the `pre` override in
+`src/components/mdx/index.ts`): a header row with the language badge and a Copy
+button, then the code. `<code>` is the scroll container, not `<pre>`, so the
+header stays put when a long line scrolls. Don't float the button over the
+code: it permanently hid the end of a long first line. A new fence language
+gets its badge text in `LANGUAGE_LABELS`; unlisted ones show uppercased. Copy
+falls back to `execCommand` because the clipboard API is missing on plain-http
+hosts.
 
 ### shadcn/ui
 
-Components are vendored into [app/components/ui/](app/components/ui/) by the
+Components are vendored into [src/components/ui/](src/components/ui/) by the
 CLI (`npx shadcn@latest add <name>`), configured by
 [components.json](components.json). They are project source, not a dependency —
 edit them freely. Only components actually used are kept; don't add speculatively.
 
 `cn` comes from the [`cn`](https://github.com/shadcn-ui/cn) package, re-exported
-by [app/lib/utils.ts](app/lib/utils.ts). It replaces `clsx` + `tailwind-merge`,
+by [src/lib/utils.ts](src/lib/utils.ts). It replaces `clsx` + `tailwind-merge`,
 and it **requires Tailwind 4** — on Tailwind 3 its merge tables resolve some
-conflicts wrong, which is why the v4 upgrade came first.
+conflicts wrong.
 
-Theme switching is [app/components/theme-provider.tsx](app/components/theme-provider.tsx).
-`themeScript` is inlined in `<head>` in `root.tsx` and sets `.dark` before first
-paint; without it the page renders light and flips on hydration. That script
-mutates `<html>`, which is why `root.tsx` needs `suppressHydrationWarning` and
-why `ThemeProvider` must start at `"system"` on the server.
+Theme switching is [src/lib/theme.ts](src/lib/theme.ts). `themeScript` is
+inlined in `<head>` by [BaseLayout.astro](src/layouts/BaseLayout.astro) and
+sets `.dark` before first paint; without it dark-mode readers see a flash of
+the light page on every load.
 
 Syntax highlighting, heading ids and heading anchors are all build-time rehype
-plugins configured in [vite.config.ts](vite.config.ts); no highlighting JS ships
-to the client.
+plugins configured in [astro.config.mjs](astro.config.mjs); no highlighting JS
+ships to the client. Keep `syntaxHighlight: false` and `smartypants: false`
+there: Astro's defaults would restyle code blocks and rewrite quotes and
+dashes in the content.
 
 ## Writing documentation content
 
@@ -247,8 +309,9 @@ Short description.
 ### Response
 ```
 
-Only two MDX components exist, `<Note>` and `<Warning>`. Keep it that way unless
-there's a real need.
+API pages use only two MDX components, `<Note>` and `<Warning>`; guide pages
+also have `<Screenshot>` and `<VideoGuide>`. Keep it that way unless there's a
+real need.
 
 ## Constraints
 
@@ -263,8 +326,8 @@ anchors. When you add or rename an operation page, update its entry there too.
 The `database/` section was built from the testing gateway's introspected
 schema (2026-09-23). There's no source document, so its tables have no
 Description column, its sample responses are generated from the schema (each
-value is the field's type, not real data), and auth is marked
-"not yet documented".
+value is the field's type, not real data). Its auth headers are the same as
+every other section's.
 
 When an operation has no real sample response, generate one from the testing
 schema using the page's own Request selection, with type names as values

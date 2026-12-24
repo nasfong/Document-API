@@ -1,32 +1,29 @@
 ---
-title: Overview
+title: Storage Overview
+sidebarTitle: Overview
 description: S3-compatible object storage on Cloud+.
 ---
 
 # Storage
 
-**S3** (Simple Storage Service) is a scalable, durable, and secure cloud
-storage service designed for storing and retrieving any amount of data, such as
-files, backups, or media.
+Store any amount of files, backups or media in the cloud. Storage works with
+**S3** (Simple Storage Service) tools.
 
 ## GraphQL Gateway
 
-All Storage operations go through a single GraphQL endpoint:
+One endpoint for everything in Storage:
 
 ```text
 https://cloud-gateway.sabay.com/graphql
 ```
 
 <Note>
-An earlier Storage source wrote this host without a hyphen
-(`cloudgateway.sabay.com`). The verified source uses `cloud-gateway.sabay.com`,
-checked against the frontend and the schema, and it matches the
-[Run-App gateway](/docs/run-app#graphql-gateway).
+Mind the hyphen: it's `cloud-gateway`. Older docs wrote `cloudgateway`.
 </Note>
 
 ## Authentication
 
-Every request must carry both headers:
+Send both headers with every request:
 
 | Header          | Value            |
 | --------------- | ---------------- |
@@ -34,28 +31,23 @@ Every request must carry both headers:
 | `Authorization` | `Bearer {token}` |
 
 <Warning>
-Replace `{token}` with your own access token. Never commit tokens to source
-control.
+Replace `{token}` with your access token. Never commit it to source control.
 </Warning>
 
 ## Subscription requirement
 
-Every Storage page in the web app loads the account's `cloud_s3` subscription
-once, via `sb_listSubscription` with the filter `serviceCode: "cloud_s3"`, and
-uses the first result. If there is no subscription, or its status is
-`PENDING_SUSPEND` or `SUSPENDED`, the Storage page skips all S3 queries. See
-[Subscriptions](/docs/subscriptions).
+You need an active `cloud_s3` [subscription](/docs/subscriptions). Check yours
+with `sb_listSubscription` and the filter `serviceCode: "cloud_s3"`.
+
+The Cloud+ console uses the first result. It loads no Storage data if there is
+none, or if its status is `PENDING_SUSPEND` or `SUSPENDED`.
 
 ## Reference
 
-The operations are grouped as follows:
-
-| Section                                          | Contents                                                          |
-| ------------------------------------------------ | ----------------------------------------------------------------- |
-| [Buckets](/docs/storage/buckets)                 | Create, list and delete buckets                                   |
-| [Credentials](/docs/storage/credentials)         | Read and reset your S3 access keys, and read your project name    |
-| [Usage](/docs/storage/usage)                     | Summarise storage and network usage                               |
-| [Bucket Settings](/docs/storage/bucket-settings) | Per-bucket privacy, policy and CORS configuration                 |
-| [Sub-Users](/docs/storage/sub-users)             | Scoped access keys with permissions on specific buckets           |
-| [Schema-only Operations](/docs/storage/schema-only) | Operations in the gateway schema that the web app does not call |
-| [Upload Files](/docs/storage/upload-files)       | Connect to a bucket with an S3 client and upload a file (Node.js) |
+| Section                                          | What you can do                            |
+| ------------------------------------------------ | ------------------------------------------ |
+| [Buckets & Usage](/docs/storage/buckets)         | Get your project name, create, list and delete buckets, see storage and network used |
+| [Bucket Settings](/docs/storage/bucket-settings) | Set privacy, policy and CORS               |
+| [Access Keys](/docs/storage/credentials)         | Get or reset your keys                     |
+| [Sub-Users](/docs/storage/sub-users)             | Give limited access to chosen buckets      |
+| [Upload Files](/docs/storage/upload-files)       | Upload a file with the AWS CLI             |

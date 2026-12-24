@@ -1,0 +1,111 @@
+---
+/**
+ * Reusable video tutorial block. Optional `captions` adds subtitle tracks.
+ *
+ *   <VideoGuide title="Create a bucket" description="..." />                 // placeholder
+ *   <VideoGuide title="..." description="..." src="https://youtu.be/ID" />   // YouTube
+ *   <VideoGuide title="..." description="..." src="/guide-video/x.mp4" />    // video file
+ *
+ * With no (or an unsupported) `src` it shows "Video Tutorial Coming Soon".
+ */
+import { PlayCircle } from "lucide-react";
+
+import { STRINGS } from "~/lib/i18n";
+
+type VideoCaption = {
+  /** Language code, for example "en" or "km". */
+  lang: string;
+  /** Name shown in the player's captions menu. */
+  label: string;
+  /** WebVTT file, for example "/guide-video/storage/create-bucket.en.vtt". */
+  src: string;
+};
+
+type Props = {
+  title: string;
+  description?: string;
+  /** YouTube link or a .mp4/.webm/.ogg URL. Omit until the video exists. */
+  src?: string;
+  /** Optional thumbnail for video files. */
+  poster?: string;
+  /** Optional WebVTT caption files. The one matching the page language is on by default. */
+  captions?: VideoCaption[];
+};
+
+const VIDEO_FILE = /\.(mp4|webm|ogg)(\?.*)?$/i;
+
+/** Returns a privacy-friendly YouTube embed URL, or undefined. */
+function youTubeEmbedUrl(src: string): string | undefined {
+  try {
+    const url = new URL(src);
+    const host = url.hostname.replace(/^www\./, "");
+    let id: string | null = null;
+    if (host === "youtu.be") id = url.pathname.slice(1);
+    else if (host === "youtube.com" || host === "youtube-nocookie.com") {
+      if (url.pathname === "/watch") id = url.searchParams.get("v");
+      else if (url.pathname.startsWith("/embed/"))
+        id = url.pathname.split("/")[2];
+    }
+    return id && /^[\w-]{6,}$/.test(id)
+      ? `https://www.youtube-nocookie.com/embed/${id}`
+      : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+const { title, description, src, poster, captions } = Astro.props;
+const locale = Astro.locals.locale ?? "en";
+const embed = src ? youTubeEmbedUrl(src) : undefined;
+const isFile = src ? VIDEO_FILE.test(src) : false;
+---
+
+<section class="not-prose bg-card my-8 overflow-hidden rounded-xl border">
+  <div class="bg-muted relative aspect-video">
+    {
+      embed ? (
+        <iframe
+          src={embed}
+          title={title}
+          loading="lazy"
+          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+          allowfullscreen
+          class="absolute inset-0 size-full"
+        />
+      ) : isFile ? (
+        <video
+          src={src}
+          poster={poster}
+          controls
+          preload="metadata"
+          class="absolute inset-0 size-full"
+        >
+          {captions?.map((caption) => (
+            <track
+              kind="subtitles"
+              src={caption.src}
+              srclang={caption.lang}
+              label={caption.label}
+              default={caption.lang === locale}
+            />
+          ))}
+        </video>
+      ) : (
+        <div class="from-primary/10 to-primary/5 absolute inset-0 flex flex-col items-center justify-center gap-2 bg-linear-to-br">
+          <PlayCircle className="text-primary/60 size-14" />
+          <span class="text-muted-foreground text-sm font-medium">
+            {STRINGS[locale].videoSoon}
+          </span>
+        </div>
+      )
+    }
+  </div>
+  <div class="p-4">
+    <p class="font-semibold">{title}</p>
+    {
+      description && (
+        <p class="text-muted-foreground mt-1 text-sm">{description}</p>
+      )
+    }
+  </div>
+</section>

@@ -2,6 +2,11 @@
 title: Container Registry
 description: Manage the registries that stacks pull private images from.
 order: 4
+oldAnchors:
+  registry-list: list-registries
+  registry-information: get-registry
+  registry-providers: list-registry-providers
+  remove-registry: delete-registry
 ---
 
 # Container Registry
@@ -13,7 +18,7 @@ is what a service passes as `containerRegistryId` when
 All requests go to the [Run-App gateway](/docs/run-app#graphql-gateway) and need
 the [authentication headers](/docs/run-app#authentication).
 
-## Registry List
+## List Registries
 
 **Query** · `container_listContainerRegistry`
 
@@ -125,7 +130,7 @@ while the response reports `"perPage": 50`.
 
 ---
 
-## Registry Information
+## Get Registry
 
 **Query** · `container_getContainerRegistryById`
 
@@ -191,7 +196,7 @@ query Container_getContainerRegistryById($containerRegistryId: String!) {
 
 ---
 
-## Registry Providers
+## List Registry Providers
 
 **Query** · `container_listContainerRegistryProvider`
 
@@ -369,11 +374,11 @@ mutation updateRegistry($input: container_UpdateContainerRegistryInput!) {
 
 ---
 
-## Remove Registry
+## Delete Registry
 
 **Mutation** · `container_deleteContainerRegistryById`
 
-Removes a container registry.
+Deletes a container registry.
 
 ### Arguments
 

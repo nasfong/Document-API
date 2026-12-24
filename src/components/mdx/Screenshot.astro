@@ -1,0 +1,34 @@
+---
+/**
+ * A screenshot with a caption; click it for a larger view. Only the image is
+ * an island. The <figure> stays outside it because the step-list spacing in
+ * tailwind.css needs it as a direct child of the <li>.
+ */
+import { ScreenshotZoom } from "~/components/mdx/ScreenshotZoom";
+
+type Props = {
+  /** Path under /public, e.g. "/guide-img/storage/create-bucket.png". */
+  src: string;
+  alt: string;
+  caption?: string;
+};
+
+const { src, alt, caption } = Astro.props;
+---
+
+<figure class="not-prose my-6">
+  <ScreenshotZoom
+    client:visible={{ rootMargin: "300px" }}
+    src={src}
+    alt={alt}
+    caption={caption}
+    locale={Astro.locals.locale ?? "en"}
+  />
+  {
+    caption && (
+      <figcaption class="text-muted-foreground mt-2 text-center text-sm">
+        {caption}
+      </figcaption>
+    )
+  }
+</figure>

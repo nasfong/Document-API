@@ -1,10 +1,13 @@
 ---
-title: Resource & Policy
+title: Resources & Restart Policy
 description: Available CPU and memory options, and the accepted restart conditions.
 order: 3
+oldAnchors:
+  cpu--memory: list-cpu--memory-options
+  restart-conditions: list-restart-conditions
 ---
 
-# Resource & Policy
+# Resources & Restart Policy
 
 These two queries return the values accepted by a service's `resource` and
 `restartPolicy` objects when you
@@ -14,7 +17,7 @@ These two queries return the values accepted by a service's `resource` and
 All requests go to the [Run-App gateway](/docs/run-app#graphql-gateway) and need
 the [authentication headers](/docs/run-app#authentication).
 
-## CPU & Memory
+## List CPU & Memory Options
 
 **Query** · `container_listResource`
 
@@ -75,7 +78,7 @@ The query calls `container_listResource`, but the example response is keyed
 
 ---
 
-## Restart Conditions
+## List Restart Conditions
 
 **Query** · `container_listRestartPolicy`
 

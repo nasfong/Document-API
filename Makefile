@@ -4,8 +4,7 @@ TAG ?= latest
 PLATFORM ?= linux/amd64
 BUILDER ?= cloud-docs-builder
 
-# Without this, `make build` is a no-op: the react-router output directory is
-# also named `build`, so make considers the target already up to date.
+# These are commands, not files: run them even if a file has the same name.
 .PHONY: stats build run run-prod push release
 
 stats:

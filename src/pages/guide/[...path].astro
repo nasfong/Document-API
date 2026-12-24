@@ -1,0 +1,125 @@
+---
+/**
+ * Every user guide page: both versions, both languages, start pages included.
+ *
+ *   /guide/<locale>/...          current guide (v2)
+ *   /guide/legacy/<locale>/...   guide for the old dashboard (v1)
+ */
+import type { GetStaticPaths } from "astro";
+
+import DocArticle from "~/components/docs/DocArticle.astro";
+import { SectionCards } from "~/components/docs/SectionCards";
+import DocsLayout from "~/layouts/DocsLayout.astro";
+import { getGuide } from "~/lib/guide";
+import { guidePrefix, type GuideVersion } from "~/lib/guide-version";
+import { LOCALES, STRINGS, type Locale } from "~/lib/i18n";
+import type { Doc, DocSet } from "~/lib/navigation";
+
+type Props =
+  | { redirectTo: string }
+  | {
+      redirectTo?: undefined;
+      locale: Locale;
+      version: GuideVersion;
+      guide: DocSet;
+      /** Missing on the start page. */
+      doc?: Doc;
+      inOtherLocale: boolean;
+      inOtherVersion: boolean;
+    };
+
+export const getStaticPaths = (async () => {
+  const versions: GuideVersion[] = ["new", "legacy"];
+  const guides = {
+    new: { en: await getGuide("en", "new"), km: await getGuide("km", "new") },
+    legacy: {
+      en: await getGuide("en", "legacy"),
+      km: await getGuide("km", "legacy"),
+    },
+  };
+  const has = (guide: DocSet, slug: string) =>
+    guide.docs.some((doc) => doc.slug === slug);
+
+  return versions.flatMap((version) => {
+    // Route params are relative to /guide.
+    const root = version === "legacy" ? "legacy/" : "";
+
+    const pages = LOCALES.flatMap((locale) => {
+      const guide = guides[version][locale];
+      const otherLocale = guides[version][locale === "en" ? "km" : "en"];
+      const otherVersion =
+        guides[version === "new" ? "legacy" : "new"][locale];
+      return [undefined, ...guide.docs].map((doc) => ({
+        params: { path: `${root}${locale}${doc ? `/${doc.slug}` : ""}` },
+        props: {
+          locale,
+          version,
+          guide,
+          doc,
+          inOtherLocale: doc ? has(otherLocale, doc.slug) : false,
+          inOtherVersion: doc ? has(otherVersion, doc.slug) : false,
+        } as Props,
+      }));
+    });
+
+    // /guide/storage, from before the guide had languages, goes to English.
+    const redirects = guides[version].en.docs.map((doc) => ({
+      params: { path: `${root}${doc.slug}` },
+      props: {
+        redirectTo: `${guidePrefix(version)}/en/${doc.slug}`,
+      } as Props,
+    }));
+
+    return [...pages, ...redirects];
+  });
+}) satisfies GetStaticPaths;
+
+const props = Astro.props as Props;
+// 301, because Astro's static redirect page waits two seconds on a 302.
+if (props.redirectTo !== undefined) {
+  return Astro.redirect(props.redirectTo, 301);
+}
+
+const { locale, version, guide, doc, inOtherLocale, inOtherVersion } = props;
+const t = STRINGS[locale];
+const basePath = `${guidePrefix(version)}/${locale}`;
+---
+
+<DocsLayout
+  title={doc ? `${doc.title} · ${t.guideTitle}` : t.guideTitle}
+  description={doc ? doc.description : t.guideIntro}
+  sections={guide.sections}
+  basePath={basePath}
+  slug={doc?.slug}
+  guide={{ locale, version, inOtherLocale, inOtherVersion }}
+>
+  {
+    doc ? (
+      <DocArticle
+        doc={doc}
+        basePath={basePath}
+        rootLabel={t.guideRoot}
+        locale={locale}
+        isGuide
+        section={guide.getSectionTitle(doc.slug)}
+        {...guide.getAdjacentDocs(doc.slug)}
+      />
+    ) : (
+      <div lang={locale}>
+        <h1 class="text-[2rem] leading-snug font-medium">{t.guideTitle}</h1>
+        <p class="text-muted-foreground mt-3 max-w-4xl text-lg">
+          {t.guideIntro} {t.guideApiHint}{" "}
+          <a href="/docs" class="text-primary font-medium">
+            {t.guideApiLink}
+          </a>
+          .
+        </p>
+        <SectionCards
+          sections={guide.sections}
+          basePath={basePath}
+          openLabel={t.open}
+        />
+      </div>
+    )
+  }
+</DocsLayout>

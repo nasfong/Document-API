@@ -1,0 +1,133 @@
+---
+import { render } from "astro:content";
+
+import { DocBreadcrumb } from "~/components/docs/DocBreadcrumb";
+import { DocPager } from "~/components/docs/DocPager";
+import { TableOfContents } from "~/components/docs/TableOfContents";
+import { mdxComponents } from "~/components/mdx";
+import { Separator } from "~/components/ui/separator";
+import { STRINGS, type Locale } from "~/lib/i18n";
+import type { Doc, NavItem } from "~/lib/navigation";
+import { cn } from "~/lib/utils";
+
+/**
+ * Article typography. These are `prose-*` variants rather than rules in
+ * tailwind.css because they only apply to this one article wrapper; the
+ * selector-based rules that MDX-generated markup needs live in the stylesheet.
+ */
+const PROSE = [
+  // Tables, code and cards use the full width; tailwind.css keeps text lines
+  // short enough to read.
+  "docs-prose prose dark:prose-invert max-w-none",
+  // Headings: clear hierarchy, room for the sticky header when jumping.
+  // h2 is a top-level section (an API operation on the reference pages);
+  // h3 is the Arguments / Variables / Request / Response label beneath it.
+  "prose-headings:scroll-mt-24 prose-h2:mt-14 prose-h2:border-t prose-h2:border-border prose-h2:pt-10 prose-h2:text-2xl",
+  "prose-h1:text-[2rem] prose-h1:leading-10 prose-headings:font-medium",
+  "prose-h3:mt-8 prose-h3:text-sm prose-h3:uppercase prose-h3:tracking-wide",
+  "prose-h4:mt-6 prose-h4:text-base",
+  "prose-a:font-medium prose-a:text-primary hover:prose-a:opacity-80",
+  // Inline code reads as a chip, not as body text.
+  "prose-code:rounded prose-code:bg-muted prose-code:px-1.5 prose-code:py-0.5 prose-code:font-medium prose-code:text-foreground prose-code:before:content-none prose-code:after:content-none",
+  // Code block colours are in tailwind.css, with the .hljs rules.
+  "prose-pre:rounded-lg prose-pre:border",
+  // Tables: full width with visible row separation.
+  "prose-table:w-full prose-table:text-sm prose-th:font-medium prose-td:align-top",
+  "prose-blockquote:border-l-primary/40 prose-blockquote:not-italic prose-blockquote:text-muted-foreground",
+  "prose-hr:my-12 prose-hr:border-border",
+].join(" ");
+
+type Props = {
+  doc: Doc;
+  /** "/docs" or "/guide/<locale>": prefix for breadcrumb and prev/next links. */
+  basePath: string;
+  /** Breadcrumb root label. */
+  rootLabel: string;
+  locale: Locale;
+  /** Guide pages keep their title in frontmatter only. API pages write their
+   *  own `# Title` in the MDX, so they must not get a second h1. */
+  isGuide?: boolean;
+  section: string;
+  previous?: NavItem;
+  next?: NavItem;
+};
+
+const {
+  doc,
+  basePath,
+  rootLabel,
+  locale,
+  isGuide = false,
+  section,
+  previous,
+  next,
+} = Astro.props;
+const t = STRINGS[locale];
+
+// Components used inside MDX get no props from here; they read this instead.
+Astro.locals.locale = locale;
+
+const { Content, headings, remarkPluginFrontmatter } = await render(doc.entry);
+// Only h2: h3 and below would swamp the list.
+const toc = headings
+  .filter((heading) => heading.depth === 2)
+  .map((heading) => ({ id: heading.slug, text: heading.text.trim() }));
+// `operations` is set by lib/rehype-operation-layout.mjs. Those pages list
+// their contents at the top, because the code panel needs the width.
+const showToc =
+  remarkPluginFrontmatter.operations === undefined && toc.length >= 2;
+---
+
+<div class="2xl:flex 2xl:gap-12">
+  <div class="min-w-0 flex-1">
+    <DocBreadcrumb
+      basePath={basePath}
+      rootLabel={rootLabel}
+      section={section}
+      title={doc.sidebarTitle ?? doc.title}
+    />
+
+    {
+      isGuide && (
+        <h1
+          class="mb-6 text-[2rem] leading-snug font-medium"
+          lang={locale}
+        >
+          {doc.title}
+        </h1>
+      )
+    }
+
+    <article
+      class={cn(PROSE, isGuide && "docs-guide")}
+      lang={locale}
+    >
+      <Content components={mdxComponents} />
+    </article>
+
+    <Separator className="mt-14" />
+
+    <DocPager
+      basePath={basePath}
+      previous={previous}
+      next={next}
+      previousLabel={t.previous}
+      nextLabel={t.next}
+    />
+  </div>
+
+  {
+    /* Only on wide screens, where it doesn't squeeze the article. */
+    showToc && (
+      <aside class="hidden 2xl:block 2xl:w-56 2xl:shrink-0">
+        <div class="sticky top-24 py-2">
+          <TableOfContents
+            client:media="(min-width: 96rem)"
+            title={t.onThisPage}
+            headings={toc}
+          />
+        </div>
+      </aside>
+    )
+  }
+</div>

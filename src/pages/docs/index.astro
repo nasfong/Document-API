@@ -1,0 +1,36 @@
+---
+import { SectionCards } from "~/components/docs/SectionCards";
+import DocsLayout from "~/layouts/DocsLayout.astro";
+import { getDocs } from "~/lib/docs";
+
+const { sections } = await getDocs();
+---
+
+<DocsLayout
+  title="Cloud+ Service Docs"
+  description="Documentation for our Cloud+ Service."
+  sections={sections}
+  basePath="/docs"
+>
+  <div>
+    <h1 class="text-[2rem] leading-10 font-medium">Cloud+ Service Docs</h1>
+    <p class="text-muted-foreground mt-3 text-lg">
+      Guides and references for building on our Cloud+ Service.
+    </p>
+    <SectionCards
+      sections={sections.map((section) => ({
+        ...section,
+        items: section.items.map((item, index) =>
+          index === 0 && !item.description
+            ? {
+                ...item,
+                description: `Reference and guides for ${section.title}.`,
+              }
+            : item,
+        ),
+      }))}
+      basePath="/docs"
+      openLabel="Open"
+    />
+  </div>
+</DocsLayout>

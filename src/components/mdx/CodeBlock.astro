@@ -1,0 +1,124 @@
+---
+/**
+ * Replaces MDX's <pre> so every fenced block gets a header row with a language
+ * badge and a copy button. The row sits above the code rather than floating
+ * over it: a floating button permanently hid the end of a long first line,
+ * since it stays put while the code scrolls. The toolbar is a <span> because
+ * <pre> only allows phrasing content.
+ */
+import { Check, Copy, X } from "lucide-react";
+
+import { COPY_TEXT, copyButtonClass } from "~/lib/copy-button";
+
+/** Badge text per fence language. Unlisted languages show uppercased. */
+const LANGUAGE_LABELS: Record<string, string> = {
+  bash: "Bash",
+  graphql: "GraphQL",
+  http: "HTTP",
+  javascript: "JavaScript",
+  json: "JSON",
+  text: "Text",
+};
+
+const code = await Astro.slots.render("default");
+// MDX puts `language-xxx` on the <code> element, which is always first.
+const language = /^\s*<code[^>]*\blanguage-([\w-]+)/.exec(code)?.[1];
+const label =
+  language && (LANGUAGE_LABELS[language] ?? language.toUpperCase());
+---
+
+<pre {...Astro.props}><span class="docs-code-toolbar">{
+      label && <span class="docs-code-language">{label}</span>
+    }<button
+      type="button"
+      data-copy-code
+      aria-label={COPY_TEXT.idle.label}
+      title="Copy code"
+      class={copyButtonClass("idle")}
+    ><Copy className="size-3.5" aria-hidden data-icon="idle" /><Check
+        className="hidden size-3.5"
+        aria-hidden
+        data-icon="copied"
+      /><X className="hidden size-3.5" aria-hidden data-icon="failed" /><span
+        data-copy-text>{COPY_TEXT.idle.text}</span></button></span><Fragment set:html={code} /></pre>
+
+<script>
+  import {
+    COPY_TEXT,
+    copyButtonClass,
+    type CopyState,
+  } from "~/lib/copy-button";
+
+  /**
+   * The async clipboard API only exists on secure origins (https, localhost).
+   * When the site is opened over plain http, e.g. by LAN IP, fall back to a
+   * hidden textarea and the older `execCommand("copy")`.
+   */
+  async function copyText(text: string): Promise<boolean> {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        // Permission denied or document not focused: try the fallback.
+      }
+    }
+
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    let copied = false;
+    try {
+      copied = document.execCommand("copy");
+    } catch {
+      copied = false;
+    }
+    textarea.remove();
+    return copied;
+  }
+
+  function show(button: HTMLButtonElement, state: CopyState) {
+    // The icon-only button in OperationBar.astro keeps its own class and name.
+    if (button.dataset.copyCode !== "icon") {
+      button.className = copyButtonClass(state);
+      button.setAttribute("aria-label", COPY_TEXT[state].label);
+      button.querySelector("[data-copy-text]")!.textContent =
+        COPY_TEXT[state].text;
+    } else {
+      button.setAttribute(
+        "aria-label",
+        state === "idle" ? button.title : COPY_TEXT[state].label,
+      );
+    }
+    for (const icon of button.querySelectorAll<SVGElement>("[data-icon]")) {
+      icon.classList.toggle("hidden", icon.dataset.icon !== state);
+    }
+  }
+
+  const resetTimers = new WeakMap<Element, ReturnType<typeof setTimeout>>();
+
+  // One listener on the document: this script runs once, while page changes
+  // replace the buttons.
+  document.addEventListener("click", async (event) => {
+    if (!(event.target instanceof Element)) return;
+    const button =
+      event.target.closest<HTMLButtonElement>("[data-copy-code]");
+    if (!button) return;
+    // Only the <code> text, so the badge and button labels are never copied.
+    // The trailing newline that MDX adds to every block is dropped.
+    const code = button
+      .closest("pre, [data-copy-scope]")
+      ?.querySelector("code");
+    const text = (code?.textContent ?? "").replace(/\n$/, "");
+    show(button, (await copyText(text)) ? "copied" : "failed");
+    clearTimeout(resetTimers.get(button));
+    resetTimers.set(
+      button,
+      setTimeout(() => show(button, "idle"), 2000),
+    );
+  });
+</script>

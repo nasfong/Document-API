@@ -1,27 +1,29 @@
 ---
 title: Bucket Settings
-description: Privacy, policy and CORS configuration for a single bucket.
+description: Set a bucket's privacy, policy and CORS.
 order: 2
+oldAnchors:
+  get-bucket-policies: get-bucket-policy
+  upsert-bucket-policy-grant: set-bucket-policy
+  get-bucket-cors-config: get-bucket-cors
+  configure-bucket-cors: set-bucket-cors
 ---
 
 # Bucket Settings
 
-Three independent per-bucket settings, each a read/write pair. Together they
-back the **Setting** tab of a bucket's detail view.
+Each bucket has three settings. Change one without touching the others.
 
-| Concern | Read | Write |
+| Setting | Read | Write |
 | ------- | ---- | ----- |
 | [Privacy](#bucket-privacy) | `s3_getBucketPrivacy` | `s3_setBucketPrivacy` |
 | [Policy](#bucket-policy) | `s3_getBucketPolicies` | `s3_upsertBucketPolicyGrant` |
 | [CORS](#bucket-cors) | `s3_getBucketCorsConfig` | `s3_configureBucketCors` |
 
-All requests go to the [Storage gateway](/docs/storage#graphql-gateway) and need
-the [authentication headers](/docs/storage#authentication).
+Send requests to the [Storage gateway](/docs/storage#graphql-gateway) with the
+[auth headers](/docs/storage#authentication).
 
 <Note>
-The field names, types and nullability on this page are taken from the live
-schema. The **example responses are illustrative** — built from the schema shape
-with sample values, not captured from a real call.
+Responses on this page are examples, not real data.
 </Note>
 
 ---
@@ -32,7 +34,7 @@ with sample values, not captured from a real call.
 
 **Query** · `s3_getBucketPrivacy`
 
-Reads whether a bucket is private.
+Check if a bucket is private.
 
 #### Arguments
 
@@ -62,13 +64,13 @@ query getBucketPrivacy($bucketId: String!) {
 
 #### Response
 
-Returns `s3_BucketPrivacyOverview`, which is non-null.
+Returns `s3_BucketPrivacyOverview`, never `null`.
 
-| Field        | Type      | Description                |
-| ------------ | --------- | -------------------------- |
-| `bucketId`   | `String`  | Identifier of the bucket   |
-| `bucketName` | `String`  | Name of the bucket         |
-| `privacy`    | `Boolean` | Whether the bucket is private |
+| Field        | Type      | Description                       |
+| ------------ | --------- | --------------------------------- |
+| `bucketId`   | `String`  | Bucket ID                         |
+| `bucketName` | `String`  | Bucket name                       |
+| `privacy`    | `Boolean` | `true` = private, `false` = public |
 
 ```json
 {
@@ -88,7 +90,7 @@ Returns `s3_BucketPrivacyOverview`, which is non-null.
 
 **Mutation** · `s3_setBucketPrivacy`
 
-Sets whether a bucket is private.
+Make a bucket private or public.
 
 #### Arguments
 
@@ -101,7 +103,7 @@ Sets whether a bucket is private.
 | Field      | Type      | Required | Description                   |
 | ---------- | --------- | -------- | ----------------------------- |
 | `bucketId` | `String`  | Yes      | Bucket to change              |
-| `privacy`  | `Boolean` | Yes      | `true` makes the bucket private |
+| `privacy`  | `Boolean` | Yes      | `true` = private, `false` = public |
 
 #### Variables
 
@@ -147,11 +149,11 @@ mutation setBucketPrivacy($input: s3_SetBucketPrivacyInput!) {
 
 ## Bucket Policy
 
-### Get Bucket Policies
+### Get Bucket Policy
 
 **Query** · `s3_getBucketPolicies`
 
-Reads the bucket's policy document.
+Get a bucket's policy: the JSON rules for who can do what.
 
 #### Arguments
 
@@ -182,17 +184,16 @@ query getBucketPolicies($bucketId: String!) {
 
 #### Response
 
-| Field          | Type            | Description                      |
-| -------------- | --------------- | -------------------------------- |
-| `id`           | `ID`            | Policy record identifier         |
-| `bucketPolicy` | `s3_JSONObject` | The policy document, always present |
-| `createdAt`    | `Float`         | Creation timestamp               |
-| `updatedAt`    | `Float`         | Last update timestamp            |
+| Field          | Type            | Description              |
+| -------------- | --------------- | ------------------------ |
+| `id`           | `ID`            | Policy ID                |
+| `bucketPolicy` | `s3_JSONObject` | The policy, never `null` |
+| `createdAt`    | `Float`         | Created time             |
+| `updatedAt`    | `Float`         | Last updated time        |
 
 <Note>
-The query itself is nullable — it returns `null` when the bucket has no policy
-set. `bucketPolicy` is the `s3_JSONObject` scalar, so the schema does not
-constrain the document's shape; it is arbitrary JSON.
+No policy set? The whole result is `null`. `bucketPolicy` can be any JSON: the
+gateway schema doesn't define its shape.
 </Note>
 
 ```json
@@ -213,11 +214,11 @@ constrain the document's shape; it is arbitrary JSON.
 
 ---
 
-### Upsert Bucket Policy Grant
+### Set Bucket Policy
 
 **Mutation** · `s3_upsertBucketPolicyGrant`
 
-Creates or replaces the bucket's policy document.
+Add a policy, or replace the current one.
 
 #### Arguments
 
@@ -230,7 +231,7 @@ Creates or replaces the bucket's policy document.
 | Field          | Type            | Required | Description          |
 | -------------- | --------------- | -------- | -------------------- |
 | `bucketId`     | `String`        | Yes      | Bucket to change     |
-| `bucketPolicy` | `s3_JSONObject` | Yes      | The policy document  |
+| `bucketPolicy` | `s3_JSONObject` | Yes      | The policy, as JSON  |
 
 #### Variables
 
@@ -279,11 +280,11 @@ mutation upsertBucketPolicyGrant($input: s3_UpsertBucketPolicyGrantInput!) {
 
 ## Bucket CORS
 
-### Get Bucket CORS Config
+### Get Bucket CORS
 
 **Query** · `s3_getBucketCorsConfig`
 
-Reads the bucket's CORS rules.
+Get a bucket's CORS rules: which websites can use its files.
 
 #### Arguments
 
@@ -321,27 +322,26 @@ query getBucketCorsConfig($bucketId: String!) {
 
 #### Response
 
-| Field       | Type                  | Description                      |
-| ----------- | --------------------- | -------------------------------- |
-| `id`        | `ID`                  | CORS record identifier           |
-| `bucketId`  | `ID`                  | Identifier of the bucket         |
-| `cors`      | `[s3_BucketCorsRule]` | The rules — nullable             |
-| `createdAt` | `Float`               | Creation timestamp               |
-| `updatedAt` | `Float`               | Last update timestamp            |
+| Field       | Type                  | Description              |
+| ----------- | --------------------- | ------------------------ |
+| `id`        | `ID`                  | CORS config ID           |
+| `bucketId`  | `ID`                  | Bucket ID                |
+| `cors`      | `[s3_BucketCorsRule]` | The rules, can be `null` |
+| `createdAt` | `Float`               | Created time             |
+| `updatedAt` | `Float`               | Last updated time        |
 
 #### `s3_BucketCorsRule`
 
-| Field            | Type       | Required | Description                        |
-| ---------------- | ---------- | -------- | ---------------------------------- |
-| `origins`        | `[String]` | Yes      | Allowed origins                    |
-| `allowedMethods` | `[String]` | Yes      | Allowed HTTP methods               |
-| `allowedHeaders` | `[String]` | No       | Allowed request headers            |
-| `exposeHeaders`  | `[String]` | No       | Response headers exposed to the browser |
-| `maxAgeSeconds`  | `Float`    | No       | Preflight cache lifetime           |
+| Field            | Type       | Required | Description                         |
+| ---------------- | ---------- | -------- | ----------------------------------- |
+| `origins`        | `[String]` | Yes      | Websites allowed to use the bucket  |
+| `allowedMethods` | `[String]` | Yes      | Allowed HTTP methods                |
+| `allowedHeaders` | `[String]` | No       | Allowed request headers             |
+| `exposeHeaders`  | `[String]` | No       | Response headers the browser can read |
+| `maxAgeSeconds`  | `Float`    | No       | How long browsers cache the CORS check, in seconds |
 
 <Note>
-The query is nullable — it returns `null` when the bucket has no CORS
-configuration.
+No CORS set? The whole result is `null`.
 </Note>
 
 ```json
@@ -368,11 +368,11 @@ configuration.
 
 ---
 
-### Configure Bucket CORS
+### Set Bucket CORS
 
 **Mutation** · `s3_configureBucketCors`
 
-Replaces the bucket's CORS rules.
+Replace a bucket's CORS rules.
 
 #### Arguments
 
@@ -391,15 +391,14 @@ Replaces the bucket's CORS rules.
 
 | Field            | Type       | Required | Description                        |
 | ---------------- | ---------- | -------- | ---------------------------------- |
-| `origins`        | `[String]` | Yes      | Allowed origins                    |
+| `origins`        | `[String]` | Yes      | Websites allowed to use the bucket |
 | `allowedMethods` | `[String]` | Yes      | Allowed HTTP methods               |
 | `allowedHeaders` | `[String]` | No       | Allowed request headers            |
-| `exposeHeaders`  | `[String]` | No       | Response headers exposed to the browser |
-| `maxAgeSeconds`  | `Int`      | No       | Preflight cache lifetime           |
+| `exposeHeaders`  | `[String]` | No       | Response headers the browser can read |
+| `maxAgeSeconds`  | `Int`      | No       | How long browsers cache the CORS check, in seconds |
 
 <Warning>
-`maxAgeSeconds` is an `Int` on the input but a `Float` on the response
-(`s3_BucketCorsRule`). Both are reproduced from the schema as-is.
+You send `maxAgeSeconds` as an `Int`, but it comes back as a `Float`.
 </Warning>
 
 #### Variables
@@ -443,8 +442,8 @@ mutation configureBucketCors($input: s3_ConfigureBucketCorsInput!) {
 
 #### Response
 
-Returns `s3_BucketCorsConfigResponse`, the same shape as
-[Get Bucket CORS Config](#get-bucket-cors-config), and is non-null here.
+Returns `s3_BucketCorsConfigResponse`, same as
+[Get Bucket CORS](#get-bucket-cors), but never `null`.
 
 ```json
 {

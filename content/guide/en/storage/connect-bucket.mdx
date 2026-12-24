@@ -4,7 +4,7 @@ description: Upload a file to your bucket from a Node.js program.
 order: 7
 ---
 
-Your bucket is S3-compatible, so you can use the standard AWS SDK. This example uploads a file with Node.js.
+Upload a file with Node.js and the standard AWS SDK. It works because your bucket is S3-compatible.
 
 ## Before you start
 
@@ -12,12 +12,12 @@ Your bucket is S3-compatible, so you can use the standard AWS SDK. This example 
 - Your **Access Key** and **Secret Key** from the **Access Keys** panel on the Storage page, or a sub-user's keys from [User Management](/guide/en/storage/users).
 - [Node.js](https://nodejs.org) installed.
 
-<Warning>Keep your keys out of your code and out of version control. The steps below store them in a `.env` file.</Warning>
+<Warning>Never put keys in your code or in version control. Here they go in a `.env` file, so don't commit that file.</Warning>
 
 ## Find your keys and your bucket address
 
 1. In the left menu, click **Storage**, then **Buckets**.
-2. In the **Access Keys** panel on the right, click the eye icon to show a key, or the copy icon to copy it. Do this for **Access Key** and **Secret Key**.
+2. In the **Access Keys** panel on the right, copy your **Access Key** and **Secret Key**. The eye icon shows a key.
 
    <Screenshot
      src="/guide-img/storage/access-keys.webp"
@@ -25,7 +25,7 @@ Your bucket is S3-compatible, so you can use the standard AWS SDK. This example 
      caption="The keys are hidden until you click the eye icon."
    />
 
-3. On the **Bucket** tab, the **URL** column shows the address of each bucket. Click the copy icon next to it to copy it.
+3. On the **Bucket** tab, copy your bucket's address from the **URL** column.
 
    <Screenshot
      src="/guide-img/storage/bucket-url-copy.webp"
@@ -42,7 +42,7 @@ Your bucket is S3-compatible, so you can use the standard AWS SDK. This example 
 
 ## Steps
 
-Run the commands in a terminal, in the folder where you keep your project.
+Run the commands in a terminal, inside your project folder.
 
 ### 1. Create `package.json`
 
@@ -124,11 +124,11 @@ console.log("Upload successful:", result);
 node uploadFile.js
 ```
 
-When it works you see `Upload successful`. Open your bucket in the Storage console to see the file under `uploads/`.
+You'll see `Upload successful`. Your file is in the Storage console, under `uploads/`.
 
-<Note>If you see an error such as access denied or a wrong key, check the keys in `.env` first. They must have no spaces before or after. If the keys are right, see [Troubleshooting](/guide/en/help/troubleshooting).</Note>
+<Note>**Access denied or wrong key?** Check the keys in `.env`, with no spaces before or after. Still stuck? See [Troubleshooting](/guide/en/help/troubleshooting).</Note>
 
-<Note>The `S3_ENDPOINT` in this example is the Storage address used in this guide. Compare it with the URL shown next to your bucket on the **Bucket** tab, and use that address if it differs.</Note>
+<Note>**Different address?** If your bucket's URL on the **Bucket** tab doesn't match `S3_ENDPOINT`, use the address from that URL.</Note>
 
 ## Related guides
 

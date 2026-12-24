@@ -1,7 +1,7 @@
 node_modules
-build
-.react-router
-.cache
+dist
+.astro
+drafts
 .git
 .gitignore
 .DS_Store
@@ -10,8 +10,7 @@ build
 Dockerfile
 .dockerignore
 docker-compose.yml
-docker/
 Makefile
-README.md
 CLAUDE.md
+README.md
 npm-debug.log*

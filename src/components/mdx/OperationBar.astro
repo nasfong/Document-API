@@ -1,0 +1,33 @@
+---
+/**
+ * The type and name of a GraphQL operation, with a button that copies the
+ * name. Inserted by lib/rehype-operation-layout.mjs; pages don't use it
+ * directly. The script in CodeBlock.astro handles the click.
+ */
+import { Check, Copy, X } from "lucide-react";
+
+type Props = { type: string; name: string };
+
+const { type, name } = Astro.props;
+---
+
+<div class="docs-op-bar not-prose" data-copy-scope>
+  <span class:list={["docs-op-badge", `docs-op-badge-${type.toLowerCase()}`]}
+    >{type}</span
+  >
+  {/* The slot is the rest of the line, such as "(KHR) or `other` (BG)". */}
+  <span class="min-w-0 flex-1 text-sm wrap-anywhere"
+    ><code class="font-mono">{name}</code><slot /></span
+  >
+  <button
+    type="button"
+    data-copy-code="icon"
+    aria-label="Copy operation name"
+    title="Copy operation name"
+    class="docs-op-copy"
+  >
+    <Copy className="size-4" aria-hidden data-icon="idle" />
+    <Check className="hidden size-4" aria-hidden data-icon="copied" />
+    <X className="hidden size-4" aria-hidden data-icon="failed" />
+  </button>
+</div>

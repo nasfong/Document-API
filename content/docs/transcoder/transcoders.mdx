@@ -1,7 +1,9 @@
 ---
 title: Transcoders
-description: Create, list, inspect, update and remove transcoders.
+description: Create, list, inspect, update and delete transcoders.
 order: 1
+oldAnchors:
+  remove-transcoder: delete-transcoder
 ---
 
 # Transcoders
@@ -524,11 +526,11 @@ mutation S3_updateTranscoder($subscriptionId: String!, $input: s3_UpdateTranscod
 
 ---
 
-## Remove Transcoder
+## Delete Transcoder
 
 **Mutation** · `s3_deleteTranscoderById`
 
-Removes a transcoder.
+Deletes a transcoder.
 
 <Note>
 Called by the Stream console's transcoder list. Not called by the Cloud+

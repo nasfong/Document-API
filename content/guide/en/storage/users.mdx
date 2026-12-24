@@ -4,14 +4,14 @@ description: Give other people or apps limited access to specific buckets.
 order: 5
 ---
 
-A **sub-user** gets its own access key with limited permissions on the buckets you choose. Use sub-users so you don't have to share your main keys.
+A **sub-user** has its own keys and can only use the buckets you pick. That way you never share your main keys.
 
 ## See your sub-users
 
 1. In the left menu, click **Storage**, then **Buckets**.
 2. Click the **User Management** tab.
 
-The table lists each sub-user with its **Name**, its **Bucket Access** (each bucket with its permission, for example **Read Only**), and a **View Keys** button. When there are more buckets than fit, click **+N more** to see the rest. Use the search box to find a user by name.
+You'll see each sub-user's **Name**, **Bucket Access** (its buckets and permissions) and a **View Keys** button. Click **+N more** to see the rest of its buckets. Use the search box to find someone by name.
 
 <Screenshot
   src="/guide-img/storage/user-management.webp"
@@ -19,14 +19,14 @@ The table lists each sub-user with its **Name**, its **Bucket Access** (each buc
   caption="The User Management tab."
 />
 
-The permission levels are **read-only**, **write-only**, **read-write** and **full-access**.
+Permissions: **read-only**, **write-only**, **read-write** or **full-access**.
 
 ## Add a sub-user
 
 1. On the **User Management** tab, click **Create User**.
 2. In the **Add User** panel, enter an **Access Key Name**.
-3. Click **Bucket** and select a bucket from the list. It appears under **Bucket Access**.
-4. Choose its **Permission**. Repeat steps 3 and 4 for other buckets. Click the bin icon to remove a bucket.
+3. Click **Bucket** and pick one. It shows up under **Bucket Access**.
+4. Choose its **Permission**. Repeat steps 3 and 4 to add more. Click the bin icon to remove one.
 5. Click **Create User**.
 
 <Screenshot
@@ -35,13 +35,14 @@ The permission levels are **read-only**, **write-only**, **read-write** and **fu
   caption="Add a sub-user and choose which buckets it can use."
 />
 
-<Warning>Treat each key like a password. Anyone who has it can use the permissions you gave it.</Warning>
+<Warning>A key is like a password. Anyone who has it gets the same access.</Warning>
 
 ## See, replace, edit or delete a sub-user's keys
 
-- **View Keys**: opens **Access Keys** with the sub-user's **Access Key** and **Secret Key**. **Regenerate Key** then **Replace Keys** makes a new pair; the old pair stops working at once.
-- **Edit**: click the **three dots** under **Action**, then **Edit**. You can change the buckets and permissions, but not the name. Click **Save Changes**.
-- **Delete**: click the **three dots**, then **Delete**. Type the sub-user's name and click **Delete sub user**. The sub-user loses access to all buckets immediately, and this cannot be undone.
+- **See keys**: click **View Keys**.
+- **Replace keys**: in **View Keys**, click **Regenerate Key**, then **Replace Keys**. The old keys stop working at once.
+- **Edit**: click the **three dots** under **Action**, then **Edit**. Change the buckets or permissions (not the name), then click **Save Changes**.
+- **Delete**: click the **three dots**, then **Delete**. Type the sub-user's name and click **Delete sub user**. It loses access right away, and there's no undo.
 
 ## Related guides
 

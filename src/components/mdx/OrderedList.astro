@@ -1,0 +1,19 @@
+---
+/**
+ * In a guide a numbered list is drawn as step tiles (`.docs-guide > ol` in
+ * tailwind.css). Some lists carry on after a table or screenshot, so the
+ * counter begins at `start`. `role` keeps Safari announcing it as a list.
+ */
+type Props = { start?: number };
+
+const { start = 1, ...rest } = Astro.props;
+---
+
+<ol
+  role="list"
+  start={start}
+  style={`counter-reset: step ${start - 1}`}
+  {...rest}
+>
+  <slot />
+</ol>

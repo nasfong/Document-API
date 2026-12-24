@@ -1,0 +1,222 @@
+---
+/**
+ * Header, sidebar and mobile sheet shared by the API docs and the user guide.
+ * The two tabs sit in the header from `md` up; below that they move into the
+ * sheet and a full-width strip above the article.
+ */
+import { CloudCog } from "lucide-react";
+
+import { DocsSearch } from "~/components/docs/DocsSearch";
+import { DocsTabs } from "~/components/docs/DocsTabs";
+import { LanguageSwitch } from "~/components/docs/LanguageSwitch";
+import { MobileNav } from "~/components/docs/MobileNav";
+import { Sidebar } from "~/components/docs/Sidebar";
+import { ThemeToggle } from "~/components/docs/ThemeToggle";
+import { VersionSwitch } from "~/components/docs/VersionSwitch";
+import { Separator } from "~/components/ui/separator";
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import { guidePrefix, type GuideVersion } from "~/lib/guide-version";
+import { STRINGS, type Locale } from "~/lib/i18n";
+import type { NavSection } from "~/lib/navigation";
+
+/** Same in both sections, so the header does not move when you switch. */
+const BRAND = "Cloud+ Docs";
+
+type Props = {
+  title: string;
+  description?: string;
+  sections: NavSection[];
+  /** "/docs" or "/guide/<locale>". */
+  basePath: string;
+  /** Page within `basePath`. Empty on the start page. */
+  slug?: string;
+  /** List the open page's API operations in the sidebar. */
+  showOperations?: boolean;
+  /** Set for the user guide, which has language and version switches. */
+  guide?: {
+    locale: Locale;
+    version: GuideVersion;
+    /** Whether the current page exists in the other language / version. */
+    inOtherLocale: boolean;
+    inOtherVersion: boolean;
+  };
+};
+
+const {
+  title,
+  description,
+  sections,
+  basePath,
+  slug = "",
+  showOperations = true,
+  guide,
+} = Astro.props;
+
+const pathname = slug ? `${basePath}/${slug}` : basePath;
+const prefix = guidePrefix(guide?.version ?? "new");
+const guideHref = `${prefix}/${guide?.locale ?? "en"}`;
+const t = STRINGS[guide?.locale ?? "en"];
+
+// Leave what the menus don't show out of the page: the descriptions, and the
+// operations of every page but the open one.
+const navSections = sections.map((section) => ({
+  title: section.title,
+  items: section.items.map((item) => ({
+    title: item.sidebarTitle ?? item.title,
+    slug: item.slug,
+    operations:
+      item.slug === slug && showOperations ? item.operations : undefined,
+  })),
+}));
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="min-h-full" lang={guide?.locale}>
+    <header
+      style="view-transition-name: docs-header"
+      class="bg-card sticky top-0 z-50 w-full border-b bg-(image:--page-glow) bg-no-repeat"
+    >
+      <div class="mx-auto flex h-16 max-w-384 items-center gap-3 px-4 sm:px-6">
+        <MobileNav
+          client:media="(width < 64rem)"
+          brand={BRAND}
+          sections={navSections}
+          basePath={basePath}
+          pathname={pathname}
+          guideHref={guideHref}
+          guide={guide && { ...guide, prefix, slug }}
+        />
+
+        <a href={basePath} class="flex shrink-0 items-center gap-2">
+          <CloudCog className="text-primary size-5" />
+          <span class="font-semibold max-md:inline md:hidden lg:inline">
+            {BRAND}
+          </span>
+        </a>
+
+        <DocsTabs
+          className="ml-4 hidden md:flex"
+          pathname={pathname}
+          guideHref={guideHref}
+        />
+
+        <div class="flex flex-1 items-center justify-end gap-2">
+          {/* `transition:persist` keeps these two running across page changes
+              instead of starting them again. */}
+          <DocsSearch
+            client:load
+            transition:persist="docs-search"
+            sections={sections}
+            basePath={basePath}
+            locale={guide?.locale ?? "en"}
+          />
+          {
+            guide ? (
+              <>
+                <VersionSwitch
+                  version={guide.version}
+                  locale={guide.locale}
+                  slug={slug}
+                  inOtherVersion={guide.inOtherVersion}
+                  className="hidden xl:flex"
+                />
+                <LanguageSwitch
+                  locale={guide.locale}
+                  slug={slug}
+                  inOtherLocale={guide.inOtherLocale}
+                  prefix={prefix}
+                  className="hidden sm:flex"
+                />
+              </>
+            ) : (
+              // Invisible copy of the switches: keeps search and the theme
+              // button in the same place on both sections.
+              <div
+                aria-hidden="true"
+                inert
+                class="pointer-events-none hidden items-center gap-2 opacity-0 sm:flex"
+              >
+                <VersionSwitch
+                  version="new"
+                  locale="en"
+                  className="hidden xl:flex"
+                />
+                <LanguageSwitch locale="en" />
+              </div>
+            )
+          }
+          <Separator orientation="vertical" className="hidden h-6 sm:block" />
+          <ThemeToggle client:load transition:persist="theme-toggle" />
+        </div>
+      </div>
+    </header>
+
+    {/* Same width as the header row above. */}
+    <div class="mx-auto max-w-384 px-4 sm:px-6 lg:flex lg:gap-8 xl:gap-12">
+      <aside class="hidden lg:block lg:w-64 lg:shrink-0">
+        {/* BaseLayout.astro finds the sidebar by `data-sidebar` and keeps its
+            scroll position between pages. */}
+        <div class="sticky top-16" data-sidebar={basePath}>
+          {/* Persisted, so a click only moves the highlight. Replacing it made
+              the scrollbar and the clicked item flicker. */}
+          <Sidebar
+            client:media="(min-width: 64rem)"
+            transition:persist={`sidebar-${basePath}`}
+            sections={navSections}
+            basePath={basePath}
+            pathname={pathname}
+          />
+        </div>
+      </aside>
+
+      <main class="min-w-0 flex-1 py-10">
+        <DocsTabs
+          className="mb-6 md:hidden"
+          pathname={pathname}
+          guideHref={guideHref}
+        />
+        {
+          guide && (
+            <div class="mb-6 flex flex-wrap gap-2 xl:hidden">
+              <LanguageSwitch
+                locale={guide.locale}
+                slug={slug}
+                inOtherLocale={guide.inOtherLocale}
+                prefix={prefix}
+                className="w-fit sm:hidden"
+              />
+              <VersionSwitch
+                version={guide.version}
+                locale={guide.locale}
+                slug={slug}
+                inOtherVersion={guide.inOtherVersion}
+                className="w-fit"
+              />
+            </div>
+          )
+        }
+        {/* Shown on every legacy page: it describes the old dashboard. */}
+        {
+          guide?.version === "legacy" && (
+            <div
+              role="note"
+              class="border-warning/40 bg-warning-bg mb-8 flex flex-col gap-1 rounded-lg border px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+            >
+              <p>
+                <strong class="font-semibold">{t.legacyBannerTitle}</strong>{" "}
+                <span class="text-muted-foreground">{t.legacyBannerBody}</span>
+              </p>
+              <a
+                href={`/guide/${guide.locale}${slug && guide.inOtherVersion ? `/${slug}` : ""}`}
+                class="text-primary shrink-0 font-medium"
+              >
+                {t.legacyBannerLink} →
+              </a>
+            </div>
+          )
+        }
+        <slot />
+      </main>
+    </div>
+  </div>
+</BaseLayout>

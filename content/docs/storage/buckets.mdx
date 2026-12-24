@@ -1,23 +1,68 @@
 ---
-title: Buckets
-description: Create, list and delete S3 buckets.
+title: Buckets & Usage
+description: Create, list and delete S3 buckets, and see how much storage and network you've used.
 order: 1
+oldAnchors:
+  bucket-usage: get-storage-usage
 ---
 
-# Buckets
+# Buckets & Usage
 
-A bucket is a named container for objects. Bucket names are unique across S3
-and each bucket belongs to a project — see
-[Project Name](/docs/storage/credentials#project-name) for how to read yours.
+A bucket is like a folder for your files in the cloud. Its name must be unique across
+S3, and it belongs to a project
+([find your project name](#get-project-name)).
 
-All requests go to the [Storage gateway](/docs/storage#graphql-gateway) and need
-the [authentication headers](/docs/storage#authentication).
+Send requests to the [Storage gateway](/docs/storage#graphql-gateway) with the
+[auth headers](/docs/storage#authentication).
+
+## Get Project Name
+
+**Query** · `s3_getUserProject`
+
+Get your project. Use its `projectName` to
+[create a bucket](#create-bucket).
+
+### Arguments
+
+| Name          | Type     | Required | Description                    |
+| ------------- | -------- | -------- | ------------------------------ |
+| `serviceCode` | `String` | No       | Not used by the Cloud+ console |
+
+### Request
+
+```graphql
+query S3_getUserProject {
+  s3_getUserProject {
+    id
+    mysabayUserId
+    projectName
+    serviceCode
+  }
+}
+```
+
+### Response
+
+```json
+{
+  "data": {
+    "s3_getUserProject": {
+      "id": "668399575535cd7a8efcbc9f",
+      "mysabayUserId": 39555695,
+      "projectName": "Sell-Product Project",
+      "serviceCode": "String"
+    }
+  }
+}
+```
+
+---
 
 ## Create Bucket
 
 **Mutation** · `s3_createBucket`
 
-Creates a bucket.
+Make a new bucket.
 
 ### Arguments
 
@@ -27,26 +72,24 @@ Creates a bucket.
 
 ### `input`
 
-| Field         | Type     | Required | Description                                         |
-| ------------- | -------- | -------- | --------------------------------------------------- |
-| `bucketName`  | `String` | Yes      | The name of the bucket and it is unique across s3   |
-| `projectName` | `String` | Yes      | The name of the project                             |
+| Field         | Type     | Required | Description                |
+| ------------- | -------- | -------- | -------------------------- |
+| `bucketName`  | `String` | Yes      | Bucket name, unique across S3 |
+| `projectName` | `String` | Yes      | Your project name          |
 
 <Note>
-An earlier source named this field `name` in the argument list while its sample
-sent `bucketName`. The verified source settles it as `bucketName`, checked
-against the frontend and the gateway schema (`s3_BucketInput.bucketName:
-String!`). The bucket's name comes back as `name` in the response.
+Send `bucketName`, but read `name` in the response. Older docs used `name` for
+both.
 </Note>
 
-<Note>
-The web app validates the bucket name before sending it: 3–63 characters, only
-lowercase letters, numbers, dots and hyphens, starting and ending with a letter
-or number. The Project Name field is pre-filled from
-[Project Name](/docs/storage/credentials#project-name). Both values are
-trimmed. The Create button is disabled once the bucket count reaches the plan's
-`maxBucketLimit` (unless `isMaxBucketUnlimited`).
-</Note>
+**Name rules** (checked by the Cloud+ console):
+
+- 3–63 characters
+- Lowercase letters, numbers, dots and hyphens only
+- Starts and ends with a letter or number
+
+The console also stops you at your plan's `maxBucketLimit`, unless
+`isMaxBucketUnlimited` is on.
 
 ### Variables
 
@@ -90,9 +133,8 @@ mutation S3_createBucket($input: s3_BucketInput!) {
 ```
 
 <Note>
-The source sample shows the type (`Boolean`) rather than a value for `privacy`.
-See [Bucket Privacy](/docs/storage/bucket-settings#get-bucket-privacy) for what
-`true` and `false` mean.
+`privacy` is `true` (private) or `false` (public). The sample only shows its
+type. See [Bucket Privacy](/docs/storage/bucket-settings#get-bucket-privacy).
 </Note>
 
 ---
@@ -101,18 +143,18 @@ See [Bucket Privacy](/docs/storage/bucket-settings#get-bucket-privacy) for what
 
 **Query** · `s3_getUserBuckets`
 
-Returns the buckets belonging to the authenticated user.
+Get all your buckets.
 
 ### Arguments
 
-| Name          | Type     | Required | Description                 |
-| ------------- | -------- | -------- | --------------------------- |
-| `serviceCode` | `String` | No       | Not sent by the web app     |
+| Name          | Type     | Required | Description                    |
+| ------------- | -------- | -------- | ------------------------------ |
+| `serviceCode` | `String` | No       | Not used by the Cloud+ console |
 
 <Note>
-The bucket `id` returned here is the `bucketId` used by every
-[bucket setting](/docs/storage/bucket-settings) and by
-[sub-user bucket access](/docs/storage/sub-users).
+Save the `id`. It's the `bucketId` you need for
+[bucket settings](/docs/storage/bucket-settings) and
+[sub-users](/docs/storage/sub-users).
 </Note>
 
 ### Request
@@ -155,25 +197,20 @@ query S3_getUserBuckets {
 
 **Mutation** · `s3_deleteBucket`
 
-Deletes a bucket.
+Delete a bucket. It worked only if `success` is `true`.
 
 ### Arguments
 
-| Name    | Type             | Required | Description                     |
-| ------- | ---------------- | -------- | ------------------------------- |
-| `input` | `s3_BucketInput` | Yes      | Identifies the bucket to delete |
+| Name    | Type             | Required | Description      |
+| ------- | ---------------- | -------- | ---------------- |
+| `input` | `s3_BucketInput` | Yes      | Bucket to delete |
 
 ### `input`
 
-| Field         | Type     | Required | Description             |
-| ------------- | -------- | -------- | ----------------------- |
-| `bucketName`  | `String` | Yes      | The name of the bucket  |
-| `projectName` | `String` | Yes      | The name of the project |
-
-<Note>
-The web app's delete dialog closes and refetches the bucket list only when
-`success` is `true`.
-</Note>
+| Field         | Type     | Required | Description       |
+| ------------- | -------- | -------- | ----------------- |
+| `bucketName`  | `String` | Yes      | Bucket name       |
+| `projectName` | `String` | Yes      | Your project name |
 
 ### Variables
 
@@ -209,3 +246,83 @@ mutation S3_deleteBucket($input: s3_BucketInput!) {
   }
 }
 ```
+
+---
+
+## Get Storage Usage
+
+**Query** · `sb_summaryUsageByUser`
+
+See how much storage and network you've used.
+
+<Note>
+This one starts with `sb_`, not `s3_`, because it belongs to
+[Subscriptions](/docs/subscriptions).
+</Note>
+
+### Arguments
+
+| Name     | Type                    | Required | Description  |
+| -------- | ----------------------- | -------- | ------------ |
+| `filter` | `sb_FilterSummaryInput` | Yes      | Usage filter |
+
+### `filter`
+
+| Field            | Type                 | Required | Description                              |
+| ---------------- | -------------------- | -------- | ---------------------------------------- |
+| `serviceCode`    | `String`             | Yes      | Service code. Use `cloud_s3` for Storage |
+| `subscriptionId` | `String`             | No       | Your `cloud_s3` subscription ID          |
+| `productIds`     | `[String!]`          | No       | Not used by the Cloud+ console           |
+| `usageDate`      | `sb_FilterDateInput` | No       | Not used by the Cloud+ console           |
+
+<Note>
+`subscriptionId` is optional. Older docs marked it as required.
+</Note>
+
+### `usageDate`
+
+| Field       | Type     | Required | Description |
+| ----------- | -------- | -------- | ----------- |
+| `startDate` | `String` | Yes      | Start date  |
+| `endDate`   | `String` | Yes      | End date    |
+
+### Variables
+
+```json
+{
+  "filter": {
+    "subscriptionId": "668398e88c6179ed139a19b7",
+    "serviceCode": "cloud_s3"
+  }
+}
+```
+
+### Request
+
+```graphql
+query Sb_summaryUsageByUser($filter: sb_FilterSummaryInput!) {
+  sb_summaryUsageByUser(filter: $filter) {
+    totalNetwork
+    totalStorage
+  }
+}
+```
+
+### Response
+
+```json
+{
+  "data": {
+    "sb_summaryUsageByUser": {
+      "totalNetwork": 0,
+      "totalStorage": 0
+    }
+  }
+}
+```
+
+<Note>
+Returns `sb_SummaryDataUsageByUserResponse`. It also has `totalCpu` and
+`totalMemory` (`Float`). The units of `totalNetwork` and `totalStorage` aren't
+documented yet.
+</Note>

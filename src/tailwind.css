@@ -1,0 +1,642 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@import "tw-animate-css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist/wght-italic.css";
+@import "@fontsource-variable/geist-mono";
+@import "@fontsource-variable/kantumruy-pro";
+
+/* Tailwind v4 has no `darkMode: "class"` config option — this declares the
+ * variant instead. `.dark` is toggled on <html> by the theme switcher. */
+@custom-variant dark (&:is(.dark *));
+
+/* Content detection is automatic in v4, but MDX lives outside the module graph
+ * Tailwind can see, so the docs source has to be pointed at explicitly. */
+@source "../content/**/*.mdx";
+
+/* ---------------------------------------------------------------------------
+ * shadcn design tokens.
+ *
+ * `:root` / `.dark` hold the raw values; the `@theme inline` block below is
+ * what turns them into utilities (`bg-background`, `text-muted-foreground`).
+ * ------------------------------------------------------------------------ */
+
+:root {
+  --radius: 0.625rem;
+
+  /* Light colours follow the ABA PayWay developer docs
+   * (developer.payway.com.kh): white, slate text and borders, a soft glow in
+   * the top right corner. The primary blue is Cloud+'s own. */
+  --background: #ffffff;
+  --foreground: #344054;
+  --card: #ffffff;
+  --card-foreground: #344054;
+  --popover: #ffffff;
+  --popover-foreground: #344054;
+  --primary: oklch(0.52 0.13 240.5);
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #344054;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #ebf5fc;
+  --accent-foreground: oklch(0.52 0.13 240.5);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: oklch(0.52 0.13 240.5);
+  --warning: #f79009;
+  --warning-bg: #fef6ec;
+  /* Painted by the page and again by the opaque header, which starts at the
+   * same corner, so the two line up. */
+  --page-glow:
+    radial-gradient(min(52rem, 75vw) 27rem at 94% 3rem, #fdebf7, transparent 72%),
+    radial-gradient(min(44rem, 60vw) 20rem at 56% -5rem, #e3f2fc, transparent 72%);
+
+  /* Code blocks are dark in both themes, each with its own shades. */
+  --code: #0d1117;
+  --code-bar: #161b22;
+  --code-border: #21262d;
+  --code-hover: #21262d;
+  --code-foreground: #e1e4e8;
+  --code-muted: #8b949e;
+  --code-key: #79b8ff;
+  --code-string: #9ecbff;
+}
+
+/* Dark colours from the Cloud+ Docs design. */
+.dark {
+  --background: #07141d;
+  --foreground: #e4eff6;
+  --card: #0d1f2b;
+  --card-foreground: #e4eff6;
+  --popover: #0d1f2b;
+  --popover-foreground: #e4eff6;
+  --primary: #46bbf2;
+  --primary-foreground: #04202f;
+  --secondary: #132a39;
+  --secondary-foreground: #e4eff6;
+  --muted: #132a39;
+  --muted-foreground: #a0b6c5;
+  --accent: #12364b;
+  --accent-foreground: #9adbfa;
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: #21394a;
+  --input: #6b8799;
+  --ring: #46bbf2;
+  --warning: #f6be78;
+  --warning-bg: #33260f;
+  --page-glow: none;
+
+  --code: #0d1f2b;
+  --code-bar: #17303f;
+  --code-border: #21394a;
+  --code-hover: #12364b;
+  --code-foreground: #ddebf4;
+  --code-muted: #9db8c9;
+  --code-key: #6fcbf7;
+  --code-string: #f6c789;
+}
+
+@theme inline {
+  /* Geist and Geist Mono have no Khmer letters, so those come from
+   * Kantumruy Pro. English pages load it too, for the Khmer language link. */
+  --font-sans:
+    "Geist Variable", "Kantumruy Pro Variable", "Noto Sans Khmer", system-ui,
+    sans-serif;
+  --font-mono:
+    "Geist Mono Variable", ui-monospace, Menlo, Consolas,
+    "Kantumruy Pro Variable", monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-code-bar: var(--code-bar);
+  --color-code-border: var(--code-border);
+  --color-code-hover: var(--code-hover);
+  --color-code-key: var(--code-key);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background-image: var(--page-glow);
+    background-repeat: no-repeat;
+  }
+
+  /* Code fonts can join pairs like != and => into one symbol. Readers copy
+   * this code by eye too, so show the characters they have to type. */
+  code,
+  pre {
+    font-variant-ligatures: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Everything below is plain CSS, deliberately NOT inside `@layer components`.
+ * Tailwind tree-shakes `@layer` rules whose class names it cannot find in the
+ * scanned sources, and these classes (`hljs-*`, `heading-anchor`) only ever
+ * appear in HTML generated at build time from MDX.
+ * ------------------------------------------------------------------------ */
+
+/* Heading anchors (rehype-autolink-headings) ------------------------------ */
+
+.heading-anchor {
+  @apply ml-2 text-muted-foreground/40 no-underline opacity-0 transition;
+}
+.heading-anchor::after {
+  content: "#";
+}
+h1:hover > .heading-anchor,
+h2:hover > .heading-anchor,
+h3:hover > .heading-anchor,
+h4:hover > .heading-anchor {
+  @apply opacity-100;
+}
+.heading-anchor:hover {
+  @apply text-primary;
+}
+
+/* Documentation article ---------------------------------------------------- */
+
+/* Long GraphQL names wrap instead of widening the page on a phone. */
+.docs-prose {
+  overflow-wrap: break-word;
+}
+
+/* Tables — argument references are the densest part of these docs. */
+/* The wrapper (see components/mdx/Table.astro) scrolls; the table inside
+ * stays a real table so its columns still fill the full width. */
+.docs-prose .docs-table-wrap {
+  @apply border-border bg-card my-6 overflow-x-auto rounded-lg border;
+}
+.docs-prose .docs-table-wrap > table {
+  @apply my-0;
+}
+/* Light mode colour accents, as on PayWay: field names (first column) are blue
+ * chips, and lib/rehype-api-labels.mjs marks operation types and required
+ * fields. Dark mode leaves all of them plain. */
+:root:not(.dark) .docs-prose td:first-child code {
+  @apply bg-primary/5 text-primary font-semibold;
+}
+:root:not(.dark) .docs-prose .docs-required {
+  @apply font-medium;
+  color: #b45309;
+}
+:root:not(.dark) .docs-prose .docs-op {
+  @apply mr-1 rounded-md px-2 py-1 text-xs font-semibold tracking-wide uppercase;
+}
+:root:not(.dark) .docs-prose .docs-op-mutation {
+  background-color: #fdede4;
+  color: #b93d0b;
+}
+:root:not(.dark) .docs-prose .docs-op-query {
+  background-color: #e3f1fb;
+  color: var(--primary);
+}
+:root:not(.dark) .docs-prose .docs-op-subscription {
+  background-color: #f0eafe;
+  color: #6d28d9;
+}
+.docs-prose th {
+  @apply text-foreground dark:text-muted-foreground px-4 py-2.5 text-left whitespace-nowrap;
+}
+.docs-prose td {
+  @apply border-border border-t px-4 py-2.5;
+}
+/* Keep Name/Type/Required columns on one line; let Description wrap.
+ * `:not(:last-child)` matters: in a two-column table (Reference, Enums) the
+ * second column is the long one, and keeping it on one line pushed the table
+ * far past the screen edge. The last column always wraps. */
+.docs-prose td:nth-child(-n + 3):not(:last-child) {
+  @apply whitespace-nowrap;
+}
+.docs-prose tbody tr:hover {
+  @apply bg-muted/50 dark:bg-accent;
+}
+
+/* Code inside a fenced block must not inherit the inline-code chip style,
+ * or every wrapped line renders as a pale box on the dark background. */
+.docs-prose pre code {
+  @apply bg-transparent font-normal text-inherit;
+}
+
+/* Inline code inside a heading is already styled by the heading itself. */
+.docs-prose h1 code,
+.docs-prose h2 code,
+.docs-prose h3 code,
+.docs-prose h4 code {
+  @apply bg-transparent px-0 text-inherit;
+}
+
+/* Fenced code blocks. CodeBlock.astro puts a header row (language badge + copy
+ * button) above the <code>. <code> is the scroll container instead of <pre>,
+ * so the header stays put while a long line scrolls sideways. Prose's <pre>
+ * padding moves to <code> for the same reason; both share one font size, so
+ * the em values match. */
+.docs-prose pre {
+  overflow: hidden;
+  padding: 0;
+}
+.docs-prose pre > code {
+  display: block;
+  overflow-x: auto;
+  padding: 0.8571429em 1.1428571em;
+}
+.docs-code-toolbar {
+  @apply border-code-border bg-code-bar flex items-center gap-2 border-b py-1 pr-1.5 pl-[1.1428571em] font-sans leading-none select-none;
+}
+.docs-code-language {
+  @apply text-[11px] font-medium tracking-wider uppercase;
+  color: var(--code-muted);
+}
+
+/* Article colours, in both themes. Typography's own palette is neutral grey,
+ * so it is pointed at the theme tokens here. */
+.docs-prose {
+  --tw-prose-body: var(--foreground);
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-lead: var(--muted-foreground);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-counters: var(--muted-foreground);
+  --tw-prose-bullets: var(--muted-foreground);
+  --tw-prose-captions: var(--muted-foreground);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+}
+.docs-prose pre {
+  border-color: var(--code-border);
+  background-color: var(--code);
+  color: var(--code-foreground);
+}
+
+/* Syntax highlighting (rehype-highlight emits .hljs-* classes). Two colours:
+ * names and keywords, and strings. */
+.docs-prose [class*="hljs-"] {
+  color: var(--code-foreground);
+}
+.docs-prose :is(.hljs-comment, .hljs-quote, .hljs-meta, .hljs-deletion) {
+  color: var(--code-muted);
+}
+.docs-prose :is(.hljs-comment, .hljs-quote, .hljs-emphasis) {
+  @apply italic;
+}
+.docs-prose .hljs-strong {
+  @apply font-semibold;
+}
+.docs-prose
+  :is(
+    .hljs-keyword,
+    .hljs-selector-tag,
+    .hljs-literal,
+    .hljs-type,
+    .hljs-attr,
+    .hljs-attribute,
+    .hljs-number,
+    .hljs-symbol,
+    .hljs-built_in
+  ) {
+  color: var(--code-key);
+}
+.docs-prose :is(.hljs-string, .hljs-addition) {
+  color: var(--code-string);
+}
+
+/* Operation layout (API pages) ----------------------------------------------
+ * The markup comes from lib/rehype-operation-layout.mjs. */
+
+.docs-op-badge {
+  @apply shrink-0 rounded-md px-2 py-1 text-xs leading-none font-semibold tracking-wide uppercase;
+}
+.docs-op-badge-mutation {
+  background-color: #fdede4;
+  color: #b93d0b;
+}
+.docs-op-badge-query {
+  background-color: #e3f1fb;
+  color: var(--primary);
+}
+.docs-op-badge-subscription {
+  background-color: #f0eafe;
+  color: #6d28d9;
+}
+.dark .docs-op-badge-mutation {
+  background-color: var(--warning-bg);
+  color: var(--warning);
+}
+.dark .docs-op-badge-query {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+.dark .docs-op-badge-subscription {
+  background-color: #2a2145;
+  color: #c4b5fd;
+}
+
+/* The contents list at the top of the page: operations, then other sections.
+ * The gaps show the border colour, so they draw the lines in one or two
+ * columns alike. */
+.docs-op-index {
+  @apply bg-card my-8 divide-y overflow-hidden rounded-xl border;
+}
+.docs-op-links {
+  @apply bg-border grid grid-cols-[minmax(0,1fr)] gap-px;
+}
+@media (width >= 72rem) {
+  .docs-op-links:has(> :nth-child(7)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .docs-op-links:has(> :nth-child(7)) > :last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+}
+.docs-prose .docs-op-link {
+  @apply bg-card text-foreground hover:bg-muted flex items-center gap-3 px-4 py-3 text-sm no-underline opacity-100;
+}
+.docs-op-link-title {
+  @apply shrink-0 max-sm:shrink;
+}
+.docs-op-others {
+  @apply flex flex-wrap gap-x-5 gap-y-1.5 px-4 py-3;
+}
+.docs-prose .docs-op-other {
+  @apply text-muted-foreground hover:text-primary text-sm no-underline opacity-100;
+}
+.docs-op-link .docs-op-badge {
+  @apply w-28 text-center;
+}
+.docs-op-link-name {
+  @apply text-muted-foreground ml-auto hidden truncate font-mono text-xs font-normal sm:block;
+}
+
+.docs-op-bar {
+  @apply bg-card mb-6 flex items-center gap-3 rounded-xl border py-2 pr-2 pl-2.5;
+}
+.docs-op-copy {
+  @apply text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring inline-flex size-8 shrink-0 items-center justify-center rounded-md transition-colors focus-visible:ring-2 focus-visible:outline-none;
+}
+
+/* An operation one level down (Bucket Settings): its heading is a title, not
+ * one of the small labels, and its parts get the small label style instead. */
+.docs-prose h3:has(+ .docs-op-bar) {
+  @apply mt-10 mb-4 text-xl tracking-normal normal-case;
+}
+.docs-prose .docs-op-main h4 {
+  @apply mt-6 text-sm tracking-wide uppercase;
+}
+/* GraphQL names are case-sensitive. */
+.docs-prose :is(h3, h4) code {
+  text-transform: none;
+}
+
+/* Two columns once both have room. The code stays in view while the
+ * arguments scroll. */
+.docs-op-grid {
+  @apply grid grid-cols-[minmax(0,1fr)] gap-6;
+}
+.docs-op-main > :first-child {
+  margin-top: 0;
+}
+.docs-op-main > :last-child {
+  margin-bottom: 0;
+}
+@media (width >= 72rem) {
+  .docs-op-grid:has(> .docs-op-side) {
+    grid-template-columns: minmax(0, 1fr) clamp(27rem, 45%, 36rem);
+  }
+  .docs-op-side {
+    position: sticky;
+    top: 5.5rem;
+    align-self: start;
+  }
+  .docs-prose .docs-op-side pre > code {
+    max-height: calc(100vh - 14rem);
+    overflow-y: auto;
+  }
+}
+
+/* Arguments: one row each. */
+.docs-param-card {
+  @apply bg-card my-6 overflow-hidden rounded-xl border;
+}
+.docs-prose .docs-param-card > :is(h3, h4, h5) {
+  @apply m-0 border-b px-4 py-3;
+}
+.docs-params {
+  @apply divide-y;
+}
+.docs-param {
+  @apply px-4 py-3 text-sm;
+}
+.docs-param-head {
+  @apply flex flex-wrap items-center gap-x-2 gap-y-1;
+}
+.docs-param-head > * {
+  @apply min-w-0 wrap-anywhere;
+}
+.docs-prose .docs-param-name code {
+  @apply bg-primary/5 dark:bg-accent text-primary dark:text-accent-foreground font-semibold;
+}
+.docs-prose .docs-param-type code {
+  @apply text-muted-foreground bg-transparent px-0;
+}
+.docs-param-required,
+.docs-param-optional {
+  @apply ml-auto text-xs font-medium;
+}
+.docs-param-required {
+  color: #b45309;
+}
+.dark .docs-param-required {
+  color: var(--warning);
+}
+.docs-param-optional {
+  @apply text-muted-foreground;
+}
+.docs-param-description {
+  @apply mt-1.5 leading-relaxed;
+}
+
+/* Code samples: a row of tabs joined to the selected code block. */
+.docs-tabs {
+  @apply border-code-border overflow-hidden rounded-xl border;
+  background-color: var(--code);
+}
+.docs-tab-list {
+  @apply border-code-border bg-code-bar flex overflow-x-auto border-b px-1;
+  scrollbar-width: none;
+}
+.docs-tab {
+  @apply -mb-px shrink-0 cursor-pointer border-b-2 border-transparent px-2.5 py-2.5 text-xs font-medium outline-none;
+  color: var(--code-muted);
+}
+.docs-tab:hover {
+  color: var(--code-foreground);
+}
+.docs-tab[aria-selected="true"] {
+  border-color: var(--code-key);
+  color: var(--code-foreground);
+}
+.docs-tab:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--code-key);
+}
+.docs-prose .docs-tab-panel pre {
+  @apply m-0 rounded-none border-0 text-[13px];
+}
+/* The sentence that introduces a sample, moved along with it. */
+.docs-prose .docs-tab-caption {
+  @apply m-0 px-4 pt-3 text-xs leading-relaxed;
+  color: var(--code-muted);
+}
+.docs-prose .docs-tab-caption :is(a, code) {
+  @apply bg-transparent px-0;
+  color: var(--code-key);
+}
+.docs-tab-panel .docs-code-toolbar {
+  @apply border-b-0 bg-transparent;
+}
+
+/* Khmer text gets a little more line height so the stacked vowel and consonant
+ * marks don't collide. Its font is in --font-sans. */
+.docs-prose:lang(km) {
+  line-height: 1.9;
+}
+
+/* The article fills the page, but a line of text that long is hard to read. */
+.docs-prose > :is(p, ul, ol),
+.docs-guide > ol > li > :is(p, ul, ol) {
+  max-width: 52rem;
+}
+/* A larger screenshot or video would not fit on a laptop screen. The steps get
+ * 4rem more, for the number tile beside them. */
+.docs-guide :is(figure, section) {
+  max-width: 56rem;
+}
+.docs-guide > ol {
+  max-width: 60rem;
+}
+
+/* Numbered steps in a guide: a number tile, with a line down to the next one.
+ * Padding instead of a grid, because the text of a short step sits directly in
+ * the <li> and a grid would put every bold word in its own cell. The counter
+ * is reset by components/mdx/OrderedList.astro. */
+.docs-guide > ol {
+  --step-size: 44px;
+  --step-gap: 20px;
+  margin: 1.5rem 0 2rem;
+  padding: 0;
+  list-style: none;
+  font-size: 17px;
+}
+.docs-guide > ol > li {
+  position: relative;
+  margin: 0;
+  /* A one-line step is as tall as its tile, and its text is centred on it. */
+  min-height: calc(var(--step-size) + 40px);
+  padding: calc((var(--step-size) - 1lh) / 2) 0 40px
+    calc(var(--step-size) + var(--step-gap));
+  counter-increment: step;
+}
+.docs-guide > ol > li:last-child {
+  min-height: var(--step-size);
+  padding-bottom: 0;
+}
+.docs-guide > ol > li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--step-size);
+  height: var(--step-size);
+  border-radius: 12px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+}
+.docs-guide > ol > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--step-size) + 8px);
+  bottom: 8px;
+  left: calc(var(--step-size) / 2 - 1px);
+  width: 2px;
+  background: var(--border);
+}
+/* Even spacing between the text, lists and screenshots of one step. */
+.docs-guide > ol > li > :is(p, ul, ol, pre, figure, div) {
+  margin: 16px 0 0;
+}
+.docs-guide > ol > li > p:first-child {
+  margin-top: 0;
+}
+.docs-guide > ol > li > ul {
+  color: var(--muted-foreground);
+  font-size: 16px;
+}
+.docs-guide > ol figcaption {
+  text-align: left;
+}
+@media (width < 40rem) {
+  .docs-guide > ol {
+    --step-size: 36px;
+    --step-gap: 12px;
+    font-size: 16px;
+  }
+  .docs-guide > ol > li::before {
+    border-radius: 10px;
+    font-size: 17px;
+  }
+}
+
+/* Section switch (Service Docs <-> Guideline Docs): the header stays put and
+   the page cross-fades. Outside @layer on purpose, like the other custom CSS.
+   The script in BaseLayout.astro skips the effect unless the section changed. */
+::view-transition-group(docs-header) {
+  animation-duration: 0s;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.18s;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

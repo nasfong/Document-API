@@ -1,0 +1,308 @@
+---
+title: Hosts & Usage
+description: Find your Live Stream host, and read its plan usage and audience analytics.
+order: 3
+---
+
+# Hosts & Usage
+
+Each Live Stream subscription gets one host, which its rooms run on. Usage and
+analytics cover the whole subscription.
+
+All requests go to the [gateway](/docs/live-streaming#graphql-gateway) and need
+the [authentication headers](/docs/live-streaming#authentication).
+
+## List Hosts
+
+**Query** · `streaming_listHostsByUser`
+
+Returns the signed-in user's hosts. The console calls it with no arguments and
+picks the host whose `subscriptionId` matches the Live Stream subscription. It
+uses that host's `id` as `hostId` for [Create Room](/docs/live-streaming/rooms#create-room), and its
+`status` to decide whether rooms can be shown yet (see
+[Subscription requirement](/docs/live-streaming#subscription-requirement)).
+
+### Arguments
+
+| Name     | Type                        | Required | Description |
+| -------- | --------------------------- | -------- | ----------- |
+| `filter` | `streaming_HostFilterInput` | No       | Not sent by the console |
+
+### `filter`
+
+| Field            | Type                 | Required |
+| ---------------- | -------------------- | -------- |
+| `id`             | `streaming_ObjectID` | No       |
+| `subscriptionId` | `streaming_ObjectID` | No       |
+
+### Request
+
+```graphql
+query Streaming_listHostsByUser {
+  streaming_listHostsByUser {
+    documents {
+      id
+      subscriptionId
+      userId
+      name
+      hostNames
+      status
+      createdAt
+      updatedAt
+    }
+  }
+}
+```
+
+### Response
+
+The return type is `streaming_ListHostResponse!`. It has no `pagination`.
+
+```json
+{
+  "data": {
+    "streaming_listHostsByUser": {
+      "documents": [
+        {
+          "id": "streaming_ObjectID!",
+          "subscriptionId": "streaming_ObjectID!",
+          "userId": "streaming_Int64!",
+          "name": "String!",
+          "hostNames": "[String!]!",
+          "status": "streaming_HostStatusEnum!",
+          "createdAt": "streaming_Int64!",
+          "updatedAt": "streaming_Int64"
+        }
+      ]
+    }
+  }
+}
+```
+
+### `streaming_HostResponse`
+
+| Field            | Type                                 | Description |
+| ---------------- | ------------------------------------ | ----------- |
+| `id`             | `streaming_ObjectID!`                | Host id, the `hostId` rooms take |
+| `subscriptionId` | `streaming_ObjectID!`                | Subscription the host belongs to |
+| `userId`         | `streaming_Int64!`                   | |
+| `name`           | `String!`                            | |
+| `hostNames`      | `[String!]!`                         | |
+| `status`         | `streaming_HostStatusEnum!`          | `PROCESSING` while being provisioned (see [Host status](#host-status)) |
+| `specification`  | `streaming_HostSpecificationResponse!` | Plan limits. Not selected by the console |
+| `createdAt`      | `streaming_Int64!`                   | |
+| `updatedAt`      | `streaming_Int64`                    | |
+
+`streaming_HostSpecificationResponse` has these fields, all non-null:
+`watchTrafficLimit`, `watchTrafficUnit`, `watchTrafficUnitPrice`, `maxRooms`,
+`maxConcurrentStreams`, `maxViewersPerStream`, `liveStreamDurationLimit`,
+`liveStreamDurationLimitUnit`, `liveStreamDurationLimitUnitPrice`, `dvrLimit`
+and `dvrUnit`. The units are `String!` and the rest are `Int!`.
+
+### Host status
+
+`streaming_HostStatusEnum`: `PROCESSING`, `RUNNING`, `SUSPENDED`, `CANCELLED`,
+`FAILED`. The console treats every status except `PROCESSING` as ready.
+
+## Get Host Usage
+
+**Query** · `streaming_getHostUsage`
+
+Returns how much of the plan a subscription has used. The console's Plan page
+shows watch traffic and live stream duration as progress rings against their
+limits. The room list and the dashboard also show these figures.
+
+### Arguments
+
+| Name     | Type                              | Required |
+| -------- | --------------------------------- | -------- |
+| `filter` | `streaming_HostUsageFilterInput!` | Yes      |
+
+### `filter`
+
+| Field            | Type                  | Required | Description                         |
+| ---------------- | --------------------- | -------- | ----------------------------------- |
+| `subscriptionId` | `streaming_ObjectID!` | Yes      | The Live Stream subscription's `id` |
+
+### Variables
+
+```json
+{ "filter": { "subscriptionId": "{subscriptionId}" } }
+```
+
+### Request
+
+```graphql
+query Streaming_getHostUsage($filter: streaming_HostUsageFilterInput!) {
+  streaming_getHostUsage(filter: $filter) {
+    id
+    hostId
+    userId
+    watchTrafficProgress {
+      currentUsage
+      maxUsage
+      usageUnit
+      hasOverUsage
+      overUsagePrice
+      trendPercentage
+    }
+    liveStreamDurationProgress {
+      currentUsage
+      maxUsage
+      usageUnit
+      hasOverUsage
+      overUsagePrice
+      trendPercentage
+    }
+    maxRooms
+    maxConcurrentStreams
+    maxViewersPerStream
+  }
+}
+```
+
+### Response
+
+The return type is `streaming_HostUsageResponse` (nullable).
+
+```json
+{
+  "data": {
+    "streaming_getHostUsage": {
+      "id": "streaming_ObjectID!",
+      "hostId": "streaming_ObjectID!",
+      "userId": "streaming_Int64!",
+      "watchTrafficProgress": {
+        "currentUsage": "Float!",
+        "maxUsage": "Int!",
+        "usageUnit": "String!",
+        "hasOverUsage": "Boolean!",
+        "overUsagePrice": "Int!",
+        "trendPercentage": "Float!"
+      },
+      "liveStreamDurationProgress": {
+        "currentUsage": "Float!",
+        "maxUsage": "Int!",
+        "usageUnit": "String!",
+        "hasOverUsage": "Boolean!",
+        "overUsagePrice": "Int!",
+        "trendPercentage": "Float!"
+      },
+      "maxRooms": "Int!",
+      "maxConcurrentStreams": "Int!",
+      "maxViewersPerStream": "Int!"
+    }
+  }
+}
+```
+
+### `streaming_HostUsageCircularProgressResponse`
+
+The shape of `watchTrafficProgress` and `liveStreamDurationProgress`.
+
+| Field             | Type       | Description |
+| ----------------- | ---------- | ----------- |
+| `currentUsage`    | `Float!`   | Used so far |
+| `maxUsage`        | `Int!`     | Plan limit. The console shows a negative value as "Unlimited" |
+| `usageUnit`       | `String!`  | Unit of both numbers |
+| `hasOverUsage`    | `Boolean!` | |
+| `overUsagePrice`  | `Int!`     | |
+| `trendPercentage` | `Float!`   | |
+
+## Get Host Analytics
+
+**Query** · `streaming_getHostAnalytics`
+
+Returns audience analytics for a subscription over a date range. The console's
+Analytics page offers the last 3 months, 30 days or 7 days and shows four boxes
+(Total Views, Watch Minute, Average Duration, Growth Rate) and a daily viewers
+chart. The dashboard shows the last 3 months.
+
+### Arguments
+
+| Name     | Type                                  | Required |
+| -------- | ------------------------------------- | -------- |
+| `filter` | `streaming_HostAnalyticsFilterInput!` | Yes      |
+
+### `filter`
+
+| Field            | Type                  | Required | Description                         |
+| ---------------- | --------------------- | -------- | ----------------------------------- |
+| `subscriptionId` | `streaming_ObjectID!` | Yes      | The Live Stream subscription's `id` |
+| `startDate`      | `streaming_Int64!`    | Yes      | Range start, epoch milliseconds     |
+| `endDate`        | `streaming_Int64!`    | Yes      | Range end, epoch milliseconds       |
+
+### Variables
+
+```json
+{
+  "filter": {
+    "subscriptionId": "{subscriptionId}",
+    "startDate": 1787184000000,
+    "endDate": 1795132799999
+  }
+}
+```
+
+### Request
+
+```graphql
+query Streaming_getHostAnalytics($filter: streaming_HostAnalyticsFilterInput!) {
+  streaming_getHostAnalytics(filter: $filter) {
+    hostId
+    userId
+    totalViews { value unit trendPercentage }
+    watchMinutes { value unit trendPercentage }
+    averageDuration { value unit trendPercentage }
+    growthRate { value unit trendPercentage }
+    viewerMetrics { date value }
+  }
+}
+```
+
+### Response
+
+The return type is `streaming_HostAnalyticsResponse` (nullable). It also has an
+`id: streaming_ObjectID!` field, which the console doesn't select.
+
+```json
+{
+  "data": {
+    "streaming_getHostAnalytics": {
+      "hostId": "streaming_ObjectID!",
+      "userId": "streaming_Int64!",
+      "totalViews": {
+        "value": "streaming_Int64!",
+        "unit": "String!",
+        "trendPercentage": "Float!"
+      },
+      "watchMinutes": {
+        "value": "streaming_Int64!",
+        "unit": "String!",
+        "trendPercentage": "Float!"
+      },
+      "averageDuration": {
+        "value": "streaming_Int64!",
+        "unit": "String!",
+        "trendPercentage": "Float!"
+      },
+      "growthRate": {
+        "value": "streaming_Int64!",
+        "unit": "String!",
+        "trendPercentage": "Float!"
+      },
+      "viewerMetrics": [
+        {
+          "date": "streaming_Int64!",
+          "value": "streaming_Int64!"
+        }
+      ]
+    }
+  }
+}
+```
+
+Each box (`totalViews`, `watchMinutes`, `averageDuration`, `growthRate`) is a
+`streaming_HostAnalyticsBoxResponse`: a `value`, the `unit` the console displays
+next to it, and a `trendPercentage`. `viewerMetrics` are daily points; per the
+console, each `date` is UTC midnight in epoch milliseconds.

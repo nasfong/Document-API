@@ -1,0 +1,80 @@
+---
+/**
+ * Code samples of one operation, one tab each. Inserted by
+ * lib/rehype-operation-layout.mjs, which also writes the panels in the slot;
+ * pages don't use it directly.
+ */
+type Props = {
+  /** Prefix of the tab and panel ids. */
+  id: string;
+  /** Tab names, separated by commas. The first one starts selected. */
+  labels: string;
+};
+
+const { id, labels } = Astro.props;
+const slug = (label: string) => label.toLowerCase().replaceAll(" ", "-");
+---
+
+<div class="docs-tabs">
+  <div role="tablist" aria-label="Code samples" class="docs-tab-list not-prose">
+    {
+      labels.split(",").map((label, index) => (
+        <button
+          type="button"
+          role="tab"
+          id={`${id}-tab-${slug(label)}`}
+          aria-controls={`${id}-panel-${slug(label)}`}
+          aria-selected={index === 0 ? "true" : "false"}
+          tabindex={index === 0 ? 0 : -1}
+          class="docs-tab"
+        >
+          {label}
+        </button>
+      ))
+    }
+  </div>
+  <slot />
+</div>
+
+<script>
+  function select(tab: HTMLElement) {
+    for (const other of tab.parentElement!.children) {
+      const selected = other === tab;
+      other.setAttribute("aria-selected", String(selected));
+      other.setAttribute("tabindex", selected ? "0" : "-1");
+      const panel = document.getElementById(
+        other.getAttribute("aria-controls")!,
+      );
+      if (panel) panel.hidden = !selected;
+    }
+    tab.focus({ preventScroll: true });
+    tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+
+  function tabFrom(event: Event) {
+    return event.target instanceof Element
+      ? event.target.closest<HTMLElement>(".docs-tab")
+      : null;
+  }
+
+  // On the document: this script runs once, while page changes replace the tabs.
+  document.addEventListener("click", (event) => {
+    const tab = tabFrom(event);
+    if (tab) select(tab);
+  });
+  document.addEventListener("keydown", (event) => {
+    const tab = tabFrom(event);
+    if (!tab) return;
+    const tabs = [...tab.parentElement!.children] as HTMLElement[];
+    const index = tabs.indexOf(tab);
+    const next = {
+      ArrowRight: tabs[(index + 1) % tabs.length],
+      ArrowLeft: tabs.at(index - 1),
+      Home: tabs[0],
+      End: tabs.at(-1),
+    }[event.key];
+    if (!next) return;
+    event.preventDefault();
+    select(next);
+  });
+</script>

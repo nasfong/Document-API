@@ -1,0 +1,111 @@
+---
+title: Live Streaming Overview
+sidebarTitle: Overview
+description: Broadcast live rooms and record them with the Live Stream service.
+---
+
+# Live Streaming
+
+Live Streaming (service code `cloud_streaming`, shown as **Live Stream** in the
+web apps) broadcasts live video to an audience. Its operations use the
+`streaming_` prefix. A subscription gets a **host**; on the host you create
+**rooms**. A room gives an encoder ingest URLs to publish to and gives viewers
+egress URLs to play from, and can instead play a stored file out as a **source
+broadcast**. Each broadcast is a **stream session** with view metrics, and a
+room can keep **recordings** of its streams in a storage bucket. Host-level
+**usage** and **analytics** cover the whole subscription.
+
+This is a different product from [Streaming](/docs/streaming)
+(`cloud_storage_cache`), which has its own page.
+
+<Note>
+What each operation is used for is taken from how the Stream console calls
+it. Sample responses show each
+field's type, not real data.
+</Note>
+
+## GraphQL Gateway
+
+```text
+https://cloud-gateway.sabay.com/graphql
+```
+
+## Authentication
+
+Every request carries both headers. See
+[Authentication](/docs/getting-started/authentication).
+
+| Header          | Value            |
+| --------------- | ---------------- |
+| `service-code`  | `cloud_user`     |
+| `Authorization` | `Bearer {token}` |
+
+The console sends `service-code: cloud_user` on every request, not
+`cloud_streaming`; the service code only appears as a subscription filter (see
+below). It sends the same two values as WebSocket connection parameters, but no
+`streaming_` operation is a subscription.
+
+<Warning>
+Replace `{token}` with your own access token. Never commit tokens, stream keys
+or signing secrets to source control.
+</Warning>
+
+## Subscription requirement
+
+Every operation works within one Live Stream subscription. The console finds it
+first with
+[`sb_listSubscription`](/docs/subscriptions/subscriptions#list-subscriptions),
+filtering on `serviceCode: ["cloud_streaming"]`, and uses the first one whose
+status is Active, Scheduled to Cancel or Pending Suspend. With none, it shows a
+"no subscription" screen instead of any Live Stream page. That subscription's
+`id` is the `subscriptionId` the operations take.
+
+The subscription's host must also be ready. Before the room list loads, the
+console calls [List Hosts](/docs/live-streaming/hosts#list-hosts) and picks the host whose
+`subscriptionId` matches. While that host is `PROCESSING` it shows a "Host Still
+Processing" screen and polls every 10 seconds until the status changes.
+
+<Note>
+The console skips `streaming_listRooms` and `streaming_getHostAnalytics` when
+there is no Live Stream subscription, because the server rejects an empty
+`subscriptionId` instead of returning an empty result.
+</Note>
+
+## Shared types
+
+Types that only one page uses are listed on that page.
+
+### `streaming_PaginationInput` / `streaming_PaginationResponse`
+
+The input takes `page` and `limit` (both `Int`, optional). The response has
+`currentPage`, `lastPage`, `from`, `to`, `perPage` and `total`, all `Int!`.
+
+### Scalars
+
+| Scalar               | Meaning |
+| -------------------- | ------- |
+| `streaming_ObjectID` | An id string |
+| `streaming_Int64`    | A 64-bit integer. Times (`createdAt`, `startedAt`, `scheduledAt`, analytics `startDate` / `endDate`, ...) are epoch milliseconds as the console uses them |
+
+<Note>
+The schema doesn't define the wire format of `streaming_Int64`. The console's
+own types are inconsistent: event, recording and source broadcast times are
+typed as numbers, while room and stream `createdAt` / `updatedAt` and `userId`
+are typed as strings.
+</Note>
+
+<Note>
+The gateway schema also defines `streaming_SummaryHostUsageFilterInput`,
+`streaming_SummaryHostUsageResponse`, `streaming_TotalUsageResponse`,
+`streaming_UpdateHostStatusInput`, `streaming_ResourceTypeEnum` and
+`streaming_DateTime`, but no query or mutation uses them, so they are not
+documented here.
+</Note>
+
+## Reference
+
+| Section                                         | Contents |
+| ----------------------------------------------- | -------- |
+| [Rooms](/docs/live-streaming/rooms)             | Create and manage rooms, broadcast a stored file, read a room's events and view counts |
+| [Recordings](/docs/live-streaming/recordings)   | List, play, download and delete recordings |
+| [Hosts & Usage](/docs/live-streaming/hosts)     | Find your host, see plan usage and audience analytics |

@@ -4,7 +4,7 @@ description: What Storage is and how to find your buckets.
 order: 1
 ---
 
-**Storage** gives you S3-compatible buckets on Sabay infrastructure. Use a bucket to keep files such as images, documents, backups and website assets, and reach them from your own apps.
+**Storage** keeps your files in the cloud: images, documents, backups, website files. Files live in **buckets**, and your apps can reach them with any S3 tool.
 
 ## Key topics
 
@@ -38,10 +38,9 @@ order: 1
 ## Open Storage
 
 1. Sign in to the Cloud+ console.
-2. In the left menu, click **Storage**. It opens a submenu with **Buckets**, **Transcoder** and **Streaming**.
-3. Click **Buckets**.
+2. In the left menu, click **Storage**, then **Buckets**.
 
-If you have no Storage plan yet, the page says **No Storage subscriptions yet** and offers a **New Subscription** button. You can start with the Free Plan. See [Plans: subscribe and upgrade](/guide/en/storage/plan).
+No plan yet? You'll see **No Storage subscriptions yet**. Click **New Subscription** and start with the Free Plan. See [Plans: subscribe and upgrade](/guide/en/storage/plan).
 
 <Screenshot
   src="/guide-img/storage/bucket-list.webp"
@@ -55,16 +54,16 @@ If you have no Storage plan yet, the page says **No Storage subscriptions yet** 
 
 | Area | What it shows |
 | --- | --- |
-| **Storage Console** | A button at the top right that opens the storage console in a new tab. Use the console to open a bucket and see its files. |
+| **Storage Console** | Top right. Opens a new tab where you can see the files in a bucket. |
 | Tabs | **Bucket** and **User Management**. |
-| Bucket list | Each bucket's name and URL. Use the copy icon to copy the URL, the three-dot menu for **Settings** or **Delete**, and **Create Bucket** to add one. Use the search box to find a bucket by name. Use the refresh icon to reload the list. |
-| **Usage** | Your Storage plan: its name, days left, **Status**, **Renews On**, **Price**, **Transfer**, **Size** and **Max Bucket**. **Upgrade Plan** is here too. **Billing Dashboard** opens your invoices. |
-| **Size** and **Transfer** gauges | How much space and data transfer you have used out of your plan's limits. |
-| **Access Keys** | Your account's main **Access Key** and **Secret Key**, which your apps use to connect. Use the eye icon to show or hide a key and the copy icon to copy it. **Generate New Key** replaces the pair. |
+| Bucket list | Your buckets and their URLs. Search, refresh, copy a URL, or click **Create Bucket**. The three-dot menu has **Settings** and **Delete**. |
+| **Usage** | Your plan: name, days left, **Status**, **Renews On**, **Price**, **Transfer**, **Size** and **Max Bucket**. **Upgrade Plan** is here too. **Billing Dashboard** opens your invoices. |
+| **Size** and **Transfer** gauges | How much of your plan you've used. |
+| **Access Keys** | The main keys your apps use to connect. Click the eye to show a key, or the copy icon to copy it. **Generate New Key** replaces both. |
 
-Close to a limit? The page may show **Usage Limit Reached** with an [**Upgrade Plan**](/guide/en/storage/plan) button.
+Close to a limit? You may see **Usage Limit Reached** with an [**Upgrade Plan**](/guide/en/storage/plan) button.
 
-<Warning>Your Access Key and Secret Key give full access to your storage. Never share them or paste them into public places. **Generate New Key** makes the current keys stop working at once, so apps and scripts that use them will fail until you give them the new pair. To give an app or person limited access, [create a sub-user](/guide/en/storage/users) instead.</Warning>
+<Warning>Your keys give full access to your storage, so never share them. **Generate New Key** kills the old keys at once: your apps stop working until you give them the new ones. To share limited access, [create a sub-user](/guide/en/storage/users) instead.</Warning>
 
 ## Related guides
 

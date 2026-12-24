@@ -1,0 +1,12 @@
+---
+/**
+ * Every MDX table sits in its own scroll container. A table with long type
+ * names (e.g. `mysabay_chatbot_MongoObjectIdFilter`) is wider than the article
+ * column; without the wrapper it spilled under the "On this page" sidebar.
+ * Border and rounding live on the wrapper so they stay put while it scrolls.
+ */
+---
+
+<div class="docs-table-wrap">
+  <table {...Astro.props}><slot /></table>
+</div>

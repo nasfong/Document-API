@@ -435,7 +435,7 @@ Lists the streaming stacks that can serve a transcoded video, for the
 <Note>
 Called by the Stream console's "Generate streaming link" dialog, only while it
 is open. It is not a separate gateway field: one request aliases
-[`container_listStack`](/docs/run-app/stack#stack-list) once per usable
+[`container_listStack`](/docs/run-app/stack#list-stacks) once per usable
 `cloud_storage_cache` subscription (`s0`, `s1`, …), without a `pager`. The
 console keeps only stacks whose `serviceReference` lists the video's bucket
 (in `bucket_ids`, or in `buckets` by `id` or `name`), and uses
@@ -447,7 +447,7 @@ others' stacks.
 
 ### Arguments
 
-Per alias; see [Stack List](/docs/run-app/stack#stack-list) for the full
+Per alias; see [List Stacks](/docs/run-app/stack#list-stacks) for the full
 operation.
 
 | Name             | Type                   | Required |
