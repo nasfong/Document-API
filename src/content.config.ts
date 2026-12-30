@@ -2,8 +2,6 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-import { schemaLoader } from "./labs/schema-loader";
-
 const schema = z.object({
   title: z.string().optional(),
   /** Shorter title for places that already show the section's name: "Overview"
@@ -64,23 +62,4 @@ const guide = defineCollection({
   schema,
 });
 
-/** The guide for the old dashboard, served at /guide/legacy/<locale>. */
-const guideLegacy = defineCollection({
-  loader: glob({
-    base: "./content/guide-legacy",
-    pattern: "{en,km}/**/*.mdx",
-    generateId,
-  }),
-  schema,
-});
-
-/** Service Docs V2, a trial at /docs-v2. Empty outside the dev server. */
-const docsV2 = defineCollection({ loader: schemaLoader(generateId), schema });
-
-/** The guides of Service Docs V3, a trial at /docs-v3. */
-const guidesV3 = defineCollection({
-  loader: glob({ base: "./content/docs-v3", pattern: "*.mdx", generateId }),
-  schema,
-});
-
-export const collections = { docs, guide, guideLegacy, docsV2, guidesV3 };
+export const collections = { docs, guide };

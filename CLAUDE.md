@@ -49,7 +49,7 @@ same. Upgrade them on purpose and check the pages after.
 ### Every page is a static file
 
 There is no server code. [src/content.config.ts](src/content.config.ts)
-defines three collections, `docs`, `guide` and `guideLegacy`, and
+defines two collections, `docs` and `guide`, and
 [src/lib/navigation.ts](src/lib/navigation.ts) turns their entries into the
 sidebar, search and prev/next links. The pages in `src/pages/` list every URL
 in `getStaticPaths`.
@@ -64,7 +64,6 @@ declared in the same frontmatter.
 | `content/docs/run-app/index.mdx` | `/docs/run-app` |
 | `content/docs/run-app/stack.mdx` | `/docs/run-app/stack` |
 | `content/guide/en/storage/index.mdx` | `/guide/en/storage` |
-| `content/guide-legacy/km/cms/index.mdx` | `/guide/legacy/km/cms` |
 
 `index.mdx` is a section landing page — `generateId` in `content.config.ts`
 strips the trailing `/index`. URLs have no trailing slash (`build.format:
@@ -143,43 +142,18 @@ Operations can sit at `##` (parts at `###`) or at `###` (parts at `####`).
   they share Vite's cache, and the dev site then loses its islands. Deleting
   `node_modules/.vite/deps` and restarting fixes it.
 
-### Service Docs V2 (trial)
+### One version of each
 
-`/docs-v2` looks like the API docs, but its pages are written from the testing
-gateway's schema. [schema-loader.ts](src/labs/schema-loader.ts) fetches it when
-the dev server starts, and again on `s` + Enter in its terminal, and writes MDX
-in the per-operation structure below to `.astro/docs-v2/` (ignored by git, don't
-edit it). The normal layout, sidebar and search render those pages.
+The API docs and the user guide each have one version and no version switch
+(repo owner's request, 2026-12-30). The schema-generated trials, Service Docs
+V2 (`/docs-v2`) and V3 (`/docs-v3`), and the v1 user guide for the old
+dashboard (`/guide/legacy`) were removed; their code is in commit `bc17f7b`.
+[nginx.conf](nginx.conf) sends old `/guide/legacy/...` links to the same page
+of the current guide.
 
-- **V2 must not use anything from `content/docs`** (repo owner's request,
-  2026-12-24): V1 is to be removed once V2 works. All API facts are schema
-  data, and page and operation titles are made from operation names.
-- The prefix of a name picks the section, and the words after the verb pick the
-  page: `s3_getBucketPolicies` is on Storage > Bucket. Resources with one
-  operation share "Other Operations".
-- New, changed and removed operations need no code change. A new prefix
-  gets its own section; `FOLDERS` in the loader and `V2_SECTION_TITLES` in
-  [docs.ts](src/lib/docs.ts) only give it a nicer place or name.
-- The gateway URL and headers in the cURL and JavaScript tabs aren't in the
-  schema. They are constants in `rehype-operation-layout.mjs`, shared with V1.
-- The repo owner wants real schema data, not auto-refresh (2026-12-24).
-- Dev server only: published pages must not mention testing. An integration in
-  [astro.config.mjs](astro.config.mjs) adds the routes, and
-  [DocsLayout.astro](src/layouts/DocsLayout.astro) shows the version switch on
-  the API docs, only there. V2 has no tab of its own: it works like the user
-  guide's versions (repo owner's request, 2026-12-24).
-
-### Service Docs V3 (trial)
-
-`/docs-v3` joins the two: hand-written guides in `content/docs-v3/*.mdx` and an
-API Reference of every operation. Code is in [src/labs/v3/](src/labs/v3/), dev
-server only like V2. It uses V2's grouping, schema reader and examples.
-
-- In a guide, write `<Operation name="sb_createSubscription" type="mutation" />`
-  instead of copying arguments or requests: the card reads the schema.
-- The version switch on V1 and V2 links to V3 (repo owner's request,
-  2026-12-25). V3 has its own header, so its switch is in
-  [Layout.astro](src/labs/v3/Layout.astro): change both together.
+The API docs get an invisible copy of the guide's language switch in the
+header, so search and the theme button sit in the same place in both sections.
+Keep the two headers the same width when adding to either.
 
 ### Islands
 

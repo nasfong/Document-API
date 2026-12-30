@@ -14,15 +14,12 @@ export function LanguageSwitch({
   inOtherLocale = false,
   className,
   onNavigate,
-  prefix = "/guide",
 }: {
   locale: Locale;
   /** Current page, without the prefix and locale. Empty on a start page. */
   slug?: string;
   /** Whether the other language has this page. */
   inOtherLocale?: boolean;
-  /** "/guide" or "/guide/legacy". */
-  prefix?: string;
   className?: string;
   onNavigate?: () => void;
 }) {
@@ -42,7 +39,7 @@ export function LanguageSwitch({
         return (
           <a
             key={code}
-            href={`${prefix}/${code}${keepPage ? `/${slug}` : ""}`}
+            href={`/guide/${code}${keepPage ? `/${slug}` : ""}`}
             lang={code}
             hrefLang={code}
             aria-current={active ? "true" : undefined}

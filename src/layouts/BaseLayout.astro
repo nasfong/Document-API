@@ -36,7 +36,7 @@ const { title, description = "" } = Astro.props;
 <script>
   const VIEWPORT = "[data-sidebar] [data-radix-scroll-area-viewport]";
 
-  /** "/docs", "/guide" or "/guide/legacy": switching language keeps it. */
+  /** "/docs" or "/guide": switching language keeps it. */
   function sidebarSection() {
     return document
       .querySelector<HTMLElement>("[data-sidebar]")

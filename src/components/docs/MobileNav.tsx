@@ -4,7 +4,6 @@ import { useState } from "react";
 import { DocsTabs } from "~/components/docs/DocsTabs";
 import { LanguageSwitch } from "~/components/docs/LanguageSwitch";
 import { SidebarNav } from "~/components/docs/SidebarNav";
-import { VersionSwitch, type VersionLink } from "~/components/docs/VersionSwitch";
 import { Button } from "~/components/ui/button";
 import { ScrollArea } from "~/components/ui/scroll-area";
 import {
@@ -14,7 +13,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "~/components/ui/sheet";
-import { STRINGS, type Locale } from "~/lib/i18n";
+import type { Locale } from "~/lib/i18n";
 import type { NavSection } from "~/lib/navigation";
 
 /** The whole sidebar in a sheet, below `lg` where the real one is hidden. */
@@ -24,7 +23,6 @@ export function MobileNav({
   basePath,
   pathname,
   tabHrefs,
-  versions,
   guide,
 }: {
   brand: string;
@@ -32,24 +30,17 @@ export function MobileNav({
   basePath: string;
   pathname: string;
   tabHrefs: { docs: string; guide: string };
-  versions?: VersionLink[];
   /** Set on the user guide, which has a language switch. */
   guide?: {
     locale: Locale;
-    prefix: string;
     slug: string;
     inOtherLocale: boolean;
   };
 }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
-  // What the header, tabs and switches above the list take. On a phone the
-  // guide's two switches need two rows.
-  const listHeight = guide
-    ? "h-[calc(100vh-13rem)] max-sm:h-[calc(100vh-17rem)]"
-    : versions
-      ? "h-[calc(100vh-13rem)]"
-      : "h-[calc(100vh-9rem)]";
+  // What the header, tabs and language switch above the list take.
+  const listHeight = guide ? "h-[calc(100vh-13rem)]" : "h-[calc(100vh-9rem)]";
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -77,25 +68,14 @@ export function MobileNav({
             hrefs={tabHrefs}
             onNavigate={close}
           />
-          {versions ? (
-            <div className="mt-2 flex flex-wrap gap-2">
-              {guide ? (
-                <LanguageSwitch
-                  locale={guide.locale}
-                  slug={guide.slug}
-                  inOtherLocale={guide.inOtherLocale}
-                  prefix={guide.prefix}
-                  className="w-fit"
-                  onNavigate={close}
-                />
-              ) : null}
-              <VersionSwitch
-                label={STRINGS[guide?.locale ?? "en"].version}
-                versions={versions}
-                className="w-fit"
-                onNavigate={close}
-              />
-            </div>
+          {guide ? (
+            <LanguageSwitch
+              locale={guide.locale}
+              slug={guide.slug}
+              inOtherLocale={guide.inOtherLocale}
+              className="mt-2 w-fit"
+              onNavigate={close}
+            />
           ) : null}
         </div>
         <ScrollArea

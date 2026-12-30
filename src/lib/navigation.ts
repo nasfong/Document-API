@@ -1,8 +1,6 @@
 import type { CollectionEntry } from "astro:content";
 
-export type DocEntry = CollectionEntry<
-  "docs" | "docsV2" | "guide" | "guideLegacy"
->;
+export type DocEntry = CollectionEntry<"docs" | "guide">;
 
 /** An API operation: its heading on the page, and its GraphQL name. */
 export type Operation = { id: string; title: string; name: string };

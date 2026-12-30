@@ -27,7 +27,6 @@ together.
 | `content/docs/run-app/index.mdx`        | `/docs/run-app`              |
 | `content/docs/run-app/stack.mdx`        | `/docs/run-app/stack`        |
 | `content/guide/en/storage/index.mdx`    | `/guide/en/storage`          |
-| `content/guide-legacy/km/cms/index.mdx` | `/guide/legacy/km/cms`       |
 
 Add an `.mdx` file with this frontmatter and it appears in the sidebar, the
 search and the previous/next links:
@@ -55,7 +54,7 @@ order: 2
 
 | Path                         | What it holds                                         |
 | ---------------------------- | ----------------------------------------------------- |
-| `src/content.config.ts`      | The three collections: `docs`, `guide`, `guideLegacy` |
+| `src/content.config.ts`      | The two collections: `docs` and `guide`               |
 | `src/lib/navigation.ts`      | Sidebar order and previous/next links                 |
 | `src/lib/i18n.ts`            | English and Khmer interface text                      |
 | `src/layouts/`               | `<head>`, header, sidebar and mobile menu             |

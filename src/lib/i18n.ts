@@ -30,12 +30,6 @@ export type Strings = {
   enlarge: string;
   enlargeHint: string;
   language: string;
-  version: string;
-  versionNew: string;
-  versionLegacy: string;
-  legacyBannerTitle: string;
-  legacyBannerBody: string;
-  legacyBannerLink: string;
 };
 
 export const STRINGS: Record<Locale, Strings> = {
@@ -62,13 +56,6 @@ export const STRINGS: Record<Locale, Strings> = {
     enlarge: "Enlarge screenshot",
     enlargeHint: "Click to enlarge",
     language: "Language",
-    version: "Version",
-    versionNew: "v2",
-    versionLegacy: "v1",
-    legacyBannerTitle: "You are reading the v1 guide.",
-    legacyBannerBody:
-      "It covers the previous Cloud+ dashboard, so screens and steps may differ from what you see today.",
-    legacyBannerLink: "Switch to v2",
   },
   km: {
     note: "ចំណាំ",
@@ -93,12 +80,5 @@ export const STRINGS: Record<Locale, Strings> = {
     enlarge: "ពង្រីករូបថតអេក្រង់",
     enlargeHint: "ចុចដើម្បីពង្រីក",
     language: "ភាសា",
-    version: "កំណែ",
-    versionNew: "v2",
-    versionLegacy: "v1",
-    legacyBannerTitle: "អ្នកកំពុងអានមគ្គុទ្ទេសក៍កំណែ v1។",
-    legacyBannerBody:
-      "វាសម្រាប់ Cloud+ Dashboard កំណែមុន ដូច្នេះអេក្រង់ និងជំហានអាចខុសពីអ្វីដែលអ្នកឃើញសព្វថ្ងៃ។",
-    legacyBannerLink: "ប្តូរទៅកំណែ v2",
   },
 };

@@ -12,11 +12,9 @@ import { LanguageSwitch } from "~/components/docs/LanguageSwitch";
 import { MobileNav } from "~/components/docs/MobileNav";
 import { Sidebar } from "~/components/docs/Sidebar";
 import { ThemeToggle } from "~/components/docs/ThemeToggle";
-import { VersionSwitch } from "~/components/docs/VersionSwitch";
 import { Separator } from "~/components/ui/separator";
 import BaseLayout from "~/layouts/BaseLayout.astro";
-import { guidePrefix, type GuideVersion } from "~/lib/guide-version";
-import { STRINGS, type Locale } from "~/lib/i18n";
+import type { Locale } from "~/lib/i18n";
 import type { NavSection } from "~/lib/navigation";
 
 /** Same in both sections, so the header does not move when you switch. */
@@ -26,19 +24,17 @@ type Props = {
   title: string;
   description?: string;
   sections: NavSection[];
-  /** "/docs", "/docs-v2" or "/guide/<locale>". */
+  /** "/docs" or "/guide/<locale>". */
   basePath: string;
   /** Page within `basePath`. Empty on the start page. */
   slug?: string;
   /** List the open page's API operations in the sidebar. */
   showOperations?: boolean;
-  /** Set for the user guide, which has language and version switches. */
+  /** Set for the user guide, which has a language switch. */
   guide?: {
     locale: Locale;
-    version: GuideVersion;
-    /** Whether the current page exists in the other language / version. */
+    /** Whether the current page exists in the other language. */
     inOtherLocale: boolean;
-    inOtherVersion: boolean;
   };
 };
 
@@ -53,42 +49,8 @@ const {
 } = Astro.props;
 
 const pathname = slug ? `${basePath}/${slug}` : basePath;
-const prefix = guidePrefix(guide?.version ?? "new");
 const activeTab = guide ? "guide" : "docs";
-const tabHrefs = {
-  docs: guide ? "/docs" : basePath,
-  guide: `${prefix}/${guide?.locale ?? "en"}`,
-};
-const t = STRINGS[guide?.locale ?? "en"];
-
-/** The guide's versions. Each link keeps the page if that version has it, and
- *  otherwise goes to its start page. */
-const guideVersions = (["legacy", "new"] as const).map((version) => {
-  const active = version === guide?.version;
-  const page = slug && (active || guide?.inOtherVersion) ? `/${slug}` : "";
-  return {
-    label: version === "new" ? t.versionNew : t.versionLegacy,
-    href: `${guidePrefix(version)}/${guide?.locale ?? "en"}${page}`,
-    active,
-  };
-});
-
-/** The API docs' versions. They name their pages differently, so a link goes to
- *  the start page. V2 and V3 are on the dev server only; see astro.config.mjs. */
-const docsVersions = import.meta.env.DEV
-  ? [
-      { label: t.versionLegacy, href: "/docs", active: basePath === "/docs" },
-      {
-        label: t.versionNew,
-        href: "/docs-v2",
-        active: basePath === "/docs-v2",
-      },
-      // V3 has its own layout, so it's never the open one here.
-      { label: "v3", href: "/docs-v3", active: false },
-    ]
-  : undefined;
-
-const versions = guide ? guideVersions : docsVersions;
+const tabHrefs = { docs: "/docs", guide: `/guide/${guide?.locale ?? "en"}` };
 
 // Leave what the menus don't show out of the page: the descriptions, and the
 // operations of every page but the open one.
@@ -117,8 +79,7 @@ const navSections = sections.map((section) => ({
           basePath={basePath}
           pathname={pathname}
           tabHrefs={tabHrefs}
-          versions={versions}
-          guide={guide && { ...guide, prefix, slug }}
+          guide={guide && { ...guide, slug }}
         />
 
         <a href={basePath} class="flex shrink-0 items-center gap-2">
@@ -144,9 +105,9 @@ const navSections = sections.map((section) => ({
             basePath={basePath}
             locale={guide?.locale ?? "en"}
           />
-          {/* The API docs get an invisible copy of each switch they don't have:
-              it keeps search and the theme button in the same place on both
-              sections. */}
+          {/* The API docs get an invisible copy of the language switch they
+              don't have: it keeps search and the theme button in the same
+              place on both sections. */}
           {
             !guide && (
               <div
@@ -158,23 +119,12 @@ const navSections = sections.map((section) => ({
               </div>
             )
           }
-          <div
-            aria-hidden={versions ? undefined : "true"}
-            inert={!versions}
-            class:list={["hidden xl:block", !versions && "opacity-0"]}
-          >
-            <VersionSwitch
-              label={t.version}
-              versions={versions ?? guideVersions}
-            />
-          </div>
           {
             guide && (
               <LanguageSwitch
                 locale={guide.locale}
                 slug={slug}
                 inOtherLocale={guide.inOtherLocale}
-                prefix={prefix}
                 className="hidden sm:flex"
               />
             )
@@ -210,43 +160,13 @@ const navSections = sections.map((section) => ({
           hrefs={tabHrefs}
         />
         {
-          versions && (
-            <div class="mb-6 flex flex-wrap gap-2 xl:hidden">
-              {guide && (
-                <LanguageSwitch
-                  locale={guide.locale}
-                  slug={slug}
-                  inOtherLocale={guide.inOtherLocale}
-                  prefix={prefix}
-                  className="w-fit sm:hidden"
-                />
-              )}
-              <VersionSwitch
-                label={t.version}
-                versions={versions}
-                className="w-fit"
-              />
-            </div>
-          )
-        }
-        {/* Shown on every legacy page: it describes the old dashboard. */}
-        {
-          guide?.version === "legacy" && (
-            <div
-              role="note"
-              class="border-warning/40 bg-warning-bg mb-8 flex flex-col gap-1 rounded-lg border px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between sm:gap-4"
-            >
-              <p>
-                <strong class="font-semibold">{t.legacyBannerTitle}</strong>{" "}
-                <span class="text-muted-foreground">{t.legacyBannerBody}</span>
-              </p>
-              <a
-                href={`/guide/${guide.locale}${slug && guide.inOtherVersion ? `/${slug}` : ""}`}
-                class="text-primary shrink-0 font-medium"
-              >
-                {t.legacyBannerLink} →
-              </a>
-            </div>
+          guide && (
+            <LanguageSwitch
+              locale={guide.locale}
+              slug={slug}
+              inOtherLocale={guide.inOtherLocale}
+              className="mb-6 w-fit sm:hidden"
+            />
           )
         }
         <slot />

@@ -11,46 +11,6 @@ import { rehypeApiLabels } from "./src/lib/rehype-api-labels.mjs";
 import { rehypeOldAnchors } from "./src/lib/rehype-old-anchors.mjs";
 import { rehypeOperationLayout } from "./src/lib/rehype-operation-layout.mjs";
 
-/** Service Docs V2, a trial written from the testing gateway's schema. Never
- *  built: published pages must not mention that gateway. */
-const docsV2Trial = {
-  name: "docs-v2-trial",
-  hooks: {
-    "astro:config:setup": ({ command, injectRoute }) => {
-      if (command !== "dev") return;
-      // Read by src/labs/schema-loader.ts.
-      process.env.DOCS_V2 = "1";
-      injectRoute({
-        pattern: "/docs-v2",
-        entrypoint: "./src/labs/docs-v2-index.astro",
-      });
-      injectRoute({
-        pattern: "/docs-v2/[...slug]",
-        entrypoint: "./src/labs/docs-v2-page.astro",
-      });
-    },
-  },
-};
-
-/** Service Docs V3: V1's guides with V2's operations. Dev server only too: it
- *  reads the same schema. Needs docsV2Trial, whose grouping it uses. */
-const docsV3Trial = {
-  name: "docs-v3-trial",
-  hooks: {
-    "astro:config:setup": ({ command, injectRoute }) => {
-      if (command !== "dev") return;
-      for (const [pattern, file] of [
-        ["/docs-v3", "index"],
-        ["/docs-v3/guides/[slug]", "guide"],
-        ["/docs-v3/reference", "reference"],
-        ["/docs-v3/reference/[type]/[name]", "operation-page"],
-      ]) {
-        injectRoute({ pattern, entrypoint: `./src/labs/v3/${file}.astro` });
-      }
-    },
-  },
-};
-
 export default defineConfig({
   // Every page is prerendered to a static HTML file: /docs/storage is
   // dist/docs/storage.html, so URLs have no trailing slash.
@@ -64,9 +24,8 @@ export default defineConfig({
   redirects: {
     "/": "/docs",
     "/guide": "/guide/en",
-    "/guide/legacy": "/guide/legacy/en",
   },
-  integrations: [react(), mdx(), docsV2Trial, docsV3Trial],
+  integrations: [react(), mdx()],
   markdown: {
     // rehype-highlight below does the highlighting; Shiki would restyle it.
     syntaxHighlight: false,

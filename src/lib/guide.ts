@@ -1,6 +1,5 @@
 import { getCollection } from "astro:content";
 
-import type { GuideVersion } from "~/lib/guide-version";
 import type { Locale } from "~/lib/i18n";
 import { createDocSet, type DocSet } from "~/lib/navigation";
 
@@ -50,13 +49,9 @@ const SECTION_TITLES: Record<Locale, Record<string, string>> = {
   },
 };
 
-export async function getGuide(
-  locale: Locale,
-  version: GuideVersion,
-): Promise<DocSet> {
-  const entries = await getCollection(
-    version === "legacy" ? "guideLegacy" : "guide",
-    ({ id }) => id.startsWith(`${locale}/`),
+export async function getGuide(locale: Locale): Promise<DocSet> {
+  const entries = await getCollection("guide", ({ id }) =>
+    id.startsWith(`${locale}/`),
   );
   return createDocSet(entries, SECTION_TITLES[locale], `${locale}/`);
 }
