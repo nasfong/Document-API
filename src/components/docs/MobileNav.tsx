@@ -4,7 +4,7 @@ import { useState } from "react";
 import { DocsTabs } from "~/components/docs/DocsTabs";
 import { LanguageSwitch } from "~/components/docs/LanguageSwitch";
 import { SidebarNav } from "~/components/docs/SidebarNav";
-import { VersionSwitch } from "~/components/docs/VersionSwitch";
+import { VersionSwitch, type VersionLink } from "~/components/docs/VersionSwitch";
 import { Button } from "~/components/ui/button";
 import { ScrollArea } from "~/components/ui/scroll-area";
 import {
@@ -14,8 +14,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "~/components/ui/sheet";
-import type { GuideVersion } from "~/lib/guide-version";
-import type { Locale } from "~/lib/i18n";
+import { STRINGS, type Locale } from "~/lib/i18n";
 import type { NavSection } from "~/lib/navigation";
 
 /** The whole sidebar in a sheet, below `lg` where the real one is hidden. */
@@ -24,26 +23,33 @@ export function MobileNav({
   sections,
   basePath,
   pathname,
-  guideHref,
+  tabHrefs,
+  versions,
   guide,
 }: {
   brand: string;
   sections: NavSection[];
   basePath: string;
   pathname: string;
-  guideHref: string;
-  /** Set on the user guide, which has language and version switches. */
+  tabHrefs: { docs: string; guide: string };
+  versions?: VersionLink[];
+  /** Set on the user guide, which has a language switch. */
   guide?: {
     locale: Locale;
-    version: GuideVersion;
     prefix: string;
     slug: string;
     inOtherLocale: boolean;
-    inOtherVersion: boolean;
   };
 }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
+  // What the header, tabs and switches above the list take. On a phone the
+  // guide's two switches need two rows.
+  const listHeight = guide
+    ? "h-[calc(100vh-13rem)] max-sm:h-[calc(100vh-17rem)]"
+    : versions
+      ? "h-[calc(100vh-13rem)]"
+      : "h-[calc(100vh-9rem)]";
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -67,25 +73,25 @@ export function MobileNav({
         <div className="px-4 pt-4">
           <DocsTabs
             compact
-            pathname={pathname}
-            guideHref={guideHref}
+            active={guide ? "guide" : "docs"}
+            hrefs={tabHrefs}
             onNavigate={close}
           />
-          {guide ? (
+          {versions ? (
             <div className="mt-2 flex flex-wrap gap-2">
-              <LanguageSwitch
-                locale={guide.locale}
-                slug={guide.slug}
-                inOtherLocale={guide.inOtherLocale}
-                prefix={guide.prefix}
-                className="w-fit"
-                onNavigate={close}
-              />
+              {guide ? (
+                <LanguageSwitch
+                  locale={guide.locale}
+                  slug={guide.slug}
+                  inOtherLocale={guide.inOtherLocale}
+                  prefix={guide.prefix}
+                  className="w-fit"
+                  onNavigate={close}
+                />
+              ) : null}
               <VersionSwitch
-                version={guide.version}
-                locale={guide.locale}
-                slug={guide.slug}
-                inOtherVersion={guide.inOtherVersion}
+                label={STRINGS[guide?.locale ?? "en"].version}
+                versions={versions}
                 className="w-fit"
                 onNavigate={close}
               />
@@ -93,7 +99,7 @@ export function MobileNav({
           ) : null}
         </div>
         <ScrollArea
-          className={`px-4 pb-8 [&_[data-radix-scroll-area-viewport]>div]:!block ${guide ? "h-[calc(100vh-13rem)] max-sm:h-[calc(100vh-17rem)]" : "h-[calc(100vh-9rem)]"}`}
+          className={`px-4 pb-8 [&_[data-radix-scroll-area-viewport]>div]:!block ${listHeight}`}
         >
           <SidebarNav
             sections={sections}

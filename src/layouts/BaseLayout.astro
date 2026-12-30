@@ -59,8 +59,8 @@ const { title, description = "" } = Astro.props;
 
     // Cross-fade only between Service Docs and Guideline Docs. Every other
     // page change is a plain cut.
-    const area = (url: URL) => url.pathname.split("/")[1];
-    if (area(event.from) === area(event.to)) {
+    const isGuide = (url: URL) => url.pathname.startsWith("/guide");
+    if (isGuide(event.from) === isGuide(event.to)) {
       event.viewTransition.ready.catch(() => {});
       event.viewTransition.skipTransition();
     }

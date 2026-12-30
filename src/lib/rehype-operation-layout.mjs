@@ -18,8 +18,8 @@ const TAB_ORDER = [
 ];
 
 /**
- * What the cURL and JavaScript samples use. Every section of content/docs
- * documents this same URL and these headers. An operation with its own
+ * What the cURL and JavaScript samples use, in the API docs and in V2. Kept
+ * here because the gateway's schema has no headers. An operation with its own
  * `### Headers` table uses the required ones from there instead.
  */
 const GATEWAY_URL = "https://cloud-gateway.sabay.com/graphql";
@@ -402,7 +402,8 @@ function toIndex(links) {
  */
 export function rehypeOperationLayout() {
   return function transform(tree, file) {
-    if (!/\/content\/docs\//.test(file.path ?? "")) return;
+    // The second folder is Service Docs V2; see labs/schema-loader.ts.
+    if (!/\/(content\/docs|\.astro\/docs-v2)\//.test(file.path ?? "")) return;
 
     const [intro, ...groups] = splitAt(tree.children, "h2");
     const sections = groups.map(toSection);

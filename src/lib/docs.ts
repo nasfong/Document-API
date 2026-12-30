@@ -20,8 +20,32 @@ const SECTION_TITLES: Record<string, string> = {
   campaigns: "Campaigns & Promotions",
 };
 
-export async function getDocs() {
-  const entries = await getCollection("docs");
+/** The same for Service Docs V2, whose folders come from
+ *  labs/schema-loader.ts. Separate, so V1 can be removed. */
+const V2_SECTION_TITLES: Record<string, string> = {
+  account: "Profile & Account",
+  organizations: "Organizations & Access",
+  "api-keys": "API Keys",
+  subscriptions: "Subscriptions",
+  payments: "Store & Payments",
+  storage: "Storage",
+  "storage-cache": "Storage Cache",
+  "live-streaming": "Live Streaming",
+  "run-app": "Run App",
+  database: "Database",
+  vps: "VPS",
+  campaigns: "Campaigns & Promotions",
+  mysabay: "MySabay",
+};
+
+export const getDocs = () => loadDocs("docs", SECTION_TITLES);
+export const getDocsV2 = () => loadDocs("docsV2", V2_SECTION_TITLES);
+
+async function loadDocs(
+  collection: "docs" | "docsV2",
+  sectionTitles: Record<string, string>,
+) {
+  const entries = await getCollection(collection);
   // Found by lib/rehype-operation-layout.mjs while the page is compiled.
   const operations = new Map<string, Operation[]>();
   await Promise.all(
@@ -32,5 +56,5 @@ export async function getDocs() {
       }
     }),
   );
-  return createDocSet(entries, SECTION_TITLES, "", operations);
+  return createDocSet(entries, sectionTitles, "", operations);
 }

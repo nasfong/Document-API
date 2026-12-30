@@ -1,6 +1,8 @@
 import type { CollectionEntry } from "astro:content";
 
-export type DocEntry = CollectionEntry<"docs" | "guide" | "guideLegacy">;
+export type DocEntry = CollectionEntry<
+  "docs" | "docsV2" | "guide" | "guideLegacy"
+>;
 
 /** An API operation: its heading on the page, and its GraphQL name. */
 export type Operation = { id: string; title: string; name: string };
@@ -94,7 +96,9 @@ export function createDocSet(
   }
 
   const sections: NavSection[] = [...grouped.entries()]
-    .sort(([a], [b]) => sectionRank(a) - sectionRank(b))
+    .sort(
+      ([a], [b]) => sectionRank(a) - sectionRank(b) || a.localeCompare(b),
+    )
     .map(([section, items]) => ({
       title: getSectionTitle(section),
       items: items

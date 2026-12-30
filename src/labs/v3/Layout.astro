@@ -1,0 +1,72 @@
+---
+/** Header, sidebar and article of Service Docs V3. */
+import { CloudCog } from "lucide-react";
+
+import { DocsTabs } from "~/components/docs/DocsTabs";
+import { ThemeToggle } from "~/components/docs/ThemeToggle";
+import { VersionSwitch } from "~/components/docs/VersionSwitch";
+import BaseLayout from "~/layouts/BaseLayout.astro";
+
+import { BASE, getGuides, getServices } from "./data";
+import { MobileMenu, Sidebar } from "./Sidebar";
+
+type Props = { title: string; description?: string };
+
+const { title, description } = Astro.props;
+const nav = {
+  guides: await getGuides(),
+  services: await getServices(),
+  pathname: Astro.url.pathname.replace(/\/$/, ""),
+};
+const versions = [
+  { label: "v1", href: "/docs", active: false },
+  { label: "v2", href: "/docs-v2", active: false },
+  { label: "v3", href: BASE, active: true },
+];
+---
+
+<BaseLayout title={`${title} · Cloud+ Service Docs V3`} description={description}>
+  <div class="min-h-full">
+    <header
+      style="view-transition-name: docs-header"
+      class="bg-card sticky top-0 z-50 w-full border-b bg-(image:--page-glow) bg-no-repeat"
+    >
+      <div class="mx-auto flex h-16 max-w-384 items-center gap-3 px-4 sm:px-6">
+        <MobileMenu client:media="(width < 64rem)" {...nav} />
+        <a href={BASE} class="flex shrink-0 items-center gap-2">
+          <CloudCog className="text-primary size-5" />
+          <span class="font-semibold max-sm:hidden">Cloud+ Docs</span>
+        </a>
+        <DocsTabs
+          className="ml-4 hidden md:flex"
+          active="docs"
+          hrefs={{ docs: BASE, guide: "/guide/en" }}
+        />
+        <div class="flex flex-1 items-center justify-end gap-2">
+          <VersionSwitch label="Version" versions={versions} />
+          <ThemeToggle client:load transition:persist="theme-toggle" />
+        </div>
+      </div>
+    </header>
+
+    <div class="mx-auto max-w-384 px-4 sm:px-6 lg:flex lg:gap-8 xl:gap-12">
+      <aside class="hidden lg:block lg:w-72 lg:shrink-0">
+        <div class="sticky top-16" data-sidebar={BASE}>
+          {/* Persisted, so the filter and open services stay between pages. */}
+          <Sidebar
+            client:media="(min-width: 64rem)"
+            transition:persist="sidebar-v3"
+            {...nav}
+          />
+        </div>
+      </aside>
+      <main class="min-w-0 flex-1 py-10">
+        <article
+          class="docs-prose prose dark:prose-invert prose-headings:scroll-mt-24 prose-headings:font-medium prose-h1:mb-3 prose-h1:text-[2rem] prose-h1:leading-10 prose-h2:mt-14 prose-h2:border-t prose-h2:border-border prose-h2:pt-10 prose-a:font-medium prose-a:text-primary prose-code:rounded prose-code:bg-muted prose-code:px-1.5 prose-code:py-0.5 prose-code:font-medium prose-code:text-foreground prose-code:before:content-none prose-code:after:content-none prose-pre:rounded-lg prose-pre:border prose-table:w-full prose-table:text-sm max-w-none"
+        >
+          <slot />
+        </article>
+      </main>
+    </div>
+  </div>
+</BaseLayout>

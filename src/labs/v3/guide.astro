@@ -1,0 +1,27 @@
+---
+/** A guide from content/docs-v3. */
+import { getCollection, render } from "astro:content";
+
+import { mdxComponents } from "~/components/mdx";
+
+import Layout from "./Layout.astro";
+import Operation from "./Operation.astro";
+
+export async function getStaticPaths() {
+  const guides = await getCollection("guidesV3");
+  return guides.map((guide) => ({
+    params: { slug: guide.id },
+    props: { guide },
+  }));
+}
+
+const { guide } = Astro.props;
+const { title = guide.id, description } = guide.data;
+const { Content } = await render(guide);
+---
+
+<Layout title={title} description={description}>
+  <h1>{title}</h1>
+  <p class="lead">{description}</p>
+  <Content components={{ ...mdxComponents, Operation }} />
+</Layout>

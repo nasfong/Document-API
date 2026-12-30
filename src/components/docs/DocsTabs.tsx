@@ -4,36 +4,36 @@ import { cn } from "~/lib/utils";
 
 const TABS = [
   {
-    prefix: "/docs",
+    section: "docs",
     label: "Cloud+ Service Docs",
     short: "Service Docs",
     hint: "API",
     icon: Code2,
   },
   {
-    prefix: "/guide",
+    section: "guide",
     label: "Cloud+ Guideline Docs",
     short: "Guideline Docs",
     hint: "User Guide",
     icon: BookOpen,
   },
-];
+] as const;
 
 /**
- * Switch between the two documentation experiences: the developer API docs
- * (/docs) and the customer user guide (/guide). A tab stays active on every
- * page below its section.
+ * Switch between the two documentation experiences: the developer API docs and
+ * the customer user guide. A tab stays active on every page and version of its
+ * section.
  */
 export function DocsTabs({
-  pathname,
+  active,
+  hrefs,
   className,
   onNavigate,
   compact = false,
-  guideHref,
 }: {
-  pathname: string;
-  /** Where the Guideline tab goes: the current guide language. */
-  guideHref: string;
+  active: "docs" | "guide";
+  /** Where the tabs go: the open version, and the open guide language. */
+  hrefs: { docs: string; guide: string };
   className?: string;
   onNavigate?: () => void;
   /** Short labels for narrow spaces. */
@@ -44,13 +44,12 @@ export function DocsTabs({
       aria-label="Documentation sections"
       className={cn("bg-muted flex gap-1 rounded-lg p-1 text-sm", className)}
     >
-      {TABS.map(({ prefix, label, short, hint, icon: Icon }) => {
-        const isActive =
-          pathname === prefix || pathname.startsWith(`${prefix}/`);
+      {TABS.map(({ section, label, short, hint, icon: Icon }) => {
+        const isActive = section === active;
         return (
           <a
-            key={prefix}
-            href={prefix === "/guide" ? guideHref : prefix}
+            key={section}
+            href={hrefs[section]}
             // Fetch the other section in the background so switching is instant.
             data-astro-prefetch="load"
             onClick={onNavigate}

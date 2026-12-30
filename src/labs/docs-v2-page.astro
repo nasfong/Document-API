@@ -1,0 +1,40 @@
+---
+/** A page of Service Docs V2. Dev server only; see astro.config.mjs. */
+import DocArticle from "~/components/docs/DocArticle.astro";
+import DocsLayout from "~/layouts/DocsLayout.astro";
+import { getDocsV2 } from "~/lib/docs";
+
+export async function getStaticPaths() {
+  const { docs, sections, getSectionTitle, getAdjacentDocs } =
+    await getDocsV2();
+  return docs.map((doc) => ({
+    params: { slug: doc.slug },
+    props: {
+      doc,
+      sections,
+      section: getSectionTitle(doc.slug),
+      ...getAdjacentDocs(doc.slug),
+    },
+  }));
+}
+
+const { doc, sections, section, previous, next } = Astro.props;
+---
+
+<DocsLayout
+  title={`${doc.title} · Cloud+ Service Docs V2`}
+  description={doc.description}
+  sections={sections}
+  basePath="/docs-v2"
+  slug={doc.slug}
+>
+  <DocArticle
+    doc={doc}
+    basePath="/docs-v2"
+    rootLabel="Docs V2"
+    locale="en"
+    section={section}
+    previous={previous}
+    next={next}
+  />
+</DocsLayout>

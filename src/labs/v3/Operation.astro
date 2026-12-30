@@ -1,0 +1,160 @@
+---
+/**
+ * One GraphQL operation, read from the gateway's schema. Used in guides, as
+ * `<Operation name="sb_createSubscription" type="mutation" />`, and on the API
+ * Reference pages.
+ */
+import CodeBlock from "~/components/mdx/CodeBlock.astro";
+import { namedType, printType, type Field, type Types } from "~/labs/schema";
+import { operationMdx } from "~/labs/schema-mdx";
+
+import { getSchema } from "./data";
+import { HighlightedCode } from "./HighlightedCode";
+
+type Props = { name: string; type: "query" | "mutation" | "subscription" };
+
+const { name, type } = Astro.props;
+const schema = await getSchema().catch(() => undefined);
+const key = `${type.charAt(0).toUpperCase()}${type.slice(1)} ${name}`;
+const operation = schema?.operations.get(key);
+
+/** The input types the arguments lead to, each once. */
+function inputTypes(args: Field[], types: Types) {
+  const names = new Set(args.map((arg) => namedType(arg.type)));
+  // A set also visits what is added while it is being read.
+  for (const current of names) {
+    for (const field of types.get(current)?.inputFields ?? []) {
+      names.add(namedType(field.type));
+    }
+  }
+  return [...names].flatMap((current) => {
+    const fields = types.get(current)?.inputFields;
+    return fields ? [{ title: current, fields }] : [];
+  });
+}
+
+const args = operation?.args ?? [];
+const tables = [
+  ...(args.length > 0 ? [{ title: "Arguments", fields: args }] : []),
+  ...(schema ? inputTypes(args, schema.types) : []),
+];
+
+// The example V2 shows for this operation.
+const mdx =
+  schema && operation ? operationMdx(name, operation, schema.types) : "";
+const example = (heading: string, language: string) =>
+  mdx.match(
+    new RegExp(`### ${heading}\n\n\`\`\`${language}\n([\\s\\S]*?)\n\`\`\``),
+  )?.[1];
+const query = example("Request", "graphql");
+const variables = example("Variables", "json");
+
+const label = "text-muted-foreground mb-2 text-xs font-medium tracking-wide";
+const block = "overflow-hidden rounded-lg border text-[13px] leading-relaxed";
+---
+
+<section class="not-prose bg-card my-6 overflow-hidden rounded-xl border">
+  <header class="flex flex-wrap items-center gap-3 border-b px-4 py-3">
+    <span class:list={["docs-op-badge", `docs-op-badge-${type}`]}>{type}</span>
+    <code class="min-w-0 font-mono text-sm font-medium wrap-anywhere"
+      >{name}</code
+    >
+  </header>
+
+  {
+    !operation && (
+      <p role="alert" class="bg-warning-bg px-4 py-4 text-sm">
+        <strong class="font-semibold">
+          {schema ? "Operation not found." : "Schema not loaded."}
+        </strong>{" "}
+        {schema
+          ? `The gateway's schema has no ${type} with this name.`
+          : "The gateway didn't answer. Reload the page to try again."}
+      </p>
+    )
+  }
+
+  {
+    operation && (
+      <div class="space-y-5 p-4">
+        <p class:list={["text-sm", !operation.description && "text-muted-foreground"]}>
+          {operation.description ?? "The schema has no description for it."}
+        </p>
+        {operation.isDeprecated && (
+          <p class="bg-warning-bg rounded-lg px-3 py-2 text-sm">
+            <strong class="font-semibold">Deprecated.</strong>{" "}
+            {operation.deprecationReason}
+          </p>
+        )}
+
+        <div class="grid grid-cols-[minmax(0,1fr)] gap-5 min-[72rem]:grid-cols-2">
+          <div class="min-w-0 space-y-5">
+            {args.length === 0 && (
+              <div>
+                <p class={label}>Arguments</p>
+                <p class="text-sm">None</p>
+              </div>
+            )}
+            {tables.map(({ title, fields }) => (
+              <div>
+                <p class={label}>{title}</p>
+                <div class="overflow-x-auto rounded-lg border">
+                  <table class="w-full text-sm">
+                    <thead class="bg-muted">
+                      <tr>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>Required</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y">
+                      {fields.map((field) => (
+                        <tr>
+                          <td class="font-mono text-[13px]">{field.name}</td>
+                          <td class="text-muted-foreground font-mono text-[13px]">
+                            {printType(field.type)}
+                          </td>
+                          <td>
+                            {field.type.kind === "NON_NULL" &&
+                            field.defaultValue == null
+                              ? "Yes"
+                              : "No"}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ))}
+            <div>
+              <p class={label}>Returns</p>
+              <code class="font-mono text-sm wrap-anywhere">
+                {printType(operation.type)}
+              </code>
+            </div>
+          </div>
+
+          <div class="min-w-0 space-y-3">
+            <p class={label}>Example</p>
+            {query && (
+              <CodeBlock class={`${block} [&>code]:max-h-96`}>
+                <HighlightedCode language="graphql" text={query} />
+              </CodeBlock>
+            )}
+            {variables && (
+              <CodeBlock class={`${block} [&>code]:max-h-72`}>
+                <HighlightedCode language="json" text={variables} />
+              </CodeBlock>
+            )}
+            {variables && (
+              <p class="text-muted-foreground text-xs">
+                Each value is the variable's type, not real data.
+              </p>
+            )}
+          </div>
+        </div>
+      </div>
+    )
+  }
+</section>

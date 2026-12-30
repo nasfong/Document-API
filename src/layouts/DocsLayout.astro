@@ -26,7 +26,7 @@ type Props = {
   title: string;
   description?: string;
   sections: NavSection[];
-  /** "/docs" or "/guide/<locale>". */
+  /** "/docs", "/docs-v2" or "/guide/<locale>". */
   basePath: string;
   /** Page within `basePath`. Empty on the start page. */
   slug?: string;
@@ -54,8 +54,41 @@ const {
 
 const pathname = slug ? `${basePath}/${slug}` : basePath;
 const prefix = guidePrefix(guide?.version ?? "new");
-const guideHref = `${prefix}/${guide?.locale ?? "en"}`;
+const activeTab = guide ? "guide" : "docs";
+const tabHrefs = {
+  docs: guide ? "/docs" : basePath,
+  guide: `${prefix}/${guide?.locale ?? "en"}`,
+};
 const t = STRINGS[guide?.locale ?? "en"];
+
+/** The guide's versions. Each link keeps the page if that version has it, and
+ *  otherwise goes to its start page. */
+const guideVersions = (["legacy", "new"] as const).map((version) => {
+  const active = version === guide?.version;
+  const page = slug && (active || guide?.inOtherVersion) ? `/${slug}` : "";
+  return {
+    label: version === "new" ? t.versionNew : t.versionLegacy,
+    href: `${guidePrefix(version)}/${guide?.locale ?? "en"}${page}`,
+    active,
+  };
+});
+
+/** The API docs' versions. They name their pages differently, so a link goes to
+ *  the start page. V2 and V3 are on the dev server only; see astro.config.mjs. */
+const docsVersions = import.meta.env.DEV
+  ? [
+      { label: t.versionLegacy, href: "/docs", active: basePath === "/docs" },
+      {
+        label: t.versionNew,
+        href: "/docs-v2",
+        active: basePath === "/docs-v2",
+      },
+      // V3 has its own layout, so it's never the open one here.
+      { label: "v3", href: "/docs-v3", active: false },
+    ]
+  : undefined;
+
+const versions = guide ? guideVersions : docsVersions;
 
 // Leave what the menus don't show out of the page: the descriptions, and the
 // operations of every page but the open one.
@@ -83,7 +116,8 @@ const navSections = sections.map((section) => ({
           sections={navSections}
           basePath={basePath}
           pathname={pathname}
-          guideHref={guideHref}
+          tabHrefs={tabHrefs}
+          versions={versions}
           guide={guide && { ...guide, prefix, slug }}
         />
 
@@ -96,8 +130,8 @@ const navSections = sections.map((section) => ({
 
         <DocsTabs
           className="ml-4 hidden md:flex"
-          pathname={pathname}
-          guideHref={guideHref}
+          active={activeTab}
+          hrefs={tabHrefs}
         />
 
         <div class="flex flex-1 items-center justify-end gap-2">
@@ -110,39 +144,39 @@ const navSections = sections.map((section) => ({
             basePath={basePath}
             locale={guide?.locale ?? "en"}
           />
+          {/* The API docs get an invisible copy of each switch they don't have:
+              it keeps search and the theme button in the same place on both
+              sections. */}
           {
-            guide ? (
-              <>
-                <VersionSwitch
-                  version={guide.version}
-                  locale={guide.locale}
-                  slug={slug}
-                  inOtherVersion={guide.inOtherVersion}
-                  className="hidden xl:flex"
-                />
-                <LanguageSwitch
-                  locale={guide.locale}
-                  slug={slug}
-                  inOtherLocale={guide.inOtherLocale}
-                  prefix={prefix}
-                  className="hidden sm:flex"
-                />
-              </>
-            ) : (
-              // Invisible copy of the switches: keeps search and the theme
-              // button in the same place on both sections.
+            !guide && (
               <div
                 aria-hidden="true"
                 inert
-                class="pointer-events-none hidden items-center gap-2 opacity-0 sm:flex"
+                class="pointer-events-none hidden opacity-0 sm:block"
               >
-                <VersionSwitch
-                  version="new"
-                  locale="en"
-                  className="hidden xl:flex"
-                />
                 <LanguageSwitch locale="en" />
               </div>
+            )
+          }
+          <div
+            aria-hidden={versions ? undefined : "true"}
+            inert={!versions}
+            class:list={["hidden xl:block", !versions && "opacity-0"]}
+          >
+            <VersionSwitch
+              label={t.version}
+              versions={versions ?? guideVersions}
+            />
+          </div>
+          {
+            guide && (
+              <LanguageSwitch
+                locale={guide.locale}
+                slug={slug}
+                inOtherLocale={guide.inOtherLocale}
+                prefix={prefix}
+                className="hidden sm:flex"
+              />
             )
           }
           <Separator orientation="vertical" className="hidden h-6 sm:block" />
@@ -172,24 +206,24 @@ const navSections = sections.map((section) => ({
       <main class="min-w-0 flex-1 py-10">
         <DocsTabs
           className="mb-6 md:hidden"
-          pathname={pathname}
-          guideHref={guideHref}
+          active={activeTab}
+          hrefs={tabHrefs}
         />
         {
-          guide && (
+          versions && (
             <div class="mb-6 flex flex-wrap gap-2 xl:hidden">
-              <LanguageSwitch
-                locale={guide.locale}
-                slug={slug}
-                inOtherLocale={guide.inOtherLocale}
-                prefix={prefix}
-                className="w-fit sm:hidden"
-              />
+              {guide && (
+                <LanguageSwitch
+                  locale={guide.locale}
+                  slug={slug}
+                  inOtherLocale={guide.inOtherLocale}
+                  prefix={prefix}
+                  className="w-fit sm:hidden"
+                />
+              )}
               <VersionSwitch
-                version={guide.version}
-                locale={guide.locale}
-                slug={slug}
-                inOtherVersion={guide.inOtherVersion}
+                label={t.version}
+                versions={versions}
                 className="w-fit"
               />
             </div>
